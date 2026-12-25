@@ -1,5 +1,5 @@
-/* UnitExams Service Worker (GitHub Pages subfolder-safe) */
-const SHELL_CACHE = 'unitexams-shell-v5';
+/* UnitExams Service Worker v6 (GitHub Pages subfolder-safe) */
+const SHELL_CACHE = 'unitexams-shell-v6';
 const EXAMS_CACHE = 'unitexams-exams-v1';
 
 const SHELL_ASSETS = [
@@ -12,27 +12,36 @@ const SHELL_ASSETS = [
   './icons/apple-touch-icon.png'
 ];
 
+const UPDATED_EXAM_PATHS = [
+  './exams/physics/grade-9-physics.html',
+  './exams/physics/grade-10-physics.html',
+  './exams/physics/grade-11-physics.html',
+  './exams/physics/grade-12-physics.html',
+  './exams/english/english-grammar-and-vocabulary.html',
+  './exams/english/english-reading-dialogue-and-writing.html'
+];
+
 const EXAM_FILES = [
-  "./exams/mathematics/grade-9-mathematics.html",
-  "./exams/mathematics/grade-10-mathematics.html",
-  "./exams/mathematics/grade-11-mathematics.html",
-  "./exams/mathematics/grade-12-mathematics.html",
-  "./exams/physics/grade-9-physics.html",
-  "./exams/physics/grade-10-physics.html",
-  "./exams/physics/grade-11-physics.html",
-  "./exams/physics/grade-12-physics.html",
-  "./exams/chemistry/grade-9-chemistry.html",
-  "./exams/chemistry/grade-10-chemistry.html",
-  "./exams/chemistry/grade-11-chemistry.html",
-  "./exams/chemistry/grade-12-chemistry.html",
-  "./exams/biology/grade-9-biology.html",
-  "./exams/biology/grade-10-biology.html",
-  "./exams/biology/grade-11-biology.html",
-  "./exams/biology/grade-12-biology.html",
-  "./exams/sat/sat-quantitative-reasoning.html",
-  "./exams/sat/sat-verbal-reasoning.html",
-  "./exams/english/english-grammar-and-vocabulary.html",
-  "./exams/english/english-reading-dialogue-and-writing.html"
+  './exams/mathematics/grade-9-mathematics.html',
+  './exams/mathematics/grade-10-mathematics.html',
+  './exams/mathematics/grade-11-mathematics.html',
+  './exams/mathematics/grade-12-mathematics.html',
+  './exams/physics/grade-9-physics.html',
+  './exams/physics/grade-10-physics.html',
+  './exams/physics/grade-11-physics.html',
+  './exams/physics/grade-12-physics.html',
+  './exams/chemistry/grade-9-chemistry.html',
+  './exams/chemistry/grade-10-chemistry.html',
+  './exams/chemistry/grade-11-chemistry.html',
+  './exams/chemistry/grade-12-chemistry.html',
+  './exams/biology/grade-9-biology.html',
+  './exams/biology/grade-10-biology.html',
+  './exams/biology/grade-11-biology.html',
+  './exams/biology/grade-12-biology.html',
+  './exams/sat/sat-quantitative-reasoning.html',
+  './exams/sat/sat-verbal-reasoning.html',
+  './exams/english/english-grammar-and-vocabulary.html',
+  './exams/english/english-reading-dialogue-and-writing.html'
 ];
 
 self.addEventListener('install', (event) => {
@@ -45,13 +54,23 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys
-          .filter((k) => k !== SHELL_CACHE && k !== EXAMS_CACHE)
-          .map((k) => caches.delete(k))
+    Promise.all([
+      caches.keys().then((keys) =>
+        Promise.all(
+          keys
+            .filter((k) => k !== SHELL_CACHE && k !== EXAMS_CACHE)
+            .map((k) => caches.delete(k))
+        )
+      ),
+      caches.open(EXAMS_CACHE).then((cache) =>
+        Promise.all(
+          UPDATED_EXAM_PATHS.map((rel) => {
+            const url = new URL(rel, self.registration.scope).href;
+            return cache.delete(url);
+          })
+        )
       )
-    ).then(() => self.clients.claim())
+    ]).then(() => self.clients.claim())
   );
 });
 
