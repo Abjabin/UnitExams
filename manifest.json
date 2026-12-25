@@ -1,13 +1,18 @@
 {
+  "id": "./",
   "name": "UnitExams",
   "short_name": "UnitExams",
-  "description": "Offline-ready Ethiopian Grade 9\u201312 ESSLCE classified exam study library covering Mathematics, Physics, Chemistry, Biology, SAT, and English.",
-  "start_url": "./",
+  "description": "Offline-ready Ethiopian Grade 9\u201312 ESSLCE classified exam library covering Mathematics, Physics, Chemistry, Biology, SAT, and English.",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "portrait-primary",
-  "background_color": "#0f172a",
-  "theme_color": "#1e3a8a",
+  "background_color": "#060d20",
+  "theme_color": "#060d20",
   "lang": "en",
   "categories": [
     "education",

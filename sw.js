@@ -1,5 +1,5 @@
 /* UnitExams Service Worker (GitHub Pages subfolder-safe) */
-const SHELL_CACHE = 'unitexams-shell-v3';
+const SHELL_CACHE = 'unitexams-shell-v5';
 const EXAMS_CACHE = 'unitexams-exams-v1';
 
 const SHELL_ASSETS = [

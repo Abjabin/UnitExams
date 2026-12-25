@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#1e3a8a" />
-  <meta name="description" content="UnitExams — offline-ready ESSLCE Grade 9–12 classified exam library covering 7,279 questions across 6 subjects and 20 interactive HTML study apps." />
+  <meta name="theme-color" content="#060d20" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="UnitExams" />
+  <meta name="description" content="UnitExams — offline-ready ESSLCE Grade 9–12 classified exam library covering 7,279 questions across 6 subjects and 20 interactive HTML study apps." />
   <title>UnitExams — ESSLCE Study Hub</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
@@ -31,182 +32,224 @@
       --surface-2: #f8fafc;
       --border: #e2e8f0;
       --text: #0f172a;
-      --muted: #475569;
+      --muted: #64748b;
       --accent: #1d4ed8;
       --accent-soft: #eff6ff;
       --accent-text: #1e3a8a;
       --green: #059669;
       --green-soft: #ecfdf5;
-      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --nav-bg: rgba(255, 255, 255, 0.92);
+      --header-bg: rgba(255, 255, 255, 0.90);
+      --shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
       --radius: 16px;
+      --nav-h: 64px;
     }
     [data-theme="dark"] {
-      --bg: #0b1120;
-      --surface: #131c31;
-      --surface-2: #19243d;
-      --border: #253352;
+      --bg: #060d20;
+      --surface: #0f1930;
+      --surface-2: #162240;
+      --border: #223257;
       --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #60a5fa;
-      --accent-soft: rgba(59, 130, 246, 0.14);
+      --accent-soft: rgba(59, 130, 246, 0.16);
       --accent-text: #93c5fd;
       --green: #34d399;
       --green-soft: rgba(16, 185, 129, 0.15);
-      --shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+      --nav-bg: rgba(9, 16, 36, 0.94);
+      --header-bg: rgba(6, 13, 32, 0.90);
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.34);
     }
-    * { box-sizing: border-box; }
-    body {
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      padding: 0;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.45;
       -webkit-font-smoothing: antialiased;
     }
-    .wrap {
-      max-width: 1080px;
+    body {
+      padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 20px);
+    }
+
+    /* Sticky sleek top bar */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--header-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top);
+    }
+    .header-inner {
+      max-width: 720px;
       margin: 0 auto;
-      padding: 20px 16px 64px;
-    }
-    header.hero {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 65%, #1d4ed8 100%);
-      color: #fff;
-      border-radius: 22px;
-      padding: 24px;
-      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.22);
-      position: relative;
-      overflow: hidden;
-    }
-    .hero-top {
+      padding: 10px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
+      gap: 10px;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 10px;
+      min-width: 0;
     }
     .brand img {
-      width: 56px;
-      height: 56px;
-      border-radius: 14px;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.28);
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
       flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.22);
     }
-    .brand h1 {
+    .brand-text h1 {
       margin: 0;
-      font-size: 1.65rem;
+      font-size: 1.12rem;
+      font-weight: 800;
       letter-spacing: -0.02em;
       line-height: 1.15;
     }
-    .brand p {
-      margin: 4px 0 0;
-      font-size: 0.9rem;
-      color: rgba(255,255,255,0.84);
+    .brand-text span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .hero-actions {
+    .header-actions {
       display: flex;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
+      flex-shrink: 0;
     }
     .btn {
       appearance: none;
       border: 1px solid transparent;
-      border-radius: 11px;
-      padding: 9px 14px;
-      font-size: 0.875rem;
-      font-weight: 600;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      font-weight: 650;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+      justify-content: center;
+      gap: 6px;
       text-decoration: none;
       font-family: inherit;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease, border-color 0.15s ease;
     }
-    .btn:active { transform: scale(0.98); }
+    .btn:active { transform: scale(0.96); }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-ghost-light {
-      background: rgba(255,255,255,0.14);
-      color: #fff;
-      border-color: rgba(255,255,255,0.22);
-    }
-    .btn-ghost-light:hover { background: rgba(255,255,255,0.24); }
     .btn-amber {
       background: #f59e0b;
       color: #0f172a;
+      padding: 7px 11px;
     }
-    .btn-amber:hover { background: #fbbf24; }
+    .btn-icon {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-icon svg { width: 18px; height: 18px; }
     .btn-primary {
       background: #1d4ed8;
       color: #fff;
     }
     [data-theme="dark"] .btn-primary { background: #2563eb; }
-    .btn-primary:hover { filter: brightness(1.08); }
     .btn-outline {
-      background: var(--surface);
+      background: var(--surface-2);
       color: var(--text);
       border-color: var(--border);
     }
-    .btn-outline:hover { background: var(--surface-2); }
-    .hero-stats {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 18px;
+
+    /* Main app container */
+    main.app-main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 14px 16px 12px;
     }
-    .stat-pill {
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.16);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: rgba(255,255,255,0.95);
-    }
-    .top-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 14px;
-      margin-top: 16px;
-    }
-    @media (max-width: 720px) {
-      .top-grid { grid-template-columns: 1fr; }
-    }
-    .panel {
+
+    /* Offline Access smart bar */
+    .offline-panel {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px 18px;
+      padding: 14px 16px;
       box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      transition: all 0.2s ease;
     }
-    .panel-title {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+    .offline-panel.is-complete {
+      padding: 9px 13px;
+      border-radius: 12px;
+      background: var(--green-soft);
+      border-color: rgba(16, 185, 129, 0.28);
+      box-shadow: none;
+    }
+    .offline-compact {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .offline-panel.is-complete .offline-compact { display: flex; }
+    .offline-panel.is-complete .offline-full { display: none; }
+    .offline-compact-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
       font-weight: 700;
-      color: var(--muted);
-      margin: 0 0 8px;
+      color: var(--green);
     }
-    .offline-row {
+    .offline-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+      flex-shrink: 0;
+    }
+    .btn-compact {
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .offline-full-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
     }
+    .offline-full-top strong { font-size: 0.92rem; }
+    .offline-full-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
     .progress-track {
       width: 100%;
-      height: 10px;
+      height: 8px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 999px;
       overflow: hidden;
-      margin-top: 12px;
+      margin-top: 10px;
     }
     .progress-fill {
       height: 100%;
@@ -215,50 +258,272 @@
       transition: width 0.25s ease;
     }
     .offline-meta {
-      margin-top: 8px;
-      font-size: 0.82rem;
+      margin-top: 6px;
+      font-size: 0.76rem;
       color: var(--muted);
       display: flex;
       justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
     }
+
+    /* Views */
+    .view { display: none; animation: fadeIn 0.16s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Continue card */
     .continue-card {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 15px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.22);
+      margin-bottom: 16px;
+      text-decoration: none;
     }
-    .continue-card h3 { margin: 0; font-size: 1rem; }
-    .continue-card p { margin: 3px 0 0; font-size: 0.82rem; color: var(--muted); }
-    .controls {
-      margin-top: 18px;
+    .continue-card.empty {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .continue-kicker {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      opacity: 0.78;
+      margin-bottom: 3px;
+    }
+    .continue-card h2 {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.25;
+    }
+    .continue-meta {
+      font-size: 0.78rem;
+      opacity: 0.84;
+      margin-top: 2px;
+    }
+    .continue-pill {
+      background: #f59e0b;
+      color: #0f172a;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Section title row */
+    .section-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 2px 10px;
+    }
+    .section-label h2 {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 750;
+      letter-spacing: -0.01em;
+    }
+    .section-label span {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Home 2-column Subject Grid */
+    .subject-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .subj-tile {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 15px 14px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      color: inherit;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.12s ease, border-color 0.14s ease;
+    }
+    .subj-tile:active { transform: scale(0.97); }
+    .subj-tile:hover { border-color: var(--accent); }
+    .subj-tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .subj-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .subj-icon svg { width: 22px; height: 22px; }
+    .tile-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .tile-badge.ready {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+    .tile-badge.partial {
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .subj-tile h3 {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 750;
+      line-height: 1.2;
+    }
+    .subj-tile p {
+      margin: 2px 0 0;
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* Subject Detail View (drill-down) */
+    .detail-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 11px;
+      font-size: 0.84rem;
+      font-weight: 650;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .back-btn svg { width: 16px; height: 16px; }
+    .detail-title h2 {
+      margin: 0;
+      font-size: 1.18rem;
+      line-height: 1.2;
+    }
+    .detail-title span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* Exam cards (compact mobile list) */
+    .exam-list {
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
-    .search-box { position: relative; }
+    .exam-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 14px 15px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.12s ease, border-color 0.14s ease;
+    }
+    .exam-card:active { transform: scale(0.98); }
+    .exam-card:hover { border-color: var(--accent); }
+    .exam-card-info { min-width: 0; }
+    .exam-card-info h3 {
+      margin: 0;
+      font-size: 0.96rem;
+      line-height: 1.3;
+    }
+    .exam-meta {
+      margin-top: 4px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .exam-meta strong { color: var(--text); font-weight: 650; }
+    .status-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .status-pill.offline {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+    .status-pill.online {
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    /* Subjects Tab: Search + Filter + Accordion */
+    .search-box {
+      position: relative;
+      margin-bottom: 10px;
+    }
     .search-box svg {
       position: absolute;
-      left: 14px;
+      left: 13px;
       top: 50%;
       transform: translateY(-50%);
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       color: var(--muted);
       pointer-events: none;
     }
     .search-box input {
       width: 100%;
-      padding: 12px 14px 12px 42px;
-      border-radius: 14px;
+      padding: 11px 14px 11px 40px;
+      border-radius: 13px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 0.95rem;
-      box-shadow: var(--shadow);
-      outline: none;
+      font-size: 0.92rem;
       font-family: inherit;
+      outline: none;
+      box-shadow: var(--shadow);
     }
     .search-box input:focus {
       border-color: var(--accent);
@@ -266,273 +531,326 @@
     }
     .chips {
       display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
     }
+    .chips::-webkit-scrollbar { display: none; }
     .chip {
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--muted);
       padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
+      font-size: 0.78rem;
+      font-weight: 650;
+      white-space: nowrap;
       cursor: pointer;
-      transition: all 0.15s ease;
+      font-family: inherit;
+      flex-shrink: 0;
     }
     .chip.active {
       background: var(--accent-soft);
       color: var(--accent-text);
       border-color: var(--accent);
     }
-    .subject-section { margin-top: 22px; }
-    .subject-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-      padding: 0 2px;
-    }
-    .subject-head-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .subj-dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 4px;
-      flex-shrink: 0;
-    }
-    .subject-head h2 {
-      margin: 0;
-      font-size: 1.15rem;
-      letter-spacing: -0.01em;
-    }
-    .subject-count {
-      font-size: 0.84rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .exam-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
-      gap: 12px;
-    }
-    .exam-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 15px 16px;
-      text-decoration: none;
-      color: inherit;
-      box-shadow: var(--shadow);
+
+    /* Compact Accordions */
+    .accordion-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      transition: transform 0.14s ease, border-color 0.14s ease;
+      gap: 10px;
     }
-    .exam-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
+    .acc-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
     }
-    .exam-card-top {
+    .acc-trigger {
+      width: 100%;
+      appearance: none;
+      background: transparent;
+      border: 0;
+      padding: 13px 14px;
       display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .exam-card h3 {
-      margin: 0;
-      font-size: 0.98rem;
-      line-height: 1.3;
-    }
-    .badge {
-      display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      white-space: nowrap;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      color: var(--text);
+      font-family: inherit;
+      text-align: left;
+    }
+    .acc-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .acc-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
       flex-shrink: 0;
     }
-    .badge-offline {
-      background: var(--green-soft);
-      color: var(--green);
+    .acc-title {
+      font-size: 0.94rem;
+      font-weight: 700;
     }
-    .badge-online {
+    .acc-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+      display: block;
+    }
+    .acc-chev {
+      width: 18px;
+      height: 18px;
+      color: var(--muted);
+      transition: transform 0.18s ease;
+    }
+    .acc-item.open .acc-chev { transform: rotate(180deg); }
+    .acc-body {
+      display: none;
+      padding: 0 12px 12px;
+      border-top: 1px solid var(--border);
+    }
+    .acc-item.open .acc-body { display: block; }
+    .acc-body .exam-list { margin-top: 10px; gap: 8px; }
+    .acc-body .exam-card {
       background: var(--surface-2);
-      color: var(--muted);
+      box-shadow: none;
+      padding: 12px 13px;
+      border-radius: 12px;
+    }
+
+    /* Contact tab */
+    .contact-card {
+      background: var(--surface);
       border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
     }
-    .exam-meta {
+    .contact-card img {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.28);
+      margin-bottom: 12px;
+    }
+    .contact-card h2 {
+      margin: 0;
+      font-size: 1.28rem;
+      letter-spacing: -0.02em;
+    }
+    .contact-card p {
+      margin: 8px auto 20px;
+      max-width: 380px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .contact-stack {
       display: flex;
+      flex-direction: column;
       gap: 10px;
-      flex-wrap: wrap;
-      font-size: 0.8rem;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 18px;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .contact-btn:active { transform: scale(0.98); }
+    .contact-btn svg { width: 19px; height: 19px; flex-shrink: 0; }
+    .contact-btn.telegram {
+      background: rgba(2, 132, 199, 0.12);
+      color: #0284c7;
+      border-color: rgba(2, 132, 199, 0.28);
+    }
+    [data-theme="dark"] .contact-btn.telegram {
+      background: rgba(56, 189, 248, 0.14);
+      color: #38bdf8;
+      border-color: rgba(56, 189, 248, 0.30);
+    }
+    .contact-btn.email {
+      background: rgba(29, 78, 216, 0.10);
+      color: #1d4ed8;
+      border-color: rgba(29, 78, 216, 0.26);
+    }
+    [data-theme="dark"] .contact-btn.email {
+      background: rgba(96, 165, 250, 0.14);
+      color: #93c5fd;
+      border-color: rgba(96, 165, 250, 0.30);
+    }
+    .contact-btn.call {
+      background: rgba(5, 150, 105, 0.11);
+      color: #059669;
+      border-color: rgba(5, 150, 105, 0.28);
+    }
+    [data-theme="dark"] .contact-btn.call {
+      background: rgba(52, 211, 153, 0.14);
+      color: #34d399;
+      border-color: rgba(52, 211, 153, 0.30);
+    }
+    .contact-stats {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      font-size: 0.78rem;
       color: var(--muted);
     }
-    .exam-meta strong { color: var(--text); font-weight: 600; }
+    .contact-stats strong {
+      display: block;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    /* Fixed Bottom Navigation Bar */
+    nav.bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      height: calc(var(--nav-h) + env(safe-area-inset-bottom));
+      padding-bottom: env(safe-area-inset-bottom);
+      background: var(--nav-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+    }
+    .nav-inner {
+      width: 100%;
+      max-width: 720px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .nav-btn {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 650;
+      cursor: pointer;
+      position: relative;
+      transition: color 0.15s ease;
+    }
+    .nav-btn svg { width: 22px; height: 22px; }
+    .nav-btn.active { color: var(--accent); }
+    .nav-btn.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 34px;
+      height: 3px;
+      border-radius: 0 0 4px 4px;
+      background: var(--accent);
+    }
+
+    /* Empty state */
     .empty-state {
       text-align: center;
-      padding: 36px 20px;
+      padding: 28px 16px;
       color: var(--muted);
       background: var(--surface);
       border: 1px dashed var(--border);
       border-radius: var(--radius);
-      margin-top: 20px;
+      font-size: 0.88rem;
       display: none;
     }
+
+    /* Install modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.58);
+      background: rgba(6, 13, 32, 0.65);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 1000;
+      z-index: 200;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      max-width: 420px;
+      max-width: 400px;
       width: 100%;
       padding: 20px 22px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
     }
-    .modal h3 { margin: 0 0 8px; font-size: 1.1rem; }
-    .modal p { margin: 0 0 12px; font-size: 0.9rem; color: var(--muted); }
-    .modal ol { margin: 0 0 16px; padding-left: 20px; font-size: 0.9rem; }
+    .modal h3 { margin: 0 0 8px; font-size: 1.08rem; }
+    .modal p { margin: 0 0 12px; font-size: 0.88rem; color: var(--muted); }
+    .modal ol { margin: 0 0 16px; padding-left: 18px; font-size: 0.86rem; }
     .modal li { margin-bottom: 6px; }
-
-    .contact-section {
-      margin-top: 28px;
-      padding: 18px 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      text-align: center;
-    }
-    .contact-label {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      font-weight: 700;
-      color: var(--muted);
-      margin: 0 0 12px;
-    }
-    .contact-actions {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .contact-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      text-decoration: none;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
-    }
-    .contact-btn:hover {
-      transform: translateY(-1px);
-      border-color: var(--accent);
-    }
-    .contact-btn svg {
-      width: 17px;
-      height: 17px;
-      flex-shrink: 0;
-    }
-    .contact-btn.telegram {
-      color: #0284c7;
-      border-color: rgba(2, 132, 199, 0.28);
-      background: rgba(2, 132, 199, 0.08);
-    }
-    [data-theme="dark"] .contact-btn.telegram {
-      color: #38bdf8;
-      border-color: rgba(56, 189, 248, 0.3);
-      background: rgba(56, 189, 248, 0.12);
-    }
-    .contact-btn.email {
-      color: #1d4ed8;
-      border-color: rgba(29, 78, 216, 0.25);
-      background: rgba(29, 78, 216, 0.07);
-    }
-    [data-theme="dark"] .contact-btn.email {
-      color: #93c5fd;
-      border-color: rgba(147, 197, 253, 0.28);
-      background: rgba(59, 130, 246, 0.12);
-    }
-    .contact-btn.call {
-      color: #059669;
-      border-color: rgba(5, 150, 105, 0.26);
-      background: rgba(5, 150, 105, 0.08);
-    }
-    [data-theme="dark"] .contact-btn.call {
-      color: #34d399;
-      border-color: rgba(52, 211, 153, 0.3);
-      background: rgba(16, 185, 129, 0.12);
-    }
-    footer {
-      margin-top: 16px;
-      text-align: center;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="hero">
-      <div class="hero-top">
-        <div class="brand">
-          <img src="./icons/icon-192.png" alt="UnitExams icon" />
-          <div>
-            <h1>UnitExams</h1>
-            <p>ESSLCE Grade 9–12 Classified Exams</p>
-          </div>
-        </div>
-        <div class="hero-actions">
-          <button id="installBtn" class="btn btn-amber" type="button">
-            <span>Install App</span>
-          </button>
-          <button id="themeBtn" class="btn btn-ghost-light" type="button" aria-label="Toggle light or dark theme">
-            <span id="themeLabel">Light</span>
-          </button>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <img src="./icons/icon-192.png" alt="UnitExams" />
+        <div class="brand-text">
+          <h1>UnitExams</h1>
+          <span>ESSLCE Grade 9–12</span>
         </div>
       </div>
-      <div class="hero-stats">
-        <span class="stat-pill">20 Study Apps</span>
-        <span class="stat-pill">7,279 Questions</span>
-        <span class="stat-pill">6 Subjects</span>
-        <span class="stat-pill">51.66 MB Total</span>
+      <div class="header-actions">
+        <button id="installBtn" class="btn btn-amber" type="button">Install App</button>
+        <button id="themeBtn" class="btn btn-icon" type="button" aria-label="Toggle theme">
+          <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+          <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <div class="top-grid">
-      <section class="panel" aria-label="Offline storage">
-        <div class="panel-title">Offline Access</div>
-        <div class="offline-row">
+  <main class="app-main">
+    <!-- Smart Offline Access Bar -->
+    <section class="offline-panel" id="offlinePanel" aria-label="Offline storage">
+      <div class="offline-compact">
+        <span class="offline-compact-left">
+          <span class="offline-dot" aria-hidden="true"></span>
+          <span id="compactOfflineLabel">Offline Ready · 20/20</span>
+        </span>
+        <button id="recheckOfflineBtn" class="btn btn-compact" type="button">Re-check</button>
+      </div>
+      <div class="offline-full">
+        <div class="offline-full-top">
           <div>
             <strong id="offlineHeadline">Check offline status…</strong>
-            <div style="font-size:0.82rem;color:var(--muted);">Cache all 20 HTML apps for instant study without internet.</div>
+            <div class="offline-full-sub">Save all 20 HTML apps for offline study (51.66 MB).</div>
           </div>
           <button id="saveOfflineBtn" class="btn btn-primary" type="button">Save All for Offline</button>
         </div>
@@ -543,73 +861,126 @@
           <span id="cacheCountLabel">0 / 20 cached</span>
           <span id="netStatus">Checking connection…</span>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="panel" id="continuePanel" aria-label="Continue last opened">
-        <div class="panel-title">Continue Last Opened</div>
-        <div class="continue-card" id="continueContent">
-          <div>
-            <h3 id="continueTitle">No exam opened yet</h3>
-            <p id="continueMeta">Open any subject below and your shortcut will appear here.</p>
-          </div>
-          <a id="continueLink" href="#" class="btn btn-outline" style="display:none;">Resume</a>
+    <!-- HOME TAB -->
+    <section id="viewHome" class="view active" aria-label="Home">
+      <a id="continueCard" class="continue-card empty" href="#subjects">
+        <div>
+          <div class="continue-kicker">Continue Last Opened</div>
+          <h2 id="continueTitle">Start Studying</h2>
+          <div class="continue-meta" id="continueMeta">Pick a subject below to open your first exam.</div>
         </div>
-      </section>
-    </div>
+        <span class="continue-pill" id="continuePill" style="display:none;">Resume</span>
+      </a>
 
-    <div class="controls">
+      <div class="section-label">
+        <h2>Subjects</h2>
+        <span>7,279 questions · 20 apps</span>
+      </div>
+      <div class="subject-grid" id="subjectGrid"></div>
+    </section>
+
+    <!-- SUBJECT DETAIL DRILL-DOWN VIEW -->
+    <section id="viewDetail" class="view" aria-label="Subject exams">
+      <div class="detail-header">
+        <button id="detailBackBtn" class="back-btn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          <span>Back</span>
+        </button>
+        <div class="detail-title">
+          <h2 id="detailSubjectName">Subject</h2>
+          <span id="detailSubjectMeta">0 apps · 0 questions</span>
+        </div>
+      </div>
+      <div class="exam-list" id="detailExamList"></div>
+    </section>
+
+    <!-- SUBJECTS SEARCH & FILTER TAB -->
+    <section id="viewSubjects" class="view" aria-label="Browse all subjects">
       <div class="search-box">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/>
         </svg>
-        <input id="searchInput" type="search" placeholder="Search by subject, grade, or title (e.g. Biology, Grade 12, SAT)…" autocomplete="off" />
+        <input id="searchInput" type="search" placeholder="Search grade or subject (e.g. Grade 12, Biology)…" autocomplete="off" />
       </div>
       <div class="chips" id="subjectChips" role="tablist" aria-label="Filter by subject"></div>
-    </div>
-
-    <main id="subjectsContainer"></main>
-    <div id="emptyState" class="empty-state">No study apps match your search. Try clearing the filter.</div>
-
-    <section class="contact-section" aria-label="Contact and community">
-      <div class="contact-label">Contact &amp; Community</div>
-      <div class="contact-actions">
-        <a class="contact-btn telegram" href="https://t.me/UnitExams" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
-          </svg>
-          <span>Telegram</span>
-        </a>
-        <a class="contact-btn email" href="mailto:Abjabin.edu@gmail.com" aria-label="Email">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="2" y="4" width="20" height="16" rx="2"/>
-            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-          </svg>
-          <span>Email</span>
-        </a>
-        <a class="contact-btn call" href="tel:+251932748476" aria-label="Call">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-          </svg>
-          <span>Call</span>
-        </a>
-      </div>
+      <div class="accordion-list" id="accordionList"></div>
+      <div id="emptyState" class="empty-state">No exams match your search. Try clearing the filter.</div>
     </section>
 
-    <footer>
-      UnitExams &middot; ESSLCE Grade 9–12 Classified Exams &middot; Works offline once cached
-    </footer>
-  </div>
+    <!-- CONTACT TAB -->
+    <section id="viewContact" class="view" aria-label="Community and support">
+      <div class="contact-card">
+        <img src="./icons/icon-192.png" alt="UnitExams" />
+        <h2>UnitExams</h2>
+        <p>Your offline-first Ethiopian Grade 9–12 ESSLCE classified exam companion. Reach out for updates, feedback, or study support.</p>
+        <div class="contact-stack">
+          <a class="contact-btn telegram" href="https://t.me/UnitExams" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+            </svg>
+            <span>Telegram</span>
+          </a>
+          <a class="contact-btn email" href="mailto:Abjabin.edu@gmail.com" aria-label="Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+            <span>Email</span>
+          </a>
+          <a class="contact-btn call" href="tel:+251932748476" aria-label="Call">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <span>Call</span>
+          </a>
+        </div>
+        <div class="contact-stats">
+          <div><strong>20</strong>Apps</div>
+          <div><strong>7,279</strong>Questions</div>
+          <div><strong>6</strong>Subjects</div>
+        </div>
+      </div>
+    </section>
+  </main>
 
+  <!-- Fixed Native Bottom Navigation Bar -->
+  <nav class="bottom-nav" aria-label="Primary navigation">
+    <div class="nav-inner">
+      <button class="nav-btn active" data-tab="home" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V10"/>
+        </svg>
+        <span>Home</span>
+      </button>
+      <button class="nav-btn" data-tab="subjects" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+        </svg>
+        <span>Subjects</span>
+      </button>
+      <button class="nav-btn" data-tab="contact" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+        <span>Contact</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Install Fallback Modal -->
   <div id="iosModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="iosModalTitle">
     <div class="modal">
       <h3 id="iosModalTitle">Install UnitExams</h3>
-      <p id="installHintText">Add UnitExams to your home screen for full-screen offline access:</p>
+      <p>Add UnitExams to your home screen for full-screen offline access:</p>
       <ol>
-        <li><strong>iOS Safari:</strong> Tap the <strong>Share</strong> button, then tap <strong>Add to Home Screen</strong>.</li>
-        <li><strong>Android Chrome / Edge:</strong> Open the browser menu (⋮) and tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li>
-        <li><strong>Desktop Chrome / Edge:</strong> Click the install icon inside the address bar.</li>
+        <li><strong>Android Chrome:</strong> Tap the browser menu (⋮) and choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li>
+        <li><strong>iPhone / iPad Safari:</strong> Tap <strong>Share</strong>, then tap <strong>Add to Home Screen</strong>.</li>
+        <li><strong>Desktop Chrome / Edge:</strong> Click the install icon in the address bar.</li>
       </ol>
-      <button id="closeModalBtn" class="btn btn-primary" type="button" style="width:100%;justify-content:center;">Got it</button>
+      <button id="closeModalBtn" class="btn btn-primary" type="button" style="width:100%;">Got it</button>
     </div>
   </div>
 
@@ -619,43 +990,49 @@
     "name": "Mathematics",
     "slug": "mathematics",
     "color": "#2563eb",
-    "icon": "M",
-    "desc": "Grades 9\u201312 Classified Exams"
+    "softLight": "rgba(37,99,235,0.12)",
+    "softDark": "rgba(59,130,246,0.18)",
+    "desc": "Grades 9\u201312"
   },
   {
     "name": "Physics",
     "slug": "physics",
     "color": "#7c3aed",
-    "icon": "P",
-    "desc": "Grades 9\u201312 Classified Exams"
+    "softLight": "rgba(124,58,237,0.12)",
+    "softDark": "rgba(139,92,246,0.18)",
+    "desc": "Grades 9\u201312"
   },
   {
     "name": "Chemistry",
     "slug": "chemistry",
-    "color": "#059669",
-    "icon": "C",
-    "desc": "Grades 9\u201312 Classified Exams"
+    "color": "#0d9488",
+    "softLight": "rgba(13,148,136,0.12)",
+    "softDark": "rgba(20,184,166,0.18)",
+    "desc": "Grades 9\u201312"
   },
   {
     "name": "Biology",
     "slug": "biology",
     "color": "#16a34a",
-    "icon": "B",
-    "desc": "Grades 9\u201312 Classified Exams"
+    "softLight": "rgba(22,163,74,0.12)",
+    "softDark": "rgba(34,197,94,0.18)",
+    "desc": "Grades 9\u201312"
   },
   {
     "name": "SAT",
     "slug": "sat",
     "color": "#d97706",
-    "icon": "S",
-    "desc": "Scholastic Aptitude Test (Quant & Verbal)"
+    "softLight": "rgba(217,119,6,0.13)",
+    "softDark": "rgba(245,158,11,0.18)",
+    "desc": "Quant & Verbal"
   },
   {
     "name": "English",
     "slug": "english",
     "color": "#dc2626",
-    "icon": "E",
-    "desc": "Grammar, Vocabulary, Reading & Writing"
+    "softLight": "rgba(220,38,38,0.11)",
+    "softDark": "rgba(248,113,113,0.18)",
+    "desc": "Grammar & Reading"
   }
 ];
     const EXAMS = [
@@ -864,58 +1241,103 @@
     const THEME_KEY = 'unitexams-theme';
     const LAST_KEY = 'unitexams-last-opened';
 
-    let activeSubject = 'all';
+    const SUBJECT_ICONS = {
+      mathematics: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6-6-6"/><path d="M12 19h8"/><path d="M15 7l2-2 2 2"/><path d="M17 5v8"/></svg>',
+      physics:     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(35 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-35 12 12)"/></svg>',
+      chemistry:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/></svg>',
+      biology:     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4.5-3 7-7.5 7-13V5l-7-2-7 2v4c0 5.5 2.5 10 7 13z"/><path d="M12 8v8"/><path d="M9 11c1.5 0 3 1 3 3"/><path d="M15 11c-1.5 0-3 1-3 3"/></svg>',
+      sat:         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>',
+      english:     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 8h7M9 12h5"/></svg>'
+    };
+
+    let activeTab = 'home';
+    let activeDetailSlug = null;
+    let activeFilterSlug = 'all';
+    let openAccordions = new Set();
     let cachedSet = new Set();
     let deferredPrompt = null;
 
+    const views = {
+      home: document.getElementById('viewHome'),
+      detail: document.getElementById('viewDetail'),
+      subjects: document.getElementById('viewSubjects'),
+      contact: document.getElementById('viewContact'),
+    };
+    const navButtons = document.querySelectorAll('.nav-btn');
+    const subjectGrid = document.getElementById('subjectGrid');
+    const detailExamList = document.getElementById('detailExamList');
+    const detailSubjectName = document.getElementById('detailSubjectName');
+    const detailSubjectMeta = document.getElementById('detailSubjectMeta');
+    const detailBackBtn = document.getElementById('detailBackBtn');
     const searchInput = document.getElementById('searchInput');
-    const subjectsContainer = document.getElementById('subjectsContainer');
     const subjectChips = document.getElementById('subjectChips');
+    const accordionList = document.getElementById('accordionList');
     const emptyState = document.getElementById('emptyState');
+    const offlinePanel = document.getElementById('offlinePanel');
+    const compactOfflineLabel = document.getElementById('compactOfflineLabel');
+    const recheckOfflineBtn = document.getElementById('recheckOfflineBtn');
     const saveOfflineBtn = document.getElementById('saveOfflineBtn');
     const progressFill = document.getElementById('progressFill');
     const cacheCountLabel = document.getElementById('cacheCountLabel');
     const offlineHeadline = document.getElementById('offlineHeadline');
     const netStatus = document.getElementById('netStatus');
     const themeBtn = document.getElementById('themeBtn');
-    const themeLabel = document.getElementById('themeLabel');
+    const themeIconSun = document.getElementById('themeIconSun');
+    const themeIconMoon = document.getElementById('themeIconMoon');
     const installBtn = document.getElementById('installBtn');
     const iosModal = document.getElementById('iosModal');
     const closeModalBtn = document.getElementById('closeModalBtn');
 
-    function updateThemeLabel() {
-      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-      themeLabel.textContent = isDark ? 'Light' : 'Dark';
+    function isDark() {
+      return document.documentElement.getAttribute('data-theme') === 'dark';
     }
-    updateThemeLabel();
+    function syncThemeIcons() {
+      const dark = isDark();
+      themeIconSun.style.display = dark ? 'block' : 'none';
+      themeIconMoon.style.display = dark ? 'none' : 'block';
+    }
+    syncThemeIcons();
     themeBtn.addEventListener('click', () => {
-      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      const next = isDark() ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
       try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
-      updateThemeLabel();
+      syncThemeIcons();
+      renderHomeGrid();
     });
 
     function updateNetStatus() {
-      netStatus.textContent = navigator.onLine ? 'Online' : 'Offline mode';
+      netStatus.textContent = navigator.onLine ? 'Online' : 'Offline';
     }
     updateNetStatus();
     window.addEventListener('online', updateNetStatus);
     window.addEventListener('offline', updateNetStatus);
 
-    function renderContinue() {
-      try {
-        const raw = localStorage.getItem(LAST_KEY);
-        if (!raw) return;
-        const item = JSON.parse(raw);
-        if (!item || !item.path) return;
-        document.getElementById('continueTitle').textContent = item.title;
-        document.getElementById('continueMeta').textContent = `${item.subject} · ${item.questions.toLocaleString()} questions · ${item.years}`;
-        const link = document.getElementById('continueLink');
-        link.href = item.path;
-        link.style.display = 'inline-flex';
-      } catch (e) {}
+    function showTab(tab, opts) {
+      activeTab = tab;
+      Object.values(views).forEach(v => v.classList.remove('active'));
+      if (tab === 'detail' && activeDetailSlug) {
+        views.detail.classList.add('active');
+        navButtons.forEach(b => b.classList.toggle('active', b.dataset.tab === 'home'));
+      } else {
+        views[tab].classList.add('active');
+        navButtons.forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      }
+      if (!opts || !opts.keepScroll) {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
     }
-    renderContinue();
+
+    navButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeDetailSlug = null;
+        showTab(btn.dataset.tab);
+      });
+    });
+
+    detailBackBtn.addEventListener('click', () => {
+      activeDetailSlug = null;
+      showTab('home');
+    });
 
     function recordLastOpened(exam) {
       try {
@@ -930,80 +1352,53 @@
       } catch (e) {}
     }
 
-    function renderChips() {
-      const totalChip = `<button class="chip ${activeSubject === 'all' ? 'active' : ''}" data-slug="all" type="button">All (${EXAMS.length})</button>`;
-      const chips = SUBJECTS.map(s => {
-        const cnt = EXAMS.filter(e => e.subjectSlug === s.slug).length;
-        return `<button class="chip ${activeSubject === s.slug ? 'active' : ''}" data-slug="${s.slug}" type="button">${s.name} (${cnt})</button>`;
-      }).join('');
-      subjectChips.innerHTML = totalChip + chips;
-      subjectChips.querySelectorAll('.chip').forEach(btn => {
-        btn.addEventListener('click', () => {
-          activeSubject = btn.dataset.slug;
-          renderChips();
-          renderSubjects();
-        });
-      });
+    function renderContinue() {
+      const card = document.getElementById('continueCard');
+      const title = document.getElementById('continueTitle');
+      const meta = document.getElementById('continueMeta');
+      const pill = document.getElementById('continuePill');
+      try {
+        const raw = localStorage.getItem(LAST_KEY);
+        if (!raw) throw new Error('none');
+        const item = JSON.parse(raw);
+        if (!item || !item.path) throw new Error('invalid');
+        card.classList.remove('empty');
+        card.href = item.path;
+        card.onclick = null;
+        title.textContent = item.title;
+        meta.textContent = `${item.subject} · ${item.questions.toLocaleString()} Q · ${item.years}`;
+        pill.style.display = 'inline-block';
+      } catch (e) {
+        card.classList.add('empty');
+        card.href = '#subjects';
+        card.onclick = (ev) => { ev.preventDefault(); showTab('subjects'); };
+        title.textContent = 'Start Studying';
+        meta.textContent = 'Tap any subject card below to open an exam.';
+        pill.style.display = 'none';
+      }
     }
 
-    function renderSubjects() {
-      const q = searchInput.value.trim().toLowerCase();
-      let html = '';
-      let totalVisible = 0;
-
-      SUBJECTS.forEach(subj => {
-        if (activeSubject !== 'all' && activeSubject !== subj.slug) return;
-        const items = EXAMS.filter(e => {
-          if (e.subjectSlug !== subj.slug) return false;
-          if (!q) return true;
-          return (
-            e.title.toLowerCase().includes(q) ||
-            e.subject.toLowerCase().includes(q) ||
-            e.years.toLowerCase().includes(q)
-          );
-        });
-        if (!items.length) return;
-        totalVisible += items.length;
-        const subjQ = items.reduce((sum, x) => sum + x.questions, 0);
-        const subjMB = items.reduce((sum, x) => sum + x.sizeBytes, 0) / 1048576;
-
-        html += `
-          <section class="subject-section">
-            <div class="subject-head">
-              <div class="subject-head-left">
-                <span class="subj-dot" style="background:${subj.color}"></span>
-                <h2>${subj.name}</h2>
-              </div>
-              <span class="subject-count">${items.length} app${items.length > 1 ? 's' : ''} · ${subjQ.toLocaleString()} questions · ${subjMB.toFixed(2)} MB</span>
+    function examCardHTML(exam) {
+      const isCached = cachedSet.has(exam.path);
+      return `
+        <a class="exam-card" href="${exam.path}" data-path="${exam.path}">
+          <div class="exam-card-info">
+            <h3>${exam.title}</h3>
+            <div class="exam-meta">
+              <span><strong>${exam.questions.toLocaleString()}</strong> Q</span>
+              <span>${exam.years}</span>
+              <span>${exam.sizeMB.toFixed(2)} MB</span>
             </div>
-            <div class="exam-grid">
-              ${items.map(exam => {
-                const isCached = cachedSet.has(exam.path);
-                return `
-                  <a class="exam-card" href="${exam.path}" data-path="${exam.path}">
-                    <div class="exam-card-top">
-                      <h3>${exam.title}</h3>
-                      <span class="badge ${isCached ? 'badge-offline' : 'badge-online'}">
-                        ${isCached ? '● Offline Ready' : 'Online'}
-                      </span>
-                    </div>
-                    <div class="exam-meta">
-                      <span><strong>${exam.questions.toLocaleString()}</strong> Q</span>
-                      <span>${exam.years}</span>
-                      <span>${exam.sizeMB.toFixed(2)} MB</span>
-                    </div>
-                  </a>
-                `;
-              }).join('')}
-            </div>
-          </section>
-        `;
-      });
+          </div>
+          <span class="status-pill ${isCached ? 'offline' : 'online'}">
+            ${isCached ? '● Ready' : 'Online'}
+          </span>
+        </a>
+      `;
+    }
 
-      subjectsContainer.innerHTML = html;
-      emptyState.style.display = totalVisible === 0 ? 'block' : 'none';
-
-      subjectsContainer.querySelectorAll('.exam-card').forEach(card => {
+    function bindExamLinks(container) {
+      container.querySelectorAll('.exam-card').forEach(card => {
         card.addEventListener('click', () => {
           const exam = EXAMS.find(e => e.path === card.dataset.path);
           if (exam) recordLastOpened(exam);
@@ -1011,11 +1406,129 @@
       });
     }
 
+    function renderHomeGrid() {
+      const dark = isDark();
+      subjectGrid.innerHTML = SUBJECTS.map(subj => {
+        const items = EXAMS.filter(e => e.subjectSlug === subj.slug);
+        const totalSubQ = items.reduce((s, e) => s + e.questions, 0);
+        const cachedSub = items.filter(e => cachedSet.has(e.path)).length;
+        const allReady = cachedSub === items.length && items.length > 0;
+        const iconBg = dark ? subj.softDark : subj.softLight;
+        return `
+          <button class="subj-tile" data-slug="${subj.slug}" type="button">
+            <div class="subj-tile-top">
+              <div class="subj-icon" style="background:${iconBg};color:${subj.color};">
+                ${SUBJECT_ICONS[subj.slug] || ''}
+              </div>
+              <span class="tile-badge ${allReady ? 'ready' : 'partial'}">
+                ${allReady ? '● ' + items.length + '/' + items.length : cachedSub + '/' + items.length}
+              </span>
+            </div>
+            <div>
+              <h3>${subj.name}</h3>
+              <p>${items.length} apps · ${totalSubQ.toLocaleString()} Q</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      subjectGrid.querySelectorAll('.subj-tile').forEach(tile => {
+        tile.addEventListener('click', () => openSubjectDetail(tile.dataset.slug));
+      });
+    }
+
+    function openSubjectDetail(slug) {
+      const subj = SUBJECTS.find(s => s.slug === slug);
+      if (!subj) return;
+      activeDetailSlug = slug;
+      const items = EXAMS.filter(e => e.subjectSlug === slug);
+      const qCount = items.reduce((s, e) => s + e.questions, 0);
+      detailSubjectName.textContent = subj.name;
+      detailSubjectMeta.textContent = `${items.length} apps · ${qCount.toLocaleString()} questions`;
+      detailExamList.innerHTML = items.map(examCardHTML).join('');
+      bindExamLinks(detailExamList);
+      showTab('detail');
+    }
+
+    function renderChips() {
+      const allChip = `<button class="chip ${activeFilterSlug === 'all' ? 'active' : ''}" data-slug="all" type="button">All (${EXAMS.length})</button>`;
+      const subjChips = SUBJECTS.map(s => {
+        const c = EXAMS.filter(e => e.subjectSlug === s.slug).length;
+        return `<button class="chip ${activeFilterSlug === s.slug ? 'active' : ''}" data-slug="${s.slug}" type="button">${s.name} (${c})</button>`;
+      }).join('');
+      subjectChips.innerHTML = allChip + subjChips;
+      subjectChips.querySelectorAll('.chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFilterSlug = btn.dataset.slug;
+          if (activeFilterSlug !== 'all') openAccordions.add(activeFilterSlug);
+          renderChips();
+          renderAccordions();
+        });
+      });
+    }
+
+    function renderAccordions() {
+      const q = searchInput.value.trim().toLowerCase();
+      let html = '';
+      let visibleCount = 0;
+
+      SUBJECTS.forEach(subj => {
+        if (activeFilterSlug !== 'all' && activeFilterSlug !== subj.slug) return;
+        const items = EXAMS.filter(e => {
+          if (e.subjectSlug !== subj.slug) return false;
+          if (!q) return true;
+          return e.title.toLowerCase().includes(q) || e.subject.toLowerCase().includes(q) || e.years.toLowerCase().includes(q);
+        });
+        if (!items.length) return;
+        visibleCount += items.length;
+        const qSum = items.reduce((s, e) => s + e.questions, 0);
+        const cSum = items.filter(e => cachedSet.has(e.path)).length;
+        const isOpen = Boolean(q) || activeFilterSlug !== 'all' || openAccordions.has(subj.slug);
+
+        html += `
+          <div class="acc-item ${isOpen ? 'open' : ''}" data-slug="${subj.slug}">
+            <button class="acc-trigger" type="button">
+              <div class="acc-left">
+                <span class="acc-dot" style="background:${subj.color}"></span>
+                <div>
+                  <span class="acc-title">${subj.name}</span>
+                  <span class="acc-sub">${items.length} app${items.length > 1 ? 's' : ''} · ${qSum.toLocaleString()} Q · ${cSum}/${items.length} offline</span>
+                </div>
+              </div>
+              <svg class="acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="acc-body">
+              <div class="exam-list">
+                ${items.map(examCardHTML).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      accordionList.innerHTML = html;
+      emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+
+      accordionList.querySelectorAll('.acc-trigger').forEach(trig => {
+        trig.addEventListener('click', () => {
+          const item = trig.closest('.acc-item');
+          const slug = item.dataset.slug;
+          const nowOpen = item.classList.toggle('open');
+          if (nowOpen) openAccordions.add(slug);
+          else openAccordions.delete(slug);
+        });
+      });
+      bindExamLinks(accordionList);
+    }
+
     function updateOfflineUI(count) {
       const pct = Math.round((count / EXAMS.length) * 100);
       progressFill.style.width = `${pct}%`;
       cacheCountLabel.textContent = `${count} / ${EXAMS.length} cached`;
-      if (count === EXAMS.length) {
+      const doneAll = count === EXAMS.length;
+      offlinePanel.classList.toggle('is-complete', doneAll);
+      if (doneAll) {
+        compactOfflineLabel.textContent = `Offline Ready · ${count}/${EXAMS.length}`;
         offlineHeadline.textContent = 'All 20 apps ready offline';
         saveOfflineBtn.textContent = 'Re-check Offline Cache';
       } else if (count > 0) {
@@ -1042,15 +1555,21 @@
       }
       cachedSet = found;
       updateOfflineUI(found.size);
-      renderSubjects();
+      renderHomeGrid();
+      renderAccordions();
+      if (activeDetailSlug) {
+        const items = EXAMS.filter(e => e.subjectSlug === activeDetailSlug);
+        detailExamList.innerHTML = items.map(examCardHTML).join('');
+        bindExamLinks(detailExamList);
+      }
     }
 
-    saveOfflineBtn.addEventListener('click', async () => {
+    async function downloadAllOffline() {
       if (!('caches' in window)) return;
       saveOfflineBtn.disabled = true;
+      recheckOfflineBtn.disabled = true;
       offlineHeadline.textContent = 'Downloading for offline use…';
       const cache = await caches.open(EXAMS_CACHE);
-      let done = 0;
       let failed = 0;
 
       for (const exam of EXAMS) {
@@ -1059,43 +1578,73 @@
           const existing = await cache.match(absUrl, { ignoreSearch: true });
           if (existing) {
             cachedSet.add(exam.path);
-            done++;
-            updateOfflineUI(done);
+            updateOfflineUI(cachedSet.size);
             continue;
           }
           const resp = await fetch(absUrl, { cache: 'no-cache' });
           if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
           await cache.put(absUrl, resp);
           cachedSet.add(exam.path);
-          done++;
         } catch (err) {
           failed++;
           console.warn('Cache failed for', exam.path, err);
         }
         updateOfflineUI(cachedSet.size);
-        renderSubjects();
+        renderHomeGrid();
       }
 
+      await refreshCacheStatus();
       saveOfflineBtn.disabled = false;
+      recheckOfflineBtn.disabled = false;
       if (failed > 0) {
         offlineHeadline.textContent = `Cached ${cachedSet.size} / ${EXAMS.length} (${failed} failed — retry online)`;
-      } else {
-        offlineHeadline.textContent = 'All 20 apps ready offline';
+      }
+    }
+
+    saveOfflineBtn.addEventListener('click', downloadAllOffline);
+    recheckOfflineBtn.addEventListener('click', async () => {
+      recheckOfflineBtn.disabled = true;
+      recheckOfflineBtn.textContent = 'Checking…';
+      try {
+        await refreshCacheStatus();
+        if (cachedSet.size < EXAMS.length) await downloadAllOffline();
+      } finally {
+        recheckOfflineBtn.disabled = false;
+        recheckOfflineBtn.textContent = 'Re-check';
       }
     });
 
-    searchInput.addEventListener('input', renderSubjects);
+    searchInput.addEventListener('input', renderAccordions);
+
+    // Auto-hide Install App button when running in standalone mode / installed
+    const standaloneQuery = window.matchMedia ? window.matchMedia('(display-mode: standalone)') : null;
+    function isStandaloneMode() {
+      return (standaloneQuery && standaloneQuery.matches) || window.navigator.standalone === true;
+    }
+    function syncInstallVisibility() {
+      installBtn.style.display = isStandaloneMode() ? 'none' : '';
+    }
+    syncInstallVisibility();
+    if (standaloneQuery) {
+      if (typeof standaloneQuery.addEventListener === 'function') {
+        standaloneQuery.addEventListener('change', syncInstallVisibility);
+      } else if (typeof standaloneQuery.addListener === 'function') {
+        standaloneQuery.addListener(syncInstallVisibility);
+      }
+    }
 
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredPrompt = e;
-      installBtn.querySelector('span').textContent = 'Install App';
+      if (!isStandaloneMode()) {
+        installBtn.style.display = '';
+        installBtn.textContent = 'Install App';
+      }
     });
 
     window.addEventListener('appinstalled', () => {
       deferredPrompt = null;
-      installBtn.querySelector('span').textContent = 'Installed';
-      installBtn.disabled = true;
+      installBtn.style.display = 'none';
     });
 
     installBtn.addEventListener('click', async () => {
@@ -1103,8 +1652,7 @@
         deferredPrompt.prompt();
         const choice = await deferredPrompt.userChoice;
         if (choice && choice.outcome === 'accepted') {
-          installBtn.querySelector('span').textContent = 'Installed';
-          installBtn.disabled = true;
+          installBtn.style.display = 'none';
         }
         deferredPrompt = null;
       } else {
@@ -1124,8 +1672,10 @@
       });
     }
 
+    renderContinue();
+    renderHomeGrid();
     renderChips();
-    renderSubjects();
+    renderAccordions();
     refreshCacheStatus();
   </script>
 </body>
