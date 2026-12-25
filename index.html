@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <meta name="description" content="UnitExams — offline-ready ESSLCE Grade 9–12 classified exam library covering 7,279 questions across 6 subjects and 20 interactive HTML study apps." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="UnitExams" />
+  <title>UnitExams — ESSLCE Study Hub</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./icons/icon-512.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <script>
+    (function() {
+      try {
+        var t = localStorage.getItem('unitexams-theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-text: #1e3a8a;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #19243d;
+      --border: #253352;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --accent-text: #93c5fd;
+      --green: #34d399;
+      --green-soft: rgba(16, 185, 129, 0.15);
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+    header.hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 65%, #1d4ed8 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand img {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.28);
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.65rem;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .brand p {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.84);
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      padding: 9px 14px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+      text-decoration: none;
+      font-family: inherit;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-ghost-light {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border-color: rgba(255,255,255,0.22);
+    }
+    .btn-ghost-light:hover { background: rgba(255,255,255,0.24); }
+    .btn-amber {
+      background: #f59e0b;
+      color: #0f172a;
+    }
+    .btn-amber:hover { background: #fbbf24; }
+    .btn-primary {
+      background: #1d4ed8;
+      color: #fff;
+    }
+    [data-theme="dark"] .btn-primary { background: #2563eb; }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-outline:hover { background: var(--surface-2); }
+    .hero-stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+    .stat-pill {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.16);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.95);
+    }
+    .top-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 14px;
+      margin-top: 16px;
+    }
+    @media (max-width: 720px) {
+      .top-grid { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .panel-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 0 0 8px;
+    }
+    .offline-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #10b981, #34d399);
+      transition: width 0.25s ease;
+    }
+    .offline-meta {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .continue-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .continue-card h3 { margin: 0; font-size: 1rem; }
+    .continue-card p { margin: 3px 0 0; font-size: 0.82rem; color: var(--muted); }
+    .controls {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .search-box { position: relative; }
+    .search-box svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 12px 14px 12px 42px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.95rem;
+      box-shadow: var(--shadow);
+      outline: none;
+      font-family: inherit;
+    }
+    .search-box input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chip.active {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+    .subject-section { margin-top: 22px; }
+    .subject-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      padding: 0 2px;
+    }
+    .subject-head-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .subj-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .subject-head h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+    }
+    .subject-count {
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .exam-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 12px;
+    }
+    .exam-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 16px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .exam-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+    .exam-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .exam-card h3 {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.3;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .badge-offline {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+    .badge-online {
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .exam-meta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .exam-meta strong { color: var(--text); font-weight: 600; }
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      margin-top: 20px;
+      display: none;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      max-width: 420px;
+      width: 100%;
+      padding: 20px 22px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+    .modal h3 { margin: 0 0 8px; font-size: 1.1rem; }
+    .modal p { margin: 0 0 12px; font-size: 0.9rem; color: var(--muted); }
+    .modal ol { margin: 0 0 16px; padding-left: 20px; font-size: 0.9rem; }
+    .modal li { margin-bottom: 6px; }
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-top">
+        <div class="brand">
+          <img src="./icons/icon-192.png" alt="UnitExams icon" />
+          <div>
+            <h1>UnitExams</h1>
+            <p>ESSLCE Grade 9–12 Classified Exams</p>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <button id="installBtn" class="btn btn-amber" type="button">
+            <span>Install App</span>
+          </button>
+          <button id="themeBtn" class="btn btn-ghost-light" type="button" aria-label="Toggle light or dark theme">
+            <span id="themeLabel">Light</span>
+          </button>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <span class="stat-pill">20 Study Apps</span>
+        <span class="stat-pill">7,279 Questions</span>
+        <span class="stat-pill">6 Subjects</span>
+        <span class="stat-pill">51.66 MB Total</span>
+      </div>
+    </header>
+
+    <div class="top-grid">
+      <section class="panel" aria-label="Offline storage">
+        <div class="panel-title">Offline Access</div>
+        <div class="offline-row">
+          <div>
+            <strong id="offlineHeadline">Check offline status…</strong>
+            <div style="font-size:0.82rem;color:var(--muted);">Cache all 20 HTML apps for instant study without internet.</div>
+          </div>
+          <button id="saveOfflineBtn" class="btn btn-primary" type="button">Save All for Offline</button>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <div class="offline-meta">
+          <span id="cacheCountLabel">0 / 20 cached</span>
+          <span id="netStatus">Checking connection…</span>
+        </div>
+      </section>
+
+      <section class="panel" id="continuePanel" aria-label="Continue last opened">
+        <div class="panel-title">Continue Last Opened</div>
+        <div class="continue-card" id="continueContent">
+          <div>
+            <h3 id="continueTitle">No exam opened yet</h3>
+            <p id="continueMeta">Open any subject below and your shortcut will appear here.</p>
+          </div>
+          <a id="continueLink" href="#" class="btn btn-outline" style="display:none;">Resume</a>
+        </div>
+      </section>
+    </div>
+
+    <div class="controls">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/>
+        </svg>
+        <input id="searchInput" type="search" placeholder="Search by subject, grade, or title (e.g. Biology, Grade 12, SAT)…" autocomplete="off" />
+      </div>
+      <div class="chips" id="subjectChips" role="tablist" aria-label="Filter by subject"></div>
+    </div>
+
+    <main id="subjectsContainer"></main>
+    <div id="emptyState" class="empty-state">No study apps match your search. Try clearing the filter.</div>
+
+    <footer>
+      UnitExams &middot; ESSLCE Grade 9–12 Classified Exams &middot; Works offline once cached
+    </footer>
+  </div>
+
+  <div id="iosModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="iosModalTitle">
+    <div class="modal">
+      <h3 id="iosModalTitle">Install UnitExams</h3>
+      <p id="installHintText">Add UnitExams to your home screen for full-screen offline access:</p>
+      <ol>
+        <li><strong>iOS Safari:</strong> Tap the <strong>Share</strong> button, then tap <strong>Add to Home Screen</strong>.</li>
+        <li><strong>Android Chrome / Edge:</strong> Open the browser menu (⋮) and tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li>
+        <li><strong>Desktop Chrome / Edge:</strong> Click the install icon inside the address bar.</li>
+      </ol>
+      <button id="closeModalBtn" class="btn btn-primary" type="button" style="width:100%;justify-content:center;">Got it</button>
+    </div>
+  </div>
+
+  <script>
+    const SUBJECTS = [
+  {
+    "name": "Mathematics",
+    "slug": "mathematics",
+    "color": "#2563eb",
+    "icon": "M",
+    "desc": "Grades 9\u201312 Classified Exams"
+  },
+  {
+    "name": "Physics",
+    "slug": "physics",
+    "color": "#7c3aed",
+    "icon": "P",
+    "desc": "Grades 9\u201312 Classified Exams"
+  },
+  {
+    "name": "Chemistry",
+    "slug": "chemistry",
+    "color": "#059669",
+    "icon": "C",
+    "desc": "Grades 9\u201312 Classified Exams"
+  },
+  {
+    "name": "Biology",
+    "slug": "biology",
+    "color": "#16a34a",
+    "icon": "B",
+    "desc": "Grades 9\u201312 Classified Exams"
+  },
+  {
+    "name": "SAT",
+    "slug": "sat",
+    "color": "#d97706",
+    "icon": "S",
+    "desc": "Scholastic Aptitude Test (Quant & Verbal)"
+  },
+  {
+    "name": "English",
+    "slug": "english",
+    "color": "#dc2626",
+    "icon": "E",
+    "desc": "Grammar, Vocabulary, Reading & Writing"
+  }
+];
+    const EXAMS = [
+  {
+    "subject": "Mathematics",
+    "subjectSlug": "mathematics",
+    "title": "Grade 9 Mathematics",
+    "years": "2002\u20132018 E.C.",
+    "questions": 118,
+    "path": "./exams/mathematics/grade-9-mathematics.html",
+    "sizeBytes": 1086349,
+    "sizeMB": 1.04
+  },
+  {
+    "subject": "Mathematics",
+    "subjectSlug": "mathematics",
+    "title": "Grade 10 Mathematics",
+    "years": "2002\u20132018 E.C.",
+    "questions": 203,
+    "path": "./exams/mathematics/grade-10-mathematics.html",
+    "sizeBytes": 4274279,
+    "sizeMB": 4.08
+  },
+  {
+    "subject": "Mathematics",
+    "subjectSlug": "mathematics",
+    "title": "Grade 11 Mathematics",
+    "years": "2002\u20132018 E.C.",
+    "questions": 329,
+    "path": "./exams/mathematics/grade-11-mathematics.html",
+    "sizeBytes": 2453824,
+    "sizeMB": 2.34
+  },
+  {
+    "subject": "Mathematics",
+    "subjectSlug": "mathematics",
+    "title": "Grade 12 Mathematics",
+    "years": "2002\u20132018 E.C.",
+    "questions": 374,
+    "path": "./exams/mathematics/grade-12-mathematics.html",
+    "sizeBytes": 2743150,
+    "sizeMB": 2.62
+  },
+  {
+    "subject": "Physics",
+    "subjectSlug": "physics",
+    "title": "Grade 9 Physics",
+    "years": "2002\u20132018 E.C.",
+    "questions": 136,
+    "path": "./exams/physics/grade-9-physics.html",
+    "sizeBytes": 1656018,
+    "sizeMB": 1.58
+  },
+  {
+    "subject": "Physics",
+    "subjectSlug": "physics",
+    "title": "Grade 10 Physics",
+    "years": "2002\u20132018 E.C.",
+    "questions": 207,
+    "path": "./exams/physics/grade-10-physics.html",
+    "sizeBytes": 4921568,
+    "sizeMB": 4.69
+  },
+  {
+    "subject": "Physics",
+    "subjectSlug": "physics",
+    "title": "Grade 11 Physics",
+    "years": "2002\u20132018 E.C.",
+    "questions": 291,
+    "path": "./exams/physics/grade-11-physics.html",
+    "sizeBytes": 4316029,
+    "sizeMB": 4.12
+  },
+  {
+    "subject": "Physics",
+    "subjectSlug": "physics",
+    "title": "Grade 12 Physics",
+    "years": "2002\u20132018 E.C.",
+    "questions": 241,
+    "path": "./exams/physics/grade-12-physics.html",
+    "sizeBytes": 2898853,
+    "sizeMB": 2.76
+  },
+  {
+    "subject": "Chemistry",
+    "subjectSlug": "chemistry",
+    "title": "Grade 9 Chemistry",
+    "years": "2002\u20132018 E.C.",
+    "questions": 117,
+    "path": "./exams/chemistry/grade-9-chemistry.html",
+    "sizeBytes": 454358,
+    "sizeMB": 0.43
+  },
+  {
+    "subject": "Chemistry",
+    "subjectSlug": "chemistry",
+    "title": "Grade 10 Chemistry",
+    "years": "2002\u20132018 E.C.",
+    "questions": 347,
+    "path": "./exams/chemistry/grade-10-chemistry.html",
+    "sizeBytes": 2393287,
+    "sizeMB": 2.28
+  },
+  {
+    "subject": "Chemistry",
+    "subjectSlug": "chemistry",
+    "title": "Grade 11 Chemistry",
+    "years": "2002\u20132018 E.C.",
+    "questions": 558,
+    "path": "./exams/chemistry/grade-11-chemistry.html",
+    "sizeBytes": 7130186,
+    "sizeMB": 6.8
+  },
+  {
+    "subject": "Chemistry",
+    "subjectSlug": "chemistry",
+    "title": "Grade 12 Chemistry",
+    "years": "2002\u20132018 E.C.",
+    "questions": 338,
+    "path": "./exams/chemistry/grade-12-chemistry.html",
+    "sizeBytes": 3739194,
+    "sizeMB": 3.57
+  },
+  {
+    "subject": "Biology",
+    "subjectSlug": "biology",
+    "title": "Grade 9 Biology",
+    "years": "2010\u20132018 E.C.",
+    "questions": 147,
+    "path": "./exams/biology/grade-9-biology.html",
+    "sizeBytes": 317559,
+    "sizeMB": 0.3
+  },
+  {
+    "subject": "Biology",
+    "subjectSlug": "biology",
+    "title": "Grade 10 Biology",
+    "years": "2010\u20132018 E.C.",
+    "questions": 198,
+    "path": "./exams/biology/grade-10-biology.html",
+    "sizeBytes": 2438991,
+    "sizeMB": 2.33
+  },
+  {
+    "subject": "Biology",
+    "subjectSlug": "biology",
+    "title": "Grade 11 Biology",
+    "years": "2010\u20132018 E.C.",
+    "questions": 240,
+    "path": "./exams/biology/grade-11-biology.html",
+    "sizeBytes": 1573835,
+    "sizeMB": 1.5
+  },
+  {
+    "subject": "Biology",
+    "subjectSlug": "biology",
+    "title": "Grade 12 Biology",
+    "years": "2010\u20132018 E.C.",
+    "questions": 315,
+    "path": "./exams/biology/grade-12-biology.html",
+    "sizeBytes": 4563412,
+    "sizeMB": 4.35
+  },
+  {
+    "subject": "SAT",
+    "subjectSlug": "sat",
+    "title": "SAT Quantitative Reasoning",
+    "years": "2003\u20132018 E.C.",
+    "questions": 393,
+    "path": "./exams/sat/sat-quantitative-reasoning.html",
+    "sizeBytes": 4806366,
+    "sizeMB": 4.58
+  },
+  {
+    "subject": "SAT",
+    "subjectSlug": "sat",
+    "title": "SAT Verbal Reasoning",
+    "years": "2003\u20132018 E.C.",
+    "questions": 553,
+    "path": "./exams/sat/sat-verbal-reasoning.html",
+    "sizeBytes": 1179181,
+    "sizeMB": 1.12
+  },
+  {
+    "subject": "English",
+    "subjectSlug": "english",
+    "title": "English Grammar and Vocabulary",
+    "years": "2000\u20132018 E.C.",
+    "questions": 1022,
+    "path": "./exams/english/english-grammar-and-vocabulary.html",
+    "sizeBytes": 433672,
+    "sizeMB": 0.41
+  },
+  {
+    "subject": "English",
+    "subjectSlug": "english",
+    "title": "English Reading, Dialogue and Writing",
+    "years": "2000\u20132018 E.C.",
+    "questions": 1152,
+    "path": "./exams/english/english-reading-dialogue-and-writing.html",
+    "sizeBytes": 784945,
+    "sizeMB": 0.75
+  }
+];
+    const EXAMS_CACHE = 'unitexams-exams-v1';
+    const THEME_KEY = 'unitexams-theme';
+    const LAST_KEY = 'unitexams-last-opened';
+
+    let activeSubject = 'all';
+    let cachedSet = new Set();
+    let deferredPrompt = null;
+
+    const searchInput = document.getElementById('searchInput');
+    const subjectsContainer = document.getElementById('subjectsContainer');
+    const subjectChips = document.getElementById('subjectChips');
+    const emptyState = document.getElementById('emptyState');
+    const saveOfflineBtn = document.getElementById('saveOfflineBtn');
+    const progressFill = document.getElementById('progressFill');
+    const cacheCountLabel = document.getElementById('cacheCountLabel');
+    const offlineHeadline = document.getElementById('offlineHeadline');
+    const netStatus = document.getElementById('netStatus');
+    const themeBtn = document.getElementById('themeBtn');
+    const themeLabel = document.getElementById('themeLabel');
+    const installBtn = document.getElementById('installBtn');
+    const iosModal = document.getElementById('iosModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    function updateThemeLabel() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      themeLabel.textContent = isDark ? 'Light' : 'Dark';
+    }
+    updateThemeLabel();
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+      updateThemeLabel();
+    });
+
+    function updateNetStatus() {
+      netStatus.textContent = navigator.onLine ? 'Online' : 'Offline mode';
+    }
+    updateNetStatus();
+    window.addEventListener('online', updateNetStatus);
+    window.addEventListener('offline', updateNetStatus);
+
+    function renderContinue() {
+      try {
+        const raw = localStorage.getItem(LAST_KEY);
+        if (!raw) return;
+        const item = JSON.parse(raw);
+        if (!item || !item.path) return;
+        document.getElementById('continueTitle').textContent = item.title;
+        document.getElementById('continueMeta').textContent = `${item.subject} · ${item.questions.toLocaleString()} questions · ${item.years}`;
+        const link = document.getElementById('continueLink');
+        link.href = item.path;
+        link.style.display = 'inline-flex';
+      } catch (e) {}
+    }
+    renderContinue();
+
+    function recordLastOpened(exam) {
+      try {
+        localStorage.setItem(LAST_KEY, JSON.stringify({
+          title: exam.title,
+          subject: exam.subject,
+          path: exam.path,
+          questions: exam.questions,
+          years: exam.years,
+          ts: Date.now()
+        }));
+      } catch (e) {}
+    }
+
+    function renderChips() {
+      const totalChip = `<button class="chip ${activeSubject === 'all' ? 'active' : ''}" data-slug="all" type="button">All (${EXAMS.length})</button>`;
+      const chips = SUBJECTS.map(s => {
+        const cnt = EXAMS.filter(e => e.subjectSlug === s.slug).length;
+        return `<button class="chip ${activeSubject === s.slug ? 'active' : ''}" data-slug="${s.slug}" type="button">${s.name} (${cnt})</button>`;
+      }).join('');
+      subjectChips.innerHTML = totalChip + chips;
+      subjectChips.querySelectorAll('.chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeSubject = btn.dataset.slug;
+          renderChips();
+          renderSubjects();
+        });
+      });
+    }
+
+    function renderSubjects() {
+      const q = searchInput.value.trim().toLowerCase();
+      let html = '';
+      let totalVisible = 0;
+
+      SUBJECTS.forEach(subj => {
+        if (activeSubject !== 'all' && activeSubject !== subj.slug) return;
+        const items = EXAMS.filter(e => {
+          if (e.subjectSlug !== subj.slug) return false;
+          if (!q) return true;
+          return (
+            e.title.toLowerCase().includes(q) ||
+            e.subject.toLowerCase().includes(q) ||
+            e.years.toLowerCase().includes(q)
+          );
+        });
+        if (!items.length) return;
+        totalVisible += items.length;
+        const subjQ = items.reduce((sum, x) => sum + x.questions, 0);
+        const subjMB = items.reduce((sum, x) => sum + x.sizeBytes, 0) / 1048576;
+
+        html += `
+          <section class="subject-section">
+            <div class="subject-head">
+              <div class="subject-head-left">
+                <span class="subj-dot" style="background:${subj.color}"></span>
+                <h2>${subj.name}</h2>
+              </div>
+              <span class="subject-count">${items.length} app${items.length > 1 ? 's' : ''} · ${subjQ.toLocaleString()} questions · ${subjMB.toFixed(2)} MB</span>
+            </div>
+            <div class="exam-grid">
+              ${items.map(exam => {
+                const isCached = cachedSet.has(exam.path);
+                return `
+                  <a class="exam-card" href="${exam.path}" data-path="${exam.path}">
+                    <div class="exam-card-top">
+                      <h3>${exam.title}</h3>
+                      <span class="badge ${isCached ? 'badge-offline' : 'badge-online'}">
+                        ${isCached ? '● Offline Ready' : 'Online'}
+                      </span>
+                    </div>
+                    <div class="exam-meta">
+                      <span><strong>${exam.questions.toLocaleString()}</strong> Q</span>
+                      <span>${exam.years}</span>
+                      <span>${exam.sizeMB.toFixed(2)} MB</span>
+                    </div>
+                  </a>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        `;
+      });
+
+      subjectsContainer.innerHTML = html;
+      emptyState.style.display = totalVisible === 0 ? 'block' : 'none';
+
+      subjectsContainer.querySelectorAll('.exam-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const exam = EXAMS.find(e => e.path === card.dataset.path);
+          if (exam) recordLastOpened(exam);
+        });
+      });
+    }
+
+    function updateOfflineUI(count) {
+      const pct = Math.round((count / EXAMS.length) * 100);
+      progressFill.style.width = `${pct}%`;
+      cacheCountLabel.textContent = `${count} / ${EXAMS.length} cached`;
+      if (count === EXAMS.length) {
+        offlineHeadline.textContent = 'All 20 apps ready offline';
+        saveOfflineBtn.textContent = 'Re-check Offline Cache';
+      } else if (count > 0) {
+        offlineHeadline.textContent = `${count} of ${EXAMS.length} saved offline`;
+        saveOfflineBtn.textContent = 'Save All for Offline';
+      } else {
+        offlineHeadline.textContent = 'Not saved for offline yet';
+        saveOfflineBtn.textContent = 'Save All for Offline';
+      }
+    }
+
+    async function refreshCacheStatus() {
+      if (!('caches' in window)) {
+        offlineHeadline.textContent = 'Cache API unavailable';
+        saveOfflineBtn.disabled = true;
+        return;
+      }
+      const cache = await caches.open(EXAMS_CACHE);
+      const found = new Set();
+      for (const exam of EXAMS) {
+        const absUrl = new URL(exam.path, window.location.href).href;
+        const hit = await cache.match(absUrl, { ignoreSearch: true });
+        if (hit) found.add(exam.path);
+      }
+      cachedSet = found;
+      updateOfflineUI(found.size);
+      renderSubjects();
+    }
+
+    saveOfflineBtn.addEventListener('click', async () => {
+      if (!('caches' in window)) return;
+      saveOfflineBtn.disabled = true;
+      offlineHeadline.textContent = 'Downloading for offline use…';
+      const cache = await caches.open(EXAMS_CACHE);
+      let done = 0;
+      let failed = 0;
+
+      for (const exam of EXAMS) {
+        const absUrl = new URL(exam.path, window.location.href).href;
+        try {
+          const existing = await cache.match(absUrl, { ignoreSearch: true });
+          if (existing) {
+            cachedSet.add(exam.path);
+            done++;
+            updateOfflineUI(done);
+            continue;
+          }
+          const resp = await fetch(absUrl, { cache: 'no-cache' });
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          await cache.put(absUrl, resp);
+          cachedSet.add(exam.path);
+          done++;
+        } catch (err) {
+          failed++;
+          console.warn('Cache failed for', exam.path, err);
+        }
+        updateOfflineUI(cachedSet.size);
+        renderSubjects();
+      }
+
+      saveOfflineBtn.disabled = false;
+      if (failed > 0) {
+        offlineHeadline.textContent = `Cached ${cachedSet.size} / ${EXAMS.length} (${failed} failed — retry online)`;
+      } else {
+        offlineHeadline.textContent = 'All 20 apps ready offline';
+      }
+    });
+
+    searchInput.addEventListener('input', renderSubjects);
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.querySelector('span').textContent = 'Install App';
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredPrompt = null;
+      installBtn.querySelector('span').textContent = 'Installed';
+      installBtn.disabled = true;
+    });
+
+    installBtn.addEventListener('click', async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const choice = await deferredPrompt.userChoice;
+        if (choice && choice.outcome === 'accepted') {
+          installBtn.querySelector('span').textContent = 'Installed';
+          installBtn.disabled = true;
+        }
+        deferredPrompt = null;
+      } else {
+        iosModal.classList.add('open');
+      }
+    });
+
+    closeModalBtn.addEventListener('click', () => iosModal.classList.remove('open'));
+    iosModal.addEventListener('click', (e) => {
+      if (e.target === iosModal) iosModal.classList.remove('open');
+    });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js', { scope: './' })
+          .catch((err) => console.warn('SW registration failed:', err));
+      });
+    }
+
+    renderChips();
+    renderSubjects();
+    refreshCacheStatus();
+  </script>
+</body>
+</html>
