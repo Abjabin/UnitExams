@@ -411,8 +411,87 @@
     .modal p { margin: 0 0 12px; font-size: 0.9rem; color: var(--muted); }
     .modal ol { margin: 0 0 16px; padding-left: 20px; font-size: 0.9rem; }
     .modal li { margin-bottom: 6px; }
+
+    .contact-section {
+      margin-top: 28px;
+      padding: 18px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .contact-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+    .contact-actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .contact-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+    }
+    .contact-btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+    .contact-btn.telegram {
+      color: #0284c7;
+      border-color: rgba(2, 132, 199, 0.28);
+      background: rgba(2, 132, 199, 0.08);
+    }
+    [data-theme="dark"] .contact-btn.telegram {
+      color: #38bdf8;
+      border-color: rgba(56, 189, 248, 0.3);
+      background: rgba(56, 189, 248, 0.12);
+    }
+    .contact-btn.email {
+      color: #1d4ed8;
+      border-color: rgba(29, 78, 216, 0.25);
+      background: rgba(29, 78, 216, 0.07);
+    }
+    [data-theme="dark"] .contact-btn.email {
+      color: #93c5fd;
+      border-color: rgba(147, 197, 253, 0.28);
+      background: rgba(59, 130, 246, 0.12);
+    }
+    .contact-btn.call {
+      color: #059669;
+      border-color: rgba(5, 150, 105, 0.26);
+      background: rgba(5, 150, 105, 0.08);
+    }
+    [data-theme="dark"] .contact-btn.call {
+      color: #34d399;
+      border-color: rgba(52, 211, 153, 0.3);
+      background: rgba(16, 185, 129, 0.12);
+    }
     footer {
-      margin-top: 32px;
+      margin-top: 16px;
       text-align: center;
       font-size: 0.8rem;
       color: var(--muted);
@@ -490,6 +569,31 @@
 
     <main id="subjectsContainer"></main>
     <div id="emptyState" class="empty-state">No study apps match your search. Try clearing the filter.</div>
+
+    <section class="contact-section" aria-label="Contact and community">
+      <div class="contact-label">Contact &amp; Community</div>
+      <div class="contact-actions">
+        <a class="contact-btn telegram" href="https://t.me/UnitExams" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+          </svg>
+          <span>Telegram</span>
+        </a>
+        <a class="contact-btn email" href="mailto:Abjabin.edu@gmail.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span>Email</span>
+        </a>
+        <a class="contact-btn call" href="tel:+251932748476" aria-label="Call">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span>Call</span>
+        </a>
+      </div>
+    </section>
 
     <footer>
       UnitExams &middot; ESSLCE Grade 9–12 Classified Exams &middot; Works offline once cached
