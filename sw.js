@@ -1,5 +1,5 @@
-/* UnitExams Service Worker v7 (GitHub Pages subfolder-safe) */
-const SHELL_CACHE = 'unitexams-shell-v7';
+/* UnitExams Service Worker v8 (Clean Minimal + Targeted Exam Cache Eviction) */
+const SHELL_CACHE = 'unitexams-shell-v8';
 const EXAMS_CACHE = 'unitexams-exams-v1';
 
 const SHELL_ASSETS = [
@@ -35,6 +35,16 @@ const EXAM_FILES = [
   './exams/english/english-reading-dialogue-and-writing.html'
 ];
 
+// Updated exam HTMLs to selectively evict from EXAMS_CACHE so phones re-download fresh copies
+const UPDATED_EXAM_SUFFIXES = [
+  '/exams/physics/grade-9-physics.html',
+  '/exams/physics/grade-10-physics.html',
+  '/exams/physics/grade-11-physics.html',
+  '/exams/physics/grade-12-physics.html',
+  '/exams/english/english-grammar-and-vocabulary.html',
+  '/exams/english/english-reading-dialogue-and-writing.html'
+];
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(SHELL_CACHE)
@@ -45,13 +55,29 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
+    (async () => {
+      const keys = await caches.keys();
+      await Promise.all(
         keys
           .filter((k) => k !== SHELL_CACHE && k !== EXAMS_CACHE)
           .map((k) => caches.delete(k))
-      )
-    ).then(() => self.clients.claim())
+      );
+
+      if (keys.includes(EXAMS_CACHE)) {
+        const examCache = await caches.open(EXAMS_CACHE);
+        const requests = await examCache.keys();
+        await Promise.all(
+          requests
+            .filter((req) => {
+              const pathname = new URL(req.url).pathname;
+              return UPDATED_EXAM_SUFFIXES.some((suffix) => pathname.endsWith(suffix) || req.url.endsWith(suffix));
+            })
+            .map((req) => examCache.delete(req))
+        );
+      }
+
+      await self.clients.claim();
+    })()
   );
 });
 
