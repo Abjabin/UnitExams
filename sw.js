@@ -1,5 +1,5 @@
-/* UnitExams Service Worker v6 (GitHub Pages subfolder-safe) */
-const SHELL_CACHE = 'unitexams-shell-v6';
+/* UnitExams Service Worker v7 (GitHub Pages subfolder-safe) */
+const SHELL_CACHE = 'unitexams-shell-v7';
 const EXAMS_CACHE = 'unitexams-exams-v1';
 
 const SHELL_ASSETS = [
@@ -10,15 +10,6 @@ const SHELL_ASSETS = [
   './icons/icon-512.png',
   './icons/maskable-512.png',
   './icons/apple-touch-icon.png'
-];
-
-const UPDATED_EXAM_PATHS = [
-  './exams/physics/grade-9-physics.html',
-  './exams/physics/grade-10-physics.html',
-  './exams/physics/grade-11-physics.html',
-  './exams/physics/grade-12-physics.html',
-  './exams/english/english-grammar-and-vocabulary.html',
-  './exams/english/english-reading-dialogue-and-writing.html'
 ];
 
 const EXAM_FILES = [
@@ -54,23 +45,13 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    Promise.all([
-      caches.keys().then((keys) =>
-        Promise.all(
-          keys
-            .filter((k) => k !== SHELL_CACHE && k !== EXAMS_CACHE)
-            .map((k) => caches.delete(k))
-        )
-      ),
-      caches.open(EXAMS_CACHE).then((cache) =>
-        Promise.all(
-          UPDATED_EXAM_PATHS.map((rel) => {
-            const url = new URL(rel, self.registration.scope).href;
-            return cache.delete(url);
-          })
-        )
+    caches.keys().then((keys) =>
+      Promise.all(
+        keys
+          .filter((k) => k !== SHELL_CACHE && k !== EXAMS_CACHE)
+          .map((k) => caches.delete(k))
       )
-    ]).then(() => self.clients.claim())
+    ).then(() => self.clients.claim())
   );
 });
 

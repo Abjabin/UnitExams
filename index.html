@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="UnitExams" />
-  <meta name="description" content="UnitExams — offline-ready ESSLCE Grade 9–12 classified exam library covering 7,279 questions across 6 subjects and 20 interactive HTML study apps." />
+  <meta name="description" content="UnitExams — offline-ready ESSLCE Grade 9–12 classified exam library, live countdowns, 21-day study plan, and review notes." />
   <title>UnitExams — ESSLCE Study Hub</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
@@ -38,8 +38,11 @@
       --accent-text: #1e3a8a;
       --green: #059669;
       --green-soft: #ecfdf5;
-      --nav-bg: rgba(255, 255, 255, 0.92);
-      --header-bg: rgba(255, 255, 255, 0.90);
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --danger: #dc2626;
+      --nav-bg: rgba(255, 255, 255, 0.94);
+      --header-bg: rgba(255, 255, 255, 0.92);
       --shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
       --radius: 16px;
       --nav-h: 64px;
@@ -56,8 +59,11 @@
       --accent-text: #93c5fd;
       --green: #34d399;
       --green-soft: rgba(16, 185, 129, 0.15);
-      --nav-bg: rgba(9, 16, 36, 0.94);
-      --header-bg: rgba(6, 13, 32, 0.90);
+      --amber: #fbbf24;
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --danger: #f87171;
+      --nav-bg: rgba(9, 16, 36, 0.95);
+      --header-bg: rgba(6, 13, 32, 0.92);
       --shadow: 0 4px 20px rgba(0, 0, 0, 0.34);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -71,10 +77,10 @@
       -webkit-font-smoothing: antialiased;
     }
     body {
-      padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 20px);
+      padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 22px);
     }
 
-    /* Sticky sleek top bar */
+    /* Sticky compact top bar */
     .app-header {
       position: sticky;
       top: 0;
@@ -101,27 +107,24 @@
       min-width: 0;
     }
     .brand img {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 10px;
       flex-shrink: 0;
       box-shadow: 0 2px 8px rgba(0,0,0,0.22);
     }
     .brand-text h1 {
       margin: 0;
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       line-height: 1.15;
     }
     .brand-text span {
       display: block;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--muted);
       font-weight: 500;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
     .header-actions {
       display: flex;
@@ -143,15 +146,11 @@
       gap: 6px;
       text-decoration: none;
       font-family: inherit;
-      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.12s ease, opacity 0.15s ease, border-color 0.15s ease;
     }
     .btn:active { transform: scale(0.96); }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-amber {
-      background: #f59e0b;
-      color: #0f172a;
-      padding: 7px 11px;
-    }
+    .btn-amber { background: #f59e0b; color: #0f172a; padding: 7px 11px; }
     .btn-icon {
       width: 36px;
       height: 36px;
@@ -161,37 +160,27 @@
       border-color: var(--border);
       color: var(--text);
     }
-    .btn-icon svg { width: 18px; height: 18px; }
-    .btn-primary {
-      background: #1d4ed8;
-      color: #fff;
-    }
+    .btn-icon svg { width: 17px; height: 17px; }
+    .btn-primary { background: #1d4ed8; color: #fff; }
     [data-theme="dark"] .btn-primary { background: #2563eb; }
-    .btn-outline {
-      background: var(--surface-2);
-      color: var(--text);
-      border-color: var(--border);
-    }
 
-    /* Main app container */
     main.app-main {
       max-width: 720px;
       margin: 0 auto;
-      padding: 14px 16px 12px;
+      padding: 12px 16px 12px;
     }
 
-    /* Offline Access smart bar */
+    /* Smart Offline Access Bar */
     .offline-panel {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px 16px;
+      padding: 13px 15px;
       box-shadow: var(--shadow);
-      margin-bottom: 14px;
-      transition: all 0.2s ease;
+      margin-bottom: 12px;
     }
     .offline-panel.is-complete {
-      padding: 9px 13px;
+      padding: 8px 12px;
       border-radius: 12px;
       background: var(--green-soft);
       border-color: rgba(16, 185, 129, 0.28);
@@ -208,8 +197,8 @@
     .offline-compact-left {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 0.84rem;
+      gap: 7px;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--green);
     }
@@ -219,11 +208,10 @@
       border-radius: 50%;
       background: var(--green);
       box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
-      flex-shrink: 0;
     }
     .btn-compact {
       padding: 4px 10px;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       border-radius: 999px;
       background: var(--surface);
       color: var(--text);
@@ -236,12 +224,7 @@
       gap: 10px;
       flex-wrap: wrap;
     }
-    .offline-full-top strong { font-size: 0.92rem; }
-    .offline-full-sub {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+    .offline-full-sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
     .progress-track {
       width: 100%;
       height: 8px;
@@ -249,7 +232,7 @@
       border: 1px solid var(--border);
       border-radius: 999px;
       overflow: hidden;
-      margin-top: 10px;
+      margin-top: 9px;
     }
     .progress-fill {
       height: 100%;
@@ -259,7 +242,7 @@
     }
     .offline-meta {
       margin-top: 6px;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       color: var(--muted);
       display: flex;
       justify-content: space-between;
@@ -273,78 +256,230 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Continue card */
-    .continue-card {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    /* Home: Live Countdown Widget */
+    .countdown-card {
+      background: linear-gradient(135deg, #0b1530 0%, #172b5e 58%, #1d4ed8 100%);
       color: #fff;
-      border-radius: var(--radius);
-      padding: 15px 16px;
+      border-radius: 18px;
+      padding: 14px 16px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.26);
+      margin-bottom: 12px;
+      position: relative;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .cd-top {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 12px;
-      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.22);
-      margin-bottom: 16px;
-      text-decoration: none;
+      gap: 10px;
     }
-    .continue-card.empty {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-    }
-    .continue-kicker {
+    .cd-kicker {
       font-size: 0.68rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       font-weight: 700;
-      opacity: 0.78;
-      margin-bottom: 3px;
+      color: rgba(255,255,255,0.78);
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
-    .continue-card h2 {
-      margin: 0;
-      font-size: 1rem;
-      line-height: 1.25;
+    .cd-main-time {
+      margin: 4px 0 2px;
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
     }
-    .continue-meta {
-      font-size: 0.78rem;
-      opacity: 0.84;
-      margin-top: 2px;
+    .cd-date-label {
+      font-size: 0.74rem;
+      color: rgba(255,255,255,0.78);
     }
+    .cd-edit-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .cd-edit-btn svg { width: 15px; height: 15px; }
+    .cd-divider {
+      height: 1px;
+      background: rgba(255,255,255,0.14);
+      margin: 10px 0 9px;
+    }
+    .cd-sub-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+    }
+    .cd-sub-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 700;
+    }
+    .cd-sub-pill {
+      background: rgba(245, 158, 11, 0.22);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Home: Today's Study Widget */
+    .today-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 15px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+    .today-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .today-kicker {
+      font-size: 0.72rem;
+      font-weight: 750;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .today-date {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .today-pct {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--green);
+      background: var(--green-soft);
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .today-tasks {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+    .today-task-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--text);
+    }
+    .today-task-row.checked {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+    .today-task-dur {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .today-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .today-bar {
+      flex: 1;
+      height: 6px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .today-bar > div {
+      height: 100%;
+      background: var(--green);
+      transition: width 0.2s ease;
+    }
+    .open-plan-btn {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    /* Continue card */
+    .continue-card {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      text-decoration: none;
+    }
+    .continue-kicker {
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .continue-card h2 { margin: 1px 0 0; font-size: 0.94rem; }
+    .continue-meta { font-size: 0.74rem; color: var(--muted); }
     .continue-pill {
       background: #f59e0b;
       color: #0f172a;
-      padding: 7px 13px;
+      padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
+      font-size: 0.76rem;
+      font-weight: 750;
       flex-shrink: 0;
     }
 
-    /* Section title row */
     .section-label {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin: 0 2px 10px;
+      margin: 0 2px 9px;
     }
-    .section-label h2 {
-      margin: 0;
-      font-size: 0.96rem;
-      font-weight: 750;
-      letter-spacing: -0.01em;
-    }
-    .section-label span {
-      font-size: 0.76rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
+    .section-label h2 { margin: 0; font-size: 0.94rem; font-weight: 750; }
+    .section-label span { font-size: 0.74rem; color: var(--muted); font-weight: 600; }
 
     /* Home 2-column Subject Grid */
     .subject-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      gap: 11px;
     }
     .subj-tile {
       appearance: none;
@@ -352,19 +487,18 @@
       text-align: left;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 15px 14px;
+      border-radius: 17px;
+      padding: 14px 13px;
       box-shadow: var(--shadow);
       cursor: pointer;
       color: inherit;
       font-family: inherit;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
       transition: transform 0.12s ease, border-color 0.14s ease;
     }
     .subj-tile:active { transform: scale(0.97); }
-    .subj-tile:hover { border-color: var(--accent); }
     .subj-tile-top {
       display: flex;
       align-items: center;
@@ -372,15 +506,15 @@
       gap: 8px;
     }
     .subj-icon {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
-    .subj-icon svg { width: 22px; height: 22px; }
+    .subj-icon svg { width: 21px; height: 21px; }
     .tile-badge {
       font-size: 0.68rem;
       font-weight: 700;
@@ -388,34 +522,17 @@
       border-radius: 999px;
       white-space: nowrap;
     }
-    .tile-badge.ready {
-      background: var(--green-soft);
-      color: var(--green);
-    }
-    .tile-badge.partial {
-      background: var(--surface-2);
-      color: var(--muted);
-      border: 1px solid var(--border);
-    }
-    .subj-tile h3 {
-      margin: 0;
-      font-size: 0.98rem;
-      font-weight: 750;
-      line-height: 1.2;
-    }
-    .subj-tile p {
-      margin: 2px 0 0;
-      font-size: 0.76rem;
-      color: var(--muted);
-      font-weight: 500;
-    }
+    .tile-badge.ready { background: var(--green-soft); color: var(--green); }
+    .tile-badge.partial { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
+    .subj-tile h3 { margin: 0; font-size: 0.96rem; font-weight: 750; }
+    .subj-tile p { margin: 2px 0 0; font-size: 0.74rem; color: var(--muted); font-weight: 500; }
 
-    /* Subject Detail View (drill-down) */
+    /* Detail view */
     .detail-header {
       display: flex;
       align-items: center;
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 13px;
     }
     .back-btn {
       display: inline-flex;
@@ -431,29 +548,17 @@
       cursor: pointer;
       font-family: inherit;
     }
-    .back-btn svg { width: 16px; height: 16px; }
-    .detail-title h2 {
-      margin: 0;
-      font-size: 1.18rem;
-      line-height: 1.2;
-    }
-    .detail-title span {
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-weight: 500;
-    }
+    .back-btn svg { width: 15px; height: 15px; }
+    .detail-title h2 { margin: 0; font-size: 1.15rem; }
+    .detail-title span { font-size: 0.76rem; color: var(--muted); }
 
-    /* Exam cards (compact mobile list) */
-    .exam-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    /* Exam cards */
+    .exam-list { display: flex; flex-direction: column; gap: 9px; }
     .exam-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 14px 15px;
+      border-radius: 14px;
+      padding: 13px 14px;
       text-decoration: none;
       color: inherit;
       box-shadow: var(--shadow);
@@ -461,48 +566,269 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      transition: transform 0.12s ease, border-color 0.14s ease;
     }
-    .exam-card:active { transform: scale(0.98); }
-    .exam-card:hover { border-color: var(--accent); }
     .exam-card-info { min-width: 0; }
-    .exam-card-info h3 {
-      margin: 0;
-      font-size: 0.96rem;
-      line-height: 1.3;
-    }
+    .exam-card-info h3 { margin: 0; font-size: 0.94rem; }
     .exam-meta {
-      margin-top: 4px;
+      margin-top: 3px;
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--muted);
     }
     .exam-meta strong { color: var(--text); font-weight: 650; }
     .status-pill {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
       padding: 4px 8px;
       border-radius: 999px;
       white-space: nowrap;
       flex-shrink: 0;
     }
-    .status-pill.offline {
-      background: var(--green-soft);
-      color: var(--green);
+    .status-pill.offline { background: var(--green-soft); color: var(--green); }
+    .status-pill.online { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
+
+    /* PLAN TAB */
+    .plan-stats-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
     }
-    .status-pill.online {
+    .plan-stats-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .plan-big-num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .plan-big-sub { font-size: 0.76rem; color: var(--muted); }
+    .plan-pct-badge {
+      font-size: 0.8rem;
+      font-weight: 750;
+      color: var(--green);
+      background: var(--green-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .plan-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 11px;
+    }
+    .mini-stat {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+    .mini-stat strong {
+      display: block;
+      font-size: 0.98rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .mini-stat span { font-size: 0.68rem; color: var(--muted); font-weight: 600; }
+
+    .day-strip {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 11px;
+      scrollbar-width: none;
+    }
+    .day-strip::-webkit-scrollbar { display: none; }
+    .day-pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 7px 11px;
+      min-width: 68px;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: center;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .day-pill strong { font-size: 0.78rem; }
+    .day-pill span { font-size: 0.65rem; color: var(--muted); white-space: nowrap; }
+    .day-pill.is-done {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: var(--green-soft);
+    }
+    .day-pill.is-done strong { color: var(--green); }
+    .day-pill.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.25);
+    }
+    .day-pill.active strong { color: var(--accent); }
+
+    .day-detail-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .day-detail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .day-detail-head h3 { margin: 0; font-size: 1.02rem; }
+    .day-detail-sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+    .day-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+    }
+    .day-hrs {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
       background: var(--surface-2);
       color: var(--muted);
       border: 1px solid var(--border);
     }
 
-    /* Subjects Tab: Search + Filter + Accordion */
-    .search-box {
-      position: relative;
-      margin-bottom: 10px;
+    .task-list { display: flex; flex-direction: column; gap: 10px; }
+    .task-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
+    .task-item.checked {
+      border-color: rgba(16, 185, 129, 0.35);
+      background: var(--green-soft);
+    }
+    .task-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .task-check {
+      width: 20px;
+      height: 20px;
+      margin-top: 1px;
+      accent-color: #10b981;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .task-text { flex: 1; min-width: 0; }
+    .task-text strong { display: block; font-size: 0.88rem; line-height: 1.3; }
+    .task-item.checked .task-text strong { text-decoration: line-through; color: var(--muted); }
+    .task-text span { font-size: 0.73rem; color: var(--muted); }
+    .task-links {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-left: 30px;
+    }
+    .practice-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* Review Notes card */
+    .notes-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
+    }
+    .notes-card h3 { margin: 0 0 10px; font-size: 0.98rem; }
+    .notes-form {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .notes-form select, .notes-form input {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.84rem;
+      font-family: inherit;
+      outline: none;
+    }
+    .notes-form input { flex: 1; min-width: 150px; }
+    .note-list { display: flex; flex-direction: column; gap: 7px; }
+    .note-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 11px;
+      font-size: 0.83rem;
+    }
+    .note-item.done .note-body { text-decoration: line-through; color: var(--muted); }
+    .note-tag {
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .note-body { flex: 1; min-width: 0; word-break: break-word; }
+    .note-del {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 2px 6px;
+      line-height: 1;
+    }
+    .note-del:hover { color: var(--danger); }
+
+    /* Subjects Tab */
+    .search-box { position: relative; margin-bottom: 10px; }
     .search-box svg {
       position: absolute;
       left: 13px;
@@ -524,10 +850,6 @@
       font-family: inherit;
       outline: none;
       box-shadow: var(--shadow);
-    }
-    .search-box input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-soft);
     }
     .chips {
       display: flex;
@@ -556,13 +878,7 @@
       color: var(--accent-text);
       border-color: var(--accent);
     }
-
-    /* Compact Accordions */
-    .accordion-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .accordion-list { display: flex; flex-direction: column; gap: 10px; }
     .acc-item {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -585,46 +901,16 @@
       font-family: inherit;
       text-align: left;
     }
-    .acc-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .acc-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 3px;
-      flex-shrink: 0;
-    }
-    .acc-title {
-      font-size: 0.94rem;
-      font-weight: 700;
-    }
-    .acc-sub {
-      font-size: 0.74rem;
-      color: var(--muted);
-      display: block;
-    }
-    .acc-chev {
-      width: 18px;
-      height: 18px;
-      color: var(--muted);
-      transition: transform 0.18s ease;
-    }
+    .acc-left { display: flex; align-items: center; gap: 10px; }
+    .acc-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+    .acc-title { font-size: 0.94rem; font-weight: 700; }
+    .acc-sub { font-size: 0.74rem; color: var(--muted); display: block; }
+    .acc-chev { width: 18px; height: 18px; color: var(--muted); transition: transform 0.18s ease; }
     .acc-item.open .acc-chev { transform: rotate(180deg); }
-    .acc-body {
-      display: none;
-      padding: 0 12px 12px;
-      border-top: 1px solid var(--border);
-    }
+    .acc-body { display: none; padding: 0 12px 12px; border-top: 1px solid var(--border); }
     .acc-item.open .acc-body { display: block; }
     .acc-body .exam-list { margin-top: 10px; gap: 8px; }
-    .acc-body .exam-card {
-      background: var(--surface-2);
-      box-shadow: none;
-      padding: 12px 13px;
-      border-radius: 12px;
-    }
+    .acc-body .exam-card { background: var(--surface-2); box-shadow: none; padding: 12px 13px; border-radius: 12px; }
 
     /* Contact tab */
     .contact-card {
@@ -642,25 +928,9 @@
       box-shadow: 0 6px 20px rgba(0,0,0,0.28);
       margin-bottom: 12px;
     }
-    .contact-card h2 {
-      margin: 0;
-      font-size: 1.28rem;
-      letter-spacing: -0.02em;
-    }
-    .contact-card p {
-      margin: 8px auto 20px;
-      max-width: 380px;
-      font-size: 0.9rem;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-    .contact-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-width: 340px;
-      margin: 0 auto;
-    }
+    .contact-card h2 { margin: 0; font-size: 1.28rem; }
+    .contact-card p { margin: 8px auto 20px; max-width: 380px; font-size: 0.9rem; color: var(--muted); }
+    .contact-stack { display: flex; flex-direction: column; gap: 10px; max-width: 340px; margin: 0 auto; }
     .contact-btn {
       display: inline-flex;
       align-items: center;
@@ -672,57 +942,16 @@
       font-weight: 700;
       text-decoration: none;
       border: 1px solid transparent;
-      transition: transform 0.12s ease, filter 0.15s ease;
     }
-    .contact-btn:active { transform: scale(0.98); }
     .contact-btn svg { width: 19px; height: 19px; flex-shrink: 0; }
-    .contact-btn.telegram {
-      background: rgba(2, 132, 199, 0.12);
-      color: #0284c7;
-      border-color: rgba(2, 132, 199, 0.28);
-    }
-    [data-theme="dark"] .contact-btn.telegram {
-      background: rgba(56, 189, 248, 0.14);
-      color: #38bdf8;
-      border-color: rgba(56, 189, 248, 0.30);
-    }
-    .contact-btn.email {
-      background: rgba(29, 78, 216, 0.10);
-      color: #1d4ed8;
-      border-color: rgba(29, 78, 216, 0.26);
-    }
-    [data-theme="dark"] .contact-btn.email {
-      background: rgba(96, 165, 250, 0.14);
-      color: #93c5fd;
-      border-color: rgba(96, 165, 250, 0.30);
-    }
-    .contact-btn.call {
-      background: rgba(5, 150, 105, 0.11);
-      color: #059669;
-      border-color: rgba(5, 150, 105, 0.28);
-    }
-    [data-theme="dark"] .contact-btn.call {
-      background: rgba(52, 211, 153, 0.14);
-      color: #34d399;
-      border-color: rgba(52, 211, 153, 0.30);
-    }
-    .contact-stats {
-      margin-top: 22px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: center;
-      gap: 18px;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-    .contact-stats strong {
-      display: block;
-      font-size: 1rem;
-      color: var(--text);
-    }
+    .contact-btn.telegram { background: rgba(2,132,199,0.12); color: #0284c7; border-color: rgba(2,132,199,0.28); }
+    [data-theme="dark"] .contact-btn.telegram { background: rgba(56,189,248,0.14); color: #38bdf8; border-color: rgba(56,189,248,0.3); }
+    .contact-btn.email { background: rgba(29,78,216,0.10); color: #1d4ed8; border-color: rgba(29,78,216,0.26); }
+    [data-theme="dark"] .contact-btn.email { background: rgba(96,165,250,0.14); color: #93c5fd; border-color: rgba(96,165,250,0.3); }
+    .contact-btn.call { background: rgba(5,150,105,0.11); color: #059669; border-color: rgba(5,150,105,0.28); }
+    [data-theme="dark"] .contact-btn.call { background: rgba(52,211,153,0.14); color: #34d399; border-color: rgba(52,211,153,0.3); }
 
-    /* Fixed Bottom Navigation Bar */
+    /* Fixed 4-Tab Bottom Navigation Bar */
     nav.bottom-nav {
       position: fixed;
       left: 0;
@@ -742,7 +971,7 @@
       width: 100%;
       max-width: 720px;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
     }
     .nav-btn {
       appearance: none;
@@ -755,41 +984,39 @@
       justify-content: center;
       gap: 4px;
       font-family: inherit;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 650;
       cursor: pointer;
       position: relative;
-      transition: color 0.15s ease;
     }
-    .nav-btn svg { width: 22px; height: 22px; }
+    .nav-btn svg { width: 21px; height: 21px; }
     .nav-btn.active { color: var(--accent); }
     .nav-btn.active::before {
       content: "";
       position: absolute;
       top: 0;
-      width: 34px;
+      width: 30px;
       height: 3px;
       border-radius: 0 0 4px 4px;
       background: var(--accent);
     }
 
-    /* Empty state */
     .empty-state {
       text-align: center;
-      padding: 28px 16px;
+      padding: 24px 16px;
       color: var(--muted);
       background: var(--surface);
       border: 1px dashed var(--border);
       border-radius: var(--radius);
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       display: none;
     }
 
-    /* Install modal */
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(6, 13, 32, 0.65);
+      background: rgba(6, 13, 32, 0.68);
       display: none;
       align-items: center;
       justify-content: center;
@@ -804,12 +1031,21 @@
       max-width: 400px;
       width: 100%;
       padding: 20px 22px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.42);
     }
-    .modal h3 { margin: 0 0 8px; font-size: 1.08rem; }
-    .modal p { margin: 0 0 12px; font-size: 0.88rem; color: var(--muted); }
-    .modal ol { margin: 0 0 16px; padding-left: 18px; font-size: 0.86rem; }
-    .modal li { margin-bottom: 6px; }
+    .modal h3 { margin: 0 0 10px; font-size: 1.08rem; }
+    .modal label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--muted); margin: 10px 0 4px; }
+    .modal input[type="datetime-local"], .modal input[type="text"] {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+    .modal-actions { display: flex; gap: 8px; margin-top: 16px; }
   </style>
 </head>
 <body>
@@ -850,27 +1086,64 @@
         <div class="offline-full-top">
           <div>
             <strong id="offlineHeadline">Check offline status…</strong>
-            <div class="offline-full-sub">Save all 20 HTML apps for offline study (51.66 MB).</div>
+            <div class="offline-full-sub">Save all 20 HTML apps for offline study (51.71 MB).</div>
           </div>
           <button id="saveOfflineBtn" class="btn btn-primary" type="button">Save All for Offline</button>
         </div>
-        <div class="progress-track" aria-hidden="true">
-          <div id="progressFill" class="progress-fill"></div>
-        </div>
+        <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
         <div class="offline-meta">
           <span id="cacheCountLabel">0 / 20 cached</span>
-          <span id="netStatus">Checking connection…</span>
+          <span id="netStatus">Checking…</span>
         </div>
       </div>
     </section>
 
     <!-- HOME TAB -->
     <section id="viewHome" class="view active" aria-label="Home">
-      <a id="continueCard" class="continue-card empty" href="#subjects">
+      <!-- Live Countdown Widget -->
+      <div class="countdown-card">
+        <div class="cd-top">
+          <div>
+            <div class="cd-kicker">ESSLCE 2019</div>
+            <div class="cd-main-time" id="cdEsslce">--d --h --m --s</div>
+            <div class="cd-date-label" id="cdEsslceLabel">ሰኔ 14, 2019 ዓ.ም.</div>
+          </div>
+          <button id="editCountdownBtn" class="cd-edit-btn" type="button" aria-label="Edit countdown dates">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          </button>
+        </div>
+        <div class="cd-divider"></div>
+        <div class="cd-sub-row">
+          <div class="cd-sub-left">
+            <span>Model Exam</span>
+            <span style="opacity:0.75;font-weight:500;" id="cdModelLabel">ጥር 3, 2019 ዓ.ም.</span>
+          </div>
+          <span class="cd-sub-pill" id="cdModel">--d --h</span>
+        </div>
+      </div>
+
+      <!-- Compact Today's Study Widget -->
+      <div class="today-card" id="todayWidget">
+        <div class="today-top">
+          <div>
+            <div class="today-kicker" id="todayKicker">Today · Day 5</div>
+            <div class="today-date" id="todayDateLabel">ታኅሣሥ 16, 2019 ዓ.ም.</div>
+          </div>
+          <span class="today-pct" id="todayPct">0%</span>
+        </div>
+        <div class="today-tasks" id="todayTasksList"></div>
+        <div class="today-footer">
+          <div class="today-bar"><div id="todayBarFill" style="width:0%"></div></div>
+          <button id="openPlanBtn" class="open-plan-btn" type="button">Open Plan →</button>
+        </div>
+      </div>
+
+      <!-- Continue Last Opened -->
+      <a id="continueCard" class="continue-card" href="#subjects">
         <div>
           <div class="continue-kicker">Continue Last Opened</div>
           <h2 id="continueTitle">Start Studying</h2>
-          <div class="continue-meta" id="continueMeta">Pick a subject below to open your first exam.</div>
+          <div class="continue-meta" id="continueMeta">Tap any subject below to open an exam.</div>
         </div>
         <span class="continue-pill" id="continuePill" style="display:none;">Resume</span>
       </a>
@@ -897,15 +1170,57 @@
       <div class="exam-list" id="detailExamList"></div>
     </section>
 
+    <!-- PLAN TAB (21-Day Model Exam Study Plan + Progress + Review Notes — NO Timer) -->
+    <section id="viewPlan" class="view" aria-label="Study plan">
+      <div class="plan-stats-card">
+        <div class="plan-stats-top">
+          <div>
+            <div class="continue-kicker">Overall Exam Progress</div>
+            <div class="plan-big-num" id="aggDoneText">0 / 7,279</div>
+            <div class="plan-big-sub">Real progress synced from all 20 exam apps</div>
+          </div>
+          <span class="plan-pct-badge" id="aggPctBadge">0%</span>
+        </div>
+        <div class="progress-track"><div id="aggBarFill" class="progress-fill"></div></div>
+        <div class="plan-mini-grid">
+          <div class="mini-stat"><strong id="statDaysDone">0 / 21</strong><span>Days Done</span></div>
+          <div class="mini-stat"><strong id="statStreak">0 days</strong><span>Streak</span></div>
+          <div class="mini-stat"><strong id="statTasksDone">0 / 0</strong><span>Blocks Done</span></div>
+        </div>
+      </div>
+
+      <div class="section-label">
+        <h2>21-Day Model Exam Plan</h2>
+        <span>ታኅሣሥ 12 – ጥር 2</span>
+      </div>
+      <div class="day-strip" id="dayStrip"></div>
+      <div class="day-detail-card" id="dayDetailCard"></div>
+
+      <div class="notes-card">
+        <h3>Review Notes</h3>
+        <form class="notes-form" id="noteForm">
+          <select id="noteSubject" aria-label="Subject">
+            <option value="English">English</option>
+            <option value="SAT">SAT</option>
+            <option value="Mathematics">Math</option>
+            <option value="Physics">Physics</option>
+            <option value="Chemistry">Chemistry</option>
+            <option value="Biology">Biology</option>
+          </select>
+          <input id="noteInput" type="text" placeholder="Add a trap, rule, or formula to review…" required />
+          <button class="btn btn-primary" type="submit">Add</button>
+        </form>
+        <div class="note-list" id="noteList"></div>
+      </div>
+    </section>
+
     <!-- SUBJECTS SEARCH & FILTER TAB -->
     <section id="viewSubjects" class="view" aria-label="Browse all subjects">
       <div class="search-box">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/>
-        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
         <input id="searchInput" type="search" placeholder="Search grade or subject (e.g. Grade 12, Biology)…" autocomplete="off" />
       </div>
-      <div class="chips" id="subjectChips" role="tablist" aria-label="Filter by subject"></div>
+      <div class="chips" id="subjectChips" role="tablist"></div>
       <div class="accordion-list" id="accordionList"></div>
       <div id="emptyState" class="empty-state">No exams match your search. Try clearing the filter.</div>
     </section>
@@ -918,66 +1233,71 @@
         <p>Your offline-first Ethiopian Grade 9–12 ESSLCE classified exam companion. Reach out for updates, feedback, or study support.</p>
         <div class="contact-stack">
           <a class="contact-btn telegram" href="https://t.me/UnitExams" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
-            </svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
             <span>Telegram</span>
           </a>
           <a class="contact-btn email" href="mailto:Abjabin.edu@gmail.com" aria-label="Email">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="2" y="4" width="20" height="16" rx="2"/>
-              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-            </svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
             <span>Email</span>
           </a>
           <a class="contact-btn call" href="tel:+251932748476" aria-label="Call">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-            </svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
             <span>Call</span>
           </a>
-        </div>
-        <div class="contact-stats">
-          <div><strong>20</strong>Apps</div>
-          <div><strong>7,279</strong>Questions</div>
-          <div><strong>6</strong>Subjects</div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Fixed Native Bottom Navigation Bar -->
+  <!-- Fixed 4-Tab Bottom Navigation Bar -->
   <nav class="bottom-nav" aria-label="Primary navigation">
     <div class="nav-inner">
       <button class="nav-btn active" data-tab="home" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V10"/>
-        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V10"/></svg>
         <span>Home</span>
       </button>
+      <button class="nav-btn" data-tab="plan" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
+        <span>Plan</span>
+      </button>
       <button class="nav-btn" data-tab="subjects" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
         <span>Subjects</span>
       </button>
       <button class="nav-btn" data-tab="contact" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
         <span>Contact</span>
       </button>
     </div>
   </nav>
 
+  <!-- Countdown Edit Modal -->
+  <div id="cdModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cdModalTitle">
+    <div class="modal">
+      <h3 id="cdModalTitle">Edit Exam Dates</h3>
+      <label for="inputEsslceDate">ESSLCE 2019 Date &amp; Time (EAT)</label>
+      <input id="inputEsslceDate" type="datetime-local" />
+      <label for="inputEsslceLabel">ESSLCE Label</label>
+      <input id="inputEsslceLabel" type="text" placeholder="ሰኔ 14, 2019 ዓ.ም." />
+      <label for="inputModelDate">Model Exam Date &amp; Time (EAT)</label>
+      <input id="inputModelDate" type="datetime-local" />
+      <label for="inputModelLabel">Model Exam Label</label>
+      <input id="inputModelLabel" type="text" placeholder="ጥር 3, 2019 ዓ.ም." />
+      <div class="modal-actions">
+        <button id="cancelCdBtn" class="btn btn-icon" style="width:auto;padding:0 14px;flex:1;" type="button">Cancel</button>
+        <button id="saveCdBtn" class="btn btn-primary" style="flex:1;" type="button">Save Dates</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Install Fallback Modal -->
   <div id="iosModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="iosModalTitle">
     <div class="modal">
       <h3 id="iosModalTitle">Install UnitExams</h3>
-      <p>Add UnitExams to your home screen for full-screen offline access:</p>
-      <ol>
-        <li><strong>Android Chrome:</strong> Tap the browser menu (⋮) and choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li>
-        <li><strong>iPhone / iPad Safari:</strong> Tap <strong>Share</strong>, then tap <strong>Add to Home Screen</strong>.</li>
+      <p style="font-size:0.86rem;color:var(--muted);margin:0 0 10px;">Add UnitExams to your home screen for full-screen offline access:</p>
+      <ol style="margin:0 0 14px;padding-left:18px;font-size:0.85rem;">
+        <li><strong>Android Chrome:</strong> Tap menu (⋮) → <strong>Install app</strong>.</li>
+        <li><strong>iOS Safari:</strong> Tap <strong>Share</strong> → <strong>Add to Home Screen</strong>.</li>
         <li><strong>Desktop Chrome / Edge:</strong> Click the install icon in the address bar.</li>
       </ol>
       <button id="closeModalBtn" class="btn btn-primary" type="button" style="width:100%;">Got it</button>
@@ -991,48 +1311,42 @@
     "slug": "mathematics",
     "color": "#2563eb",
     "softLight": "rgba(37,99,235,0.12)",
-    "softDark": "rgba(59,130,246,0.18)",
-    "desc": "Grades 9\u201312"
+    "softDark": "rgba(59,130,246,0.18)"
   },
   {
     "name": "Physics",
     "slug": "physics",
     "color": "#7c3aed",
     "softLight": "rgba(124,58,237,0.12)",
-    "softDark": "rgba(139,92,246,0.18)",
-    "desc": "Grades 9\u201312"
+    "softDark": "rgba(139,92,246,0.18)"
   },
   {
     "name": "Chemistry",
     "slug": "chemistry",
     "color": "#0d9488",
     "softLight": "rgba(13,148,136,0.12)",
-    "softDark": "rgba(20,184,166,0.18)",
-    "desc": "Grades 9\u201312"
+    "softDark": "rgba(20,184,166,0.18)"
   },
   {
     "name": "Biology",
     "slug": "biology",
     "color": "#16a34a",
     "softLight": "rgba(22,163,74,0.12)",
-    "softDark": "rgba(34,197,94,0.18)",
-    "desc": "Grades 9\u201312"
+    "softDark": "rgba(34,197,94,0.18)"
   },
   {
     "name": "SAT",
     "slug": "sat",
     "color": "#d97706",
     "softLight": "rgba(217,119,6,0.13)",
-    "softDark": "rgba(245,158,11,0.18)",
-    "desc": "Quant & Verbal"
+    "softDark": "rgba(245,158,11,0.18)"
   },
   {
     "name": "English",
     "slug": "english",
     "color": "#dc2626",
     "softLight": "rgba(220,38,38,0.11)",
-    "softDark": "rgba(248,113,113,0.18)",
-    "desc": "Grammar & Reading"
+    "softDark": "rgba(248,113,113,0.18)"
   }
 ];
     const EXAMS = [
@@ -1043,8 +1357,9 @@
     "years": "2002\u20132018 E.C.",
     "questions": 118,
     "path": "./exams/mathematics/grade-9-mathematics.html",
-    "sizeBytes": 1086349,
-    "sizeMB": 1.04
+    "sizeBytes": 1086200,
+    "sizeMB": 1.04,
+    "lsKey": "esslce_math_g9_v2_done"
   },
   {
     "subject": "Mathematics",
@@ -1053,8 +1368,9 @@
     "years": "2002\u20132018 E.C.",
     "questions": 203,
     "path": "./exams/mathematics/grade-10-mathematics.html",
-    "sizeBytes": 4274279,
-    "sizeMB": 4.08
+    "sizeBytes": 4274130,
+    "sizeMB": 4.08,
+    "lsKey": "esslce_math_g10_v2_done"
   },
   {
     "subject": "Mathematics",
@@ -1063,8 +1379,9 @@
     "years": "2002\u20132018 E.C.",
     "questions": 329,
     "path": "./exams/mathematics/grade-11-mathematics.html",
-    "sizeBytes": 2453824,
-    "sizeMB": 2.34
+    "sizeBytes": 2453675,
+    "sizeMB": 2.34,
+    "lsKey": "esslce_math_g11_v2_done"
   },
   {
     "subject": "Mathematics",
@@ -1073,8 +1390,9 @@
     "years": "2002\u20132018 E.C.",
     "questions": 374,
     "path": "./exams/mathematics/grade-12-mathematics.html",
-    "sizeBytes": 2743150,
-    "sizeMB": 2.62
+    "sizeBytes": 2743001,
+    "sizeMB": 2.62,
+    "lsKey": "esslce_math_g12_v2_done"
   },
   {
     "subject": "Physics",
@@ -1083,8 +1401,9 @@
     "years": "2002\u20132018 E.C.",
     "questions": 136,
     "path": "./exams/physics/grade-9-physics.html",
-    "sizeBytes": 1656018,
-    "sizeMB": 1.58
+    "sizeBytes": 1665896,
+    "sizeMB": 1.59,
+    "lsKey": "esslce_phys_done_g9"
   },
   {
     "subject": "Physics",
@@ -1093,8 +1412,9 @@
     "years": "2002\u20132018 E.C.",
     "questions": 207,
     "path": "./exams/physics/grade-10-physics.html",
-    "sizeBytes": 4921568,
-    "sizeMB": 4.69
+    "sizeBytes": 4931446,
+    "sizeMB": 4.7,
+    "lsKey": "esslce_phys_done_g10"
   },
   {
     "subject": "Physics",
@@ -1103,8 +1423,9 @@
     "years": "2002\u20132018 E.C.",
     "questions": 291,
     "path": "./exams/physics/grade-11-physics.html",
-    "sizeBytes": 4316029,
-    "sizeMB": 4.12
+    "sizeBytes": 4325907,
+    "sizeMB": 4.13,
+    "lsKey": "esslce_phys_done_g11"
   },
   {
     "subject": "Physics",
@@ -1113,8 +1434,9 @@
     "years": "2002\u20132018 E.C.",
     "questions": 241,
     "path": "./exams/physics/grade-12-physics.html",
-    "sizeBytes": 2898853,
-    "sizeMB": 2.76
+    "sizeBytes": 2908731,
+    "sizeMB": 2.77,
+    "lsKey": "esslce_phys_done_g12"
   },
   {
     "subject": "Chemistry",
@@ -1123,8 +1445,9 @@
     "years": "2002\u20132018 E.C.",
     "questions": 117,
     "path": "./exams/chemistry/grade-9-chemistry.html",
-    "sizeBytes": 454358,
-    "sizeMB": 0.43
+    "sizeBytes": 454209,
+    "sizeMB": 0.43,
+    "lsKey": "esslce_chem_g9_v1_done"
   },
   {
     "subject": "Chemistry",
@@ -1133,8 +1456,9 @@
     "years": "2002\u20132018 E.C.",
     "questions": 347,
     "path": "./exams/chemistry/grade-10-chemistry.html",
-    "sizeBytes": 2393287,
-    "sizeMB": 2.28
+    "sizeBytes": 2393138,
+    "sizeMB": 2.28,
+    "lsKey": "esslce_chem_g10_v1_done"
   },
   {
     "subject": "Chemistry",
@@ -1143,8 +1467,9 @@
     "years": "2002\u20132018 E.C.",
     "questions": 558,
     "path": "./exams/chemistry/grade-11-chemistry.html",
-    "sizeBytes": 7130186,
-    "sizeMB": 6.8
+    "sizeBytes": 7130037,
+    "sizeMB": 6.8,
+    "lsKey": "esslce_chem_g11_v1_done"
   },
   {
     "subject": "Chemistry",
@@ -1153,8 +1478,9 @@
     "years": "2002\u20132018 E.C.",
     "questions": 338,
     "path": "./exams/chemistry/grade-12-chemistry.html",
-    "sizeBytes": 3739194,
-    "sizeMB": 3.57
+    "sizeBytes": 3739045,
+    "sizeMB": 3.57,
+    "lsKey": "esslce_chem_g12_v1_done"
   },
   {
     "subject": "Biology",
@@ -1163,8 +1489,9 @@
     "years": "2010\u20132018 E.C.",
     "questions": 147,
     "path": "./exams/biology/grade-9-biology.html",
-    "sizeBytes": 317559,
-    "sizeMB": 0.3
+    "sizeBytes": 317410,
+    "sizeMB": 0.3,
+    "lsKey": "esslce_bio_g9_v1_done"
   },
   {
     "subject": "Biology",
@@ -1173,8 +1500,9 @@
     "years": "2010\u20132018 E.C.",
     "questions": 198,
     "path": "./exams/biology/grade-10-biology.html",
-    "sizeBytes": 2438991,
-    "sizeMB": 2.33
+    "sizeBytes": 2438842,
+    "sizeMB": 2.33,
+    "lsKey": "esslce_bio_g10_v1_done"
   },
   {
     "subject": "Biology",
@@ -1183,8 +1511,9 @@
     "years": "2010\u20132018 E.C.",
     "questions": 240,
     "path": "./exams/biology/grade-11-biology.html",
-    "sizeBytes": 1573835,
-    "sizeMB": 1.5
+    "sizeBytes": 1573686,
+    "sizeMB": 1.5,
+    "lsKey": "esslce_bio_g11_v1_done"
   },
   {
     "subject": "Biology",
@@ -1193,8 +1522,9 @@
     "years": "2010\u20132018 E.C.",
     "questions": 315,
     "path": "./exams/biology/grade-12-biology.html",
-    "sizeBytes": 4563412,
-    "sizeMB": 4.35
+    "sizeBytes": 4563263,
+    "sizeMB": 4.35,
+    "lsKey": "esslce_bio_g12_v1_done"
   },
   {
     "subject": "SAT",
@@ -1203,8 +1533,9 @@
     "years": "2003\u20132018 E.C.",
     "questions": 393,
     "path": "./exams/sat/sat-quantitative-reasoning.html",
-    "sizeBytes": 4806366,
-    "sizeMB": 4.58
+    "sizeBytes": 4806217,
+    "sizeMB": 4.58,
+    "lsKey": "esslce_sat_quant_v1_done"
   },
   {
     "subject": "SAT",
@@ -1213,8 +1544,9 @@
     "years": "2003\u20132018 E.C.",
     "questions": 553,
     "path": "./exams/sat/sat-verbal-reasoning.html",
-    "sizeBytes": 1179181,
-    "sizeMB": 1.12
+    "sizeBytes": 1179032,
+    "sizeMB": 1.12,
+    "lsKey": "esslce_sat_verbal_v1_done"
   },
   {
     "subject": "English",
@@ -1223,8 +1555,9 @@
     "years": "2000\u20132018 E.C.",
     "questions": 1022,
     "path": "./exams/english/english-grammar-and-vocabulary.html",
-    "sizeBytes": 433672,
-    "sizeMB": 0.41
+    "sizeBytes": 443552,
+    "sizeMB": 0.42,
+    "lsKey": "esslce_eng_gv_done"
   },
   {
     "subject": "English",
@@ -1233,13 +1566,874 @@
     "years": "2000\u20132018 E.C.",
     "questions": 1152,
     "path": "./exams/english/english-reading-dialogue-and-writing.html",
-    "sizeBytes": 784945,
-    "sizeMB": 0.75
+    "sizeBytes": 794825,
+    "sizeMB": 0.76,
+    "lsKey": "esslce_eng_rdw_done"
   }
 ];
+    const STUDY_PLAN = [
+  {
+    "day": 1,
+    "iso": "2026-12-21",
+    "et": "ሰኞ ታኅሣሥ 12",
+    "tag": "",
+    "tasks": [
+      {
+        "id": "d1-1",
+        "subject": "Physics",
+        "text": "Physics G9 U7/1–2/6",
+        "links": [
+          {
+            "label": "G9 Physics",
+            "path": "./exams/physics/grade-9-physics.html"
+          }
+        ]
+      },
+      {
+        "id": "d1-2",
+        "subject": "SAT",
+        "text": "SAT S01–S03",
+        "links": [
+          {
+            "label": "SAT Verbal",
+            "path": "./exams/sat/sat-verbal-reasoning.html"
+          },
+          {
+            "label": "SAT Quant",
+            "path": "./exams/sat/sat-quantitative-reasoning.html"
+          }
+        ]
+      },
+      {
+        "id": "d1-3",
+        "subject": "English",
+        "text": "English E01–E03",
+        "links": [
+          {
+            "label": "Grammar & Vocab",
+            "path": "./exams/english/english-grammar-and-vocabulary.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": 2,
+    "iso": "2026-12-22",
+    "et": "ማክሰኞ ታኅሣሥ 13",
+    "tag": "",
+    "tasks": [
+      {
+        "id": "d2-1",
+        "subject": "Chemistry",
+        "text": "Chemistry G9 U1–5",
+        "links": [
+          {
+            "label": "G9 Chemistry",
+            "path": "./exams/chemistry/grade-9-chemistry.html"
+          }
+        ]
+      },
+      {
+        "id": "d2-2",
+        "subject": "English",
+        "text": "English E04–E06",
+        "links": [
+          {
+            "label": "Grammar & Vocab",
+            "path": "./exams/english/english-grammar-and-vocabulary.html"
+          }
+        ]
+      },
+      {
+        "id": "d2-3",
+        "subject": "SAT",
+        "text": "SAT S04–S06",
+        "links": [
+          {
+            "label": "SAT Verbal",
+            "path": "./exams/sat/sat-verbal-reasoning.html"
+          },
+          {
+            "label": "SAT Quant",
+            "path": "./exams/sat/sat-quantitative-reasoning.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": 3,
+    "iso": "2026-12-23",
+    "et": "ረቡዕ ታኅሣሥ 14",
+    "tag": "",
+    "tasks": [
+      {
+        "id": "d3-1",
+        "subject": "Mathematics",
+        "text": "Math G9 U1–9",
+        "links": [
+          {
+            "label": "G9 Math",
+            "path": "./exams/mathematics/grade-9-mathematics.html"
+          }
+        ]
+      },
+      {
+        "id": "d3-2",
+        "subject": "SAT",
+        "text": "SAT S07–S09",
+        "links": [
+          {
+            "label": "SAT Verbal",
+            "path": "./exams/sat/sat-verbal-reasoning.html"
+          },
+          {
+            "label": "SAT Quant",
+            "path": "./exams/sat/sat-quantitative-reasoning.html"
+          }
+        ]
+      },
+      {
+        "id": "d3-3",
+        "subject": "English",
+        "text": "English E07–E09",
+        "links": [
+          {
+            "label": "Grammar & Vocab",
+            "path": "./exams/english/english-grammar-and-vocabulary.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": 4,
+    "iso": "2026-12-24",
+    "et": "ሐሙስ ታኅሣሥ 15",
+    "tag": "",
+    "tasks": [
+      {
+        "id": "d4-1",
+        "subject": "Biology",
+        "text": "Biology G9 U1–6",
+        "links": [
+          {
+            "label": "G9 Biology",
+            "path": "./exams/biology/grade-9-biology.html"
+          }
+        ]
+      },
+      {
+        "id": "d4-2",
+        "subject": "English",
+        "text": "English E10–E12",
+        "links": [
+          {
+            "label": "Grammar & Vocab",
+            "path": "./exams/english/english-grammar-and-vocabulary.html"
+          }
+        ]
+      },
+      {
+        "id": "d4-3",
+        "subject": "SAT",
+        "text": "SAT S10–S12",
+        "links": [
+          {
+            "label": "SAT Verbal",
+            "path": "./exams/sat/sat-verbal-reasoning.html"
+          },
+          {
+            "label": "SAT Quant",
+            "path": "./exams/sat/sat-quantitative-reasoning.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": 5,
+    "iso": "2026-12-25",
+    "et": "ዓርብ ታኅሣሥ 16",
+    "tag": "",
+    "tasks": [
+      {
+        "id": "d5-1",
+        "subject": "Physics",
+        "text": "Physics G9 U3–5 + G10 U1",
+        "links": [
+          {
+            "label": "G9 Physics",
+            "path": "./exams/physics/grade-9-physics.html"
+          },
+          {
+            "label": "G10 Physics",
+            "path": "./exams/physics/grade-10-physics.html"
+          }
+        ]
+      },
+      {
+        "id": "d5-2",
+        "subject": "SAT",
+        "text": "SAT S13–S15",
+        "links": [
+          {
+            "label": "SAT Verbal",
+            "path": "./exams/sat/sat-verbal-reasoning.html"
+          },
+          {
+            "label": "SAT Quant",
+            "path": "./exams/sat/sat-quantitative-reasoning.html"
+          }
+        ]
+      },
+      {
+        "id": "d5-3",
+        "subject": "English",
+        "text": "English E13–E15",
+        "links": [
+          {
+            "label": "Grammar & Vocab",
+            "path": "./exams/english/english-grammar-and-vocabulary.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": 6,
+    "iso": "2026-12-26",
+    "et": "ቅዳሜ ታኅሣሥ 17",
+    "tag": "",
+    "tasks": [
+      {
+        "id": "d6-1",
+        "subject": "Chemistry",
+        "text": "Chemistry G10 U1–4",
+        "links": [
+          {
+            "label": "G10 Chemistry",
+            "path": "./exams/chemistry/grade-10-chemistry.html"
+          }
+        ]
+      },
+      {
+        "id": "d6-2",
+        "subject": "English",
+        "text": "English E16–E18",
+        "links": [
+          {
+            "label": "Grammar & Vocab",
+            "path": "./exams/english/english-grammar-and-vocabulary.html"
+          }
+        ]
+      },
+      {
+        "id": "d6-3",
+        "subject": "SAT",
+        "text": "SAT S16–S18",
+        "links": [
+          {
+            "label": "SAT Verbal",
+            "path": "./exams/sat/sat-verbal-reasoning.html"
+          },
+          {
+            "label": "SAT Quant",
+            "path": "./exams/sat/sat-quantitative-reasoning.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": 7,
+    "iso": "2026-12-27",
+    "et": "እሑድ ታኅሣሥ 18",
+    "tag": "",
+    "tasks": [
+      {
+        "id": "d7-1",
+        "subject": "Mathematics",
+        "text": "Math G10 U1–7",
+        "links": [
+          {
+            "label": "G10 Math",
+            "path": "./exams/mathematics/grade-10-mathematics.html"
+          }
+        ]
+      },
+      {
+        "id": "d7-2",
+        "subject": "Biology",
+        "text": "Biology G10 U1–6",
+        "links": [
+          {
+            "label": "G10 Biology",
+            "path": "./exams/biology/grade-10-biology.html"
+          }
+        ]
+      },
+      {
+        "id": "d7-3",
+        "subject": "English",
+        "text": "English E19–E21",
+        "links": [
+          {
+            "label": "Grammar & Vocab",
+            "path": "./exams/english/english-grammar-and-vocabulary.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": 8,
+    "iso": "2026-12-28",
+    "et": "ሰኞ ታኅሣሥ 19",
+    "tag": "",
+    "tasks": [
+      {
+        "id": "d8-1",
+        "subject": "Physics",
+        "text": "Physics G10 U2–6",
+        "links": [
+          {
+            "label": "G10 Physics",
+            "path": "./exams/physics/grade-10-physics.html"
+          }
+        ]
+      },
+      {
+        "id": "d8-2",
+        "subject": "SAT",
+        "text": "SAT S19–S21",
+        "links": [
+          {
+            "label": "SAT Verbal",
+            "path": "./exams/sat/sat-verbal-reasoning.html"
+          },
+          {
+            "label": "SAT Quant",
+            "path": "./exams/sat/sat-quantitative-reasoning.html"
+          }
+        ]
+      },
+      {
+        "id": "d8-3",
+        "subject": "English",
+        "text": "English E22–E24",
+        "links": [
+          {
+            "label": "Grammar & Vocab",
+            "path": "./exams/english/english-grammar-and-vocabulary.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": 9,
+    "iso": "2026-12-29",
+    "et": "ማክሰኞ ታኅሣሥ 20",
+    "tag": "",
+    "tasks": [
+      {
+        "id": "d9-1",
+        "subject": "Chemistry",
+        "text": "Chemistry G10 U5–6 + G11 U1–3",
+        "links": [
+          {
+            "label": "G10 Chemistry",
+            "path": "./exams/chemistry/grade-10-chemistry.html"
+          },
+          {
+            "label": "G11 Chemistry",
+            "path": "./exams/chemistry/grade-11-chemistry.html"
+          }
+        ]
+      },
+      {
+        "id": "d9-2",
+        "subject": "English",
+        "text": "English E25–E27",
+        "links": [
+          {
+            "label": "Reading & Writing",
+            "path": "./exams/english/english-reading-dialogue-and-writing.html"
+          }
+        ]
+      },
+      {
+        "id": "d9-3",
+        "subject": "SAT",
+        "text": "SAT S22–S24",
+        "links": [
+          {
+            "label": "SAT Verbal",
+            "path": "./exams/sat/sat-verbal-reasoning.html"
+          },
+          {
+            "label": "SAT Quant",
+            "path": "./exams/sat/sat-quantitative-reasoning.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": 10,
+    "iso": "2026-12-30",
+    "et": "ረቡዕ ታኅሣሥ 21",
+    "tag": "",
+    "tasks": [
+      {
+        "id": "d10-1",
+        "subject": "Mathematics",
+        "text": "Math G11 U1–8",
+        "links": [
+          {
+            "label": "G11 Math",
+            "path": "./exams/mathematics/grade-11-mathematics.html"
+          }
+        ]
+      },
+      {
+        "id": "d10-2",
+        "subject": "SAT",
+        "text": "SAT S25–S27",
+        "links": [
+          {
+            "label": "SAT Verbal",
+            "path": "./exams/sat/sat-verbal-reasoning.html"
+          },
+          {
+            "label": "SAT Quant",
+            "path": "./exams/sat/sat-quantitative-reasoning.html"
+          }
+        ]
+      },
+      {
+        "id": "d10-3",
+        "subject": "English",
+        "text": "English E28–E30",
+        "links": [
+          {
+            "label": "Reading & Writing",
+            "path": "./exams/english/english-reading-dialogue-and-writing.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": 11,
+    "iso": "2026-12-31",
+    "et": "ሐሙስ ታኅሣሥ 22",
+    "tag": "",
+    "tasks": [
+      {
+        "id": "d11-1",
+        "subject": "Biology",
+        "text": "Biology G11 U1–6",
+        "links": [
+          {
+            "label": "G11 Biology",
+            "path": "./exams/biology/grade-11-biology.html"
+          }
+        ]
+      },
+      {
+        "id": "d11-2",
+        "subject": "English",
+        "text": "English 2016 E.C. Past Paper #1",
+        "links": [
+          {
+            "label": "Grammar & Vocab",
+            "path": "./exams/english/english-grammar-and-vocabulary.html"
+          },
+          {
+            "label": "Reading & Writing",
+            "path": "./exams/english/english-reading-dialogue-and-writing.html"
+          }
+        ]
+      },
+      {
+        "id": "d11-3",
+        "subject": "SAT",
+        "text": "SAT S28–S30",
+        "links": [
+          {
+            "label": "SAT Verbal",
+            "path": "./exams/sat/sat-verbal-reasoning.html"
+          },
+          {
+            "label": "SAT Quant",
+            "path": "./exams/sat/sat-quantitative-reasoning.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": 12,
+    "iso": "2027-01-01",
+    "et": "ዓርብ ታኅሣሥ 23",
+    "tag": "",
+    "tasks": [
+      {
+        "id": "d12-1",
+        "subject": "Physics",
+        "text": "Physics G11 U1–7",
+        "links": [
+          {
+            "label": "G11 Physics",
+            "path": "./exams/physics/grade-11-physics.html"
+          }
+        ]
+      },
+      {
+        "id": "d12-2",
+        "subject": "SAT",
+        "text": "SAT Aptitude 2015 E.C. Past Paper #1",
+        "links": [
+          {
+            "label": "SAT Verbal",
+            "path": "./exams/sat/sat-verbal-reasoning.html"
+          },
+          {
+            "label": "SAT Quant",
+            "path": "./exams/sat/sat-quantitative-reasoning.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": 13,
+    "iso": "2027-01-02",
+    "et": "ቅዳሜ ታኅሣሥ 24",
+    "tag": "",
+    "tasks": [
+      {
+        "id": "d13-1",
+        "subject": "Chemistry",
+        "text": "Chemistry G11 U4–6 + G12 U1",
+        "links": [
+          {
+            "label": "G11 Chemistry",
+            "path": "./exams/chemistry/grade-11-chemistry.html"
+          },
+          {
+            "label": "G12 Chemistry",
+            "path": "./exams/chemistry/grade-12-chemistry.html"
+          }
+        ]
+      },
+      {
+        "id": "d13-2",
+        "subject": "English",
+        "text": "English 2015 E.C. Past Paper #2",
+        "links": [
+          {
+            "label": "Grammar & Vocab",
+            "path": "./exams/english/english-grammar-and-vocabulary.html"
+          },
+          {
+            "label": "Reading & Writing",
+            "path": "./exams/english/english-reading-dialogue-and-writing.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": 14,
+    "iso": "2027-01-03",
+    "et": "እሑድ ታኅሣሥ 25",
+    "tag": "",
+    "tasks": [
+      {
+        "id": "d14-1",
+        "subject": "Mathematics",
+        "text": "Math G12 U1–5",
+        "links": [
+          {
+            "label": "G12 Math",
+            "path": "./exams/mathematics/grade-12-mathematics.html"
+          }
+        ]
+      },
+      {
+        "id": "d14-2",
+        "subject": "Biology",
+        "text": "Biology G12 U1–6",
+        "links": [
+          {
+            "label": "G12 Biology",
+            "path": "./exams/biology/grade-12-biology.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": 15,
+    "iso": "2027-01-04",
+    "et": "ሰኞ ታኅሣሥ 26",
+    "tag": "",
+    "tasks": [
+      {
+        "id": "d15-1",
+        "subject": "Physics",
+        "text": "Physics G12 U1–5",
+        "links": [
+          {
+            "label": "G12 Physics",
+            "path": "./exams/physics/grade-12-physics.html"
+          }
+        ]
+      },
+      {
+        "id": "d15-2",
+        "subject": "SAT",
+        "text": "SAT Aptitude 2016–2017 E.C. Past Paper #2",
+        "links": [
+          {
+            "label": "SAT Verbal",
+            "path": "./exams/sat/sat-verbal-reasoning.html"
+          },
+          {
+            "label": "SAT Quant",
+            "path": "./exams/sat/sat-quantitative-reasoning.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": 16,
+    "iso": "2027-01-05",
+    "et": "ማክሰኞ ታኅሣሥ 27",
+    "tag": "",
+    "tasks": [
+      {
+        "id": "d16-1",
+        "subject": "Chemistry",
+        "text": "Chemistry G12 U2–5",
+        "links": [
+          {
+            "label": "G12 Chemistry",
+            "path": "./exams/chemistry/grade-12-chemistry.html"
+          }
+        ]
+      },
+      {
+        "id": "d16-2",
+        "subject": "English",
+        "text": "English 2017 E.C. Past Paper #3",
+        "links": [
+          {
+            "label": "Grammar & Vocab",
+            "path": "./exams/english/english-grammar-and-vocabulary.html"
+          },
+          {
+            "label": "Reading & Writing",
+            "path": "./exams/english/english-reading-dialogue-and-writing.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": 17,
+    "iso": "2027-01-06",
+    "et": "ረቡዕ ታኅሣሥ 28",
+    "tag": "Mock",
+    "tasks": [
+      {
+        "id": "d17-1",
+        "subject": "Mathematics",
+        "text": "Math G9–12 Full Past Paper",
+        "links": [
+          {
+            "label": "G12 Math",
+            "path": "./exams/mathematics/grade-12-mathematics.html"
+          },
+          {
+            "label": "G11 Math",
+            "path": "./exams/mathematics/grade-11-mathematics.html"
+          }
+        ]
+      },
+      {
+        "id": "d17-2",
+        "subject": "SAT",
+        "text": "SAT Aptitude 2018 E.C. Past Paper #3",
+        "links": [
+          {
+            "label": "SAT Quant",
+            "path": "./exams/sat/sat-quantitative-reasoning.html"
+          },
+          {
+            "label": "SAT Verbal",
+            "path": "./exams/sat/sat-verbal-reasoning.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": 18,
+    "iso": "2027-01-07",
+    "et": "ሐሙስ ታኅሣሥ 29",
+    "tag": "Mock",
+    "tasks": [
+      {
+        "id": "d18-1",
+        "subject": "Biology",
+        "text": "Biology G9–12 Full Past Paper",
+        "links": [
+          {
+            "label": "G12 Biology",
+            "path": "./exams/biology/grade-12-biology.html"
+          },
+          {
+            "label": "G11 Biology",
+            "path": "./exams/biology/grade-11-biology.html"
+          }
+        ]
+      },
+      {
+        "id": "d18-2",
+        "subject": "English",
+        "text": "English 2014 E.C. Trap Drill",
+        "links": [
+          {
+            "label": "Grammar & Vocab",
+            "path": "./exams/english/english-grammar-and-vocabulary.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": 19,
+    "iso": "2027-01-08",
+    "et": "ዓርብ ታኅሣሥ 30",
+    "tag": "Mock",
+    "tasks": [
+      {
+        "id": "d19-1",
+        "subject": "Physics",
+        "text": "Physics G9–12 Full Past Paper",
+        "links": [
+          {
+            "label": "G12 Physics",
+            "path": "./exams/physics/grade-12-physics.html"
+          },
+          {
+            "label": "G11 Physics",
+            "path": "./exams/physics/grade-11-physics.html"
+          }
+        ]
+      },
+      {
+        "id": "d19-2",
+        "subject": "SAT",
+        "text": "SAT S01–S30 Trap Drill",
+        "links": [
+          {
+            "label": "SAT Verbal",
+            "path": "./exams/sat/sat-verbal-reasoning.html"
+          },
+          {
+            "label": "SAT Quant",
+            "path": "./exams/sat/sat-quantitative-reasoning.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": 20,
+    "iso": "2027-01-09",
+    "et": "ቅዳሜ ጥር 1",
+    "tag": "Mock",
+    "tasks": [
+      {
+        "id": "d20-1",
+        "subject": "Chemistry",
+        "text": "Chemistry G9–12 Full Past Paper",
+        "links": [
+          {
+            "label": "G12 Chemistry",
+            "path": "./exams/chemistry/grade-12-chemistry.html"
+          },
+          {
+            "label": "G11 Chemistry",
+            "path": "./exams/chemistry/grade-11-chemistry.html"
+          }
+        ]
+      },
+      {
+        "id": "d20-2",
+        "subject": "English",
+        "text": "English E01–E30 Final Set",
+        "links": [
+          {
+            "label": "Reading & Writing",
+            "path": "./exams/english/english-reading-dialogue-and-writing.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "day": 21,
+    "iso": "2027-01-10",
+    "et": "እሑድ ጥር 2",
+    "tag": "Light",
+    "tasks": [
+      {
+        "id": "d21-1",
+        "subject": "Mathematics",
+        "text": "Math G9–12 Formula & 10 MCQs",
+        "links": [
+          {
+            "label": "G12 Math",
+            "path": "./exams/mathematics/grade-12-mathematics.html"
+          }
+        ]
+      },
+      {
+        "id": "d21-2",
+        "subject": "Biology",
+        "text": "Biology G9–12 Diagrams & 15 MCQs",
+        "links": [
+          {
+            "label": "G12 Biology",
+            "path": "./exams/biology/grade-12-biology.html"
+          }
+        ]
+      }
+    ]
+  }
+];
+
     const EXAMS_CACHE = 'unitexams-exams-v1';
     const THEME_KEY = 'unitexams-theme';
     const LAST_KEY = 'unitexams-last-opened';
+    const CD_KEY = 'unitexams-countdowns-v1';
+    const PLAN_KEY = 'unitexams-plan-v1';
+    const NOTES_KEY = 'unitexams-notes-v1';
+
+    const DEFAULT_COUNTDOWNS = {
+      esslceIso: '2027-06-21T00:00:00+03:00',
+      esslceLabel: 'ሰኔ 14, 2019 ዓ.ም.',
+      modelIso: '2027-01-11T00:00:00+03:00',
+      modelLabel: 'ጥር 3, 2019 ዓ.ም.'
+    };
 
     const SUBJECT_ICONS = {
       mathematics: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6-6-6"/><path d="M12 19h8"/><path d="M15 7l2-2 2 2"/><path d="M17 5v8"/></svg>',
@@ -1250,7 +2444,78 @@
       english:     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 8h7M9 12h5"/></svg>'
     };
 
-    let activeTab = 'home';
+    function getTodayEAT() {
+      try {
+        return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Addis_Ababa', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+      } catch (e) {
+        return '2026-12-25';
+      }
+    }
+
+    function findTodayPlanDay() {
+      const today = getTodayEAT();
+      const hit = STUDY_PLAN.find(d => d.iso === today);
+      if (hit) return hit.day;
+      if (today < STUDY_PLAN[0].iso) return 1;
+      return STUDY_PLAN[STUDY_PLAN.length - 1].day;
+    }
+
+    function loadPlanState() {
+      try {
+        const raw = localStorage.getItem(PLAN_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      // Pre-seed Days 1–4 as completed ONLY when no user state exists yet
+      const seed = {};
+      STUDY_PLAN.slice(0, 4).forEach(d => d.tasks.forEach(t => { seed[t.id] = true; }));
+      try { localStorage.setItem(PLAN_KEY, JSON.stringify(seed)); } catch (e) {}
+      return seed;
+    }
+
+    function savePlanState(state) {
+      try { localStorage.setItem(PLAN_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function loadNotes() {
+      try {
+        const raw = localStorage.getItem(NOTES_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      const seed = [
+        { id: 'n1', subject: 'English', text: 'lay vs laid past-tense rule', done: false },
+        { id: 'n2', subject: 'SAT', text: 'principle vs principal', done: false }
+      ];
+      try { localStorage.setItem(NOTES_KEY, JSON.stringify(seed)); } catch (e) {}
+      return seed;
+    }
+
+    function saveNotes(notes) {
+      try { localStorage.setItem(NOTES_KEY, JSON.stringify(notes)); } catch (e) {}
+    }
+
+    function loadCountdowns() {
+      try {
+        const raw = localStorage.getItem(CD_KEY);
+        if (raw) return Object.assign({}, DEFAULT_COUNTDOWNS, JSON.parse(raw));
+      } catch (e) {}
+      return Object.assign({}, DEFAULT_COUNTDOWNS);
+    }
+
+    function readExamDoneCount(exam) {
+      try {
+        const raw = localStorage.getItem(exam.lsKey);
+        if (!raw) return 0;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) return Math.min(parsed.length, exam.questions);
+        if (parsed && typeof parsed === 'object') return Math.min(Object.keys(parsed).length, exam.questions);
+      } catch (e) {}
+      return 0;
+    }
+
+    let planState = loadPlanState();
+    let notes = loadNotes();
+    let countdowns = loadCountdowns();
+    let selectedDay = findTodayPlanDay();
     let activeDetailSlug = null;
     let activeFilterSlug = 'all';
     let openAccordions = new Set();
@@ -1260,44 +2525,20 @@
     const views = {
       home: document.getElementById('viewHome'),
       detail: document.getElementById('viewDetail'),
+      plan: document.getElementById('viewPlan'),
       subjects: document.getElementById('viewSubjects'),
       contact: document.getElementById('viewContact'),
     };
     const navButtons = document.querySelectorAll('.nav-btn');
-    const subjectGrid = document.getElementById('subjectGrid');
-    const detailExamList = document.getElementById('detailExamList');
-    const detailSubjectName = document.getElementById('detailSubjectName');
-    const detailSubjectMeta = document.getElementById('detailSubjectMeta');
-    const detailBackBtn = document.getElementById('detailBackBtn');
-    const searchInput = document.getElementById('searchInput');
-    const subjectChips = document.getElementById('subjectChips');
-    const accordionList = document.getElementById('accordionList');
-    const emptyState = document.getElementById('emptyState');
-    const offlinePanel = document.getElementById('offlinePanel');
-    const compactOfflineLabel = document.getElementById('compactOfflineLabel');
-    const recheckOfflineBtn = document.getElementById('recheckOfflineBtn');
-    const saveOfflineBtn = document.getElementById('saveOfflineBtn');
-    const progressFill = document.getElementById('progressFill');
-    const cacheCountLabel = document.getElementById('cacheCountLabel');
-    const offlineHeadline = document.getElementById('offlineHeadline');
-    const netStatus = document.getElementById('netStatus');
-    const themeBtn = document.getElementById('themeBtn');
-    const themeIconSun = document.getElementById('themeIconSun');
-    const themeIconMoon = document.getElementById('themeIconMoon');
-    const installBtn = document.getElementById('installBtn');
-    const iosModal = document.getElementById('iosModal');
-    const closeModalBtn = document.getElementById('closeModalBtn');
 
-    function isDark() {
-      return document.documentElement.getAttribute('data-theme') === 'dark';
-    }
+    function isDark() { return document.documentElement.getAttribute('data-theme') === 'dark'; }
     function syncThemeIcons() {
-      const dark = isDark();
-      themeIconSun.style.display = dark ? 'block' : 'none';
-      themeIconMoon.style.display = dark ? 'none' : 'block';
+      const d = isDark();
+      document.getElementById('themeIconSun').style.display = d ? 'block' : 'none';
+      document.getElementById('themeIconMoon').style.display = d ? 'none' : 'block';
     }
     syncThemeIcons();
-    themeBtn.addEventListener('click', () => {
+    document.getElementById('themeBtn').addEventListener('click', () => {
       const next = isDark() ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
       try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
@@ -1305,15 +2546,7 @@
       renderHomeGrid();
     });
 
-    function updateNetStatus() {
-      netStatus.textContent = navigator.onLine ? 'Online' : 'Offline';
-    }
-    updateNetStatus();
-    window.addEventListener('online', updateNetStatus);
-    window.addEventListener('offline', updateNetStatus);
-
-    function showTab(tab, opts) {
-      activeTab = tab;
+    function showTab(tab) {
       Object.values(views).forEach(v => v.classList.remove('active'));
       if (tab === 'detail' && activeDetailSlug) {
         views.detail.classList.add('active');
@@ -1322,36 +2555,230 @@
         views[tab].classList.add('active');
         navButtons.forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
       }
-      if (!opts || !opts.keepScroll) {
-        window.scrollTo({ top: 0, behavior: 'auto' });
+      if (tab === 'plan') {
+        renderPlanStats();
+        renderDayStrip();
+        renderDayDetail();
+      }
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+    navButtons.forEach(btn => btn.addEventListener('click', () => { activeDetailSlug = null; showTab(btn.dataset.tab); }));
+    document.getElementById('detailBackBtn').addEventListener('click', () => { activeDetailSlug = null; showTab('home'); });
+    document.getElementById('openPlanBtn').addEventListener('click', () => showTab('plan'));
+
+    // Live Countdowns
+    function tickCountdowns() {
+      const now = Date.now();
+      const eTarget = new Date(countdowns.esslceIso).getTime();
+      const mTarget = new Date(countdowns.modelIso).getTime();
+      document.getElementById('cdEsslceLabel').textContent = countdowns.esslceLabel;
+      document.getElementById('cdModelLabel').textContent = countdowns.modelLabel;
+
+      const eDiff = Math.max(0, Math.floor((eTarget - now) / 1000));
+      const ed = Math.floor(eDiff / 86400);
+      const eh = Math.floor((eDiff % 86400) / 3600);
+      const em = Math.floor((eDiff % 3600) / 60);
+      const es = eDiff % 60;
+      const pad = (n) => String(n).padStart(2, '0');
+      document.getElementById('cdEsslce').textContent = eDiff > 0 ? `${ed}d ${pad(eh)}h ${pad(em)}m ${pad(es)}s` : 'Exam Day!';
+
+      const mDiff = Math.max(0, Math.floor((mTarget - now) / 1000));
+      const md = Math.floor(mDiff / 86400);
+      const mh = Math.floor((mDiff % 86400) / 3600);
+      document.getElementById('cdModel').textContent = mDiff > 0 ? `${md}d ${pad(mh)}h` : 'Started';
+    }
+    tickCountdowns();
+    setInterval(tickCountdowns, 1000);
+
+    // Edit countdown modal
+    const cdModal = document.getElementById('cdModal');
+    function toLocalInputVal(iso) {
+      const m = iso.match(/^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2})/);
+      return m ? m[1] : '';
+    }
+    document.getElementById('editCountdownBtn').addEventListener('click', () => {
+      document.getElementById('inputEsslceDate').value = toLocalInputVal(countdowns.esslceIso);
+      document.getElementById('inputEsslceLabel').value = countdowns.esslceLabel;
+      document.getElementById('inputModelDate').value = toLocalInputVal(countdowns.modelIso);
+      document.getElementById('inputModelLabel').value = countdowns.modelLabel;
+      cdModal.classList.add('open');
+    });
+    document.getElementById('cancelCdBtn').addEventListener('click', () => cdModal.classList.remove('open'));
+    cdModal.addEventListener('click', (e) => { if (e.target === cdModal) cdModal.classList.remove('open'); });
+    document.getElementById('saveCdBtn').addEventListener('click', () => {
+      const ed = document.getElementById('inputEsslceDate').value;
+      const md = document.getElementById('inputModelDate').value;
+      if (ed) countdowns.esslceIso = `${ed}:00+03:00`;
+      if (md) countdowns.modelIso = `${md}:00+03:00`;
+      countdowns.esslceLabel = document.getElementById('inputEsslceLabel').value.trim() || countdowns.esslceLabel;
+      countdowns.modelLabel = document.getElementById('inputModelLabel').value.trim() || countdowns.modelLabel;
+      try { localStorage.setItem(CD_KEY, JSON.stringify(countdowns)); } catch (e) {}
+      tickCountdowns();
+      cdModal.classList.remove('open');
+    });
+
+    // Today's Study Widget
+    function renderTodayWidget() {
+      const dayNum = findTodayPlanDay();
+      const dayObj = STUDY_PLAN.find(d => d.day === dayNum) || STUDY_PLAN[0];
+      const doneCnt = dayObj.tasks.filter(t => planState[t.id]).length;
+      const pct = Math.round((doneCnt / dayObj.tasks.length) * 100);
+      document.getElementById('todayKicker').textContent = `Today · Day ${dayObj.day}`;
+      document.getElementById('todayDateLabel').textContent = `${dayObj.et}, 2019 ዓ.ም.`;
+      document.getElementById('todayPct').textContent = `${pct}%`;
+      document.getElementById('todayBarFill').style.width = `${pct}%`;
+      document.getElementById('todayTasksList').innerHTML = dayObj.tasks.map(t => `
+        <div class="today-task-row ${planState[t.id] ? 'checked' : ''}">
+          <span>${planState[t.id] ? '✓ ' : '○ '}${t.text}</span>
+          
+        </div>
+      `).join('');
+    }
+
+    // Plan Tab: Progress + Day Strip + Day Detail
+    function renderPlanStats() {
+      const totalQuestions = EXAMS.reduce((s, e) => s + e.questions, 0);
+      const totalDoneQ = EXAMS.reduce((s, e) => s + readExamDoneCount(e), 0);
+      const pctQ = totalQuestions ? Math.round((totalDoneQ / totalQuestions) * 100) : 0;
+      document.getElementById('aggDoneText').textContent = `${totalDoneQ.toLocaleString()} / ${totalQuestions.toLocaleString()}`;
+      document.getElementById('aggPctBadge').textContent = `${pctQ}%`;
+      document.getElementById('aggBarFill').style.width = `${pctQ}%`;
+
+      const daysComplete = STUDY_PLAN.filter(d => d.tasks.every(t => planState[t.id]));
+      const totalTasks = STUDY_PLAN.reduce((s, d) => s + d.tasks.length, 0);
+      const doneTasks = STUDY_PLAN.reduce((s, d) => s + d.tasks.filter(t => planState[t.id]).length, 0);
+
+      // Compute consecutive streak ending at latest completed day up to today
+      const todayDay = findTodayPlanDay();
+      let streak = 0;
+      for (let i = todayDay; i >= 1; i--) {
+        const dObj = STUDY_PLAN.find(d => d.day === i);
+        if (dObj && dObj.tasks.every(t => planState[t.id])) streak++;
+        else if (i < todayDay) break;
+      }
+
+      document.getElementById('statDaysDone').textContent = `${daysComplete.length} / 21`;
+      document.getElementById('statStreak').textContent = `${streak} day${streak === 1 ? '' : 's'}`;
+      document.getElementById('statTasksDone').textContent = `${doneTasks} / ${totalTasks}`;
+    }
+
+    function renderDayStrip() {
+      const strip = document.getElementById('dayStrip');
+      strip.innerHTML = STUDY_PLAN.map(d => {
+        const isDone = d.tasks.every(t => planState[t.id]);
+        const shortEt = d.et.split(' ').slice(1).join(' ');
+        return `
+          <button class="day-pill ${d.day === selectedDay ? 'active' : ''} ${isDone ? 'is-done' : ''}" data-day="${d.day}" type="button">
+            <strong>D${d.day}</strong>
+            <span>${shortEt}</span>
+          </button>
+        `;
+      }).join('');
+      strip.querySelectorAll('.day-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedDay = Number(btn.dataset.day);
+          renderDayStrip();
+          renderDayDetail();
+        });
+      });
+      const activeBtn = strip.querySelector('.day-pill.active');
+      if (activeBtn && activeBtn.scrollIntoView) {
+        activeBtn.scrollIntoView({ inline: 'center', behavior: 'smooth', block: 'nearest' });
       }
     }
 
-    navButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        activeDetailSlug = null;
-        showTab(btn.dataset.tab);
+    function renderDayDetail() {
+      const d = STUDY_PLAN.find(x => x.day === selectedDay) || STUDY_PLAN[0];
+      const card = document.getElementById('dayDetailCard');
+      card.innerHTML = `
+        <div class="day-detail-head">
+          <div>
+            <h3>Day ${d.day} — ${d.et}</h3>
+            <div class="day-detail-sub">${d.tasks.filter(t => planState[t.id]).length} / ${d.tasks.length} blocks completed</div>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            ${d.tag ? `<span class="day-tag">${d.tag}</span>` : ''}
+            
+          </div>
+        </div>
+        <div class="task-list">
+          ${d.tasks.map(t => `
+            <div class="task-item ${planState[t.id] ? 'checked' : ''}">
+              <label class="task-top">
+                <input class="task-check" type="checkbox" data-tid="${t.id}" ${planState[t.id] ? 'checked' : ''} />
+                <div class="task-text">
+                  <strong>${t.text}</strong>
+                  <span>${t.subject}</span>
+                </div>
+              </label>
+              <div class="task-links">
+                ${t.links.map(l => `<a class="practice-pill" href="${l.path}">${l.label} →</a>`).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      card.querySelectorAll('.task-check').forEach(cb => {
+        cb.addEventListener('change', () => {
+          planState[cb.dataset.tid] = cb.checked;
+          savePlanState(planState);
+          renderDayDetail();
+          renderDayStrip();
+          renderPlanStats();
+          renderTodayWidget();
+        });
       });
-    });
-
-    detailBackBtn.addEventListener('click', () => {
-      activeDetailSlug = null;
-      showTab('home');
-    });
-
-    function recordLastOpened(exam) {
-      try {
-        localStorage.setItem(LAST_KEY, JSON.stringify({
-          title: exam.title,
-          subject: exam.subject,
-          path: exam.path,
-          questions: exam.questions,
-          years: exam.years,
-          ts: Date.now()
-        }));
-      } catch (e) {}
     }
 
+    // Review Notes
+    function renderNotes() {
+      const list = document.getElementById('noteList');
+      if (!notes.length) {
+        list.innerHTML = '<div style="font-size:0.82rem;color:var(--muted);text-align:center;padding:8px 0;">No review notes yet. Add a rule or trap above.</div>';
+        return;
+      }
+      list.innerHTML = notes.map(n => `
+        <div class="note-item ${n.done ? 'done' : ''}">
+          <input class="task-check" type="checkbox" data-nid="${n.id}" ${n.done ? 'checked' : ''} />
+          <span class="note-tag">${n.subject}</span>
+          <span class="note-body">${escapeHtml(n.text)}</span>
+          <button class="note-del" data-del="${n.id}" type="button" aria-label="Delete note">×</button>
+        </div>
+      `).join('');
+      list.querySelectorAll('input[data-nid]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const target = notes.find(x => x.id === cb.dataset.nid);
+          if (target) { target.done = cb.checked; saveNotes(notes); renderNotes(); }
+        });
+      });
+      list.querySelectorAll('button[data-del]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          notes = notes.filter(x => x.id !== btn.dataset.del);
+          saveNotes(notes);
+          renderNotes();
+        });
+      });
+    }
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+    document.getElementById('noteForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('noteInput');
+      const text = input.value.trim();
+      if (!text) return;
+      notes.unshift({ id: 'n' + Date.now(), subject: document.getElementById('noteSubject').value, text, done: false });
+      saveNotes(notes);
+      input.value = '';
+      renderNotes();
+    });
+
+    // Continue Last Opened
+    function recordLastOpened(exam) {
+      try {
+        localStorage.setItem(LAST_KEY, JSON.stringify({ title: exam.title, subject: exam.subject, path: exam.path, questions: exam.questions, years: exam.years, ts: Date.now() }));
+      } catch (e) {}
+    }
     function renderContinue() {
       const card = document.getElementById('continueCard');
       const title = document.getElementById('continueTitle');
@@ -1361,15 +2788,13 @@
         const raw = localStorage.getItem(LAST_KEY);
         if (!raw) throw new Error('none');
         const item = JSON.parse(raw);
-        if (!item || !item.path) throw new Error('invalid');
-        card.classList.remove('empty');
+        if (!item || !item.path) throw new Error('bad');
         card.href = item.path;
         card.onclick = null;
         title.textContent = item.title;
         meta.textContent = `${item.subject} · ${item.questions.toLocaleString()} Q · ${item.years}`;
         pill.style.display = 'inline-block';
       } catch (e) {
-        card.classList.add('empty');
         card.href = '#subjects';
         card.onclick = (ev) => { ev.preventDefault(); showTab('subjects'); };
         title.textContent = 'Start Studying';
@@ -1380,23 +2805,21 @@
 
     function examCardHTML(exam) {
       const isCached = cachedSet.has(exam.path);
+      const done = readExamDoneCount(exam);
       return `
         <a class="exam-card" href="${exam.path}" data-path="${exam.path}">
           <div class="exam-card-info">
             <h3>${exam.title}</h3>
             <div class="exam-meta">
-              <span><strong>${exam.questions.toLocaleString()}</strong> Q</span>
+              <span><strong>${done}/${exam.questions.toLocaleString()}</strong> done</span>
               <span>${exam.years}</span>
               <span>${exam.sizeMB.toFixed(2)} MB</span>
             </div>
           </div>
-          <span class="status-pill ${isCached ? 'offline' : 'online'}">
-            ${isCached ? '● Ready' : 'Online'}
-          </span>
+          <span class="status-pill ${isCached ? 'offline' : 'online'}">${isCached ? '● Ready' : 'Online'}</span>
         </a>
       `;
     }
-
     function bindExamLinks(container) {
       container.querySelectorAll('.exam-card').forEach(card => {
         card.addEventListener('click', () => {
@@ -1408,7 +2831,8 @@
 
     function renderHomeGrid() {
       const dark = isDark();
-      subjectGrid.innerHTML = SUBJECTS.map(subj => {
+      const grid = document.getElementById('subjectGrid');
+      grid.innerHTML = SUBJECTS.map(subj => {
         const items = EXAMS.filter(e => e.subjectSlug === subj.slug);
         const totalSubQ = items.reduce((s, e) => s + e.questions, 0);
         const cachedSub = items.filter(e => cachedSet.has(e.path)).length;
@@ -1417,12 +2841,8 @@
         return `
           <button class="subj-tile" data-slug="${subj.slug}" type="button">
             <div class="subj-tile-top">
-              <div class="subj-icon" style="background:${iconBg};color:${subj.color};">
-                ${SUBJECT_ICONS[subj.slug] || ''}
-              </div>
-              <span class="tile-badge ${allReady ? 'ready' : 'partial'}">
-                ${allReady ? '● ' + items.length + '/' + items.length : cachedSub + '/' + items.length}
-              </span>
+              <div class="subj-icon" style="background:${iconBg};color:${subj.color};">${SUBJECT_ICONS[subj.slug] || ''}</div>
+              <span class="tile-badge ${allReady ? 'ready' : 'partial'}">${allReady ? '● ' + items.length + '/' + items.length : cachedSub + '/' + items.length}</span>
             </div>
             <div>
               <h3>${subj.name}</h3>
@@ -1431,33 +2851,28 @@
           </button>
         `;
       }).join('');
-
-      subjectGrid.querySelectorAll('.subj-tile').forEach(tile => {
-        tile.addEventListener('click', () => openSubjectDetail(tile.dataset.slug));
+      grid.querySelectorAll('.subj-tile').forEach(tile => {
+        tile.addEventListener('click', () => {
+          const slug = tile.dataset.slug;
+          const subj = SUBJECTS.find(s => s.slug === slug);
+          if (!subj) return;
+          activeDetailSlug = slug;
+          const items = EXAMS.filter(e => e.subjectSlug === slug);
+          document.getElementById('detailSubjectName').textContent = subj.name;
+          document.getElementById('detailSubjectMeta').textContent = `${items.length} apps · ${items.reduce((s, e) => s + e.questions, 0).toLocaleString()} questions`;
+          const list = document.getElementById('detailExamList');
+          list.innerHTML = items.map(examCardHTML).join('');
+          bindExamLinks(list);
+          showTab('detail');
+        });
       });
     }
 
-    function openSubjectDetail(slug) {
-      const subj = SUBJECTS.find(s => s.slug === slug);
-      if (!subj) return;
-      activeDetailSlug = slug;
-      const items = EXAMS.filter(e => e.subjectSlug === slug);
-      const qCount = items.reduce((s, e) => s + e.questions, 0);
-      detailSubjectName.textContent = subj.name;
-      detailSubjectMeta.textContent = `${items.length} apps · ${qCount.toLocaleString()} questions`;
-      detailExamList.innerHTML = items.map(examCardHTML).join('');
-      bindExamLinks(detailExamList);
-      showTab('detail');
-    }
-
     function renderChips() {
-      const allChip = `<button class="chip ${activeFilterSlug === 'all' ? 'active' : ''}" data-slug="all" type="button">All (${EXAMS.length})</button>`;
-      const subjChips = SUBJECTS.map(s => {
-        const c = EXAMS.filter(e => e.subjectSlug === s.slug).length;
-        return `<button class="chip ${activeFilterSlug === s.slug ? 'active' : ''}" data-slug="${s.slug}" type="button">${s.name} (${c})</button>`;
-      }).join('');
-      subjectChips.innerHTML = allChip + subjChips;
-      subjectChips.querySelectorAll('.chip').forEach(btn => {
+      const chips = document.getElementById('subjectChips');
+      const all = `<button class="chip ${activeFilterSlug === 'all' ? 'active' : ''}" data-slug="all" type="button">All (${EXAMS.length})</button>`;
+      chips.innerHTML = all + SUBJECTS.map(s => `<button class="chip ${activeFilterSlug === s.slug ? 'active' : ''}" data-slug="${s.slug}" type="button">${s.name} (${EXAMS.filter(e => e.subjectSlug === s.slug).length})</button>`).join('');
+      chips.querySelectorAll('.chip').forEach(btn => {
         btn.addEventListener('click', () => {
           activeFilterSlug = btn.dataset.slug;
           if (activeFilterSlug !== 'all') openAccordions.add(activeFilterSlug);
@@ -1468,23 +2883,17 @@
     }
 
     function renderAccordions() {
-      const q = searchInput.value.trim().toLowerCase();
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
       let html = '';
       let visibleCount = 0;
-
       SUBJECTS.forEach(subj => {
         if (activeFilterSlug !== 'all' && activeFilterSlug !== subj.slug) return;
-        const items = EXAMS.filter(e => {
-          if (e.subjectSlug !== subj.slug) return false;
-          if (!q) return true;
-          return e.title.toLowerCase().includes(q) || e.subject.toLowerCase().includes(q) || e.years.toLowerCase().includes(q);
-        });
+        const items = EXAMS.filter(e => e.subjectSlug === subj.slug && (!q || e.title.toLowerCase().includes(q) || e.subject.toLowerCase().includes(q) || e.years.toLowerCase().includes(q)));
         if (!items.length) return;
         visibleCount += items.length;
         const qSum = items.reduce((s, e) => s + e.questions, 0);
         const cSum = items.filter(e => cachedSet.has(e.path)).length;
         const isOpen = Boolean(q) || activeFilterSlug !== 'all' || openAccordions.has(subj.slug);
-
         html += `
           <div class="acc-item ${isOpen ? 'open' : ''}" data-slug="${subj.slug}">
             <button class="acc-trigger" type="button">
@@ -1497,52 +2906,45 @@
               </div>
               <svg class="acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
             </button>
-            <div class="acc-body">
-              <div class="exam-list">
-                ${items.map(examCardHTML).join('')}
-              </div>
-            </div>
+            <div class="acc-body"><div class="exam-list">${items.map(examCardHTML).join('')}</div></div>
           </div>
         `;
       });
-
-      accordionList.innerHTML = html;
-      emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
-
-      accordionList.querySelectorAll('.acc-trigger').forEach(trig => {
+      const list = document.getElementById('accordionList');
+      list.innerHTML = html;
+      document.getElementById('emptyState').style.display = visibleCount === 0 ? 'block' : 'none';
+      list.querySelectorAll('.acc-trigger').forEach(trig => {
         trig.addEventListener('click', () => {
           const item = trig.closest('.acc-item');
           const slug = item.dataset.slug;
-          const nowOpen = item.classList.toggle('open');
-          if (nowOpen) openAccordions.add(slug);
+          if (item.classList.toggle('open')) openAccordions.add(slug);
           else openAccordions.delete(slug);
         });
       });
-      bindExamLinks(accordionList);
+      bindExamLinks(list);
     }
+    document.getElementById('searchInput').addEventListener('input', renderAccordions);
 
+    // Offline cache handling
+    const offlinePanel = document.getElementById('offlinePanel');
+    const saveOfflineBtn = document.getElementById('saveOfflineBtn');
+    const recheckOfflineBtn = document.getElementById('recheckOfflineBtn');
     function updateOfflineUI(count) {
-      const pct = Math.round((count / EXAMS.length) * 100);
-      progressFill.style.width = `${pct}%`;
-      cacheCountLabel.textContent = `${count} / ${EXAMS.length} cached`;
-      const doneAll = count === EXAMS.length;
-      offlinePanel.classList.toggle('is-complete', doneAll);
-      if (doneAll) {
-        compactOfflineLabel.textContent = `Offline Ready · ${count}/${EXAMS.length}`;
-        offlineHeadline.textContent = 'All 20 apps ready offline';
-        saveOfflineBtn.textContent = 'Re-check Offline Cache';
+      document.getElementById('progressFill').style.width = `${Math.round((count / EXAMS.length) * 100)}%`;
+      document.getElementById('cacheCountLabel').textContent = `${count} / ${EXAMS.length} cached`;
+      const allDone = count === EXAMS.length;
+      offlinePanel.classList.toggle('is-complete', allDone);
+      if (allDone) {
+        document.getElementById('compactOfflineLabel').textContent = `Offline Ready · ${count}/${EXAMS.length}`;
       } else if (count > 0) {
-        offlineHeadline.textContent = `${count} of ${EXAMS.length} saved offline`;
-        saveOfflineBtn.textContent = 'Save All for Offline';
+        document.getElementById('offlineHeadline').textContent = `${count} of ${EXAMS.length} saved offline`;
       } else {
-        offlineHeadline.textContent = 'Not saved for offline yet';
-        saveOfflineBtn.textContent = 'Save All for Offline';
+        document.getElementById('offlineHeadline').textContent = 'Not saved for offline yet';
       }
     }
-
     async function refreshCacheStatus() {
       if (!('caches' in window)) {
-        offlineHeadline.textContent = 'Cache API unavailable';
+        document.getElementById('offlineHeadline').textContent = 'Cache API unavailable';
         saveOfflineBtn.disabled = true;
         return;
       }
@@ -1550,57 +2952,32 @@
       const found = new Set();
       for (const exam of EXAMS) {
         const absUrl = new URL(exam.path, window.location.href).href;
-        const hit = await cache.match(absUrl, { ignoreSearch: true });
-        if (hit) found.add(exam.path);
+        if (await cache.match(absUrl, { ignoreSearch: true })) found.add(exam.path);
       }
       cachedSet = found;
       updateOfflineUI(found.size);
       renderHomeGrid();
       renderAccordions();
-      if (activeDetailSlug) {
-        const items = EXAMS.filter(e => e.subjectSlug === activeDetailSlug);
-        detailExamList.innerHTML = items.map(examCardHTML).join('');
-        bindExamLinks(detailExamList);
-      }
     }
-
     async function downloadAllOffline() {
       if (!('caches' in window)) return;
       saveOfflineBtn.disabled = true;
       recheckOfflineBtn.disabled = true;
-      offlineHeadline.textContent = 'Downloading for offline use…';
       const cache = await caches.open(EXAMS_CACHE);
-      let failed = 0;
-
       for (const exam of EXAMS) {
         const absUrl = new URL(exam.path, window.location.href).href;
         try {
-          const existing = await cache.match(absUrl, { ignoreSearch: true });
-          if (existing) {
-            cachedSet.add(exam.path);
-            updateOfflineUI(cachedSet.size);
-            continue;
-          }
-          const resp = await fetch(absUrl, { cache: 'no-cache' });
-          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-          await cache.put(absUrl, resp);
-          cachedSet.add(exam.path);
-        } catch (err) {
-          failed++;
-          console.warn('Cache failed for', exam.path, err);
-        }
+          if (!(await cache.match(absUrl, { ignoreSearch: true }))) {
+            const resp = await fetch(absUrl, { cache: 'no-cache' });
+            if (resp.ok) { await cache.put(absUrl, resp); cachedSet.add(exam.path); }
+          } else { cachedSet.add(exam.path); }
+        } catch (e) {}
         updateOfflineUI(cachedSet.size);
-        renderHomeGrid();
       }
-
       await refreshCacheStatus();
       saveOfflineBtn.disabled = false;
       recheckOfflineBtn.disabled = false;
-      if (failed > 0) {
-        offlineHeadline.textContent = `Cached ${cachedSet.size} / ${EXAMS.length} (${failed} failed — retry online)`;
-      }
     }
-
     saveOfflineBtn.addEventListener('click', downloadAllOffline);
     recheckOfflineBtn.addEventListener('click', async () => {
       recheckOfflineBtn.disabled = true;
@@ -1614,66 +2991,56 @@
       }
     });
 
-    searchInput.addEventListener('input', renderAccordions);
+    function updateNet() { document.getElementById('netStatus').textContent = navigator.onLine ? 'Online' : 'Offline'; }
+    updateNet();
+    window.addEventListener('online', updateNet);
+    window.addEventListener('offline', updateNet);
 
-    // Auto-hide Install App button when running in standalone mode / installed
+    // Auto-hide Install App button when standalone / installed
+    const installBtn = document.getElementById('installBtn');
+    const iosModal = document.getElementById('iosModal');
     const standaloneQuery = window.matchMedia ? window.matchMedia('(display-mode: standalone)') : null;
-    function isStandaloneMode() {
-      return (standaloneQuery && standaloneQuery.matches) || window.navigator.standalone === true;
-    }
-    function syncInstallVisibility() {
-      installBtn.style.display = isStandaloneMode() ? 'none' : '';
-    }
+    function isStandaloneMode() { return (standaloneQuery && standaloneQuery.matches) || window.navigator.standalone === true; }
+    function syncInstallVisibility() { installBtn.style.display = isStandaloneMode() ? 'none' : ''; }
     syncInstallVisibility();
     if (standaloneQuery) {
-      if (typeof standaloneQuery.addEventListener === 'function') {
-        standaloneQuery.addEventListener('change', syncInstallVisibility);
-      } else if (typeof standaloneQuery.addListener === 'function') {
-        standaloneQuery.addListener(syncInstallVisibility);
-      }
+      if (typeof standaloneQuery.addEventListener === 'function') standaloneQuery.addEventListener('change', syncInstallVisibility);
+      else if (typeof standaloneQuery.addListener === 'function') standaloneQuery.addListener(syncInstallVisibility);
     }
-
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredPrompt = e;
-      if (!isStandaloneMode()) {
-        installBtn.style.display = '';
-        installBtn.textContent = 'Install App';
-      }
+      if (!isStandaloneMode()) installBtn.style.display = '';
     });
-
-    window.addEventListener('appinstalled', () => {
-      deferredPrompt = null;
-      installBtn.style.display = 'none';
-    });
-
+    window.addEventListener('appinstalled', () => { deferredPrompt = null; installBtn.style.display = 'none'; });
     installBtn.addEventListener('click', async () => {
       if (deferredPrompt) {
         deferredPrompt.prompt();
         const choice = await deferredPrompt.userChoice;
-        if (choice && choice.outcome === 'accepted') {
-          installBtn.style.display = 'none';
-        }
+        if (choice && choice.outcome === 'accepted') installBtn.style.display = 'none';
         deferredPrompt = null;
-      } else {
-        iosModal.classList.add('open');
-      }
+      } else { iosModal.classList.add('open'); }
     });
-
-    closeModalBtn.addEventListener('click', () => iosModal.classList.remove('open'));
-    iosModal.addEventListener('click', (e) => {
-      if (e.target === iosModal) iosModal.classList.remove('open');
-    });
+    document.getElementById('closeModalBtn').addEventListener('click', () => iosModal.classList.remove('open'));
+    iosModal.addEventListener('click', (e) => { if (e.target === iosModal) iosModal.classList.remove('open'); });
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js', { scope: './' })
-          .catch((err) => console.warn('SW registration failed:', err));
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
       });
     }
 
+    // Refresh progress whenever returning to the Hub from an exam
+    window.addEventListener('focus', () => { renderPlanStats(); renderTodayWidget(); renderContinue(); });
+    window.addEventListener('pageshow', () => { renderPlanStats(); renderTodayWidget(); renderContinue(); });
+
     renderContinue();
+    renderTodayWidget();
     renderHomeGrid();
+    renderPlanStats();
+    renderDayStrip();
+    renderDayDetail();
+    renderNotes();
     renderChips();
     renderAccordions();
     refreshCacheStatus();
