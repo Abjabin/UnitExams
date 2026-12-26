@@ -200,6 +200,7 @@ jobs:
           cp index.html android/app/src/main/assets/www/
           cp -r icons android/app/src/main/assets/www/
           cp -r exams android/app/src/main/assets/www/
+          cp -r notes android/app/src/main/assets/www/
           if [ -f manifest.json ]; then
             cp manifest.json android/app/src/main/assets/www/
           fi
