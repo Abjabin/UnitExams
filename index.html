@@ -1805,7 +1805,7 @@
       width: 100%;
       max-width: 720px;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
     }
     .nav-btn {
       appearance: none;
@@ -1977,6 +1977,15 @@
     @media (max-width: 360px) {
       .notes-grid { grid-template-columns: 1fr; }
     }
+
+    /* 360px header install button polish */
+    @media (max-width: 420px) {
+      .btn-install { padding: 6px 9px !important; font-size: 0.72rem !important; }
+      .theme-trigger { padding: 6px 9px !important; font-size: 0.72rem !important; }
+      .theme-label-text { display: inline !important; }
+      .brand-text span { font-size: 0.65rem !important; }
+      .brand-text h1 { font-size: 0.96rem !important; }
+    }
   </style>
 </head>
 <body>
@@ -1990,7 +1999,7 @@
         </div>
       </div>
       <div class="header-actions">
-        <button id="installBtn" class="btn btn-install" type="button">Install App</button>
+        <button id="installBtn" class="btn btn-install" type="button">Install</button>
         <div class="theme-wrap">
           <button id="themeBtn" class="theme-trigger" type="button" aria-label="Choose reading theme" aria-expanded="false" aria-haspopup="menu">
             <span class="theme-swatch-dot" id="themeDot" style="background:#0b0d10;"></span>
@@ -2066,6 +2075,25 @@
         </div>
         <span class="continue-pill" id="continuePill" style="display:none;">Resume</span>
       </a>
+
+      <!-- Quick Access: Review Notes Notebook -->
+      <button id="homeNotebookBtn" type="button" style="
+        width:100%;margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+        padding:12px 14px;border-radius:14px;border:1px solid var(--accent-border);
+        background:var(--accent-soft);color:var(--text);font-family:inherit;cursor:pointer;text-align:left;
+        transition:transform 0.12s ease,border-color 0.14s ease;">
+        <span style="display:flex;align-items:center;gap:10px;min-width:0;">
+          <span style="width:34px;height:34px;border-radius:10px;background:var(--accent);color:var(--accent-on);
+            display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 8h6M9 12h6"/></svg>
+          </span>
+          <span style="min-width:0;">
+            <strong style="display:block;font-size:0.9rem;color:var(--text);">Review Notes Notebook</strong>
+            <span style="display:block;font-size:0.74rem;color:var(--text-2);">Write, format formulas &amp; save study notes offline</span>
+          </span>
+        </span>
+        <span style="font-size:0.78rem;font-weight:700;color:var(--accent-text);white-space:nowrap;">Open →</span>
+      </button>
 
       <div class="section-label">
         <h2>Subjects</h2>
@@ -2247,6 +2275,14 @@
         <div class="hidden-list" id="hiddenList"></div>
       </div>
 
+    </section>
+
+    <!-- NOTEBOOK TAB -->
+    <section id="viewNotebook" class="view" aria-label="Review Notes Notebook">
+      <div class="section-label" style="margin-top:0;">
+        <h2>Notebook</h2>
+        <span>Saved locally · offline</span>
+      </div>
       <!-- #4 Professional Review Notes Notebook -->
       <div class="nb-card" id="notebookCard">
         <div class="nb-header">
@@ -2382,6 +2418,10 @@
       <button class="nav-btn" data-tab="plan" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
         <span>Plan</span>
+      </button>
+      <button class="nav-btn" data-tab="notebook" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <span>Notebook</span>
       </button>
       <button class="nav-btn" data-tab="subjects" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
@@ -3843,6 +3883,7 @@
       home: document.getElementById('viewHome'),
       detail: document.getElementById('viewDetail'),
       plan: document.getElementById('viewPlan'),
+      notebook: document.getElementById('viewNotebook'),
       subjects: document.getElementById('viewSubjects'),
       contact: document.getElementById('viewContact'),
     };
@@ -3909,6 +3950,10 @@
         renderDayStrip();
         renderDayDetail();
         renderHiddenTray();
+      }
+      if (tab === 'notebook') {
+        renderNotebookFilters();
+        renderSymbolToolbar();
         renderNotesList();
       }
       window.scrollTo({ top: 0, behavior: 'auto' });
@@ -3916,6 +3961,16 @@
     navButtons.forEach(btn => btn.addEventListener('click', () => { activeDetailSlug = null; showTab(btn.dataset.tab); }));
     document.getElementById('detailBackBtn').addEventListener('click', () => { activeDetailSlug = null; showTab('home'); });
     document.getElementById('openPlanBtn').addEventListener('click', () => showTab('plan'));
+    const homeNbBtn = document.getElementById('homeNotebookBtn');
+    if (homeNbBtn) homeNbBtn.addEventListener('click', () => showTab('notebook'));
+    function handleHashRoute() {
+      const h = (window.location.hash || '').replace(/^#/, '').toLowerCase();
+      if (h === 'notebook') showTab('notebook');
+      else if (h === 'plan') showTab('plan');
+      else if (h === 'subjects') showTab('subjects');
+      else if (h === 'contact') showTab('contact');
+    }
+    window.addEventListener('hashchange', handleHashRoute);
 
     // ---- Live Editable Countdowns ----
     function tickCountdowns() {
@@ -4845,6 +4900,7 @@
     renderChips();
     renderAccordions();
     refreshCacheStatus();
+    handleHashRoute();
   </script>
 </body>
 </html>

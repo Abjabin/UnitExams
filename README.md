@@ -1,4 +1,4 @@
-# UnitExams — Complete Master Package (7,347 Questions + 9 Deep Short Notes)
+# UnitExams — Final Perfection Package (7,347 Questions + 9 Dot-Grid Short Notes)
 
 Offline-first, GitHub/APK-ready Ethiopian Grade 9–12 ESSLCE Study Hub combining **20 classified exam HTML apps (7,347 questions, 100% `.trap-list` examiner-trap coverage)** and **9 Deep Short Notes HTML files** (6 ESSLCE subjects + 3 School-Average subjects), unified under Matte Charcoal / OLED Black / Warm Paper / Sepia reading themes with Emerald `#10b981` accent.
 
@@ -13,8 +13,8 @@ Offline-first, GitHub/APK-ready Ethiopian Grade 9–12 ESSLCE Study Hub combinin
   - 4 reading themes (`dark`, `oled`, `light`, `sepia`) with zero blue AI gradients
   - 3 icon+label Contact pills (`Telegram`, `Email`, `Call`)
 - `exams/` — **20 self-contained offline exam HTML apps** (**7,347 questions**, **7,347 `.trap-list` cards**)
-- `notes/` — **9 self-contained offline Deep Short Notes HTML files** (`english.html`, `mathematics.html`, `physics.html`, `chemistry.html`, `biology.html`, `sat.html`, `it.html`, `web-design.html`, `agriculture.html`)
-- `sw.js` — Service worker (`unitexams-shell-v10`) precaching the app shell, icons, and all 9 `notes/*.html` files for offline access
+- `notes/` — **9 self-contained offline Deep Short Notes HTML files** styled as calm minimalist dot-grid student journals (zero binder rings/holes, highlighter-swipe headings, synced to `unitexams-theme` across all 30 HTML files) (`english.html`, `mathematics.html`, `physics.html`, `chemistry.html`, `biology.html`, `sat.html`, `it.html`, `web-design.html`, `agriculture.html`)
+- `sw.js` — Service worker (`unitexams-shell-v12` / `unitexams-exams-v3`) precaching the app shell, icons, and all 9 `notes/*.html` files for offline access
 - `manifest.json` — PWA manifest
 - `icons/` — `icon-192.png`, `icon-512.png`, `maskable-512.png`, `apple-touch-icon.png`
 - `.github/workflows/build-apk.yml` — Android APK GitHub Actions workflow using preinstalled `$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager` (NOT `android-actions/setup-android@v3`), bundling `index.html`, `icons/`, `exams/`, `notes/`, and `manifest.json`

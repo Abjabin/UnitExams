@@ -1,6 +1,6 @@
-/* UnitExams Service Worker v10 (Clean Minimal + 9 Deep Short Notes Precached) */
-const SHELL_CACHE = 'unitexams-shell-v10';
-const EXAMS_CACHE = 'unitexams-exams-v1';
+/* UnitExams Service Worker v12 (Clean Minimal + 9 Deep Short Notes Precached) */
+const SHELL_CACHE = 'unitexams-shell-v12';
+const EXAMS_CACHE = 'unitexams-exams-v3';
 
 const SHELL_ASSETS = [
   './',
