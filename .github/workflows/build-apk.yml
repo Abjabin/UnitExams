@@ -41,7 +41,7 @@ jobs:
             unzip -o UnitExams_Android_APK_Builder.zip "android/*" -d .
           fi
 
-      - name: Patch widget layout and preview for Samsung One UI compatibility
+      - name: Patch widget layout and free resizing for Samsung One UI
         run: |
           python3 - << 'EOF'
           import os
@@ -59,10 +59,10 @@ jobs:
               android:background="@drawable/widget_bg"
               android:gravity="center_vertical"
               android:orientation="vertical"
-              android:paddingLeft="18dp"
-              android:paddingTop="14dp"
-              android:paddingRight="18dp"
-              android:paddingBottom="14dp">
+              android:paddingLeft="14dp"
+              android:paddingTop="10dp"
+              android:paddingRight="14dp"
+              android:paddingBottom="10dp">
 
               <TextView
                   android:layout_width="wrap_content"
@@ -70,13 +70,13 @@ jobs:
                   android:fontFamily="sans-serif-medium"
                   android:text="@string/widget_header"
                   android:textColor="@color/accent_emerald"
-                  android:textSize="11sp"
+                  android:textSize="10sp"
                   android:textStyle="bold" />
 
               <LinearLayout
                   android:layout_width="match_parent"
                   android:layout_height="wrap_content"
-                  android:layout_marginTop="6dp"
+                  android:layout_marginTop="4dp"
                   android:gravity="center_vertical"
                   android:orientation="horizontal">
 
@@ -92,17 +92,17 @@ jobs:
                           android:fontFamily="sans-serif-medium"
                           android:text="@string/esslce_title"
                           android:textColor="@color/text_primary"
-                          android:textSize="15sp"
+                          android:textSize="14sp"
                           android:textStyle="bold" />
 
                       <TextView
                           android:layout_width="wrap_content"
                           android:layout_height="wrap_content"
-                          android:layout_marginTop="2dp"
+                          android:layout_marginTop="1dp"
                           android:fontFamily="sans-serif"
                           android:text="@string/esslce_date_eth"
                           android:textColor="@color/text_muted"
-                          android:textSize="11sp" />
+                          android:textSize="10sp" />
                   </LinearLayout>
 
                   <LinearLayout
@@ -118,7 +118,7 @@ jobs:
                           android:fontFamily="sans-serif-medium"
                           android:text="--"
                           android:textColor="@color/accent_emerald"
-                          android:textSize="30sp"
+                          android:textSize="26sp"
                           android:textStyle="bold" />
 
                       <TextView
@@ -128,15 +128,15 @@ jobs:
                           android:fontFamily="sans-serif"
                           android:text="@string/days_left"
                           android:textColor="@color/text_muted"
-                          android:textSize="10sp" />
+                          android:textSize="9sp" />
                   </LinearLayout>
               </LinearLayout>
 
               <ImageView
                   android:layout_width="match_parent"
                   android:layout_height="1dp"
-                  android:layout_marginTop="10dp"
-                  android:layout_marginBottom="9dp"
+                  android:layout_marginTop="8dp"
+                  android:layout_marginBottom="7dp"
                   android:background="@color/card_stroke"
                   android:contentDescription="@null" />
 
@@ -153,7 +153,7 @@ jobs:
                       android:fontFamily="sans-serif"
                       android:text="@string/model_label_full"
                       android:textColor="@color/text_secondary"
-                      android:textSize="12sp" />
+                      android:textSize="11sp" />
 
                   <TextView
                       android:id="@+id/tv_model_days"
@@ -162,7 +162,7 @@ jobs:
                       android:fontFamily="sans-serif-medium"
                       android:text="-- days"
                       android:textColor="@color/text_primary"
-                      android:textSize="13sp"
+                      android:textSize="12sp"
                       android:textStyle="bold" />
               </LinearLayout>
 
@@ -172,12 +172,16 @@ jobs:
           widget_info = '''<?xml version="1.0" encoding="utf-8"?>
           <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
               android:initialLayout="@layout/widget_countdown"
-              android:minWidth="250dp"
-              android:minHeight="110dp"
+              android:maxResizeHeight="400dp"
+              android:maxResizeWidth="500dp"
+              android:minHeight="40dp"
+              android:minResizeHeight="40dp"
+              android:minResizeWidth="110dp"
+              android:minWidth="220dp"
               android:previewLayout="@layout/widget_countdown"
               android:resizeMode="horizontal|vertical"
-              android:targetCellWidth="4"
               android:targetCellHeight="2"
+              android:targetCellWidth="4"
               android:updatePeriodMillis="1800000"
               android:widgetCategory="home_screen" />
           '''
@@ -200,7 +204,7 @@ jobs:
             cp manifest.json android/app/src/main/assets/www/
           fi
 
-      - name: Patch APK index.html for native offline UI
+      - name: Patch APK index.html to hide Install App and top offline card
         run: |
           python3 - << 'EOF'
           p = "android/app/src/main/assets/www/index.html"
@@ -211,6 +215,17 @@ jobs:
           (function(){
             if (location.protocol !== 'file:') return;
             var busy = false;
+            function hideCardFor(el){
+              var cur = el;
+              var best = null;
+              for (var i = 0; i < 6 && cur && cur.tagName !== 'BODY'; i++) {
+                var txt = (cur.textContent || '');
+                if (txt.indexOf('ESSLCE 2019') !== -1 || txt.indexOf('TODAY') !== -1) break;
+                if (txt.length > 0 && txt.length < 260) best = cur;
+                cur = cur.parentElement;
+              }
+              if (best) best.style.setProperty('display', 'none', 'important');
+            }
             function cleanAPKUI(){
               if (busy) return;
               busy = true;
@@ -218,22 +233,16 @@ jobs:
                 document.querySelectorAll('button, a').forEach(function(el){
                   var t = (el.textContent || '').trim();
                   if (t === 'Install App' || t === 'Save All for Offline') {
-                    el.style.display = 'none';
+                    el.style.setProperty('display', 'none', 'important');
                   }
                 });
-                document.querySelectorAll('div, p, h1, h2, h3, span').forEach(function(el){
-                  if (el.children.length > 0) return;
+                document.querySelectorAll('div, p, h1, h2, h3, span, strong, b').forEach(function(el){
                   var t = (el.textContent || '').trim();
-                  if (t === 'Not saved for offline yet' || t.indexOf('Save all 20 HTML apps for offline study') === 0) {
-                    var card = el.closest('section, article, [class*="card" i], [class*="banner" i], [class*="offline" i], [id*="offline" i]');
-                    if (card && (card.textContent || '').length < 240) card.style.display = 'none';
-                    else if (el.parentElement && (el.parentElement.textContent || '').length < 240) el.parentElement.style.display = 'none';
+                  if (t === 'Not saved for offline yet' || t.indexOf('Save all 20 HTML apps') === 0 || t.indexOf('All 20 exams are bundled') === 0) {
+                    hideCardFor(el);
+                  } else if (el.children.length === 0 && t === 'Online') {
+                    el.textContent = 'Offline Ready';
                   }
-                  if (t === 'Online') el.textContent = 'Offline Ready';
-                  if (t === '0 / 20 cached') el.textContent = '20 / 20 Ready';
-                });
-                document.querySelectorAll('[id*="install" i], [class*="install" i]').forEach(function(el){
-                  if (el.tagName === 'BUTTON') el.style.display = 'none';
                 });
               } finally {
                 busy = false;
@@ -243,8 +252,9 @@ jobs:
               cleanAPKUI();
               new MutationObserver(cleanAPKUI).observe(document.body, { childList: true, subtree: true });
             });
-            setTimeout(cleanAPKUI, 150);
-            setTimeout(cleanAPKUI, 600);
+            setTimeout(cleanAPKUI, 100);
+            setTimeout(cleanAPKUI, 400);
+            setTimeout(cleanAPKUI, 900);
           })();
           </script>
           """
