@@ -978,6 +978,25 @@ math mfrac {
   padding: 0;
 }
 
+
+/* === Inline Worked-Example MathML Polish === */
+.ex-steps math, .ex-ans math, .ex-prob math, .trap-box math, .callout math, li math, p math, td math {
+  font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", "Liberation Serif", Georgia, serif;
+  font-size: 1.02em;
+  vertical-align: -0.05em;
+  color: inherit;
+}
+.ex-steps li {
+  line-height: 1.85 !important;
+  margin-bottom: 5px;
+}
+.ex-ans math mfrac {
+  padding: 0 2px;
+}
+.math-expr {
+  font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", "Liberation Serif", Georgia, serif;
+}
+
 </style>
 <script>/*ue-theme-sync*/(function(){try{var u=localStorage.getItem("unitexams-theme");if(u){var m={dark:"charcoal",charcoal:"charcoal",oled:"oled",light:"paper",paper:"paper",sepia:"sepia"}[u]||"charcoal";document.documentElement.setAttribute("data-theme",m);localStorage.setItem("esslce_sat_notes_theme_v1",m);}else{localStorage.setItem("unitexams-theme","dark");}}catch(e){}})();</script>
 </head>
