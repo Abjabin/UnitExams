@@ -1,5 +1,5 @@
-/* UnitExams Service Worker v8 (Clean Minimal + Targeted Exam Cache Eviction) */
-const SHELL_CACHE = 'unitexams-shell-v8';
+/* UnitExams Service Worker v10 (Clean Minimal + 9 Deep Short Notes Precached) */
+const SHELL_CACHE = 'unitexams-shell-v10';
 const EXAMS_CACHE = 'unitexams-exams-v1';
 
 const SHELL_ASSETS = [
@@ -9,7 +9,16 @@ const SHELL_ASSETS = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/maskable-512.png',
-  './icons/apple-touch-icon.png'
+  './icons/apple-touch-icon.png',
+  './notes/english.html',
+  './notes/mathematics.html',
+  './notes/physics.html',
+  './notes/chemistry.html',
+  './notes/biology.html',
+  './notes/sat.html',
+  './notes/it.html',
+  './notes/web-design.html',
+  './notes/agriculture.html'
 ];
 
 const EXAM_FILES = [

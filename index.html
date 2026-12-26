@@ -18,10 +18,11 @@
     (function() {
       try {
         var t = localStorage.getItem('unitexams-theme');
-        if (t !== 'light' && t !== 'dark') t = 'dark';
+        var allowed = { dark: '#0b0d10', oled: '#000000', light: '#f7f6f2', sepia: '#f4ecd8' };
+        if (!allowed[t]) t = 'dark';
         document.documentElement.setAttribute('data-theme', t);
         var mc = document.getElementById('metaThemeColor');
-        if (mc) mc.setAttribute('content', t === 'dark' ? '#0b0d10' : '#f7f6f2');
+        if (mc) mc.setAttribute('content', allowed[t]);
       } catch (e) {
         document.documentElement.setAttribute('data-theme', 'dark');
       }
@@ -79,6 +80,661 @@
       --header-bg: rgba(247, 246, 242, 0.92);
       --shadow-card: 0 1px 2px rgba(24, 24, 27, 0.04);
     }
+
+    /* Clean Minimal — OLED Black */
+    [data-theme="oled"] {
+      --bg: #000000;
+      --surface: #0a0a0c;
+      --surface-2: #121216;
+      --border: #1e1e24;
+      --text: #f3f4f6;
+      --text-2: #9ca3af;
+      --muted: #6b7280;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --accent-border: rgba(16, 185, 129, 0.30);
+      --accent-text: #34d399;
+      --accent-on: #041b13;
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(245, 158, 11, 0.30);
+      --danger: #f87171;
+      --nav-bg: rgba(0, 0, 0, 0.96);
+      --header-bg: rgba(0, 0, 0, 0.94);
+      --shadow-card: none;
+    }
+
+    /* Clean Minimal — Sepia Study Paper */
+    [data-theme="sepia"] {
+      --bg: #f4ecd8;
+      --surface: #fbf6e9;
+      --surface-2: #ece2c9;
+      --border: #d9ccb0;
+      --text: #2e2418;
+      --text-2: #5d4c37;
+      --muted: #7c6951;
+      --accent: #2f7d57;
+      --accent-hover: #256445;
+      --accent-soft: rgba(47, 125, 87, 0.12);
+      --accent-border: rgba(47, 125, 87, 0.30);
+      --accent-text: #235e41;
+      --accent-on: #fbf6e9;
+      --amber: #9a5b13;
+      --amber-soft: rgba(154, 91, 19, 0.11);
+      --amber-border: rgba(154, 91, 19, 0.28);
+      --danger: #b42318;
+      --nav-bg: rgba(244, 236, 216, 0.95);
+      --header-bg: rgba(244, 236, 216, 0.93);
+      --shadow-card: 0 1px 2px rgba(46, 36, 24, 0.06);
+    }
+
+    /* Collapse any offline panel defensively on file:// */
+    html.is-file-protocol .offline-panel { display: none !important; }
+
+    /* Theme picker popover */
+    .theme-wrap { position: relative; }
+    .theme-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .theme-trigger:hover { border-color: var(--accent); }
+    .theme-swatch-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(128,128,128,0.35);
+      flex-shrink: 0;
+    }
+    .theme-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px;
+      min-width: 148px;
+      display: none;
+      flex-direction: column;
+      gap: 3px;
+      z-index: 90;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+    }
+    .theme-menu.open { display: flex; }
+    .theme-opt {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+    }
+    .theme-opt:hover { background: var(--surface-2); }
+    .theme-opt.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-text);
+      font-weight: 650;
+    }
+
+    /* #5 Additive Study Plan controls */
+    .plan-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 10px 0 8px;
+    }
+    .plan-toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .plan-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .plan-action-btn:hover { border-color: var(--accent); color: var(--accent-text); }
+    .plan-action-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-on);
+    }
+    .plan-action-btn.primary:hover { background: var(--accent-hover); color: var(--accent-on); }
+    .plan-action-btn.danger:hover { border-color: var(--danger); color: var(--danger); }
+    .task-item-custom { border-left: 3px solid var(--accent); }
+    .task-note {
+      font-size: 0.78rem;
+      color: var(--text-2);
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+    .task-badge-custom {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border: 1px solid var(--accent-border);
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .task-row-wrap {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .task-hide-btn {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .task-hide-btn:hover { border-color: var(--danger); color: var(--danger); }
+    .hidden-tray {
+      margin-top: 10px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+    .hidden-tray-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .hidden-tray-head strong { font-size: 0.8rem; color: var(--text-2); }
+    .hidden-list { display: flex; flex-direction: column; gap: 6px; }
+    .hidden-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      font-size: 0.78rem;
+    }
+    .hidden-row span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .day-pill.is-custom strong::after { content: '*'; color: var(--accent-text); margin-left: 1px; }
+
+    /* #4 Professional Review Notes Notebook */
+    .nb-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-top: 16px;
+    }
+    .nb-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .nb-header h3 { margin: 0; font-size: 1rem; font-weight: 700; }
+    .nb-sub { font-size: 0.76rem; color: var(--text-2); margin-top: 2px; }
+    .nb-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nb-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 32px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .nb-btn:hover { border-color: var(--accent); color: var(--accent-text); }
+    .nb-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-on);
+    }
+    .nb-btn.primary:hover { background: var(--accent-hover); color: var(--accent-on); }
+    .nb-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-text);
+    }
+    .nb-btn.danger:hover { border-color: var(--danger); color: var(--danger); }
+
+    .nb-search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .nb-search-row input {
+      flex: 1;
+      min-width: 0;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.85rem;
+    }
+    .nb-search-row input:focus { border-color: var(--accent); outline: none; }
+
+    .nb-filter-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .nb-filter-row::-webkit-scrollbar { display: none; }
+    .nb-chip {
+      flex-shrink: 0;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-2);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nb-chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-text);
+    }
+
+    .nb-list { display: flex; flex-direction: column; gap: 10px; }
+    .nb-note-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .nb-note-card.is-pinned { border-color: var(--accent-border); }
+    .nb-note-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .nb-note-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+      line-height: 1.3;
+      word-break: break-word;
+    }
+    .nb-note-badges {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+    .nb-badge {
+      font-size: 0.67rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+    }
+    .nb-badge.subj {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-text);
+    }
+    .nb-badge.pin {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber);
+    }
+    .nb-note-preview {
+      font-size: 0.83rem;
+      color: var(--text-2);
+      line-height: 1.5;
+      max-height: 76px;
+      overflow: hidden;
+      word-break: break-word;
+    }
+    .nb-note-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+      border-top: 1px solid var(--border);
+    }
+    .nb-note-time { font-size: 0.7rem; color: var(--muted); }
+    .nb-note-actions { display: flex; align-items: center; gap: 4px; }
+    .nb-icon-btn {
+      padding: 4px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-2);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nb-icon-btn:hover { border-color: var(--accent); color: var(--accent-text); }
+    .nb-icon-btn.danger:hover { border-color: var(--danger); color: var(--danger); }
+
+    /* Editor */
+    .nb-editor {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .nb-editor.open { display: flex; }
+    .nb-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    @media (max-width: 420px) {
+      .nb-meta-grid { grid-template-columns: 1fr 1fr; gap: 6px; }
+    }
+    .nb-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .nb-field.full { grid-column: 1 / -1; }
+    .nb-field label { font-size: 0.72rem; font-weight: 650; color: var(--text-2); }
+    .nb-field input, .nb-field select {
+      width: 100%;
+      min-width: 0;
+      height: 38px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.84rem;
+    }
+    .nb-mode-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nb-seg {
+      display: inline-flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 2px;
+    }
+    .nb-seg button {
+      border: 0;
+      background: transparent;
+      color: var(--text-2);
+      padding: 5px 12px;
+      border-radius: 7px;
+      font-size: 0.76rem;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .nb-seg button.active {
+      background: var(--accent);
+      color: var(--accent-on);
+    }
+
+    /* Quick-insert Symbol Toolbar */
+    .sym-panel {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-2);
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .sym-tabs {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .sym-tabs::-webkit-scrollbar { display: none; }
+    .sym-tab {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-2);
+      border-radius: 7px;
+      padding: 4px 9px;
+      font-size: 0.71rem;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .sym-tab.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-text);
+    }
+    .sym-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      max-height: 118px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .sym-key {
+      min-width: 34px;
+      height: 32px;
+      padding: 0 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Cambria Math", "STIX Two Math", system-ui, -apple-system, sans-serif;
+    }
+    .sym-key:active { background: var(--accent-soft); border-color: var(--accent); }
+    .sym-key.fmt { font-size: 0.72rem; font-family: inherit; }
+
+    .nb-textarea {
+      width: 100%;
+      min-height: 190px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      resize: vertical;
+    }
+    .nb-textarea:focus { border-color: var(--accent); outline: none; }
+
+    /* Rendered Study Notebook Preview */
+    .nb-preview {
+      display: none;
+      min-height: 190px;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.9rem;
+      line-height: 1.62;
+      word-break: break-word;
+    }
+    .nb-preview.open { display: block; }
+    .nb-preview h4 { margin: 8px 0 4px; font-size: 1rem; font-weight: 700; color: var(--text); }
+    .nb-preview h5 { margin: 6px 0 3px; font-size: 0.9rem; font-weight: 700; color: var(--accent-text); }
+    .nb-preview p { margin: 4px 0; }
+    .nb-preview ul, .nb-preview ol { margin: 4px 0 6px; padding-left: 20px; }
+    .nb-preview li { margin: 2px 0; }
+    .nb-preview hr { border: 0; border-top: 1px solid var(--border); margin: 10px 0; }
+    .nb-preview sub, .nb-preview sup { font-size: 0.72em; line-height: 0; position: relative; vertical-align: baseline; }
+    .nb-preview sup { top: -0.48em; }
+    .nb-preview sub { bottom: -0.22em; }
+    .nb-formula-box {
+      margin: 8px 0;
+      padding: 9px 12px;
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      background: var(--accent-soft);
+      font-family: "Cambria Math", "STIX Two Math", Georgia, serif;
+      font-size: 0.98rem;
+      overflow-x: auto;
+    }
+    .nb-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 2px;
+      font-size: 0.86em;
+      line-height: 1.05;
+    }
+    .nb-frac > span:first-child { border-bottom: 1px solid currentColor; padding: 0 3px 1px; }
+    .nb-frac > span:last-child { padding: 1px 3px 0; }
+    .nb-code {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82em;
+    }
+
+    .nb-editor-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nb-toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 14px);
+      transform: translateX(-50%) translateY(12px);
+      background: var(--text);
+      color: var(--bg);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 650;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 300;
+    }
+    .nb-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Modal select & textarea support */
+    .modal select, .modal textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+    .modal textarea { min-height: 70px; resize: vertical; }
+    .modal select:focus, .modal textarea:focus { border-color: var(--accent); outline: none; }
+    .modal-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--text-2);
+    }
+    .nb-backup-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    @media (max-width: 390px) {
+      .nb-card { padding: 12px; }
+      .header-inner { padding: 9px 12px; }
+      .app-main { padding-left: 12px; padding-right: 12px; }
+      .theme-label-text { display: none; }
+    }
+
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
@@ -1226,6 +1882,101 @@
     }
     .modal input:focus { border-color: var(--accent); outline: none; }
     .modal-actions { display: flex; gap: 8px; margin-top: 16px; }
+
+    /* Deep Short Notes (9 Subjects) */
+    .notes-section { margin-top: 22px; }
+    .notes-group-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 12px 2px 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .notes-group-label .notes-group-count {
+      font-weight: 600;
+      color: var(--text-2);
+      letter-spacing: 0.02em;
+      text-transform: none;
+    }
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .note-tile {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 13px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-card);
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .note-tile:hover,
+    .note-tile:focus-visible {
+      border-color: var(--accent-border);
+      background: var(--surface-2);
+      outline: none;
+    }
+    .note-tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .note-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .note-icon svg { width: 16px; height: 16px; }
+    .note-badge {
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      white-space: nowrap;
+    }
+    .note-tile:hover .note-badge {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-text);
+    }
+    .note-tile h3 {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .note-tile p {
+      margin: 3px 0 0;
+      font-size: 0.72rem;
+      color: var(--text-2);
+      line-height: 1.3;
+    }
+    @media (max-width: 360px) {
+      .notes-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -1240,43 +1991,31 @@
       </div>
       <div class="header-actions">
         <button id="installBtn" class="btn btn-install" type="button">Install App</button>
-        <button id="themeBtn" class="btn btn-icon" type="button" aria-label="Toggle theme">
-          <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
-            <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
-          </svg>
-          <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-          </svg>
-        </button>
+        <div class="theme-wrap">
+          <button id="themeBtn" class="theme-trigger" type="button" aria-label="Choose reading theme" aria-expanded="false" aria-haspopup="menu">
+            <span class="theme-swatch-dot" id="themeDot" style="background:#0b0d10;"></span>
+            <span class="theme-label-text" id="themeLabel">Charcoal</span>
+          </button>
+          <div class="theme-menu" id="themeMenu" role="menu" aria-label="Reading themes">
+            <button class="theme-opt" data-set-theme="dark" type="button" role="menuitem">
+              <span class="theme-swatch-dot" style="background:#0b0d10;"></span> Charcoal
+            </button>
+            <button class="theme-opt" data-set-theme="oled" type="button" role="menuitem">
+              <span class="theme-swatch-dot" style="background:#000000;"></span> OLED Black
+            </button>
+            <button class="theme-opt" data-set-theme="light" type="button" role="menuitem">
+              <span class="theme-swatch-dot" style="background:#f7f6f2;"></span> Warm Paper
+            </button>
+            <button class="theme-opt" data-set-theme="sepia" type="button" role="menuitem">
+              <span class="theme-swatch-dot" style="background:#f4ecd8;"></span> Sepia
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </header>
 
   <main class="app-main">
-    <!-- Smart Offline Access Bar -->
-    <section class="offline-panel" id="offlinePanel" aria-label="Offline storage">
-      <div class="offline-compact">
-        <span class="offline-compact-left">
-          <span class="offline-dot" aria-hidden="true"></span>
-          <span id="compactOfflineLabel">Offline Ready · 20/20</span>
-        </span>
-        <button id="recheckOfflineBtn" class="btn btn-compact" type="button">Re-check</button>
-      </div>
-      <div class="offline-full">
-        <div class="offline-full-top">
-          <div>
-            <strong id="offlineHeadline">Check offline status…</strong>
-            <div class="offline-full-sub">Save all 20 HTML apps for offline study (51.71 MB).</div>
-          </div>
-          <button id="saveOfflineBtn" class="btn btn-primary" type="button">Save All for Offline</button>
-        </div>
-        <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
-        <div class="offline-meta">
-          <span id="cacheCountLabel">0 / 20 cached</span>
-          <span id="netStatus">Checking…</span>
-        </div>
-      </div>
-    </section>
 
     <!-- HOME TAB -->
     <section id="viewHome" class="view active" aria-label="Home">
@@ -1330,9 +2069,127 @@
 
       <div class="section-label">
         <h2>Subjects</h2>
-        <span>7,279 questions · 20 apps</span>
+        <span>7,347 questions · 20 apps</span>
       </div>
       <div class="subject-grid" id="subjectGrid"></div>
+
+      <div class="notes-section" id="shortNotesSection" aria-label="Deep Short Notes">
+        <div class="section-label">
+          <h2>Short Notes</h2>
+          <span>9 subjects · offline</span>
+        </div>
+
+        <div class="notes-group-label">
+          <span>ESSLCE Subjects</span>
+          <span class="notes-group-count">6 notes</span>
+        </div>
+        <div class="notes-grid">
+          <a class="note-tile" href="./notes/english.html">
+            <div class="note-tile-top">
+              <span class="note-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+              <span class="note-badge">Read →</span>
+            </div>
+            <div>
+              <h3>English</h3>
+              <p>16 modules · E01–E30</p>
+            </div>
+          </a>
+
+          <a class="note-tile" href="./notes/mathematics.html">
+            <div class="note-tile-top">
+              <span class="note-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4H6l6 8-6 8h12"/></svg></span>
+              <span class="note-badge">Read →</span>
+            </div>
+            <div>
+              <h3>Mathematics</h3>
+              <p>29 units · G9–G12</p>
+            </div>
+          </a>
+
+          <a class="note-tile" href="./notes/physics.html">
+            <div class="note-tile-top">
+              <span class="note-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.5"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg></span>
+              <span class="note-badge">Read →</span>
+            </div>
+            <div>
+              <h3>Physics</h3>
+              <p>25 units · G9–G12</p>
+            </div>
+          </a>
+
+          <a class="note-tile" href="./notes/chemistry.html">
+            <div class="note-tile-top">
+              <span class="note-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3"/><path d="M7.5 15h9"/></svg></span>
+              <span class="note-badge">Read →</span>
+            </div>
+            <div>
+              <h3>Chemistry</h3>
+              <p>22 units · G9–G12</p>
+            </div>
+          </a>
+
+          <a class="note-tile" href="./notes/biology.html">
+            <div class="note-tile-top">
+              <span class="note-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
+              <span class="note-badge">Read →</span>
+            </div>
+            <div>
+              <h3>Biology</h3>
+              <p>24 units · G9–G12</p>
+            </div>
+          </a>
+
+          <a class="note-tile" href="./notes/sat.html">
+            <div class="note-tile-top">
+              <span class="note-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg></span>
+              <span class="note-badge">Read →</span>
+            </div>
+            <div>
+              <h3>SAT / Aptitude</h3>
+              <p>V1–V6 · Q1–Q10 · T1–T2</p>
+            </div>
+          </a>
+        </div>
+
+        <div class="notes-group-label">
+          <span>School-Average Subjects</span>
+          <span class="notes-group-count">3 notes</span>
+        </div>
+        <div class="notes-grid">
+          <a class="note-tile" href="./notes/it.html">
+            <div class="note-tile-top">
+              <span class="note-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+              <span class="note-badge">Read →</span>
+            </div>
+            <div>
+              <h3>IT</h3>
+              <p>6 units · Grade 12</p>
+            </div>
+          </a>
+
+          <a class="note-tile" href="./notes/web-design.html">
+            <div class="note-tile-top">
+              <span class="note-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+              <span class="note-badge">Read →</span>
+            </div>
+            <div>
+              <h3>Web Design &amp; Dev</h3>
+              <p>6 modules · 17 units</p>
+            </div>
+          </a>
+
+          <a class="note-tile" href="./notes/agriculture.html">
+            <div class="note-tile-top">
+              <span class="note-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V10"/><path d="M12 14c-4.5 0-7-2.5-7-6 3.5 0 7 2 7 6Z"/><path d="M12 11c4.5 0 7-2.5 7-6-3.5 0-7 2-7 6Z"/></svg></span>
+              <span class="note-badge">Read →</span>
+            </div>
+            <div>
+              <h3>Agriculture</h3>
+              <p>17 units · Grade 12</p>
+            </div>
+          </a>
+        </div>
+      </div>
     </section>
 
     <!-- SUBJECT DETAIL DRILL-DOWN VIEW -->
@@ -1356,7 +2213,7 @@
         <div class="plan-stats-top">
           <div>
             <div class="continue-kicker">Overall Exam Progress</div>
-            <div class="plan-big-num" id="aggDoneText">0 / 7,279</div>
+            <div class="plan-big-num" id="aggDoneText">0 / 7,347</div>
             <div class="plan-big-sub">Real progress synced from all 20 exam apps</div>
           </div>
           <span class="plan-pct-badge" id="aggPctBadge">0%</span>
@@ -1371,26 +2228,112 @@
 
       <div class="section-label">
         <h2>21-Day Model Exam Plan</h2>
-        <span>ታኅሣሥ 12 – ጥር 2</span>
+        <span>ታኅሣሥ 12 – ጥር 2, 2019</span>
+      </div>
+      <div class="plan-toolbar">
+        <div class="plan-toolbar-group">
+          <button id="addBlockBtn" class="plan-action-btn primary" type="button">+ Add Block</button>
+          <button id="toggleHiddenBtn" class="plan-action-btn" type="button" style="display:none;">Restore Hidden (<span id="hiddenCountSpan">0</span>)</button>
+        </div>
+        <button id="resetPlanBtn" class="plan-action-btn danger" type="button">Reset Original</button>
       </div>
       <div class="day-strip" id="dayStrip"></div>
       <div class="day-detail-card" id="dayDetailCard"></div>
+      <div class="hidden-tray" id="hiddenTray" style="display:none;">
+        <div class="hidden-tray-head">
+          <strong>Hidden Original Blocks</strong>
+          <button id="restoreAllHiddenBtn" class="nb-btn" type="button">Restore All</button>
+        </div>
+        <div class="hidden-list" id="hiddenList"></div>
+      </div>
 
-      <div class="notes-card">
-        <h3>Review Notes</h3>
-        <form class="notes-form" id="noteForm">
-          <select id="noteSubject" aria-label="Subject">
-            <option value="English">English</option>
-            <option value="SAT">SAT</option>
-            <option value="Mathematics">Math</option>
-            <option value="Physics">Physics</option>
-            <option value="Chemistry">Chemistry</option>
-            <option value="Biology">Biology</option>
-          </select>
-          <input id="noteInput" type="text" placeholder="Add a trap, rule, or formula to review…" required />
-          <button class="btn btn-primary" type="submit">Add</button>
-        </form>
-        <div class="note-list" id="noteList"></div>
+      <!-- #4 Professional Review Notes Notebook -->
+      <div class="nb-card" id="notebookCard">
+        <div class="nb-header">
+          <div>
+            <h3>Review Notes Notebook</h3>
+            <div class="nb-sub" id="nbCountMeta">Structured notes for Math, Physics, Chemistry, Biology, English &amp; SAT</div>
+          </div>
+          <div class="nb-header-actions">
+            <button id="nbNewBtn" class="nb-btn primary" type="button">+ New Note</button>
+          </div>
+        </div>
+
+        <!-- Browser View -->
+        <div id="nbBrowser">
+          <div class="nb-search-row">
+            <input id="nbSearch" type="search" placeholder="Search title, topic, ref, or formula…" autocomplete="off" />
+          </div>
+          <div class="nb-filter-row" id="nbSubjectFilters"></div>
+          <div class="nb-list" id="nbList"></div>
+          <div class="nb-backup-row">
+            <button id="nbExportJsonBtn" class="nb-btn" type="button">Export JSON</button>
+            <button id="nbExportMdBtn" class="nb-btn" type="button">Export Markdown</button>
+            <button id="nbImportBtn" class="nb-btn" type="button">Import JSON</button>
+            <input id="nbImportFile" type="file" accept=".json,application/json" style="display:none;" />
+          </div>
+        </div>
+
+        <!-- Editor View -->
+        <div class="nb-editor" id="nbEditor">
+          <div class="nb-meta-grid">
+            <div class="nb-field full">
+              <label for="nbTitle">Title</label>
+              <input id="nbTitle" type="text" placeholder="e.g. Integration by Parts, Ideal Gas Law, Lay vs Laid" />
+            </div>
+            <div class="nb-field">
+              <label for="nbSubject">Subject</label>
+              <select id="nbSubject">
+                <option value="Mathematics">Mathematics</option>
+                <option value="Physics">Physics</option>
+                <option value="Chemistry">Chemistry</option>
+                <option value="Biology">Biology</option>
+                <option value="English">English</option>
+                <option value="SAT">SAT</option>
+              </select>
+            </div>
+            <div class="nb-field">
+              <label for="nbUnit">Grade / Unit (optional)</label>
+              <input id="nbUnit" type="text" placeholder="e.g. G12 U3" />
+            </div>
+            <div class="nb-field full">
+              <label for="nbRef">Topic / Question Reference (optional)</label>
+              <input id="nbRef" type="text" placeholder="e.g. 2016 E.C. Q14 — equilibrium shift" />
+            </div>
+          </div>
+
+          <div class="nb-mode-bar">
+            <div class="nb-seg" role="tablist" aria-label="Editor mode">
+              <button id="nbModeWrite" class="active" type="button" role="tab" aria-selected="true">Write</button>
+              <button id="nbModePreview" type="button" role="tab" aria-selected="false">Preview</button>
+            </div>
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.78rem;color:var(--text-2);cursor:pointer;">
+              <input id="nbPinToggle" type="checkbox" /> Pin to top
+            </label>
+          </div>
+
+          <div class="sym-panel" id="symPanel">
+            <div class="sym-tabs" id="symTabs" role="tablist" aria-label="Symbol groups">
+              <button class="sym-tab active" data-sym-tab="math" type="button">Math</button>
+              <button class="sym-tab" data-sym-tab="calc" type="button">Calc / Trig</button>
+              <button class="sym-tab" data-sym-tab="chem" type="button">Chem / Sci</button>
+              <button class="sym-tab" data-sym-tab="fmt" type="button">Format</button>
+            </div>
+            <div class="sym-grid" id="symGrid"></div>
+          </div>
+
+          <textarea id="nbBody" class="nb-textarea" placeholder="Write structured notes, steps, or formulas…&#10;Tip: Use **bold**, > Key Formula: ..., frac(a,b), x^{2}, H_{2}O"></textarea>
+          <div id="nbPreview" class="nb-preview" aria-label="Note preview"></div>
+
+          <div class="nb-editor-foot">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button id="nbSaveBtn" class="nb-btn primary" type="button">Save Note</button>
+              <button id="nbCopyBtn" class="nb-btn" type="button">Copy</button>
+              <button id="nbCancelBtn" class="nb-btn" type="button">Back</button>
+            </div>
+            <button id="nbDeleteBtn" class="nb-btn danger" type="button" style="display:none;">Delete</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1484,6 +2427,54 @@
     </div>
   </div>
 
+  <!-- Add Custom Study Block Modal (#5 Additive Plan) -->
+  <div id="addBlockModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="addBlockTitle">
+    <div class="modal">
+      <h3 id="addBlockTitle">Add Study Block</h3>
+      <label for="abDaySelect">Target Day</label>
+      <select id="abDaySelect"></select>
+      <div id="abNewDayWrap" style="display:none;">
+        <label for="abNewDayEt">New Day Label</label>
+        <input id="abNewDayEt" type="text" placeholder="e.g. ሰኞ ጥር 3 (Extra Revision)" />
+      </div>
+      <label for="abSubject">Subject</label>
+      <select id="abSubject">
+        <option value="Mathematics">Mathematics</option>
+        <option value="Physics">Physics</option>
+        <option value="Chemistry">Chemistry</option>
+        <option value="Biology">Biology</option>
+        <option value="English">English</option>
+        <option value="SAT">SAT</option>
+        <option value="Mixed">Mixed / Review</option>
+      </select>
+      <label for="abText">Unit / Topic</label>
+      <input id="abText" type="text" placeholder="e.g. Math G12 U4 Derivatives drill" required />
+      <label for="abNote">Optional Note</label>
+      <textarea id="abNote" placeholder="Key weak areas, question numbers, or goal…"></textarea>
+      <div class="modal-actions">
+        <button id="abCancelBtn" class="btn btn-icon" style="width:auto;padding:0 14px;flex:1;" type="button">Cancel</button>
+        <button id="abSaveBtn" class="btn btn-primary" style="flex:1;" type="button">Add Block</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Original Plan Confirmation Modal -->
+  <div id="resetPlanModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="resetPlanTitle">
+    <div class="modal">
+      <h3 id="resetPlanTitle">Reset to Original 21-Day Plan?</h3>
+      <p style="font-size:0.86rem;color:var(--text-2);margin:0 0 12px;">
+        This restores all hidden original blocks, removes custom added blocks and custom days, and resets checkmarks to the original baseline (Days 1–4 pre-checked). Your Review Notes and exam progress are NOT affected.
+      </p>
+      <div class="modal-actions">
+        <button id="rpCancelBtn" class="btn btn-icon" style="width:auto;padding:0 14px;flex:1;" type="button">Cancel</button>
+        <button id="rpConfirmBtn" class="btn btn-primary" style="flex:1;background:var(--danger);color:#fff;" type="button">Reset Plan</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="nbToast" class="nb-toast" role="status" aria-live="polite"></div>
+
+
   <script>
     const SUBJECTS = [
   {
@@ -1535,7 +2526,7 @@
     "subjectSlug": "mathematics",
     "title": "Grade 9 Mathematics",
     "years": "2002\u20132018 E.C.",
-    "questions": 118,
+    "questions": 133,
     "path": "./exams/mathematics/grade-9-mathematics.html",
     "sizeBytes": 1086200,
     "sizeMB": 1.04,
@@ -1546,7 +2537,7 @@
     "subjectSlug": "mathematics",
     "title": "Grade 10 Mathematics",
     "years": "2002\u20132018 E.C.",
-    "questions": 203,
+    "questions": 219,
     "path": "./exams/mathematics/grade-10-mathematics.html",
     "sizeBytes": 4274130,
     "sizeMB": 4.08,
@@ -1557,7 +2548,7 @@
     "subjectSlug": "mathematics",
     "title": "Grade 11 Mathematics",
     "years": "2002\u20132018 E.C.",
-    "questions": 329,
+    "questions": 347,
     "path": "./exams/mathematics/grade-11-mathematics.html",
     "sizeBytes": 2453675,
     "sizeMB": 2.34,
@@ -1568,7 +2559,7 @@
     "subjectSlug": "mathematics",
     "title": "Grade 12 Mathematics",
     "years": "2002\u20132018 E.C.",
-    "questions": 374,
+    "questions": 390,
     "path": "./exams/mathematics/grade-12-mathematics.html",
     "sizeBytes": 2743001,
     "sizeMB": 2.62,
@@ -1744,7 +2735,7 @@
     "subjectSlug": "english",
     "title": "English Reading, Dialogue and Writing",
     "years": "2000\u20132018 E.C.",
-    "questions": 1152,
+    "questions": 1155,
     "path": "./exams/english/english-reading-dialogue-and-writing.html",
     "sizeBytes": 794825,
     "sizeMB": 0.76,
@@ -2606,7 +3597,20 @@
     const LAST_KEY = 'unitexams-last-opened';
     const CD_KEY = 'unitexams-countdowns-v1';
     const PLAN_KEY = 'unitexams-plan-v1';
-    const NOTES_KEY = 'unitexams-notes-v1';
+    const PLAN_CUSTOM_KEY = 'unitexams-plan-custom-v1';
+    const NOTES_KEY_V1 = 'unitexams-notes-v1';
+    const NOTES_KEY = 'unitexams-notes-v2';
+
+    if (window.location.protocol === 'file:') {
+      document.documentElement.classList.add('is-file-protocol');
+    }
+
+    const THEMES = {
+      dark:  { label: 'Charcoal',   swatch: '#0b0d10', meta: '#0b0d10' },
+      oled:  { label: 'OLED',       swatch: '#000000', meta: '#000000' },
+      light: { label: 'Warm Paper', swatch: '#f7f6f2', meta: '#f7f6f2' },
+      sepia: { label: 'Sepia',      swatch: '#f4ecd8', meta: '#f4ecd8' }
+    };
 
     const DEFAULT_COUNTDOWNS = {
       esslceIso: '2027-06-21T00:00:00+03:00',
@@ -2624,12 +3628,101 @@
       english:     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 8h7M9 12h5"/></svg>'
     };
 
+    function escapeHtml(str) {
+      return String(str == null ? '' : str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('nbToast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2100);
+    }
+
     function getTodayEAT() {
       try {
         return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Addis_Ababa', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
       } catch (e) {
-        return '2026-12-25';
+        return '2026-12-26';
       }
+    }
+
+    // ---- #5 Additive Study Plan Helpers (Non-Destructive) ----
+    function loadPlanState() {
+      try {
+        const raw = localStorage.getItem(PLAN_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') return parsed;
+        }
+      } catch (e) {}
+      const seed = {};
+      STUDY_PLAN.slice(0, 4).forEach(d => d.tasks.forEach(t => { seed[t.id] = true; }));
+      try { localStorage.setItem(PLAN_KEY, JSON.stringify(seed)); } catch (e) {}
+      return seed;
+    }
+    function savePlanState(state) {
+      try { localStorage.setItem(PLAN_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function defaultPlanCustom() {
+      return { hiddenIds: [], customTasks: [], customDays: [] };
+    }
+    function loadPlanCustom() {
+      try {
+        const raw = localStorage.getItem(PLAN_CUSTOM_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          if (p && typeof p === 'object') {
+            return {
+              hiddenIds: Array.isArray(p.hiddenIds) ? p.hiddenIds : [],
+              customTasks: Array.isArray(p.customTasks) ? p.customTasks : [],
+              customDays: Array.isArray(p.customDays) ? p.customDays : []
+            };
+          }
+        }
+      } catch (e) {}
+      return defaultPlanCustom();
+    }
+    function savePlanCustom() {
+      try { localStorage.setItem(PLAN_CUSTOM_KEY, JSON.stringify(planCustom)); } catch (e) {}
+    }
+
+    function getAllDays() {
+      const hiddenSet = new Set(planCustom.hiddenIds);
+      const baseDays = STUDY_PLAN.map(d => {
+        const origActive = d.tasks
+          .filter(t => !hiddenSet.has(t.id))
+          .map(t => Object.assign({}, t, { isCustom: false }));
+        const added = planCustom.customTasks
+          .filter(t => Number(t.day) === d.day)
+          .map(t => Object.assign({}, t, { isCustom: true }));
+        return {
+          day: d.day,
+          iso: d.iso,
+          et: d.et,
+          tag: d.tag || '',
+          isCustomDay: false,
+          tasks: origActive.concat(added)
+        };
+      });
+      const extraDays = planCustom.customDays.map(cd => {
+        const added = planCustom.customTasks
+          .filter(t => Number(t.day) === Number(cd.day))
+          .map(t => Object.assign({}, t, { isCustom: true }));
+        return {
+          day: Number(cd.day),
+          iso: cd.iso || '',
+          et: cd.et || ('Day ' + cd.day),
+          tag: cd.tag || 'Custom',
+          isCustomDay: true,
+          tasks: added
+        };
+      });
+      return baseDays.concat(extraDays);
     }
 
     function findTodayPlanDay() {
@@ -2640,37 +3733,73 @@
       return STUDY_PLAN[STUDY_PLAN.length - 1].day;
     }
 
-    function loadPlanState() {
-      try {
-        const raw = localStorage.getItem(PLAN_KEY);
-        if (raw) return JSON.parse(raw);
-      } catch (e) {}
-      // Pre-seed Days 1–4 as completed ONLY when no user state exists yet
-      const seed = {};
-      STUDY_PLAN.slice(0, 4).forEach(d => d.tasks.forEach(t => { seed[t.id] = true; }));
-      try { localStorage.setItem(PLAN_KEY, JSON.stringify(seed)); } catch (e) {}
-      return seed;
-    }
-
-    function savePlanState(state) {
-      try { localStorage.setItem(PLAN_KEY, JSON.stringify(state)); } catch (e) {}
+    // ---- #4 Review Notes Notebook Helpers ----
+    function normalizeNote(n, idx) {
+      const now = Date.now();
+      return {
+        id: n.id || ('n' + now + '_' + idx),
+        title: (n.title && String(n.title).trim()) || (n.text ? String(n.text).slice(0, 48) : 'Untitled Note'),
+        subject: n.subject || 'Mathematics',
+        unit: n.unit || '',
+        ref: n.ref || '',
+        body: typeof n.body === 'string' ? n.body : (typeof n.text === 'string' ? n.text : ''),
+        pinned: Boolean(n.pinned),
+        done: Boolean(n.done),
+        createdAt: n.createdAt || now,
+        updatedAt: n.updatedAt || now
+      };
     }
 
     function loadNotes() {
       try {
-        const raw = localStorage.getItem(NOTES_KEY);
-        if (raw) return JSON.parse(raw);
+        const rawV2 = localStorage.getItem(NOTES_KEY);
+        if (rawV2) {
+          const parsed = JSON.parse(rawV2);
+          if (Array.isArray(parsed)) return parsed.map(normalizeNote);
+        }
+      } catch (e) {}
+      try {
+        const rawV1 = localStorage.getItem(NOTES_KEY_V1);
+        if (rawV1) {
+          const parsed = JSON.parse(rawV1);
+          if (Array.isArray(parsed) && parsed.length) {
+            const migrated = parsed.map(normalizeNote);
+            saveNotes(migrated);
+            return migrated;
+          }
+        }
       } catch (e) {}
       const seed = [
-        { id: 'n1', subject: 'English', text: 'lay vs laid past-tense rule', done: false },
-        { id: 'n2', subject: 'SAT', text: 'principle vs principal', done: false }
+        {
+          id: 'n_seed_1',
+          title: 'Integration by Parts',
+          subject: 'Mathematics',
+          unit: 'G12 U4',
+          ref: 'LIATE rule',
+          body: '> Formula: ∫ u dv = u·v − ∫ v du\n- Choose u using **LIATE**: Log, Inverse trig, Algebraic, Trig, Exponential\n- Example: ∫ x·e^{x} dx = x·e^{x} − e^{x} + C',
+          pinned: true,
+          done: false,
+          createdAt: Date.now() - 86400000,
+          updatedAt: Date.now() - 86400000
+        },
+        {
+          id: 'n_seed_2',
+          title: 'lay vs laid & principle vs principal',
+          subject: 'English',
+          unit: 'Grammar',
+          ref: 'Common trap',
+          body: '- **lay** (place object): lay / laid / laid\n- **lie** (recline): lie / lay / lain\n- **principle** = rule or belief; **principal** = school head or main amount',
+          pinned: false,
+          done: false,
+          createdAt: Date.now() - 43200000,
+          updatedAt: Date.now() - 43200000
+        }
       ];
-      try { localStorage.setItem(NOTES_KEY, JSON.stringify(seed)); } catch (e) {}
+      saveNotes(seed);
       return seed;
     }
-
-    function saveNotes(notes) {
-      try { localStorage.setItem(NOTES_KEY, JSON.stringify(notes)); } catch (e) {}
+    function saveNotes(arr) {
+      try { localStorage.setItem(NOTES_KEY, JSON.stringify(arr)); } catch (e) {}
     }
 
     function loadCountdowns() {
@@ -2693,6 +3822,7 @@
     }
 
     let planState = loadPlanState();
+    let planCustom = loadPlanCustom();
     let notes = loadNotes();
     let countdowns = loadCountdowns();
     let selectedDay = findTodayPlanDay();
@@ -2701,6 +3831,13 @@
     let openAccordions = new Set();
     let cachedSet = new Set();
     let deferredPrompt = null;
+    let hiddenTrayOpen = false;
+
+    // Notebook state
+    let nbFilterSubject = 'All';
+    let nbEditingId = null;
+    let nbMode = 'write';
+    let nbActiveSymTab = 'math';
 
     const views = {
       home: document.getElementById('viewHome'),
@@ -2711,21 +3848,51 @@
     };
     const navButtons = document.querySelectorAll('.nav-btn');
 
-    function isDark() { return document.documentElement.getAttribute('data-theme') === 'dark'; }
-    function syncThemeIcons() {
-      const d = isDark();
-      document.getElementById('themeIconSun').style.display = d ? 'block' : 'none';
-      document.getElementById('themeIconMoon').style.display = d ? 'none' : 'block';
-      const mc = document.getElementById('metaThemeColor');
-      if (mc) mc.setAttribute('content', d ? '#0b0d10' : '#f7f6f2');
+    // ---- 4-Theme Picker ----
+    const themeBtn = document.getElementById('themeBtn');
+    const themeMenu = document.getElementById('themeMenu');
+    function getCurrentTheme() {
+      const t = document.documentElement.getAttribute('data-theme');
+      return THEMES[t] ? t : 'dark';
     }
-    syncThemeIcons();
-    document.getElementById('themeBtn').addEventListener('click', () => {
-      const next = isDark() ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
-      syncThemeIcons();
+    function applyTheme(t) {
+      if (!THEMES[t]) t = 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+      try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+      syncThemeUI();
       renderHomeGrid();
+    }
+    function syncThemeUI() {
+      const t = getCurrentTheme();
+      const info = THEMES[t];
+      const dot = document.getElementById('themeDot');
+      const lbl = document.getElementById('themeLabel');
+      if (dot) dot.style.background = info.swatch;
+      if (lbl) lbl.textContent = info.label;
+      const mc = document.getElementById('metaThemeColor');
+      if (mc) mc.setAttribute('content', info.meta);
+      document.querySelectorAll('.theme-opt').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.setTheme === t);
+      });
+    }
+    syncThemeUI();
+    themeBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = themeMenu.classList.toggle('open');
+      themeBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.querySelectorAll('.theme-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        applyTheme(btn.dataset.setTheme);
+        themeMenu.classList.remove('open');
+        themeBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.theme-wrap')) {
+        themeMenu.classList.remove('open');
+        themeBtn.setAttribute('aria-expanded', 'false');
+      }
     });
 
     function showTab(tab) {
@@ -2741,6 +3908,8 @@
         renderPlanStats();
         renderDayStrip();
         renderDayDetail();
+        renderHiddenTray();
+        renderNotesList();
       }
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
@@ -2748,7 +3917,7 @@
     document.getElementById('detailBackBtn').addEventListener('click', () => { activeDetailSlug = null; showTab('home'); });
     document.getElementById('openPlanBtn').addEventListener('click', () => showTab('plan'));
 
-    // Live Countdowns
+    // ---- Live Editable Countdowns ----
     function tickCountdowns() {
       const now = Date.now();
       const eTarget = new Date(countdowns.esslceIso).getTime();
@@ -2772,7 +3941,6 @@
     tickCountdowns();
     setInterval(tickCountdowns, 1000);
 
-    // Edit countdown modal
     const cdModal = document.getElementById('cdModal');
     function toLocalInputVal(iso) {
       const m = iso.match(/^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2})/);
@@ -2797,27 +3965,33 @@
       try { localStorage.setItem(CD_KEY, JSON.stringify(countdowns)); } catch (e) {}
       tickCountdowns();
       cdModal.classList.remove('open');
+      showToast('Countdowns updated');
     });
 
-    // Today's Study Widget
+    // ---- Today's Study Widget (Dynamic over active + added blocks, NO hours/timer) ----
     function renderTodayWidget() {
+      const days = getAllDays();
       const dayNum = findTodayPlanDay();
-      const dayObj = STUDY_PLAN.find(d => d.day === dayNum) || STUDY_PLAN[0];
+      const dayObj = days.find(d => d.day === dayNum) || days[0];
+      const total = dayObj.tasks.length;
       const doneCnt = dayObj.tasks.filter(t => planState[t.id]).length;
-      const pct = Math.round((doneCnt / dayObj.tasks.length) * 100);
+      const pct = total ? Math.round((doneCnt / total) * 100) : 0;
       document.getElementById('todayKicker').textContent = `Today · Day ${dayObj.day}`;
       document.getElementById('todayDateLabel').textContent = `${dayObj.et}, 2019 ዓ.ም.`;
       document.getElementById('todayPct').textContent = `${pct}%`;
       document.getElementById('todayBarFill').style.width = `${pct}%`;
+      if (!total) {
+        document.getElementById('todayTasksList').innerHTML = '<div class="today-task-row"><span>All blocks hidden for today — open Plan to add or restore.</span></div>';
+        return;
+      }
       document.getElementById('todayTasksList').innerHTML = dayObj.tasks.map(t => `
         <div class="today-task-row ${planState[t.id] ? 'checked' : ''}">
-          <span>${planState[t.id] ? '✓ ' : '○ '}${t.text}</span>
-          
+          <span>${planState[t.id] ? '✓ ' : '○ '}${escapeHtml(t.text)}</span>
         </div>
       `).join('');
     }
 
-    // Plan Tab: Progress + Day Strip + Day Detail
+    // ---- Plan Tab Stats, Day Strip, Day Detail, Restore Tray ----
     function renderPlanStats() {
       const totalQuestions = EXAMS.reduce((s, e) => s + e.questions, 0);
       const totalDoneQ = EXAMS.reduce((s, e) => s + readExamDoneCount(e), 0);
@@ -2826,33 +4000,42 @@
       document.getElementById('aggPctBadge').textContent = `${pctQ}%`;
       document.getElementById('aggBarFill').style.width = `${pctQ}%`;
 
-      const daysComplete = STUDY_PLAN.filter(d => d.tasks.every(t => planState[t.id]));
-      const totalTasks = STUDY_PLAN.reduce((s, d) => s + d.tasks.length, 0);
-      const doneTasks = STUDY_PLAN.reduce((s, d) => s + d.tasks.filter(t => planState[t.id]).length, 0);
+      const days = getAllDays();
+      const activeDays = days.filter(d => d.tasks.length > 0);
+      const daysComplete = activeDays.filter(d => d.tasks.every(t => planState[t.id]));
+      const totalTasks = days.reduce((s, d) => s + d.tasks.length, 0);
+      const doneTasks = days.reduce((s, d) => s + d.tasks.filter(t => planState[t.id]).length, 0);
 
-      // Compute consecutive streak ending at latest completed day up to today
       const todayDay = findTodayPlanDay();
       let streak = 0;
       for (let i = todayDay; i >= 1; i--) {
-        const dObj = STUDY_PLAN.find(d => d.day === i);
-        if (dObj && dObj.tasks.every(t => planState[t.id])) streak++;
+        const dObj = days.find(d => d.day === i);
+        if (dObj && dObj.tasks.length > 0 && dObj.tasks.every(t => planState[t.id])) streak++;
         else if (i < todayDay) break;
       }
 
-      document.getElementById('statDaysDone').textContent = `${daysComplete.length} / 21`;
+      document.getElementById('statDaysDone').textContent = `${daysComplete.length} / ${activeDays.length || 21}`;
       document.getElementById('statStreak').textContent = `${streak} day${streak === 1 ? '' : 's'}`;
       document.getElementById('statTasksDone').textContent = `${doneTasks} / ${totalTasks}`;
+
+      const hBtn = document.getElementById('toggleHiddenBtn');
+      const hCount = planCustom.hiddenIds.length;
+      document.getElementById('hiddenCountSpan').textContent = String(hCount);
+      hBtn.style.display = hCount > 0 ? 'inline-flex' : 'none';
+      if (hCount === 0) hiddenTrayOpen = false;
     }
 
     function renderDayStrip() {
+      const days = getAllDays();
       const strip = document.getElementById('dayStrip');
-      strip.innerHTML = STUDY_PLAN.map(d => {
-        const isDone = d.tasks.every(t => planState[t.id]);
-        const shortEt = d.et.split(' ').slice(1).join(' ');
+      strip.innerHTML = days.map(d => {
+        const isDone = d.tasks.length > 0 && d.tasks.every(t => planState[t.id]);
+        const parts = d.et.split(' ');
+        const shortEt = parts.length > 1 ? parts.slice(1).join(' ') : d.et;
         return `
-          <button class="day-pill ${d.day === selectedDay ? 'active' : ''} ${isDone ? 'is-done' : ''}" data-day="${d.day}" type="button">
+          <button class="day-pill ${d.day === selectedDay ? 'active' : ''} ${isDone ? 'is-done' : ''} ${d.isCustomDay ? 'is-custom' : ''}" data-day="${d.day}" type="button">
             <strong>D${d.day}</strong>
-            <span>${shortEt}</span>
+            <span>${escapeHtml(shortEt)}</span>
           </button>
         `;
       }).join('');
@@ -2870,34 +4053,38 @@
     }
 
     function renderDayDetail() {
-      const d = STUDY_PLAN.find(x => x.day === selectedDay) || STUDY_PLAN[0];
+      const days = getAllDays();
+      const d = days.find(x => x.day === selectedDay) || days[0];
+      selectedDay = d.day;
       const card = document.getElementById('dayDetailCard');
+      const doneCnt = d.tasks.filter(t => planState[t.id]).length;
       card.innerHTML = `
         <div class="day-detail-head">
           <div>
-            <h3>Day ${d.day} — ${d.et}</h3>
-            <div class="day-detail-sub">${d.tasks.filter(t => planState[t.id]).length} / ${d.tasks.length} blocks completed</div>
+            <h3>Day ${d.day} — ${escapeHtml(d.et)}</h3>
+            <div class="day-detail-sub">${doneCnt} / ${d.tasks.length} blocks completed</div>
           </div>
           <div style="display:flex;gap:6px;align-items:center;">
-            ${d.tag ? `<span class="day-tag">${d.tag}</span>` : ''}
-            
+            ${d.tag ? `<span class="day-tag">${escapeHtml(d.tag)}</span>` : ''}
           </div>
         </div>
         <div class="task-list">
-          ${d.tasks.map(t => `
-            <div class="task-item ${planState[t.id] ? 'checked' : ''}">
-              <label class="task-top">
-                <input class="task-check" type="checkbox" data-tid="${t.id}" ${planState[t.id] ? 'checked' : ''} />
-                <div class="task-text">
-                  <strong>${t.text}</strong>
-                  <span>${t.subject}</span>
-                </div>
-              </label>
-              <div class="task-links">
-                ${t.links.map(l => `<a class="practice-pill" href="${l.path}">${l.label} →</a>`).join('')}
+          ${d.tasks.length ? d.tasks.map(t => `
+            <div class="task-item ${planState[t.id] ? 'checked' : ''} ${t.isCustom ? 'task-item-custom' : ''}">
+              <div class="task-row-wrap">
+                <label class="task-top" style="flex:1;min-width:0;">
+                  <input class="task-check" type="checkbox" data-tid="${escapeHtml(t.id)}" ${planState[t.id] ? 'checked' : ''} />
+                  <div class="task-text">
+                    <strong>${escapeHtml(t.text)}${t.isCustom ? '<span class="task-badge-custom">Custom</span>' : ''}</strong>
+                    <span>${escapeHtml(t.subject)}</span>
+                    ${t.note ? `<div class="task-note">${escapeHtml(t.note)}</div>` : ''}
+                  </div>
+                </label>
+                <button class="task-hide-btn" type="button" data-remove-tid="${escapeHtml(t.id)}" data-is-custom="${t.isCustom ? '1' : '0'}" title="${t.isCustom ? 'Remove custom block' : 'Hide original block (can restore)'}" aria-label="${t.isCustom ? 'Remove custom block' : 'Hide original block'}">×</button>
               </div>
+              ${t.links && t.links.length ? `<div class="task-links">${t.links.map(l => `<a class="practice-pill" href="${escapeHtml(l.path)}">${escapeHtml(l.label)} →</a>`).join('')}</div>` : ''}
             </div>
-          `).join('')}
+          `).join('') : '<div style="font-size:0.84rem;color:var(--muted);padding:10px 0;text-align:center;">No active blocks for this day. Use <strong>+ Add Block</strong> or restore hidden blocks.</div>'}
         </div>
       `;
       card.querySelectorAll('.task-check').forEach(cb => {
@@ -2910,52 +4097,538 @@
           renderTodayWidget();
         });
       });
+      card.querySelectorAll('[data-remove-tid]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tid = btn.dataset.removeTid;
+          if (btn.dataset.isCustom === '1') {
+            planCustom.customTasks = planCustom.customTasks.filter(x => x.id !== tid);
+            delete planState[tid];
+            savePlanState(planState);
+            showToast('Custom block removed');
+          } else {
+            if (!planCustom.hiddenIds.includes(tid)) planCustom.hiddenIds.push(tid);
+            showToast('Original block hidden (restorable)');
+          }
+          savePlanCustom();
+          renderPlanStats();
+          renderDayStrip();
+          renderDayDetail();
+          renderHiddenTray();
+          renderTodayWidget();
+        });
+      });
     }
 
-    // Review Notes
-    function renderNotes() {
-      const list = document.getElementById('noteList');
-      if (!notes.length) {
-        list.innerHTML = '<div style="font-size:0.82rem;color:var(--muted);text-align:center;padding:8px 0;">No review notes yet. Add a rule or trap above.</div>';
+    function renderHiddenTray() {
+      const tray = document.getElementById('hiddenTray');
+      const list = document.getElementById('hiddenList');
+      if (!hiddenTrayOpen || !planCustom.hiddenIds.length) {
+        tray.style.display = 'none';
         return;
       }
-      list.innerHTML = notes.map(n => `
-        <div class="note-item ${n.done ? 'done' : ''}">
-          <input class="task-check" type="checkbox" data-nid="${n.id}" ${n.done ? 'checked' : ''} />
-          <span class="note-tag">${n.subject}</span>
-          <span class="note-body">${escapeHtml(n.text)}</span>
-          <button class="note-del" data-del="${n.id}" type="button" aria-label="Delete note">×</button>
+      const hiddenLookup = [];
+      STUDY_PLAN.forEach(d => {
+        d.tasks.forEach(t => {
+          if (planCustom.hiddenIds.includes(t.id)) {
+            hiddenLookup.push({ day: d.day, id: t.id, subject: t.subject, text: t.text });
+          }
+        });
+      });
+      tray.style.display = 'block';
+      list.innerHTML = hiddenLookup.map(h => `
+        <div class="hidden-row">
+          <span><strong>D${h.day}</strong> · ${escapeHtml(h.subject)}: ${escapeHtml(h.text)}</span>
+          <button class="nb-btn" type="button" data-restore-tid="${escapeHtml(h.id)}">Restore</button>
         </div>
       `).join('');
-      list.querySelectorAll('input[data-nid]').forEach(cb => {
-        cb.addEventListener('change', () => {
-          const target = notes.find(x => x.id === cb.dataset.nid);
-          if (target) { target.done = cb.checked; saveNotes(notes); renderNotes(); }
-        });
-      });
-      list.querySelectorAll('button[data-del]').forEach(btn => {
+      list.querySelectorAll('[data-restore-tid]').forEach(btn => {
         btn.addEventListener('click', () => {
-          notes = notes.filter(x => x.id !== btn.dataset.del);
-          saveNotes(notes);
-          renderNotes();
+          const tid = btn.dataset.restoreTid;
+          planCustom.hiddenIds = planCustom.hiddenIds.filter(id => id !== tid);
+          savePlanCustom();
+          renderPlanStats();
+          renderDayStrip();
+          renderDayDetail();
+          renderHiddenTray();
+          renderTodayWidget();
+          showToast('Block restored');
         });
       });
     }
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-    }
-    document.getElementById('noteForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const input = document.getElementById('noteInput');
-      const text = input.value.trim();
-      if (!text) return;
-      notes.unshift({ id: 'n' + Date.now(), subject: document.getElementById('noteSubject').value, text, done: false });
-      saveNotes(notes);
-      input.value = '';
-      renderNotes();
+
+    document.getElementById('toggleHiddenBtn').addEventListener('click', () => {
+      hiddenTrayOpen = !hiddenTrayOpen;
+      renderHiddenTray();
+    });
+    document.getElementById('restoreAllHiddenBtn').addEventListener('click', () => {
+      planCustom.hiddenIds = [];
+      savePlanCustom();
+      hiddenTrayOpen = false;
+      renderPlanStats();
+      renderDayStrip();
+      renderDayDetail();
+      renderHiddenTray();
+      renderTodayWidget();
+      showToast('All hidden blocks restored');
     });
 
-    // Continue Last Opened
+    // Add Custom Block Modal
+    const addBlockModal = document.getElementById('addBlockModal');
+    const abDaySelect = document.getElementById('abDaySelect');
+    const abNewDayWrap = document.getElementById('abNewDayWrap');
+    function openAddBlockModal() {
+      const days = getAllDays();
+      abDaySelect.innerHTML = days.map(d => `<option value="${d.day}" ${d.day === selectedDay ? 'selected' : ''}>Day ${d.day} — ${escapeHtml(d.et)}</option>`).join('') +
+        '<option value="__new__">+ New Custom Day…</option>';
+      abNewDayWrap.style.display = 'none';
+      document.getElementById('abNewDayEt').value = '';
+      document.getElementById('abText').value = '';
+      document.getElementById('abNote').value = '';
+      addBlockModal.classList.add('open');
+    }
+    abDaySelect.addEventListener('change', () => {
+      abNewDayWrap.style.display = abDaySelect.value === '__new__' ? 'block' : 'none';
+    });
+    document.getElementById('addBlockBtn').addEventListener('click', openAddBlockModal);
+    document.getElementById('abCancelBtn').addEventListener('click', () => addBlockModal.classList.remove('open'));
+    addBlockModal.addEventListener('click', (e) => { if (e.target === addBlockModal) addBlockModal.classList.remove('open'); });
+    document.getElementById('abSaveBtn').addEventListener('click', () => {
+      const text = document.getElementById('abText').value.trim();
+      if (!text) { document.getElementById('abText').focus(); return; }
+      const subject = document.getElementById('abSubject').value;
+      const note = document.getElementById('abNote').value.trim();
+      let targetDay = selectedDay;
+      if (abDaySelect.value === '__new__') {
+        const all = getAllDays();
+        const nextNum = Math.max(21, ...all.map(x => Number(x.day))) + 1;
+        const label = document.getElementById('abNewDayEt').value.trim() || ('Extra Day ' + nextNum);
+        planCustom.customDays.push({ day: nextNum, iso: '', et: label, tag: 'Custom' });
+        targetDay = nextNum;
+      } else {
+        targetDay = Number(abDaySelect.value);
+      }
+      const newTask = {
+        id: 'c-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+        day: targetDay,
+        subject,
+        text,
+        note,
+        links: []
+      };
+      planCustom.customTasks.push(newTask);
+      savePlanCustom();
+      selectedDay = targetDay;
+      addBlockModal.classList.remove('open');
+      renderPlanStats();
+      renderDayStrip();
+      renderDayDetail();
+      renderTodayWidget();
+      showToast('Study block added');
+    });
+
+    // Reset Original Plan Modal
+    const resetPlanModal = document.getElementById('resetPlanModal');
+    document.getElementById('resetPlanBtn').addEventListener('click', () => resetPlanModal.classList.add('open'));
+    document.getElementById('rpCancelBtn').addEventListener('click', () => resetPlanModal.classList.remove('open'));
+    resetPlanModal.addEventListener('click', (e) => { if (e.target === resetPlanModal) resetPlanModal.classList.remove('open'); });
+    document.getElementById('rpConfirmBtn').addEventListener('click', () => {
+      planCustom = defaultPlanCustom();
+      savePlanCustom();
+      planState = {};
+      STUDY_PLAN.slice(0, 4).forEach(d => d.tasks.forEach(t => { planState[t.id] = true; }));
+      savePlanState(planState);
+      selectedDay = findTodayPlanDay();
+      hiddenTrayOpen = false;
+      resetPlanModal.classList.remove('open');
+      renderPlanStats();
+      renderDayStrip();
+      renderDayDetail();
+      renderHiddenTray();
+      renderTodayWidget();
+      showToast('Original 21-day plan restored');
+    });
+
+    // ---- #4 Professional Review Notes Notebook ----
+    const NB_SUBJECTS = ['All', 'Mathematics', 'Physics', 'Chemistry', 'Biology', 'English', 'SAT'];
+    const SYM_GROUPS = {
+      math: [
+        '±','×','÷','≠','≈','≤','≥','√','∛','²','³','ⁿ','π','∞',
+        '∑','∫','∂','Δ','θ','α','β','λ','μ','σ','→','⇒','⇔',
+        '∈','∉','∪','∩','⊂','∀','∃'
+      ],
+      calc: [
+        'f(x)','lim ','sin(','cos(','tan(','ln(','log(','dy/dx',
+        '∫ₐᵇ ','x⁻¹','|x|','( )'
+      ],
+      chem: [
+        '⇌','⟶','↑','↓','°','ΔH°','H₂O','CO₂','SO₄²⁻',
+        'NO₃⁻','NH₄⁺','OH⁻','e⁻',
+        { label: 'Sub x₂', insert: '_{}' },
+        { label: 'Sup x²', insert: '^{}' }
+      ],
+      fmt: [
+        { label: '• Bullet', insert: '\n- ' },
+        { label: '1. Step', insert: '\n1. ' },
+        { label: 'Formula Box', insert: '\n> Formula: ' },
+        { label: 'Divider', insert: '\n---\n' },
+        { label: 'Fraction', insert: 'frac(a, b)' },
+        { label: 'Power', insert: 'x^{2}' }
+      ]
+    };
+
+    function renderNotebookFilters() {
+      const wrap = document.getElementById('nbSubjectFilters');
+      wrap.innerHTML = NB_SUBJECTS.map(s =>
+        `<button class="nb-chip ${nbFilterSubject === s ? 'active' : ''}" type="button" data-nb-subj="${s}">${s}</button>`
+      ).join('');
+      wrap.querySelectorAll('.nb-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          nbFilterSubject = btn.dataset.nbSubj;
+          renderNotebookFilters();
+          renderNotesList();
+        });
+      });
+    }
+
+    function renderSymbolToolbar() {
+      const grid = document.getElementById('symGrid');
+      const items = SYM_GROUPS[nbActiveSymTab] || SYM_GROUPS.math;
+      grid.innerHTML = items.map(item => {
+        if (typeof item === 'string') {
+          return `<button class="sym-key" type="button" data-ins="${escapeHtml(item)}">${escapeHtml(item.trim())}</button>`;
+        }
+        return `<button class="sym-key fmt" type="button" data-ins="${escapeHtml(item.insert)}">${escapeHtml(item.label)}</button>`;
+      }).join('');
+      grid.querySelectorAll('.sym-key').forEach(btn => {
+        btn.addEventListener('click', () => insertAtCursor(document.getElementById('nbBody'), btn.dataset.ins));
+      });
+    }
+
+    function insertAtCursor(textarea, text) {
+      if (nbMode === 'preview') setNbMode('write');
+      textarea.focus();
+      const start = textarea.selectionStart || 0;
+      const end = textarea.selectionEnd || 0;
+      const val = textarea.value;
+      const selected = val.slice(start, end);
+      let insertStr = text;
+      let cursorOffset = insertStr.length;
+      if ((text === '_{}' || text === '^{}') && selected) {
+        insertStr = text[0] + '{' + selected + '}';
+        cursorOffset = insertStr.length;
+      } else if (text === '_{}' || text === '^{}') {
+        cursorOffset = 2;
+      } else if (text === '( )' && selected) {
+        insertStr = '(' + selected + ')';
+        cursorOffset = insertStr.length;
+      } else if (text === '( )') {
+        cursorOffset = 1;
+      } else if (text === 'frac(a, b)' && selected) {
+        insertStr = 'frac(' + selected + ', )';
+        cursorOffset = insertStr.length - 1;
+      }
+      textarea.value = val.slice(0, start) + insertStr + val.slice(end);
+      const pos = start + cursorOffset;
+      textarea.setSelectionRange(pos, pos);
+    }
+
+    function formatInlineRich(raw) {
+      let s = escapeHtml(raw);
+      // Fractions: frac(a, b) or \frac{a}{b}
+      s = s.replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, '<span class="nb-frac"><span>$1</span><span>$2</span></span>');
+      s = s.replace(/frac\(([^,()]+),\s*([^()]+)\)/g, '<span class="nb-frac"><span>$1</span><span>$2</span></span>');
+      // Superscript & Subscript: ^{...}, _{...}, ^x, _x
+      s = s.replace(/\^\{([^}]+)\}/g, '<sup>$1</sup>');
+      s = s.replace(/_\{([^}]+)\}/g, '<sub>$1</sub>');
+      s = s.replace(/([A-Za-z0-9\)])\^([0-9+\-n]+)/g, '$1<sup>$2</sup>');
+      s = s.replace(/([A-Za-z0-9\)])_([0-9+\-a-z]+)/g, '$1<sub>$2</sub>');
+      // Bold, Italic, Code
+      s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      s = s.replace(/(^|\s)\*([^*\n]+)\*(?=\s|$|[.,;:!?])/g, '$1<em>$2</em>');
+      s = s.replace(/`([^`]+)`/g, '<span class="nb-code">$1</span>');
+      return s;
+    }
+
+    function renderRichNotebook(md) {
+      const lines = String(md || '').split(/\r?\n/);
+      let htmlOut = '';
+      let inUl = false;
+      let inOl = false;
+      const closeLists = () => {
+        if (inUl) { htmlOut += '</ul>'; inUl = false; }
+        if (inOl) { htmlOut += '</ol>'; inOl = false; }
+      };
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line) { closeLists(); continue; }
+        if (/^-{3,}$/.test(line)) { closeLists(); htmlOut += '<hr />'; continue; }
+        if (/^>\s*/.test(line)) {
+          closeLists();
+          htmlOut += '<div class="nb-formula-box">' + formatInlineRich(line.replace(/^>\s*/, '')) + '</div>';
+          continue;
+        }
+        if (/^###\s+/.test(line)) {
+          closeLists();
+          htmlOut += '<h5>' + formatInlineRich(line.replace(/^###\s+/, '')) + '</h5>';
+          continue;
+        }
+        if (/^#{1,2}\s+/.test(line)) {
+          closeLists();
+          htmlOut += '<h4>' + formatInlineRich(line.replace(/^#{1,2}\s+/, '')) + '</h4>';
+          continue;
+        }
+        if (/^[-*•]\s+/.test(line)) {
+          if (inOl) { htmlOut += '</ol>'; inOl = false; }
+          if (!inUl) { htmlOut += '<ul>'; inUl = true; }
+          htmlOut += '<li>' + formatInlineRich(line.replace(/^[-*•]\s+/, '')) + '</li>';
+          continue;
+        }
+        if (/^\d+\.\s+/.test(line)) {
+          if (inUl) { htmlOut += '</ul>'; inUl = false; }
+          if (!inOl) { htmlOut += '<ol>'; inOl = true; }
+          htmlOut += '<li>' + formatInlineRich(line.replace(/^\d+\.\s+/, '')) + '</li>';
+          continue;
+        }
+        closeLists();
+        htmlOut += '<p>' + formatInlineRich(line) + '</p>';
+      }
+      closeLists();
+      return htmlOut || '<p style="color:var(--muted);">Nothing to preview yet.</p>';
+    }
+
+    function formatShortDate(ts) {
+      try {
+        return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' }).format(new Date(ts));
+      } catch (e) { return ''; }
+    }
+
+    function renderNotesList() {
+      const list = document.getElementById('nbList');
+      const q = document.getElementById('nbSearch').value.trim().toLowerCase();
+      document.getElementById('nbCountMeta').textContent = `${notes.length} note${notes.length === 1 ? '' : 's'} saved offline`;
+      const filtered = notes
+        .filter(n => nbFilterSubject === 'All' || n.subject === nbFilterSubject)
+        .filter(n => !q || (n.title + ' ' + n.subject + ' ' + n.unit + ' ' + n.ref + ' ' + n.body).toLowerCase().includes(q))
+        .sort((a, b) => (b.pinned - a.pinned) || (b.updatedAt - a.updatedAt));
+
+      if (!filtered.length) {
+        list.innerHTML = '<div style="font-size:0.82rem;color:var(--muted);text-align:center;padding:14px 0;">No matching notes. Tap <strong>+ New Note</strong> to create one.</div>';
+        return;
+      }
+      list.innerHTML = filtered.map(n => `
+        <article class="nb-note-card ${n.pinned ? 'is-pinned' : ''}">
+          <div class="nb-note-top">
+            <div style="min-width:0;flex:1;">
+              <h4 class="nb-note-title">${escapeHtml(n.title)}</h4>
+              <div class="nb-note-badges">
+                <span class="nb-badge subj">${escapeHtml(n.subject)}</span>
+                ${n.unit ? `<span class="nb-badge">${escapeHtml(n.unit)}</span>` : ''}
+                ${n.ref ? `<span class="nb-badge">${escapeHtml(n.ref)}</span>` : ''}
+                ${n.pinned ? '<span class="nb-badge pin">Pinned</span>' : ''}
+              </div>
+            </div>
+          </div>
+          <div class="nb-note-preview">${renderRichNotebook(n.body)}</div>
+          <div class="nb-note-foot">
+            <span class="nb-note-time">Updated ${formatShortDate(n.updatedAt)}</span>
+            <div class="nb-note-actions">
+              <button class="nb-icon-btn" type="button" data-nb-pin="${escapeHtml(n.id)}">${n.pinned ? 'Unpin' : 'Pin'}</button>
+              <button class="nb-icon-btn" type="button" data-nb-copy="${escapeHtml(n.id)}">Copy</button>
+              <button class="nb-icon-btn" type="button" data-nb-edit="${escapeHtml(n.id)}">Edit</button>
+              <button class="nb-icon-btn danger" type="button" data-nb-del="${escapeHtml(n.id)}">Delete</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      list.querySelectorAll('[data-nb-pin]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const t = notes.find(x => x.id === btn.dataset.nbPin);
+          if (t) { t.pinned = !t.pinned; saveNotes(notes); renderNotesList(); }
+        });
+      });
+      list.querySelectorAll('[data-nb-copy]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const t = notes.find(x => x.id === btn.dataset.nbCopy);
+          if (t) copyText(`${t.title} [${t.subject}${t.unit ? ' · ' + t.unit : ''}]\n${t.body}`);
+        });
+      });
+      list.querySelectorAll('[data-nb-edit]').forEach(btn => {
+        btn.addEventListener('click', () => openNbEditor(btn.dataset.nbEdit));
+      });
+      list.querySelectorAll('[data-nb-del]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          notes = notes.filter(x => x.id !== btn.dataset.nbDel);
+          saveNotes(notes);
+          renderNotesList();
+          showToast('Note deleted');
+        });
+      });
+    }
+
+    function setNbMode(mode) {
+      nbMode = mode;
+      const writeBtn = document.getElementById('nbModeWrite');
+      const prevBtn = document.getElementById('nbModePreview');
+      const ta = document.getElementById('nbBody');
+      const prev = document.getElementById('nbPreview');
+      const sym = document.getElementById('symPanel');
+      const isPrev = mode === 'preview';
+      writeBtn.classList.toggle('active', !isPrev);
+      prevBtn.classList.toggle('active', isPrev);
+      writeBtn.setAttribute('aria-selected', !isPrev ? 'true' : 'false');
+      prevBtn.setAttribute('aria-selected', isPrev ? 'true' : 'false');
+      ta.style.display = isPrev ? 'none' : 'block';
+      sym.style.display = isPrev ? 'none' : 'flex';
+      prev.classList.toggle('open', isPrev);
+      if (isPrev) prev.innerHTML = renderRichNotebook(ta.value);
+    }
+
+    function openNbEditor(id) {
+      nbEditingId = id || null;
+      const browser = document.getElementById('nbBrowser');
+      const editor = document.getElementById('nbEditor');
+      const delBtn = document.getElementById('nbDeleteBtn');
+      const existing = id ? notes.find(x => x.id === id) : null;
+      document.getElementById('nbTitle').value = existing ? existing.title : '';
+      document.getElementById('nbSubject').value = existing ? existing.subject : (nbFilterSubject !== 'All' ? nbFilterSubject : 'Mathematics');
+      document.getElementById('nbUnit').value = existing ? existing.unit : '';
+      document.getElementById('nbRef').value = existing ? existing.ref : '';
+      document.getElementById('nbBody').value = existing ? existing.body : '';
+      document.getElementById('nbPinToggle').checked = existing ? existing.pinned : false;
+      delBtn.style.display = existing ? 'inline-flex' : 'none';
+      browser.style.display = 'none';
+      editor.classList.add('open');
+      setNbMode('write');
+      renderSymbolToolbar();
+      document.getElementById('nbNewBtn').style.display = 'none';
+    }
+
+    function closeNbEditor() {
+      nbEditingId = null;
+      document.getElementById('nbEditor').classList.remove('open');
+      document.getElementById('nbBrowser').style.display = 'block';
+      document.getElementById('nbNewBtn').style.display = 'inline-flex';
+      renderNotesList();
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Copied to clipboard')).catch(() => fallbackCopy(text));
+      } else { fallbackCopy(text); }
+    }
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('Copied to clipboard'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    document.getElementById('nbNewBtn').addEventListener('click', () => openNbEditor(null));
+    document.getElementById('nbCancelBtn').addEventListener('click', closeNbEditor);
+    document.getElementById('nbModeWrite').addEventListener('click', () => setNbMode('write'));
+    document.getElementById('nbModePreview').addEventListener('click', () => setNbMode('preview'));
+    document.getElementById('nbSearch').addEventListener('input', renderNotesList);
+    document.querySelectorAll('#symTabs .sym-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        nbActiveSymTab = btn.dataset.symTab;
+        document.querySelectorAll('#symTabs .sym-tab').forEach(b => b.classList.toggle('active', b === btn));
+        renderSymbolToolbar();
+      });
+    });
+
+    document.getElementById('nbSaveBtn').addEventListener('click', () => {
+      const title = document.getElementById('nbTitle').value.trim();
+      const body = document.getElementById('nbBody').value.trim();
+      if (!title && !body) { showToast('Enter a title or note content'); return; }
+      const payload = {
+        title: title || body.slice(0, 48),
+        subject: document.getElementById('nbSubject').value,
+        unit: document.getElementById('nbUnit').value.trim(),
+        ref: document.getElementById('nbRef').value.trim(),
+        body,
+        pinned: document.getElementById('nbPinToggle').checked,
+        updatedAt: Date.now()
+      };
+      if (nbEditingId) {
+        const idx = notes.findIndex(x => x.id === nbEditingId);
+        if (idx >= 0) notes[idx] = Object.assign({}, notes[idx], payload);
+      } else {
+        notes.unshift(Object.assign({ id: 'n' + Date.now(), done: false, createdAt: Date.now() }, payload));
+      }
+      saveNotes(notes);
+      showToast('Note saved');
+      closeNbEditor();
+    });
+
+    document.getElementById('nbCopyBtn').addEventListener('click', () => {
+      const title = document.getElementById('nbTitle').value.trim() || 'Note';
+      const subj = document.getElementById('nbSubject').value;
+      const unit = document.getElementById('nbUnit').value.trim();
+      const body = document.getElementById('nbBody').value;
+      copyText(`${title} [${subj}${unit ? ' · ' + unit : ''}]\n${body}`);
+    });
+
+    document.getElementById('nbDeleteBtn').addEventListener('click', () => {
+      if (!nbEditingId) return;
+      notes = notes.filter(x => x.id !== nbEditingId);
+      saveNotes(notes);
+      showToast('Note deleted');
+      closeNbEditor();
+    });
+
+    document.getElementById('nbExportJsonBtn').addEventListener('click', () => {
+      downloadFile('UnitExams_Review_Notes.json', JSON.stringify(notes, null, 2), 'application/json');
+      showToast('Exported JSON backup');
+    });
+    document.getElementById('nbExportMdBtn').addEventListener('click', () => {
+      const md = notes.map(n => `## ${n.title}\n- **Subject:** ${n.subject}${n.unit ? ' | **Unit:** ' + n.unit : ''}${n.ref ? ' | **Ref:** ' + n.ref : ''}\n\n${n.body}\n`).join('\n---\n\n');
+      downloadFile('UnitExams_Review_Notes.md', md, 'text/markdown;charset=utf-8');
+      showToast('Exported Markdown');
+    });
+    document.getElementById('nbImportBtn').addEventListener('click', () => document.getElementById('nbImportFile').click());
+    document.getElementById('nbImportFile').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          if (!Array.isArray(parsed)) throw new Error('Invalid format');
+          const existingIds = new Set(notes.map(n => n.id));
+          let added = 0;
+          parsed.forEach((raw, i) => {
+            const norm = normalizeNote(raw, i);
+            if (!existingIds.has(norm.id)) { notes.unshift(norm); existingIds.add(norm.id); added++; }
+          });
+          saveNotes(notes);
+          renderNotesList();
+          showToast(`Imported ${added} note${added === 1 ? '' : 's'}`);
+        } catch (err) {
+          showToast('Invalid JSON backup file');
+        }
+        e.target.value = '';
+      };
+      reader.readAsText(file);
+    });
+
+    // ---- Continue Last Opened ----
     function recordLastOpened(exam) {
       try {
         localStorage.setItem(LAST_KEY, JSON.stringify({ title: exam.title, subject: exam.subject, path: exam.path, questions: exam.questions, years: exam.years, ts: Date.now() }));
@@ -3105,76 +4778,21 @@
     }
     document.getElementById('searchInput').addEventListener('input', renderAccordions);
 
-    // Offline cache handling
-    const offlinePanel = document.getElementById('offlinePanel');
-    const saveOfflineBtn = document.getElementById('saveOfflineBtn');
-    const recheckOfflineBtn = document.getElementById('recheckOfflineBtn');
-    function updateOfflineUI(count) {
-      document.getElementById('progressFill').style.width = `${Math.round((count / EXAMS.length) * 100)}%`;
-      document.getElementById('cacheCountLabel').textContent = `${count} / ${EXAMS.length} cached`;
-      const allDone = count === EXAMS.length;
-      offlinePanel.classList.toggle('is-complete', allDone);
-      if (allDone) {
-        document.getElementById('compactOfflineLabel').textContent = `Offline Ready · ${count}/${EXAMS.length}`;
-      } else if (count > 0) {
-        document.getElementById('offlineHeadline').textContent = `${count} of ${EXAMS.length} saved offline`;
-      } else {
-        document.getElementById('offlineHeadline').textContent = 'Not saved for offline yet';
-      }
-    }
+    // Offline cache status check (without removed #offlinePanel DOM node)
     async function refreshCacheStatus() {
-      if (!('caches' in window)) {
-        document.getElementById('offlineHeadline').textContent = 'Cache API unavailable';
-        saveOfflineBtn.disabled = true;
-        return;
-      }
-      const cache = await caches.open(EXAMS_CACHE);
-      const found = new Set();
-      for (const exam of EXAMS) {
-        const absUrl = new URL(exam.path, window.location.href).href;
-        if (await cache.match(absUrl, { ignoreSearch: true })) found.add(exam.path);
-      }
-      cachedSet = found;
-      updateOfflineUI(found.size);
-      renderHomeGrid();
-      renderAccordions();
-    }
-    async function downloadAllOffline() {
       if (!('caches' in window)) return;
-      saveOfflineBtn.disabled = true;
-      recheckOfflineBtn.disabled = true;
-      const cache = await caches.open(EXAMS_CACHE);
-      for (const exam of EXAMS) {
-        const absUrl = new URL(exam.path, window.location.href).href;
-        try {
-          if (!(await cache.match(absUrl, { ignoreSearch: true }))) {
-            const resp = await fetch(absUrl, { cache: 'no-cache' });
-            if (resp.ok) { await cache.put(absUrl, resp); cachedSet.add(exam.path); }
-          } else { cachedSet.add(exam.path); }
-        } catch (e) {}
-        updateOfflineUI(cachedSet.size);
-      }
-      await refreshCacheStatus();
-      saveOfflineBtn.disabled = false;
-      recheckOfflineBtn.disabled = false;
-    }
-    saveOfflineBtn.addEventListener('click', downloadAllOffline);
-    recheckOfflineBtn.addEventListener('click', async () => {
-      recheckOfflineBtn.disabled = true;
-      recheckOfflineBtn.textContent = 'Checking…';
       try {
-        await refreshCacheStatus();
-        if (cachedSet.size < EXAMS.length) await downloadAllOffline();
-      } finally {
-        recheckOfflineBtn.disabled = false;
-        recheckOfflineBtn.textContent = 'Re-check';
-      }
-    });
-
-    function updateNet() { document.getElementById('netStatus').textContent = navigator.onLine ? 'Online' : 'Offline'; }
-    updateNet();
-    window.addEventListener('online', updateNet);
-    window.addEventListener('offline', updateNet);
+        const cache = await caches.open(EXAMS_CACHE);
+        const found = new Set();
+        for (const exam of EXAMS) {
+          const absUrl = new URL(exam.path, window.location.href).href;
+          if (await cache.match(absUrl, { ignoreSearch: true })) found.add(exam.path);
+        }
+        cachedSet = found;
+        renderHomeGrid();
+        renderAccordions();
+      } catch (e) {}
+    }
 
     // Auto-hide Install App button when standalone / installed
     const installBtn = document.getElementById('installBtn');
@@ -3204,7 +4822,7 @@
     document.getElementById('closeModalBtn').addEventListener('click', () => iosModal.classList.remove('open'));
     iosModal.addEventListener('click', (e) => { if (e.target === iosModal) iosModal.classList.remove('open'); });
 
-    if ('serviceWorker' in navigator) {
+    if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
       });
@@ -3220,7 +4838,10 @@
     renderPlanStats();
     renderDayStrip();
     renderDayDetail();
-    renderNotes();
+    renderHiddenTray();
+    renderNotebookFilters();
+    renderSymbolToolbar();
+    renderNotesList();
     renderChips();
     renderAccordions();
     refreshCacheStatus();
