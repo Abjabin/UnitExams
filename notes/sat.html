@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="charcoal">
+
+<html data-theme="charcoal" lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>SAT &amp; Aptitude Deep Short Notes</title>
 <style>
 :root {
@@ -1002,954 +1003,897 @@ math mfrac {
 </head>
 <body>
 <header class="topbar">
-  <a class="hub-link" href="../index.html">&lsaquo; Hub</a>
-  <div class="top-title">SAT Notes</div>
-  <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch reading theme">Charcoal</button>
+<a class="hub-link" href="../index.html">‹ Hub</a>
+<div class="top-title">SAT Notes</div>
+<button aria-label="Switch reading theme" class="theme-btn" id="themeBtn" type="button">Charcoal</button>
 </header>
-
 <main class="container">
-  <section class="hero">
-    <h1>SAT &amp; Aptitude Deep Short Notes</h1>
-    <p>Grounded in the complete 446-page <em>Extreme Aptitude</em> series and cross-referenced against all 946 verified ESSLCE SAT questions (553 Verbal + 393 Quantitative).</p>
-    <div class="prog-row">
-      <span id="progText">0 / 18 modules read</span>
-      <span id="bmText">0 bookmarked</span>
-    </div>
-    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
-  </section>
-
-  <div class="controls">
-    <div class="search-row">
-      <input class="search-input" id="searchInput" type="search" placeholder="Search rules, formulas, traps (e.g. rhombus, syllogism, Mod 4)..." aria-label="Search SAT notes">
-      <button class="filter-btn" id="savedFilterBtn" type="button" aria-pressed="false">&#9733; Saved</button>
-    </div>
-    <nav class="pill-strip" aria-label="Quick jump modules">
-      <a class="pill" data-pill="v1" href="#v1">V1</a>
-      <a class="pill" data-pill="v2" href="#v2">V2</a>
-      <a class="pill" data-pill="v3" href="#v3">V3</a>
-      <a class="pill" data-pill="v4" href="#v4">V4</a>
-      <a class="pill" data-pill="v5" href="#v5">V5</a>
-      <a class="pill" data-pill="v6" href="#v6">V6</a>
-      <a class="pill" data-pill="q1" href="#q1">Q1</a>
-      <a class="pill" data-pill="q2" href="#q2">Q2</a>
-      <a class="pill" data-pill="q3" href="#q3">Q3</a>
-      <a class="pill" data-pill="q4" href="#q4">Q4</a>
-      <a class="pill" data-pill="q5" href="#q5">Q5</a>
-      <a class="pill" data-pill="q6" href="#q6">Q6</a>
-      <a class="pill" data-pill="q7" href="#q7">Q7</a>
-      <a class="pill" data-pill="q8" href="#q8">Q8</a>
-      <a class="pill" data-pill="q9" href="#q9">Q9</a>
-      <a class="pill" data-pill="q10" href="#q10">Q10</a>
-      <a class="pill" data-pill="t1" href="#t1">T1</a>
-      <a class="pill" data-pill="t2" href="#t2">T2</a>
-    </nav>
-  </div>
-
-  
-<!-- V1 -->
-<section class="module" id="v1" data-cat="verbal" data-title="V1 Analogy Relationship Taxonomy">
-  <div class="mod-head">
-    <div>
-      <span class="badge verbal">V1 &bull; Verbal</span>
-      <h2>Analogy Relationship Taxonomy</h2>
-    </div>
-    <div class="mod-actions">
-      <button class="act-btn" data-bookmark="v1" title="Bookmark">&#9734;</button>
-      <button class="act-btn" data-read="v1" title="Mark as read">&#10003; Read</button>
-    </div>
-  </div>
-  <p class="lead">An analogy <strong>A : B :: C : D</strong> tests whether two pairs share the exact same <em>relationship</em>, <em>direction</em>, and <em>part of speech</em>. Never match words by topic similarity alone (e.g., <em>tree</em> and <em>apple</em> are related, yet <em>apple</em> is a fruit whereas <em>oak</em> is a type of tree).</p>
-  
-<div class="svg-wrap">
-<svg viewBox="0 0 640 165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Analogy bridge and direction check flow">
-  <defs>
-    <marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"/>
-    </marker>
-  </defs>
-  <rect x="8" y="20" width="132" height="62" rx="10" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.5"/>
-  <text x="74" y="45" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="700">1. STEM PAIR</text>
-  <text x="74" y="64" text-anchor="middle" fill="var(--muted)" font-size="10.5">A : B  (check POS)</text>
-
-  <line x1="140" y1="51" x2="170" y2="51" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#ar1)"/>
-
-  <rect x="174" y="20" width="144" height="62" rx="10" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.5"/>
-  <text x="246" y="45" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="700">2. BRIDGE SENTENCE</text>
-  <text x="246" y="64" text-anchor="middle" fill="var(--muted)" font-size="10">"A is used to ___ B"</text>
-
-  <line x1="318" y1="51" x2="348" y2="51" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#ar1)"/>
-
-  <rect x="352" y="20" width="136" height="62" rx="10" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.5"/>
-  <text x="420" y="45" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="700">3. DIRECTION &amp; POS</text>
-  <text x="420" y="64" text-anchor="middle" fill="var(--muted)" font-size="10">Keep A&#8594;B order</text>
-
-  <line x1="488" y1="51" x2="518" y2="51" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#ar1)"/>
-
-  <rect x="522" y="20" width="110" height="62" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/>
-  <text x="577" y="45" text-anchor="middle" fill="var(--accent)" font-size="11.5" font-weight="700">4. BEST PAIR</text>
-  <text x="577" y="64" text-anchor="middle" fill="var(--ink)" font-size="10">Exact match C : D</text>
-
-  <rect x="8" y="102" width="624" height="46" rx="8" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1"/>
-  <text x="22" y="122" fill="var(--warn)" font-size="10.5" font-weight="700">FAST ELIMINATION:</text>
-  <text x="136" y="122" fill="var(--ink)" font-size="10.5">Drop reversed pairs (B:A)  &#8226;  Drop POS mismatches  &#8226;  If 2 survive, tighten the bridge sentence</text>
-  <text x="22" y="138" fill="var(--muted)" font-size="10">Example: SCALPEL : SURGEON (tool : user) eliminates PAINT : CANVAS and matches BRUSH : PAINTER.</text>
-</svg>
-<div class="svg-cap">Figure 1. Four-step Analogy Bridge &amp; Direction-Check workflow (keeps order A&#8594;B and part of speech locked).</div>
+<section class="hero">
+<h1>SAT &amp; Aptitude Deep Short Notes</h1>
+<p>Grounded in the complete 446-page <em>Extreme Aptitude</em> series and cross-referenced against all 946 verified ESSLCE SAT questions (553 Verbal + 393 Quantitative).</p>
+<div class="prog-row">
+<span id="progText">0 / 18 modules read</span>
+<span id="bmText">0 bookmarked</span>
 </div>
-
-  <div class="callout emerald">
-    <strong>Core Method (Bridge Sentence):</strong> Form one short, crisp sentence linking <strong>A</strong> to <strong>B</strong> using a concrete verb. Plug every option <strong>C : D</strong> into that exact sentence—if two options fit, make the bridge more specific (e.g., sharpen <em>"uses"</em> to <em>"cuts wood with"</em>).
-  </div>
-  <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
-    <table class="resp-table">
-      <thead><tr><th>Relation Type</th><th>Bridge Template</th><th>Textbook Example</th><th>Common Trap</th></tr></thead>
-      <tbody>
-        <tr><td data-label="Relation Type"><span class="cell-val"><strong>Synonym</strong></span></td><td data-label="Bridge Template"><span class="cell-val">A means roughly the same as B</span></td><td data-label="Textbook Example"><span class="cell-val">PROVISIONS : SUPPLIES</span></td><td data-label="Common Trap"><span class="cell-val">Picking an antonym or degree mismatch</span></td></tr>
-        <tr><td data-label="Relation Type"><span class="cell-val"><strong>Antonym</strong></span></td><td data-label="Bridge Template"><span class="cell-val">A is the opposite of B</span></td><td data-label="Textbook Example"><span class="cell-val">HELP : HINDER</span></td><td data-label="Common Trap"><span class="cell-val">Picking a weak contrast instead of direct opposite</span></td></tr>
-        <tr><td data-label="Relation Type"><span class="cell-val"><strong>Degree / Intensity</strong></span></td><td data-label="Bridge Template"><span class="cell-val">B is an extreme form of A</span></td><td data-label="Textbook Example"><span class="cell-val">WARM : SCORCHING</span></td><td data-label="Common Trap"><span class="cell-val">Reversed direction (extreme : mild)</span></td></tr>
-        <tr><td data-label="Relation Type"><span class="cell-val"><strong>Part &#8594; Whole</strong></span></td><td data-label="Bridge Template"><span class="cell-val">A is a component of B</span></td><td data-label="Textbook Example"><span class="cell-val">PAGE : BOOK</span></td><td data-label="Common Trap"><span class="cell-val">Confusing <em>part:whole</em> with <em>item:category</em></span></td></tr>
-        <tr><td data-label="Relation Type"><span class="cell-val"><strong>Item &#8594; Category</strong></span></td><td data-label="Bridge Template"><span class="cell-val">A is a type/kind of B</span></td><td data-label="Textbook Example"><span class="cell-val">IGUANA : REPTILE</span></td><td data-label="Common Trap"><span class="cell-val">Reversed order (category : item)</span></td></tr>
-        <tr><td data-label="Relation Type"><span class="cell-val"><strong>Group &#8594; Member</strong></span></td><td data-label="Bridge Template"><span class="cell-val">A is composed of many B</span></td><td data-label="Textbook Example"><span class="cell-val">ARCHIPELAGO : ISLAND</span></td><td data-label="Common Trap"><span class="cell-val">Singular/plural confusion</span></td></tr>
-        <tr><td data-label="Relation Type"><span class="cell-val"><strong>Worker &#8594; Tool</strong></span></td><td data-label="Bridge Template"><span class="cell-val">A uses tool B</span></td><td data-label="Textbook Example"><span class="cell-val">LUMBERJACK : SAW</span></td><td data-label="Common Trap"><span class="cell-val">Tool paired with material instead of worker</span></td></tr>
-        <tr><td data-label="Relation Type"><span class="cell-val"><strong>Worker &#8594; Creation</strong></span></td><td data-label="Bridge Template"><span class="cell-val">A produces B</span></td><td data-label="Textbook Example"><span class="cell-val">POET : SONNET</span></td><td data-label="Common Trap"><span class="cell-val">Worker paired with workplace</span></td></tr>
-        <tr><td data-label="Relation Type"><span class="cell-val"><strong>Object &#8594; Function</strong></span></td><td data-label="Bridge Template"><span class="cell-val">A is designed to do B</span></td><td data-label="Textbook Example"><span class="cell-val">CROWBAR : PRY</span></td><td data-label="Common Trap"><span class="cell-val">Accidental side effect instead of primary function</span></td></tr>
-        <tr><td data-label="Relation Type"><span class="cell-val"><strong>Object &#8594; Material</strong></span></td><td data-label="Bridge Template"><span class="cell-val">A is made from B</span></td><td data-label="Textbook Example"><span class="cell-val">CURTAINS : CLOTH</span></td><td data-label="Common Trap"><span class="cell-val">Object paired with color/shape</span></td></tr>
-        <tr><td data-label="Relation Type"><span class="cell-val"><strong>Cause &#8594; Effect</strong></span></td><td data-label="Bridge Template"><span class="cell-val">A triggers or produces B</span></td><td data-label="Textbook Example"><span class="cell-val">VIRUS : ILLNESS</span></td><td data-label="Common Trap"><span class="cell-val">Swapping effect : cause</span></td></tr>
-        <tr><td data-label="Relation Type"><span class="cell-val"><strong>Defining Trait</strong></span></td><td data-label="Bridge Template"><span class="cell-val">A is by definition B</span></td><td data-label="Textbook Example"><span class="cell-val">TIGER : CARNIVOROUS</span></td><td data-label="Common Trap"><span class="cell-val">Choosing an optional trait over a defining one</span></td></tr>
-        <tr><td data-label="Relation Type"><span class="cell-val"><strong>Lack / Absence</strong></span></td><td data-label="Bridge Template"><span class="cell-val">A means lacking B</span></td><td data-label="Textbook Example"><span class="cell-val">DAUNTLESS : COWARDICE</span></td><td data-label="Common Trap"><span class="cell-val">Missing the negative prefix clue</span></td></tr>
-        <tr><td data-label="Relation Type"><span class="cell-val"><strong>Symbol / Gender</strong></span></td><td data-label="Bridge Template"><span class="cell-val">A symbolizes B / female : male</span></td><td data-label="Textbook Example"><span class="cell-val">DOVE : PEACE &bull; DOE : STAG</span></td><td data-label="Common Trap"><span class="cell-val">Mixing species pairs with gender pairs</span></td></tr>
-        <tr><td data-label="Relation Type"><span class="cell-val"><strong>Habitat / Location</strong></span></td><td data-label="Bridge Template"><span class="cell-val">A lives, works, or is stored in B</span></td><td data-label="Textbook Example"><span class="cell-val">BEE : HIVE &bull; BOOK : LIBRARY</span></td><td data-label="Common Trap"><span class="cell-val">Swapping place : resident order</span></td></tr>
-        <tr><td data-label="Relation Type"><span class="cell-val"><strong>Study / Field</strong></span></td><td data-label="Bridge Template"><span class="cell-val">A is the specialist who studies B</span></td><td data-label="Textbook Example"><span class="cell-val">ENTOMOLOGIST : INSECTS</span></td><td data-label="Common Trap"><span class="cell-val">Pairing specialist with tool instead of subject</span></td></tr>
-        <tr><td data-label="Relation Type"><span class="cell-val"><strong>Sequence / Action&#8594;Object</strong></span></td><td data-label="Bridge Template"><span class="cell-val">A precedes B / A acts directly on B</span></td><td data-label="Textbook Example"><span class="cell-val">DAWN : DUSK &bull; SAW : WOOD</span></td><td data-label="Common Trap"><span class="cell-val">Confusing chronological order with cause&#8594;effect</span></td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="practice-row"><a class="practice-link" href="../exams/sat/sat-verbal-reasoning.html">Practice SAT Verbal Reasoning &rarr;</a></div>
+<div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
 </section>
-
-<!-- V2 -->
-<section class="module" id="v2" data-cat="verbal" data-title="V2 Synonyms Antonyms and Word Roots">
-  <div class="mod-head">
-    <div>
-      <span class="badge verbal">V2 &bull; Verbal</span>
-      <h2>Synonyms, Antonyms &amp; Root Clues</h2>
-    </div>
-    <div class="mod-actions">
-      <button class="act-btn" data-bookmark="v2" title="Bookmark">&#9734;</button>
-      <button class="act-btn" data-read="v2" title="Mark as read">&#10003; Read</button>
-    </div>
-  </div>
-  <p class="lead">Textbook rule (Units 1–2): <strong>always test secondary meanings</strong> when no option matches the common definition, and watch for synonym decoys planted inside antonym questions (and vice versa). When a word is unfamiliar, decode its <strong>prefix (direction/negation)</strong>, <strong>root (core meaning)</strong>, and <strong>suffix (part of speech)</strong>.</p>
-  <div class="callout emerald">
-    <strong>3-Step Polarity Check:</strong> Label the stem word as <strong>(+)</strong> positive, <strong>(&#8722;)</strong> negative, or <strong>(0)</strong> neutral. For <em>Antonyms</em>, immediately eliminate any choice sharing the same charge. Check part of speech—an adjective stem must match an adjective answer.
-  </div>
-  <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
-    <table class="resp-table">
-      <thead><tr><th>Root / Affix</th><th>Core Meaning</th><th>High-Yield Exam Examples</th></tr></thead>
-      <tbody>
-        <tr><td data-label="Root / Affix"><span class="cell-val"><strong>a-, an-, in-, im-, un-, non-</strong></span></td><td data-label="Core Meaning"><span class="cell-val">Not, without</span></td><td data-label="Examples"><span class="cell-val"><em>apathy, anonymous, imprudent, impartial</em></span></td></tr>
-        <tr><td data-label="Root / Affix"><span class="cell-val"><strong>ben-, bon-, eu-</strong></span></td><td data-label="Core Meaning"><span class="cell-val">Good, well</span></td><td data-label="Examples"><span class="cell-val"><em>benevolent, benign, euphemism, euphoria</em></span></td></tr>
-        <tr><td data-label="Root / Affix"><span class="cell-val"><strong>mal-, mis-, dys-</strong></span></td><td data-label="Core Meaning"><span class="cell-val">Bad, ill, wrong</span></td><td data-label="Examples"><span class="cell-val"><em>malevolent, malicious, misnomer, dysfunction</em></span></td></tr>
-        <tr><td data-label="Root / Affix"><span class="cell-val"><strong>ambi-, amphi-</strong></span></td><td data-label="Core Meaning"><span class="cell-val">Both, around</span></td><td data-label="Examples"><span class="cell-val"><em>ambiguous, ambivalent, amphibious</em></span></td></tr>
-        <tr><td data-label="Root / Affix"><span class="cell-val"><strong>chron / temp</strong></span></td><td data-label="Core Meaning"><span class="cell-val">Time</span></td><td data-label="Examples"><span class="cell-val"><em>chronic, anachronism, temporary, contemporary</em></span></td></tr>
-        <tr><td data-label="Root / Affix"><span class="cell-val"><strong>cred / fid</strong></span></td><td data-label="Core Meaning"><span class="cell-val">Believe, trust</span></td><td data-label="Examples"><span class="cell-val"><em>credible, credulous, fidelity, perfidious</em></span></td></tr>
-        <tr><td data-label="Root / Affix"><span class="cell-val"><strong>dict / loq / voc</strong></span></td><td data-label="Core Meaning"><span class="cell-val">Speak, call</span></td><td data-label="Examples"><span class="cell-val"><em>contradict, loquacious, eloquent, advocate</em></span></td></tr>
-        <tr><td data-label="Root / Affix"><span class="cell-val"><strong>luc / lum / clar</strong></span></td><td data-label="Core Meaning"><span class="cell-val">Light, clear</span></td><td data-label="Examples"><span class="cell-val"><em>lucid, elucidate, luminous, clarify</em></span></td></tr>
-        <tr><td data-label="Root / Affix"><span class="cell-val"><strong>magn / mega / min</strong></span></td><td data-label="Core Meaning"><span class="cell-val">Large / small</span></td><td data-label="Examples"><span class="cell-val"><em>magnanimous, magnify, diminish, minute</em></span></td></tr>
-        <tr><td data-label="Root / Affix"><span class="cell-val"><strong>plac / pac</strong></span></td><td data-label="Core Meaning"><span class="cell-val">Peace, calm</span></td><td data-label="Examples"><span class="cell-val"><em>placate, complacent, pacify, implacable</em></span></td></tr>
-        <tr><td data-label="Root / Affix"><span class="cell-val"><strong>sub-, hyp-, de-</strong></span></td><td data-label="Core Meaning"><span class="cell-val">Under, down, less</span></td><td data-label="Examples"><span class="cell-val"><em>subdue, hypocritical, deteriorate, diminish</em></span></td></tr>
-        <tr><td data-label="Root / Affix"><span class="cell-val"><strong>trans-, hyper-, super-</strong></span></td><td data-label="Core Meaning"><span class="cell-val">Across, excessive, above</span></td><td data-label="Examples"><span class="cell-val"><em>transient, hyperbole, superfluous</em></span></td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="callout warn">
-    <strong>POS Lock &amp; Idioms:</strong> Always enforce <code>Noun&#8594;Noun</code>, <code>Verb&#8594;Verb</code>, and <code>Adj&#8594;Adj</code> matching before comparing nuance. Decode idioms figuratively (never word-by-word). Watch confusable meanings: <em>healthful</em> (causes health) &ne; <em>healthy</em> (in good health), <em>disinterested</em> (unbiased) &ne; <em>uninterested</em> (bored), <em>inferred</em> (concluded) &ne; <em>implied</em> (hinted).
-  </div>
-  <div class="practice-row"><a class="practice-link" href="../exams/sat/sat-verbal-reasoning.html">Practice SAT Verbal Reasoning &rarr;</a></div>
-</section>
-
-<!-- V3 -->
-<section class="module" id="v3" data-cat="verbal" data-title="V3 Sentence Completion Signal Words">
-  <div class="mod-head">
-    <div>
-      <span class="badge verbal">V3 &bull; Verbal</span>
-      <h2>Sentence Completion &amp; Signal Words</h2>
-    </div>
-    <div class="mod-actions">
-      <button class="act-btn" data-bookmark="v3" title="Bookmark">&#9734;</button>
-      <button class="act-btn" data-read="v3" title="Mark as read">&#10003; Read</button>
-    </div>
-  </div>
-  <p class="lead">Cover the choices first. Read the entire sentence, spot the <strong>logic pivot word</strong>, predict your own plain word for the blank, then uncover the choices and match meaning and tone. For <strong>double-blank</strong> items, test <em>only the first word</em> across A–D to cut options quickly.</p>
-  <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
-    <table class="resp-table">
-      <thead><tr><th>Logic Type</th><th>Signal Words</th><th>Blank Direction</th></tr></thead>
-      <tbody>
-        <tr><td data-label="Logic Type"><span class="cell-val"><strong>Continuation / Support</strong></span></td><td data-label="Signal Words"><span class="cell-val"><em>and, moreover, furthermore, in addition, likewise, also, similarly</em></span></td><td data-label="Blank Direction"><span class="cell-val">Same direction (synonym / parallel tone)</span></td></tr>
-        <tr><td data-label="Logic Type"><span class="cell-val"><strong>Contrast / Pivot</strong></span></td><td data-label="Signal Words"><span class="cell-val"><em>but, yet, however, although, even though, despite, nevertheless, whereas, on the other hand</em></span></td><td data-label="Blank Direction"><span class="cell-val">Opposite direction (antonym / tone flip)</span></td></tr>
-        <tr><td data-label="Logic Type"><span class="cell-val"><strong>Cause &#8594; Effect</strong></span></td><td data-label="Signal Words"><span class="cell-val"><em>because, since, therefore, thus, consequently, hence, accordingly, so that</em></span></td><td data-label="Blank Direction"><span class="cell-val">Result must logically follow the stated cause</span></td></tr>
-        <tr><td data-label="Logic Type"><span class="cell-val"><strong>Definition / Restate</strong></span></td><td data-label="Signal Words"><span class="cell-val"><em>colon (:), semicolon (;), dash (&#8212;), in other words, namely, that is</em></span></td><td data-label="Blank Direction"><span class="cell-val">Exact mirror of the clause beside the punctuation</span></td></tr>
-        <tr><td data-label="Logic Type"><span class="cell-val"><strong>Frequency / Negation</strong></span></td><td data-label="Signal Words"><span class="cell-val"><em>not, never, seldom, rarely, hardly, merely, only, scarcely</em></span></td><td data-label="Blank Direction"><span class="cell-val">Flips or narrows scope ("not often" &ne; "not")</span></td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="callout emerald">
-    <strong>Double-Blank Rule:</strong> If choice B sounds fantastic in blank 2, ignore it until blank 1 passes! One wrong word disqualifies the entire pair. Always re-read the completed sentence aloud mentally for logical flow.
-  </div>
-  <div class="practice-row"><a class="practice-link" href="../exams/sat/sat-verbal-reasoning.html">Practice SAT Verbal Reasoning &rarr;</a></div>
-</section>
-
-<!-- V4 -->
-<section class="module" id="v4" data-cat="verbal" data-title="V4 Logical and Analytical Reasoning">
-  <div class="mod-head">
-    <div>
-      <span class="badge verbal">V4 &bull; Verbal</span>
-      <h2>Logical &amp; Analytical Reasoning</h2>
-    </div>
-    <div class="mod-actions">
-      <button class="act-btn" data-bookmark="v4" title="Bookmark">&#9734;</button>
-      <button class="act-btn" data-read="v4" title="Mark as read">&#10003; Read</button>
-    </div>
-  </div>
-  <p class="lead">ESSLCE SAT heavily tests analytical puzzles (99 of 553 Verbal questions in our 946-question bank). Always turn text clues into a tiny sketch—<strong>never hold 4+ constraints in your head</strong>. <em>(Note: these skills are sourced from the verified 946 ESSLCE SAT bank, since Extreme Aptitude omits standalone logic-puzzle chapters.)</em></p>
-  
+<div class="controls">
+<div class="search-row">
+<input aria-label="Search SAT notes" class="search-input" id="searchInput" placeholder="Search rules, formulas, traps (e.g. rhombus, syllogism, Mod 4)..." type="search"/>
+<button aria-pressed="false" class="filter-btn" id="savedFilterBtn" type="button">★ Saved</button>
+</div>
+<nav aria-label="Quick jump modules" class="pill-strip">
+<a class="pill" data-pill="v1" href="#v1">V1</a>
+<a class="pill" data-pill="v2" href="#v2">V2</a>
+<a class="pill" data-pill="v3" href="#v3">V3</a>
+<a class="pill" data-pill="v4" href="#v4">V4</a>
+<a class="pill" data-pill="v5" href="#v5">V5</a>
+<a class="pill" data-pill="v6" href="#v6">V6</a>
+<a class="pill" data-pill="q1" href="#q1">Q1</a>
+<a class="pill" data-pill="q2" href="#q2">Q2</a>
+<a class="pill" data-pill="q3" href="#q3">Q3</a>
+<a class="pill" data-pill="q4" href="#q4">Q4</a>
+<a class="pill" data-pill="q5" href="#q5">Q5</a>
+<a class="pill" data-pill="q6" href="#q6">Q6</a>
+<a class="pill" data-pill="q7" href="#q7">Q7</a>
+<a class="pill" data-pill="q8" href="#q8">Q8</a>
+<a class="pill" data-pill="q9" href="#q9">Q9</a>
+<a class="pill" data-pill="q10" href="#q10">Q10</a>
+<a class="pill" data-pill="t1" href="#t1">T1</a>
+<a class="pill" data-pill="t2" href="#t2">T2</a>
+</nav>
+</div>
+<!-- V1 -->
+<section class="module" data-cat="verbal" data-title="V1 Analogy Relationship Taxonomy" id="v1">
+<div class="mod-head">
+<div>
+<span class="badge verbal">V1 • Verbal</span>
+<h2>Analogy Relationship Taxonomy</h2>
+</div>
+<div class="mod-actions">
+<button class="act-btn" data-bookmark="v1" title="Bookmark">☆</button>
+<button class="act-btn" data-read="v1" title="Mark as read">✓ Read</button>
+</div>
+</div>
+<p class="lead">An analogy <strong>A : B :: C : D</strong> tests whether two pairs share the exact same <em>relationship</em>, <em>direction</em>, and <em>part of speech</em>. Never match words by topic similarity alone (e.g., <em>tree</em> and <em>apple</em> are related, yet <em>apple</em> is a fruit whereas <em>oak</em> is a type of tree).</p>
 <div class="svg-wrap">
-<svg viewBox="0 0 640 165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Syllogism Venn diagrams for All, Some, No, and Invalid Converse">
-  <!-- Panel 1: All A are B -->
-  <g transform="translate(8,10)">
-    <rect x="0" y="0" width="148" height="140" rx="8" fill="var(--surface-2)" stroke="var(--border)"/>
-    <circle cx="74" cy="64" r="40" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
-    <circle cx="74" cy="68" r="22" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/>
-    <text x="74" y="34" text-anchor="middle" fill="var(--ink)" font-size="10" font-weight="700">B</text>
-    <text x="74" y="72" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="700">A</text>
-    <text x="74" y="120" text-anchor="middle" fill="var(--ink)" font-size="10.5" font-weight="700">All A are B</text>
-    <text x="74" y="133" text-anchor="middle" fill="var(--muted)" font-size="9">A &#8838; B (NOT B &#8838; A)</text>
-  </g>
-  <!-- Panel 2: Some A are B -->
-  <g transform="translate(166,10)">
-    <rect x="0" y="0" width="148" height="140" rx="8" fill="var(--surface-2)" stroke="var(--border)"/>
-    <circle cx="56" cy="66" r="32" fill="none" stroke="var(--accent)" stroke-width="1.7"/>
-    <circle cx="92" cy="66" r="32" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
-    <path d="M 74 39 A 32 32 0 0 1 74 93 A 32 32 0 0 1 74 39 Z" fill="var(--accent-soft)"/>
-    <text x="44" y="70" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="700">A</text>
-    <text x="104" y="70" text-anchor="middle" fill="var(--ink)" font-size="10.5" font-weight="700">B</text>
-    <text x="74" y="120" text-anchor="middle" fill="var(--ink)" font-size="10.5" font-weight="700">Some A are B</text>
-    <text x="74" y="133" text-anchor="middle" fill="var(--muted)" font-size="9">At least 1 overlap</text>
-  </g>
-  <!-- Panel 3: No A are B -->
-  <g transform="translate(324,10)">
-    <rect x="0" y="0" width="148" height="140" rx="8" fill="var(--surface-2)" stroke="var(--border)"/>
-    <circle cx="44" cy="66" r="26" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.7"/>
-    <circle cx="104" cy="66" r="26" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
-    <text x="44" y="70" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="700">A</text>
-    <text x="104" y="70" text-anchor="middle" fill="var(--ink)" font-size="10.5" font-weight="700">B</text>
-    <text x="74" y="120" text-anchor="middle" fill="var(--ink)" font-size="10.5" font-weight="700">No A are B</text>
-    <text x="74" y="133" text-anchor="middle" fill="var(--muted)" font-size="9">Disjoint: A &#8745; B = &#8709;</text>
-  </g>
-  <!-- Panel 4: Invalid Converse -->
-  <g transform="translate(482,10)">
-    <rect x="0" y="0" width="150" height="140" rx="8" fill="var(--surface-2)" stroke="var(--warn)" stroke-width="1.3"/>
-    <text x="75" y="34" text-anchor="middle" fill="var(--warn)" font-size="10.5" font-weight="700">CLASSIC TRAP</text>
-    <text x="75" y="54" text-anchor="middle" fill="var(--ink)" font-size="9.5">All A are B</text>
-    <text x="75" y="69" text-anchor="middle" fill="var(--ink)" font-size="9.5">All C are B</text>
-    <line x1="26" y1="78" x2="124" y2="78" stroke="var(--border-strong)" stroke-width="1"/>
-    <text x="75" y="95" text-anchor="middle" fill="var(--warn)" font-size="9.5" font-weight="700">&#8756; Some A are C  &#10007;</text>
-    <text x="75" y="114" text-anchor="middle" fill="var(--muted)" font-size="9">A and C can sit</text>
-    <text x="75" y="127" text-anchor="middle" fill="var(--muted)" font-size="9">separately inside B</text>
-  </g>
+<svg aria-label="Analogy bridge and direction check flow" role="img" viewbox="0 0 640 165" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="ar1" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"></path>
+</marker>
+</defs>
+<rect fill="var(--surface-2)" height="62" rx="10" stroke="var(--accent)" stroke-width="1.5" width="132" x="8" y="20"></rect>
+<text fill="var(--ink)" font-size="11.5" font-weight="700" text-anchor="middle" x="74" y="45">1. STEM PAIR</text>
+<text fill="var(--muted)" font-size="10.5" text-anchor="middle" x="74" y="64">A : B  (check POS)</text>
+<line marker-end="url(#ar1)" stroke="var(--accent)" stroke-width="1.8" x1="140" x2="170" y1="51" y2="51"></line>
+<rect fill="var(--surface-2)" height="62" rx="10" stroke="var(--accent)" stroke-width="1.5" width="144" x="174" y="20"></rect>
+<text fill="var(--ink)" font-size="11.5" font-weight="700" text-anchor="middle" x="246" y="45">2. BRIDGE SENTENCE</text>
+<text fill="var(--muted)" font-size="10" text-anchor="middle" x="246" y="64">"A is used to ___ B"</text>
+<line marker-end="url(#ar1)" stroke="var(--accent)" stroke-width="1.8" x1="318" x2="348" y1="51" y2="51"></line>
+<rect fill="var(--surface-2)" height="62" rx="10" stroke="var(--accent)" stroke-width="1.5" width="136" x="352" y="20"></rect>
+<text fill="var(--ink)" font-size="11.5" font-weight="700" text-anchor="middle" x="420" y="45">3. DIRECTION &amp; POS</text>
+<text fill="var(--muted)" font-size="10" text-anchor="middle" x="420" y="64">Keep A→B order</text>
+<line marker-end="url(#ar1)" stroke="var(--accent)" stroke-width="1.8" x1="488" x2="518" y1="51" y2="51"></line>
+<rect fill="var(--accent-soft)" height="62" rx="10" stroke="var(--accent)" stroke-width="1.8" width="110" x="522" y="20"></rect>
+<text fill="var(--accent)" font-size="11.5" font-weight="700" text-anchor="middle" x="577" y="45">4. BEST PAIR</text>
+<text fill="var(--ink)" font-size="10" text-anchor="middle" x="577" y="64">Exact match C : D</text>
+<rect fill="var(--surface-2)" height="46" rx="8" stroke="var(--border)" stroke-width="1" width="624" x="8" y="102"></rect>
+<text fill="var(--warn)" font-size="10.5" font-weight="700" x="22" y="122">FAST ELIMINATION:</text>
+<text fill="var(--ink)" font-size="10.5" x="136" y="122">Drop reversed pairs (B:A)  •  Drop POS mismatches  •  If 2 survive, tighten the bridge sentence</text>
+<text fill="var(--muted)" font-size="10" x="22" y="138">Example: SCALPEL : SURGEON (tool : user) eliminates PAINT : CANVAS and matches BRUSH : PAINTER.</text>
+</svg>
+<div class="svg-cap">Figure 1. Four-step Analogy Bridge &amp; Direction-Check workflow (keeps order A→B and part of speech locked).</div>
+</div>
+<div class="callout emerald">
+<strong>Core Method (Bridge Sentence):</strong> Form one short, crisp sentence linking <strong>A</strong> to <strong>B</strong> using a concrete verb. Plug every option <strong>C : D</strong> into that exact sentence—if two options fit, make the bridge more specific (e.g., sharpen <em>"uses"</em> to <em>"cuts wood with"</em>).
+  </div>
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+<table class="resp-table">
+<thead><tr><th>Relation Type</th><th>Bridge Template</th><th>Textbook Example</th><th>Common Trap</th></tr></thead>
+<tbody>
+<tr><td data-label="Relation Type"><span class="cell-val"><strong>Synonym</strong></span></td><td data-label="Bridge Template"><span class="cell-val">A means roughly the same as B</span></td><td data-label="Textbook Example"><span class="cell-val">PROVISIONS : SUPPLIES</span></td><td data-label="Common Trap"><span class="cell-val">Picking an antonym or degree mismatch</span></td></tr>
+<tr><td data-label="Relation Type"><span class="cell-val"><strong>Antonym</strong></span></td><td data-label="Bridge Template"><span class="cell-val">A is the opposite of B</span></td><td data-label="Textbook Example"><span class="cell-val">HELP : HINDER</span></td><td data-label="Common Trap"><span class="cell-val">Picking a weak contrast instead of direct opposite</span></td></tr>
+<tr><td data-label="Relation Type"><span class="cell-val"><strong>Degree / Intensity</strong></span></td><td data-label="Bridge Template"><span class="cell-val">B is an extreme form of A</span></td><td data-label="Textbook Example"><span class="cell-val">WARM : SCORCHING</span></td><td data-label="Common Trap"><span class="cell-val">Reversed direction (extreme : mild)</span></td></tr>
+<tr><td data-label="Relation Type"><span class="cell-val"><strong>Part → Whole</strong></span></td><td data-label="Bridge Template"><span class="cell-val">A is a component of B</span></td><td data-label="Textbook Example"><span class="cell-val">PAGE : BOOK</span></td><td data-label="Common Trap"><span class="cell-val">Confusing <em>part:whole</em> with <em>item:category</em></span></td></tr>
+<tr><td data-label="Relation Type"><span class="cell-val"><strong>Item → Category</strong></span></td><td data-label="Bridge Template"><span class="cell-val">A is a type/kind of B</span></td><td data-label="Textbook Example"><span class="cell-val">IGUANA : REPTILE</span></td><td data-label="Common Trap"><span class="cell-val">Reversed order (category : item)</span></td></tr>
+<tr><td data-label="Relation Type"><span class="cell-val"><strong>Group → Member</strong></span></td><td data-label="Bridge Template"><span class="cell-val">A is composed of many B</span></td><td data-label="Textbook Example"><span class="cell-val">ARCHIPELAGO : ISLAND</span></td><td data-label="Common Trap"><span class="cell-val">Singular/plural confusion</span></td></tr>
+<tr><td data-label="Relation Type"><span class="cell-val"><strong>Worker → Tool</strong></span></td><td data-label="Bridge Template"><span class="cell-val">A uses tool B</span></td><td data-label="Textbook Example"><span class="cell-val">LUMBERJACK : SAW</span></td><td data-label="Common Trap"><span class="cell-val">Tool paired with material instead of worker</span></td></tr>
+<tr><td data-label="Relation Type"><span class="cell-val"><strong>Worker → Creation</strong></span></td><td data-label="Bridge Template"><span class="cell-val">A produces B</span></td><td data-label="Textbook Example"><span class="cell-val">POET : SONNET</span></td><td data-label="Common Trap"><span class="cell-val">Worker paired with workplace</span></td></tr>
+<tr><td data-label="Relation Type"><span class="cell-val"><strong>Object → Function</strong></span></td><td data-label="Bridge Template"><span class="cell-val">A is designed to do B</span></td><td data-label="Textbook Example"><span class="cell-val">CROWBAR : PRY</span></td><td data-label="Common Trap"><span class="cell-val">Accidental side effect instead of primary function</span></td></tr>
+<tr><td data-label="Relation Type"><span class="cell-val"><strong>Object → Material</strong></span></td><td data-label="Bridge Template"><span class="cell-val">A is made from B</span></td><td data-label="Textbook Example"><span class="cell-val">CURTAINS : CLOTH</span></td><td data-label="Common Trap"><span class="cell-val">Object paired with color/shape</span></td></tr>
+<tr><td data-label="Relation Type"><span class="cell-val"><strong>Cause → Effect</strong></span></td><td data-label="Bridge Template"><span class="cell-val">A triggers or produces B</span></td><td data-label="Textbook Example"><span class="cell-val">VIRUS : ILLNESS</span></td><td data-label="Common Trap"><span class="cell-val">Swapping effect : cause</span></td></tr>
+<tr><td data-label="Relation Type"><span class="cell-val"><strong>Defining Trait</strong></span></td><td data-label="Bridge Template"><span class="cell-val">A is by definition B</span></td><td data-label="Textbook Example"><span class="cell-val">TIGER : CARNIVOROUS</span></td><td data-label="Common Trap"><span class="cell-val">Choosing an optional trait over a defining one</span></td></tr>
+<tr><td data-label="Relation Type"><span class="cell-val"><strong>Lack / Absence</strong></span></td><td data-label="Bridge Template"><span class="cell-val">A means lacking B</span></td><td data-label="Textbook Example"><span class="cell-val">DAUNTLESS : COWARDICE</span></td><td data-label="Common Trap"><span class="cell-val">Missing the negative prefix clue</span></td></tr>
+<tr><td data-label="Relation Type"><span class="cell-val"><strong>Symbol / Gender</strong></span></td><td data-label="Bridge Template"><span class="cell-val">A symbolizes B / female : male</span></td><td data-label="Textbook Example"><span class="cell-val">DOVE : PEACE • DOE : STAG</span></td><td data-label="Common Trap"><span class="cell-val">Mixing species pairs with gender pairs</span></td></tr>
+<tr><td data-label="Relation Type"><span class="cell-val"><strong>Habitat / Location</strong></span></td><td data-label="Bridge Template"><span class="cell-val">A lives, works, or is stored in B</span></td><td data-label="Textbook Example"><span class="cell-val">BEE : HIVE • BOOK : LIBRARY</span></td><td data-label="Common Trap"><span class="cell-val">Swapping place : resident order</span></td></tr>
+<tr><td data-label="Relation Type"><span class="cell-val"><strong>Study / Field</strong></span></td><td data-label="Bridge Template"><span class="cell-val">A is the specialist who studies B</span></td><td data-label="Textbook Example"><span class="cell-val">ENTOMOLOGIST : INSECTS</span></td><td data-label="Common Trap"><span class="cell-val">Pairing specialist with tool instead of subject</span></td></tr>
+<tr><td data-label="Relation Type"><span class="cell-val"><strong>Sequence / Action→Object</strong></span></td><td data-label="Bridge Template"><span class="cell-val">A precedes B / A acts directly on B</span></td><td data-label="Textbook Example"><span class="cell-val">DAWN : DUSK • SAW : WOOD</span></td><td data-label="Common Trap"><span class="cell-val">Confusing chronological order with cause→effect</span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="practice-row"><a class="practice-link" href="../exams/sat/sat-verbal-reasoning.html">Practice SAT Verbal Reasoning →</a></div>
+</section>
+<!-- V2 -->
+<section class="module" data-cat="verbal" data-title="V2 Synonyms Antonyms and Word Roots" id="v2">
+<div class="mod-head">
+<div>
+<span class="badge verbal">V2 • Verbal</span>
+<h2>Synonyms, Antonyms &amp; Root Clues</h2>
+</div>
+<div class="mod-actions">
+<button class="act-btn" data-bookmark="v2" title="Bookmark">☆</button>
+<button class="act-btn" data-read="v2" title="Mark as read">✓ Read</button>
+</div>
+</div>
+<p class="lead">Textbook rule (Units 1–2): <strong>always test secondary meanings</strong> when no option matches the common definition, and watch for synonym decoys planted inside antonym questions (and vice versa). When a word is unfamiliar, decode its <strong>prefix (direction/negation)</strong>, <strong>root (core meaning)</strong>, and <strong>suffix (part of speech)</strong>.</p>
+<div class="callout emerald">
+<strong>3-Step Polarity Check:</strong> Label the stem word as <strong>(+)</strong> positive, <strong>(−)</strong> negative, or <strong>(0)</strong> neutral. For <em>Antonyms</em>, immediately eliminate any choice sharing the same charge. Check part of speech—an adjective stem must match an adjective answer.
+  </div>
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+<table class="resp-table">
+<thead><tr><th>Root / Affix</th><th>Core Meaning</th><th>High-Yield Exam Examples</th></tr></thead>
+<tbody>
+<tr><td data-label="Root / Affix"><span class="cell-val"><strong>a-, an-, in-, im-, un-, non-</strong></span></td><td data-label="Core Meaning"><span class="cell-val">Not, without</span></td><td data-label="Examples"><span class="cell-val"><em>apathy, anonymous, imprudent, impartial</em></span></td></tr>
+<tr><td data-label="Root / Affix"><span class="cell-val"><strong>ben-, bon-, eu-</strong></span></td><td data-label="Core Meaning"><span class="cell-val">Good, well</span></td><td data-label="Examples"><span class="cell-val"><em>benevolent, benign, euphemism, euphoria</em></span></td></tr>
+<tr><td data-label="Root / Affix"><span class="cell-val"><strong>mal-, mis-, dys-</strong></span></td><td data-label="Core Meaning"><span class="cell-val">Bad, ill, wrong</span></td><td data-label="Examples"><span class="cell-val"><em>malevolent, malicious, misnomer, dysfunction</em></span></td></tr>
+<tr><td data-label="Root / Affix"><span class="cell-val"><strong>ambi-, amphi-</strong></span></td><td data-label="Core Meaning"><span class="cell-val">Both, around</span></td><td data-label="Examples"><span class="cell-val"><em>ambiguous, ambivalent, amphibious</em></span></td></tr>
+<tr><td data-label="Root / Affix"><span class="cell-val"><strong>chron / temp</strong></span></td><td data-label="Core Meaning"><span class="cell-val">Time</span></td><td data-label="Examples"><span class="cell-val"><em>chronic, anachronism, temporary, contemporary</em></span></td></tr>
+<tr><td data-label="Root / Affix"><span class="cell-val"><strong>cred / fid</strong></span></td><td data-label="Core Meaning"><span class="cell-val">Believe, trust</span></td><td data-label="Examples"><span class="cell-val"><em>credible, credulous, fidelity, perfidious</em></span></td></tr>
+<tr><td data-label="Root / Affix"><span class="cell-val"><strong>dict / loq / voc</strong></span></td><td data-label="Core Meaning"><span class="cell-val">Speak, call</span></td><td data-label="Examples"><span class="cell-val"><em>contradict, loquacious, eloquent, advocate</em></span></td></tr>
+<tr><td data-label="Root / Affix"><span class="cell-val"><strong>luc / lum / clar</strong></span></td><td data-label="Core Meaning"><span class="cell-val">Light, clear</span></td><td data-label="Examples"><span class="cell-val"><em>lucid, elucidate, luminous, clarify</em></span></td></tr>
+<tr><td data-label="Root / Affix"><span class="cell-val"><strong>magn / mega / min</strong></span></td><td data-label="Core Meaning"><span class="cell-val">Large / small</span></td><td data-label="Examples"><span class="cell-val"><em>magnanimous, magnify, diminish, minute</em></span></td></tr>
+<tr><td data-label="Root / Affix"><span class="cell-val"><strong>plac / pac</strong></span></td><td data-label="Core Meaning"><span class="cell-val">Peace, calm</span></td><td data-label="Examples"><span class="cell-val"><em>placate, complacent, pacify, implacable</em></span></td></tr>
+<tr><td data-label="Root / Affix"><span class="cell-val"><strong>sub-, hyp-, de-</strong></span></td><td data-label="Core Meaning"><span class="cell-val">Under, down, less</span></td><td data-label="Examples"><span class="cell-val"><em>subdue, hypocritical, deteriorate, diminish</em></span></td></tr>
+<tr><td data-label="Root / Affix"><span class="cell-val"><strong>trans-, hyper-, super-</strong></span></td><td data-label="Core Meaning"><span class="cell-val">Across, excessive, above</span></td><td data-label="Examples"><span class="cell-val"><em>transient, hyperbole, superfluous</em></span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout warn">
+<strong>POS Lock &amp; Idioms:</strong> Always enforce <code>Noun→Noun</code>, <code>Verb→Verb</code>, and <code>Adj→Adj</code> matching before comparing nuance. Decode idioms figuratively (never word-by-word). Watch confusable meanings: <em>healthful</em> (causes health) ≠ <em>healthy</em> (in good health), <em>disinterested</em> (unbiased) ≠ <em>uninterested</em> (bored), <em>inferred</em> (concluded) ≠ <em>implied</em> (hinted).
+  </div>
+<div class="practice-row"><a class="practice-link" href="../exams/sat/sat-verbal-reasoning.html">Practice SAT Verbal Reasoning →</a></div>
+</section>
+<!-- V3 -->
+<section class="module" data-cat="verbal" data-title="V3 Sentence Completion Signal Words" id="v3">
+<div class="mod-head">
+<div>
+<span class="badge verbal">V3 • Verbal</span>
+<h2>Sentence Completion &amp; Signal Words</h2>
+</div>
+<div class="mod-actions">
+<button class="act-btn" data-bookmark="v3" title="Bookmark">☆</button>
+<button class="act-btn" data-read="v3" title="Mark as read">✓ Read</button>
+</div>
+</div>
+<p class="lead">Cover the choices first. Read the entire sentence, spot the <strong>logic pivot word</strong>, predict your own plain word for the blank, then uncover the choices and match meaning and tone. For <strong>double-blank</strong> items, test <em>only the first word</em> across A–D to cut options quickly.</p>
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+<table class="resp-table">
+<thead><tr><th>Logic Type</th><th>Signal Words</th><th>Blank Direction</th></tr></thead>
+<tbody>
+<tr><td data-label="Logic Type"><span class="cell-val"><strong>Continuation / Support</strong></span></td><td data-label="Signal Words"><span class="cell-val"><em>and, moreover, furthermore, in addition, likewise, also, similarly</em></span></td><td data-label="Blank Direction"><span class="cell-val">Same direction (synonym / parallel tone)</span></td></tr>
+<tr><td data-label="Logic Type"><span class="cell-val"><strong>Contrast / Pivot</strong></span></td><td data-label="Signal Words"><span class="cell-val"><em>but, yet, however, although, even though, despite, nevertheless, whereas, on the other hand</em></span></td><td data-label="Blank Direction"><span class="cell-val">Opposite direction (antonym / tone flip)</span></td></tr>
+<tr><td data-label="Logic Type"><span class="cell-val"><strong>Cause → Effect</strong></span></td><td data-label="Signal Words"><span class="cell-val"><em>because, since, therefore, thus, consequently, hence, accordingly, so that</em></span></td><td data-label="Blank Direction"><span class="cell-val">Result must logically follow the stated cause</span></td></tr>
+<tr><td data-label="Logic Type"><span class="cell-val"><strong>Definition / Restate</strong></span></td><td data-label="Signal Words"><span class="cell-val"><em>colon (:), semicolon (;), dash (—), in other words, namely, that is</em></span></td><td data-label="Blank Direction"><span class="cell-val">Exact mirror of the clause beside the punctuation</span></td></tr>
+<tr><td data-label="Logic Type"><span class="cell-val"><strong>Frequency / Negation</strong></span></td><td data-label="Signal Words"><span class="cell-val"><em>not, never, seldom, rarely, hardly, merely, only, scarcely</em></span></td><td data-label="Blank Direction"><span class="cell-val">Flips or narrows scope ("not often" ≠ "not")</span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout emerald">
+<strong>Double-Blank Rule:</strong> If choice B sounds fantastic in blank 2, ignore it until blank 1 passes! One wrong word disqualifies the entire pair. Always re-read the completed sentence aloud mentally for logical flow.
+  </div>
+<div class="practice-row"><a class="practice-link" href="../exams/sat/sat-verbal-reasoning.html">Practice SAT Verbal Reasoning →</a></div>
+</section>
+<!-- V4 -->
+<section class="module" data-cat="verbal" data-title="V4 Logical and Analytical Reasoning" id="v4">
+<div class="mod-head">
+<div>
+<span class="badge verbal">V4 • Verbal</span>
+<h2>Logical &amp; Analytical Reasoning</h2>
+</div>
+<div class="mod-actions">
+<button class="act-btn" data-bookmark="v4" title="Bookmark">☆</button>
+<button class="act-btn" data-read="v4" title="Mark as read">✓ Read</button>
+</div>
+</div>
+<p class="lead">ESSLCE SAT heavily tests analytical puzzles (99 of 553 Verbal questions in our 946-question bank). Always turn text clues into a tiny sketch—<strong>never hold 4+ constraints in your head</strong>. <em>(Note: these skills are sourced from the verified 946 ESSLCE SAT bank, since Extreme Aptitude omits standalone logic-puzzle chapters.)</em></p>
+<div class="svg-wrap">
+<svg aria-label="Syllogism Venn diagrams for All, Some, No, and Invalid Converse" role="img" viewbox="0 0 640 165" xmlns="http://www.w3.org/2000/svg">
+<!-- Panel 1: All A are B -->
+<g transform="translate(8,10)">
+<rect fill="var(--surface-2)" height="140" rx="8" stroke="var(--border)" width="148" x="0" y="0"></rect>
+<circle cx="74" cy="64" fill="none" r="40" stroke="var(--ink)" stroke-width="1.5"></circle>
+<circle cx="74" cy="68" fill="var(--accent-soft)" r="22" stroke="var(--accent)" stroke-width="1.8"></circle>
+<text fill="var(--ink)" font-size="10" font-weight="700" text-anchor="middle" x="74" y="34">B</text>
+<text fill="var(--accent)" font-size="10.5" font-weight="700" text-anchor="middle" x="74" y="72">A</text>
+<text fill="var(--ink)" font-size="10.5" font-weight="700" text-anchor="middle" x="74" y="120">All A are B</text>
+<text fill="var(--muted)" font-size="9" text-anchor="middle" x="74" y="133">A ⊆ B (NOT B ⊆ A)</text>
+</g>
+<!-- Panel 2: Some A are B -->
+<g transform="translate(166,10)">
+<rect fill="var(--surface-2)" height="140" rx="8" stroke="var(--border)" width="148" x="0" y="0"></rect>
+<circle cx="56" cy="66" fill="none" r="32" stroke="var(--accent)" stroke-width="1.7"></circle>
+<circle cx="92" cy="66" fill="none" r="32" stroke="var(--ink)" stroke-width="1.5"></circle>
+<path d="M 74 39 A 32 32 0 0 1 74 93 A 32 32 0 0 1 74 39 Z" fill="var(--accent-soft)"></path>
+<text fill="var(--accent)" font-size="10.5" font-weight="700" text-anchor="middle" x="44" y="70">A</text>
+<text fill="var(--ink)" font-size="10.5" font-weight="700" text-anchor="middle" x="104" y="70">B</text>
+<text fill="var(--ink)" font-size="10.5" font-weight="700" text-anchor="middle" x="74" y="120">Some A are B</text>
+<text fill="var(--muted)" font-size="9" text-anchor="middle" x="74" y="133">At least 1 overlap</text>
+</g>
+<!-- Panel 3: No A are B -->
+<g transform="translate(324,10)">
+<rect fill="var(--surface-2)" height="140" rx="8" stroke="var(--border)" width="148" x="0" y="0"></rect>
+<circle cx="44" cy="66" fill="var(--accent-soft)" r="26" stroke="var(--accent)" stroke-width="1.7"></circle>
+<circle cx="104" cy="66" fill="none" r="26" stroke="var(--ink)" stroke-width="1.5"></circle>
+<text fill="var(--accent)" font-size="10.5" font-weight="700" text-anchor="middle" x="44" y="70">A</text>
+<text fill="var(--ink)" font-size="10.5" font-weight="700" text-anchor="middle" x="104" y="70">B</text>
+<text fill="var(--ink)" font-size="10.5" font-weight="700" text-anchor="middle" x="74" y="120">No A are B</text>
+<text fill="var(--muted)" font-size="9" text-anchor="middle" x="74" y="133">Disjoint: A ∩ B = ∅</text>
+</g>
+<!-- Panel 4: Invalid Converse -->
+<g transform="translate(482,10)">
+<rect fill="var(--surface-2)" height="140" rx="8" stroke="var(--warn)" stroke-width="1.3" width="150" x="0" y="0"></rect>
+<text fill="var(--warn)" font-size="10.5" font-weight="700" text-anchor="middle" x="75" y="34">CLASSIC TRAP</text>
+<text fill="var(--ink)" font-size="9.5" text-anchor="middle" x="75" y="54">All A are B</text>
+<text fill="var(--ink)" font-size="9.5" text-anchor="middle" x="75" y="69">All C are B</text>
+<line stroke="var(--border-strong)" stroke-width="1" x1="26" x2="124" y1="78" y2="78"></line>
+<text fill="var(--warn)" font-size="9.5" font-weight="700" text-anchor="middle" x="75" y="95">∴ Some A are C  ✗</text>
+<text fill="var(--muted)" font-size="9" text-anchor="middle" x="75" y="114">A and C can sit</text>
+<text fill="var(--muted)" font-size="9" text-anchor="middle" x="75" y="127">separately inside B</text>
+</g>
 </svg>
 <div class="svg-cap">Figure 2. Core categorical syllogism Venn diagrams and the undistributed-middle trap (when B is never linked exclusively).</div>
 </div>
-
-  <div class="grid-2">
-    <div class="mini-card">
-      <h3>Seating &amp; Ordering</h3>
-      <ul>
-        <li>Draw numbered slots <code>1 2 3 4 5</code> for rows or a clock face for circles.</li>
-        <li><strong>Anchor definite clues first</strong> ("C sits at seat 2"), then block pairs (<code>[AB]</code> or <code>[BA]</code>).</li>
-        <li>In a circle facing the center: <em>left</em> = clockwise, <em>right</em> = counter-clockwise.</li>
-        <li>Use inequality chains for height/age: <code>A &gt; B &gt; C</code>; never link uncompared branches.</li>
-      </ul>
-    </div>
-    <div class="mini-card">
-      <h3>Conditional Logic ("If P, then Q")</h3>
-      <ul>
-        <li>Given <code>P &#8594; Q</code>, ONLY the <strong>contrapositive</strong> <code>~Q &#8594; ~P</code> is guaranteed true.</li>
-        <li><strong>Converse trap:</strong> <code>Q &#8594; P</code> is NOT guaranteed.</li>
-        <li><strong>Inverse trap:</strong> <code>~P &#8594; ~Q</code> is NOT guaranteed.</li>
-        <li><code>Only if</code> introduces the <em>necessary</em> condition: "P only if Q" = <code>P &#8594; Q</code>.</li>
-      </ul>
-    </div>
-  </div>
-  
+<div class="grid-2">
+<div class="mini-card">
+<h3>Seating &amp; Ordering</h3>
+<ul>
+<li>Draw numbered slots <code>1 2 3 4 5</code> for rows or a clock face for circles.</li>
+<li><strong>Anchor definite clues first</strong> ("C sits at seat 2"), then block pairs (<code>[AB]</code> or <code>[BA]</code>).</li>
+<li>In a circle facing the center: <em>left</em> = clockwise, <em>right</em> = counter-clockwise.</li>
+<li>Use inequality chains for height/age: <code>A &gt; B &gt; C</code>; never link uncompared branches.</li>
+</ul>
+</div>
+<div class="mini-card">
+<h3>Conditional Logic ("If P, then Q")</h3>
+<ul>
+<li>Given <code>P → Q</code>, ONLY the <strong>contrapositive</strong> <code>~Q → ~P</code> is guaranteed true.</li>
+<li><strong>Converse trap:</strong> <code>Q → P</code> is NOT guaranteed.</li>
+<li><strong>Inverse trap:</strong> <code>~P → ~Q</code> is NOT guaranteed.</li>
+<li><code>Only if</code> introduces the <em>necessary</em> condition: "P only if Q" = <code>P → Q</code>.</li>
+</ul>
+</div>
+</div>
 <div class="svg-wrap">
-<svg viewBox="0 0 640 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Blood relations generation tree notation">
-  <text x="16" y="20" fill="var(--muted)" font-size="10" font-weight="700">GEN +1</text>
-  <text x="16" y="76" fill="var(--muted)" font-size="10" font-weight="700">GEN 0</text>
-  <text x="16" y="132" fill="var(--muted)" font-size="10" font-weight="700">GEN -1</text>
-  <line x1="68" y1="45" x2="625" y2="45" stroke="var(--border)" stroke-dasharray="4 4"/>
-  <line x1="68" y1="101" x2="625" y2="101" stroke="var(--border)" stroke-dasharray="4 4"/>
-
-  <!-- Parents -->
-  <rect x="170" y="8" width="90" height="28" rx="6" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.4"/>
-  <text x="215" y="26" text-anchor="middle" fill="var(--ink)" font-size="10.5" font-weight="700">[M+] Father</text>
-  <line x1="260" y1="22" x2="310" y2="22" stroke="var(--ink)" stroke-width="1.6"/>
-  <text x="285" y="17" text-anchor="middle" fill="var(--accent)" font-size="9.5" font-weight="700">=</text>
-  <rect x="310" y="8" width="90" height="28" rx="6" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.4"/>
-  <text x="355" y="26" text-anchor="middle" fill="var(--ink)" font-size="10.5" font-weight="700">(F&#8722;) Mother</text>
-
-  <!-- Vertical drop to siblings -->
-  <line x1="285" y1="22" x2="285" y2="56" stroke="var(--ink)" stroke-width="1.4"/>
-  <line x1="190" y1="56" x2="380" y2="56" stroke="var(--ink)" stroke-width="1.4"/>
-  <line x1="190" y1="56" x2="190" y2="62" stroke="var(--ink)" stroke-width="1.4"/>
-  <line x1="380" y1="56" x2="380" y2="62" stroke="var(--ink)" stroke-width="1.4"/>
-
-  <rect x="145" y="62" width="90" height="28" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6"/>
-  <text x="190" y="80" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="700">Self / Brother</text>
-  <rect x="335" y="62" width="90" height="28" rx="6" fill="var(--surface-2)" stroke="var(--ink)" stroke-width="1.2"/>
-  <text x="380" y="80" text-anchor="middle" fill="var(--ink)" font-size="10.5" font-weight="700">Sister (F&#8722;)</text>
-
-  <!-- Child -->
-  <line x1="190" y1="90" x2="190" y2="116" stroke="var(--ink)" stroke-width="1.4"/>
-  <rect x="140" y="116" width="100" height="28" rx="6" fill="var(--surface-2)" stroke="var(--border-strong)"/>
-  <text x="190" y="134" text-anchor="middle" fill="var(--ink)" font-size="10.5">Son / Daughter</text>
-
-  <!-- Legend box -->
-  <rect x="462" y="54" width="164" height="90" rx="8" fill="var(--surface-2)" stroke="var(--border)"/>
-  <text x="474" y="73" fill="var(--accent)" font-size="10" font-weight="700">SYMBOL SHORTHAND</text>
-  <text x="474" y="90" fill="var(--ink)" font-size="9.8">[+] Male   (&#8722;) Female</text>
-  <text x="474" y="106" fill="var(--ink)" font-size="9.8">=  Married couple</text>
-  <text x="474" y="122" fill="var(--ink)" font-size="9.8">&#8212;  Siblings (same row)</text>
-  <text x="474" y="137" fill="var(--ink)" font-size="9.8">|   Parent &#8594; Child</text>
+<svg aria-label="Blood relations generation tree notation" role="img" viewbox="0 0 640 160" xmlns="http://www.w3.org/2000/svg">
+<text fill="var(--muted)" font-size="10" font-weight="700" x="16" y="20">GEN +1</text>
+<text fill="var(--muted)" font-size="10" font-weight="700" x="16" y="76">GEN 0</text>
+<text fill="var(--muted)" font-size="10" font-weight="700" x="16" y="132">GEN -1</text>
+<line stroke="var(--border)" stroke-dasharray="4 4" x1="68" x2="625" y1="45" y2="45"></line>
+<line stroke="var(--border)" stroke-dasharray="4 4" x1="68" x2="625" y1="101" y2="101"></line>
+<!-- Parents -->
+<rect fill="var(--surface-2)" height="28" rx="6" stroke="var(--accent)" stroke-width="1.4" width="90" x="170" y="8"></rect>
+<text fill="var(--ink)" font-size="10.5" font-weight="700" text-anchor="middle" x="215" y="26">[M+] Father</text>
+<line stroke="var(--ink)" stroke-width="1.6" x1="260" x2="310" y1="22" y2="22"></line>
+<text fill="var(--accent)" font-size="9.5" font-weight="700" text-anchor="middle" x="285" y="17">=</text>
+<rect fill="var(--surface-2)" height="28" rx="6" stroke="var(--accent)" stroke-width="1.4" width="90" x="310" y="8"></rect>
+<text fill="var(--ink)" font-size="10.5" font-weight="700" text-anchor="middle" x="355" y="26">(F−) Mother</text>
+<!-- Vertical drop to siblings -->
+<line stroke="var(--ink)" stroke-width="1.4" x1="285" x2="285" y1="22" y2="56"></line>
+<line stroke="var(--ink)" stroke-width="1.4" x1="190" x2="380" y1="56" y2="56"></line>
+<line stroke="var(--ink)" stroke-width="1.4" x1="190" x2="190" y1="56" y2="62"></line>
+<line stroke="var(--ink)" stroke-width="1.4" x1="380" x2="380" y1="56" y2="62"></line>
+<rect fill="var(--accent-soft)" height="28" rx="6" stroke="var(--accent)" stroke-width="1.6" width="90" x="145" y="62"></rect>
+<text fill="var(--accent)" font-size="10.5" font-weight="700" text-anchor="middle" x="190" y="80">Self / Brother</text>
+<rect fill="var(--surface-2)" height="28" rx="6" stroke="var(--ink)" stroke-width="1.2" width="90" x="335" y="62"></rect>
+<text fill="var(--ink)" font-size="10.5" font-weight="700" text-anchor="middle" x="380" y="80">Sister (F−)</text>
+<!-- Child -->
+<line stroke="var(--ink)" stroke-width="1.4" x1="190" x2="190" y1="90" y2="116"></line>
+<rect fill="var(--surface-2)" height="28" rx="6" stroke="var(--border-strong)" width="100" x="140" y="116"></rect>
+<text fill="var(--ink)" font-size="10.5" text-anchor="middle" x="190" y="134">Son / Daughter</text>
+<!-- Legend box -->
+<rect fill="var(--surface-2)" height="90" rx="8" stroke="var(--border)" width="164" x="462" y="54"></rect>
+<text fill="var(--accent)" font-size="10" font-weight="700" x="474" y="73">SYMBOL SHORTHAND</text>
+<text fill="var(--ink)" font-size="9.8" x="474" y="90">[+] Male   (−) Female</text>
+<text fill="var(--ink)" font-size="9.8" x="474" y="106">=  Married couple</text>
+<text fill="var(--ink)" font-size="9.8" x="474" y="122">—  Siblings (same row)</text>
+<text fill="var(--ink)" font-size="9.8" x="474" y="137">|   Parent → Child</text>
 </svg>
 <div class="svg-cap">Figure 3. Fast generation-tier diagram for blood-relations questions. Work backward from "my / his / her".</div>
 </div>
-
-  <div class="callout warn">
-    <strong>Blood-Relation Shortcut:</strong> Read backward from the anchor pronoun ("my father's only daughter's son" &#8594; start at <em>my</em> &#8594; father &#8594; sister/self &#8594; son = nephew or own son depending on speaker's gender—check if gender is stated!).
+<div class="callout warn">
+<strong>Blood-Relation Shortcut:</strong> Read backward from the anchor pronoun ("my father's only daughter's son" → start at <em>my</em> → father → sister/self → son = nephew or own son depending on speaker's gender—check if gender is stated!).
   </div>
-  <div class="grid-2">
-    <div class="mini-card">
-      <h3>Coding, Inverted Sequences &amp; Directions</h3>
-      <ul>
-        <li><strong>Alphabet &plusmn;k shift:</strong> write A=1…Z=26; check constant shift, alternating shift, or reverse alphabet (A&#8596;Z).</li>
-        <li><strong>Inverted 3-letter sequences:</strong> break word into chunks and reverse each (e.g., <code>federal &#8594; fed | era &#8594; def | are</code>).</li>
-        <li><strong>Direction Sense:</strong> track net <code>(&Delta;x, &Delta;y)</code> on N/E/S/W axes, then finish with Pythagoras <code>&#8730;(&Delta;x&#178;+&Delta;y&#178;)</code>.</li>
-      </ul>
-    </div>
-    <div class="mini-card">
-      <h3>Conclusions, Cause–Effect &amp; Data Sufficiency</h3>
-      <ul>
-        <li><strong>Strict Entailment:</strong> a conclusion must hold in <em>every</em> valid model of the premises.</li>
-        <li><strong>Cause&#8211;Effect pairs:</strong> check temporal order first—a cause can never happen <em>after</em> its effect.</li>
-        <li><strong>Policy Deduction &amp; Data Sufficiency:</strong> test Statement I alone, Statement II alone, then I+II together; never carry info from I into II.</li>
-      </ul>
-    </div>
-  </div>
-  <div class="practice-row"><a class="practice-link" href="../exams/sat/sat-verbal-reasoning.html">Practice SAT Verbal Reasoning &rarr;</a></div>
+<div class="grid-2">
+<div class="mini-card">
+<h3>Coding, Inverted Sequences &amp; Directions</h3>
+<ul>
+<li><strong>Alphabet ±k shift:</strong> write A=1…Z=26; check constant shift, alternating shift, or reverse alphabet (A↔Z).</li>
+<li><strong>Inverted 3-letter sequences:</strong> break word into chunks and reverse each (e.g., <code>federal → fed | era → def | are</code>).</li>
+<li><strong>Direction Sense:</strong> track net <code>(Δx, Δy)</code> on N/E/S/W axes, then finish with Pythagoras <code>√(Δx²+Δy²)</code>.</li>
+</ul>
+</div>
+<div class="mini-card">
+<h3>Conclusions, Cause–Effect &amp; Data Sufficiency</h3>
+<ul>
+<li><strong>Strict Entailment:</strong> a conclusion must hold in <em>every</em> valid model of the premises.</li>
+<li><strong>Cause–Effect pairs:</strong> check temporal order first—a cause can never happen <em>after</em> its effect.</li>
+<li><strong>Policy Deduction &amp; Data Sufficiency:</strong> test Statement I alone, Statement II alone, then I+II together; never carry info from I into II.</li>
+</ul>
+</div>
+</div>
+<div class="practice-row"><a class="practice-link" href="../exams/sat/sat-verbal-reasoning.html">Practice SAT Verbal Reasoning →</a></div>
 </section>
-
 <!-- V5 -->
-<section class="module" id="v5" data-cat="verbal" data-title="V5 Reading Comprehension Inference and Scope Traps">
-  <div class="mod-head">
-    <div>
-      <span class="badge verbal">V5 &bull; Verbal</span>
-      <h2>Reading Inference &amp; Scope Traps</h2>
-    </div>
-    <div class="mod-actions">
-      <button class="act-btn" data-bookmark="v5" title="Bookmark">&#9734;</button>
-      <button class="act-btn" data-read="v5" title="Mark as read">&#10003; Read</button>
-    </div>
+<section class="module" data-cat="verbal" data-title="V5 Reading Comprehension Inference and Scope Traps" id="v5">
+<div class="mod-head">
+<div>
+<span class="badge verbal">V5 • Verbal</span>
+<h2>Reading Inference &amp; Scope Traps</h2>
+</div>
+<div class="mod-actions">
+<button class="act-btn" data-bookmark="v5" title="Bookmark">☆</button>
+<button class="act-btn" data-read="v5" title="Mark as read">✓ Read</button>
+</div>
+</div>
+<p class="lead">Reading comprehension represents nearly one-fifth of ESSLCE SAT Verbal (107 of 553 items). The right answer is <strong>always provable from the text alone</strong>—outside knowledge, however true in real life, is a distractor if the passage never states or implies it.</p>
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+<table class="resp-table">
+<thead><tr><th>Question Type</th><th>Winning Strategy</th><th>Primary Distractor Trap</th></tr></thead>
+<tbody>
+<tr><td data-label="Type"><span class="cell-val"><strong>Main Idea / Title</strong></span></td><td data-label="Strategy"><span class="cell-val">Combine topic + author's stance from first &amp; last sentences</span></td><td data-label="Trap"><span class="cell-val">Too narrow (true detail from 1 line) or too broad</span></td></tr>
+<tr><td data-label="Type"><span class="cell-val"><strong>Direct Detail</strong></span></td><td data-label="Strategy"><span class="cell-val">Scan keywords, read 1 sentence before &amp; after, paraphrase</span></td><td data-label="Trap"><span class="cell-val">Exact-word recycle with flipped subject or verb</span></td></tr>
+<tr><td data-label="Type"><span class="cell-val"><strong>Inference</strong></span></td><td data-label="Strategy"><span class="cell-val">Pick the safest, most modest step directly forced by the text</span></td><td data-label="Trap"><span class="cell-val">Extreme language (<em>always, never, only, completely, proves</em>)</span></td></tr>
+<tr><td data-label="Type"><span class="cell-val"><strong>Author's Tone</strong></span></td><td data-label="Strategy"><span class="cell-val">Circle charged adjectives (e.g., <em>skeptical, ironic, objective</em>)</span></td><td data-label="Trap"><span class="cell-val">Picking an overly emotional tone for an academic essay</span></td></tr>
+<tr><td data-label="Type"><span class="cell-val"><strong>Vocab in Context</strong></span></td><td data-label="Strategy"><span class="cell-val">Replace the word in the sentence with your own synonym</span></td><td data-label="Trap"><span class="cell-val">Primary dictionary meaning instead of contextual meaning</span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout emerald">
+<strong>Evidence Lines &amp; Cloze:</strong> For <em>paired evidence-line</em> items, match the claim in Question A directly to the quoted lines in Question B before choosing either. For <em>cloze word restoration</em>, read the full sentence around the gap and match tone, tense, and discourse markers. Between two tempting Inference options, eliminate the stronger or wider claim.
   </div>
-  <p class="lead">Reading comprehension represents nearly one-fifth of ESSLCE SAT Verbal (107 of 553 items). The right answer is <strong>always provable from the text alone</strong>—outside knowledge, however true in real life, is a distractor if the passage never states or implies it.</p>
-  <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
-    <table class="resp-table">
-      <thead><tr><th>Question Type</th><th>Winning Strategy</th><th>Primary Distractor Trap</th></tr></thead>
-      <tbody>
-        <tr><td data-label="Type"><span class="cell-val"><strong>Main Idea / Title</strong></span></td><td data-label="Strategy"><span class="cell-val">Combine topic + author's stance from first &amp; last sentences</span></td><td data-label="Trap"><span class="cell-val">Too narrow (true detail from 1 line) or too broad</span></td></tr>
-        <tr><td data-label="Type"><span class="cell-val"><strong>Direct Detail</strong></span></td><td data-label="Strategy"><span class="cell-val">Scan keywords, read 1 sentence before &amp; after, paraphrase</span></td><td data-label="Trap"><span class="cell-val">Exact-word recycle with flipped subject or verb</span></td></tr>
-        <tr><td data-label="Type"><span class="cell-val"><strong>Inference</strong></span></td><td data-label="Strategy"><span class="cell-val">Pick the safest, most modest step directly forced by the text</span></td><td data-label="Trap"><span class="cell-val">Extreme language (<em>always, never, only, completely, proves</em>)</span></td></tr>
-        <tr><td data-label="Type"><span class="cell-val"><strong>Author's Tone</strong></span></td><td data-label="Strategy"><span class="cell-val">Circle charged adjectives (e.g., <em>skeptical, ironic, objective</em>)</span></td><td data-label="Trap"><span class="cell-val">Picking an overly emotional tone for an academic essay</span></td></tr>
-        <tr><td data-label="Type"><span class="cell-val"><strong>Vocab in Context</strong></span></td><td data-label="Strategy"><span class="cell-val">Replace the word in the sentence with your own synonym</span></td><td data-label="Trap"><span class="cell-val">Primary dictionary meaning instead of contextual meaning</span></td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="callout emerald">
-    <strong>Evidence Lines &amp; Cloze:</strong> For <em>paired evidence-line</em> items, match the claim in Question A directly to the quoted lines in Question B before choosing either. For <em>cloze word restoration</em>, read the full sentence around the gap and match tone, tense, and discourse markers. Between two tempting Inference options, eliminate the stronger or wider claim.
-  </div>
-  <div class="practice-row"><a class="practice-link" href="../exams/sat/sat-verbal-reasoning.html">Practice SAT Verbal Reasoning &rarr;</a></div>
+<div class="practice-row"><a class="practice-link" href="../exams/sat/sat-verbal-reasoning.html">Practice SAT Verbal Reasoning →</a></div>
 </section>
-
 <!-- V6 -->
-<section class="module" id="v6" data-cat="verbal" data-title="V6 Language Usage Grammar and Classification">
-  <div class="mod-head">
-    <div>
-      <span class="badge verbal">V6 &bull; Verbal</span>
-      <h2>Language Usage, Grammar &amp; Classification</h2>
-    </div>
-    <div class="mod-actions">
-      <button class="act-btn" data-bookmark="v6" title="Bookmark">&#9734;</button>
-      <button class="act-btn" data-read="v6" title="Mark as read">&#10003; Read</button>
-    </div>
-  </div>
-  <p class="lead">Follow Extreme Aptitude Unit 5's part-of-speech error checklist whenever inspecting an underlined sentence or sentence-improvement prompt.</p>
-  <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
-    <table class="resp-table">
-      <thead><tr><th>Underlined Part</th><th>What to Check First</th><th>Classic Error &#8594; Fix</th></tr></thead>
-      <tbody>
-        <tr><td data-label="Part"><span class="cell-val"><strong>Verb</strong></span></td><td data-label="Check"><span class="cell-val">Subject-verb agreement, tense sequence, subjunctive mood</span></td><td data-label="Fix"><span class="cell-val"><em>"One of the factors ... are"</em> &#8594; <em>is</em>; <em>"If he would have"</em> &#8594; <em>had</em></span></td></tr>
-        <tr><td data-label="Part"><span class="cell-val"><strong>Pronoun</strong></span></td><td data-label="Check"><span class="cell-val">Case (subject vs. object), antecedent number, <em>who/whom</em></span></td><td data-label="Fix"><span class="cell-val"><em>"Between you and I"</em> &#8594; <em>me</em>; <em>"It is I who is"</em> &#8594; <em>am</em></span></td></tr>
-        <tr><td data-label="Part"><span class="cell-val"><strong>Adjective / Adverb</strong></span></td><td data-label="Check"><span class="cell-val">Modifier type, comparative vs. superlative, double comparatives</span></td><td data-label="Fix"><span class="cell-val"><em>"felt real sorry"</em> &#8594; <em>really</em>; <em>"more lovelier"</em> &#8594; <em>lovelier</em></span></td></tr>
-        <tr><td data-label="Part"><span class="cell-val"><strong>List / Comparison</strong></span></td><td data-label="Check"><span class="cell-val">Parallel grammatical structure (gerund with gerund, verb with verb)</span></td><td data-label="Fix"><span class="cell-val"><em>"talking ... than to write"</em> &#8594; <em>than writing</em></span></td></tr>
-        <tr><td data-label="Part"><span class="cell-val"><strong>Opening Clause</strong></span></td><td data-label="Check"><span class="cell-val">Dangling modifier &amp; sentence fragments</span></td><td data-label="Fix"><span class="cell-val">Subject right after comma must perform the opening participle</span></td></tr>
-        <tr><td data-label="Part"><span class="cell-val"><strong>Collocations &amp; Confusables</strong></span></td><td data-label="Check"><span class="cell-val">Exact meaning &amp; fixed preposition pairing</span></td><td data-label="Fix"><span class="cell-val"><em>all ready/already, passed/past, principal/principle, lend/borrow</em></span></td></tr>
-        <tr><td data-label="Part"><span class="cell-val"><strong>Intervening SVA</strong></span></td><td data-label="Check"><span class="cell-val">Cross out prepositional phrases between subject and verb</span></td><td data-label="Fix"><span class="cell-val"><em>"one of the women who <strong>have</strong>"</em> (verb agrees with <em>women</em>!)</span></td></tr>
-        <tr><td data-label="Part"><span class="cell-val"><strong>Classification &amp; Anagrams</strong></span></td><td data-label="Check"><span class="cell-val">Find tightest shared category; unjumble letters by spotting vowels/affixes</span></td><td data-label="Fix"><span class="cell-val">Group endings (<code>-tion, -able, -ing</code>) before guessing full word</span></td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="practice-row"><a class="practice-link" href="../exams/sat/sat-verbal-reasoning.html">Practice SAT Verbal Reasoning &rarr;</a></div>
+<section class="module" data-cat="verbal" data-title="V6 Language Usage Grammar and Classification" id="v6">
+<div class="mod-head">
+<div>
+<span class="badge verbal">V6 • Verbal</span>
+<h2>Language Usage, Grammar &amp; Classification</h2>
+</div>
+<div class="mod-actions">
+<button class="act-btn" data-bookmark="v6" title="Bookmark">☆</button>
+<button class="act-btn" data-read="v6" title="Mark as read">✓ Read</button>
+</div>
+</div>
+<p class="lead">Follow Extreme Aptitude Unit 5's part-of-speech error checklist whenever inspecting an underlined sentence or sentence-improvement prompt.</p>
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+<table class="resp-table">
+<thead><tr><th>Underlined Part</th><th>What to Check First</th><th>Classic Error → Fix</th></tr></thead>
+<tbody>
+<tr><td data-label="Part"><span class="cell-val"><strong>Verb</strong></span></td><td data-label="Check"><span class="cell-val">Subject-verb agreement, tense sequence, subjunctive mood</span></td><td data-label="Fix"><span class="cell-val"><em>"One of the factors ... are"</em> → <em>is</em>; <em>"If he would have"</em> → <em>had</em></span></td></tr>
+<tr><td data-label="Part"><span class="cell-val"><strong>Pronoun</strong></span></td><td data-label="Check"><span class="cell-val">Case (subject vs. object), antecedent number, <em>who/whom</em></span></td><td data-label="Fix"><span class="cell-val"><em>"Between you and I"</em> → <em>me</em>; <em>"It is I who is"</em> → <em>am</em></span></td></tr>
+<tr><td data-label="Part"><span class="cell-val"><strong>Adjective / Adverb</strong></span></td><td data-label="Check"><span class="cell-val">Modifier type, comparative vs. superlative, double comparatives</span></td><td data-label="Fix"><span class="cell-val"><em>"felt real sorry"</em> → <em>really</em>; <em>"more lovelier"</em> → <em>lovelier</em></span></td></tr>
+<tr><td data-label="Part"><span class="cell-val"><strong>List / Comparison</strong></span></td><td data-label="Check"><span class="cell-val">Parallel grammatical structure (gerund with gerund, verb with verb)</span></td><td data-label="Fix"><span class="cell-val"><em>"talking ... than to write"</em> → <em>than writing</em></span></td></tr>
+<tr><td data-label="Part"><span class="cell-val"><strong>Opening Clause</strong></span></td><td data-label="Check"><span class="cell-val">Dangling modifier &amp; sentence fragments</span></td><td data-label="Fix"><span class="cell-val">Subject right after comma must perform the opening participle</span></td></tr>
+<tr><td data-label="Part"><span class="cell-val"><strong>Collocations &amp; Confusables</strong></span></td><td data-label="Check"><span class="cell-val">Exact meaning &amp; fixed preposition pairing</span></td><td data-label="Fix"><span class="cell-val"><em>all ready/already, passed/past, principal/principle, lend/borrow</em></span></td></tr>
+<tr><td data-label="Part"><span class="cell-val"><strong>Intervening SVA</strong></span></td><td data-label="Check"><span class="cell-val">Cross out prepositional phrases between subject and verb</span></td><td data-label="Fix"><span class="cell-val"><em>"one of the women who <strong>have</strong>"</em> (verb agrees with <em>women</em>!)</span></td></tr>
+<tr><td data-label="Part"><span class="cell-val"><strong>Classification &amp; Anagrams</strong></span></td><td data-label="Check"><span class="cell-val">Find tightest shared category; unjumble letters by spotting vowels/affixes</span></td><td data-label="Fix"><span class="cell-val">Group endings (<code>-tion, -able, -ing</code>) before guessing full word</span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="practice-row"><a class="practice-link" href="../exams/sat/sat-verbal-reasoning.html">Practice SAT Verbal Reasoning →</a></div>
 </section>
-
 <!-- Q1 -->
-<section class="module" id="q1" data-cat="quant" data-title="Q1 Number System and Divisibility">
-  <div class="mod-head">
-    <div>
-      <span class="badge quant">Q1 &bull; Quantitative</span>
-      <h2>Number System, Divisibility &amp; LCM/GCF</h2>
-    </div>
-    <div class="mod-actions">
-      <button class="act-btn" data-bookmark="q1" title="Bookmark">&#9734;</button>
-      <button class="act-btn" data-read="q1" title="Mark as read">&#10003; Read</button>
-    </div>
-  </div>
-  <p class="lead">Primes start at <strong>2</strong> (the only even prime). Composites start at <strong>4</strong>. Both <strong>0 and 1</strong> are neither prime nor composite. Division algorithm: <code>N = q&#183;d + r</code> with <code>0 &le; r &lt; d</code>.</p>
-  <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
-    <table class="resp-table">
-      <thead><tr><th>Divisor</th><th>Quick Test Rule</th><th>Fast Example</th></tr></thead>
-      <tbody>
-        <tr><td data-label="Divisor"><span class="cell-val"><strong>2 / 5 / 10</strong></span></td><td data-label="Rule"><span class="cell-val">Last digit even / 0 or 5 / 0</span></td><td data-label="Example"><span class="cell-val">2,365 &#247; 5 &#10003;</span></td></tr>
-        <tr><td data-label="Divisor"><span class="cell-val"><strong>3 / 9</strong></span></td><td data-label="Rule"><span class="cell-val">Sum of digits divisible by 3 / by 9</span></td><td data-label="Example"><span class="cell-val">2,145 &#8594; 2+1+4+5 = 12 (&#247;3 &#10003;)</span></td></tr>
-        <tr><td data-label="Divisor"><span class="cell-val"><strong>4 / 8</strong></span></td><td data-label="Rule"><span class="cell-val">Last 2 digits &#247; 4 / last 3 digits &#247; 8</span></td><td data-label="Example"><span class="cell-val">97,136 &#8594; 136 &#247; 8 = 17 &#10003;</span></td></tr>
-        <tr><td data-label="Divisor"><span class="cell-val"><strong>6 / 12</strong></span></td><td data-label="Rule"><span class="cell-val">Passes coprime pair: (2 &amp; 3) / (3 &amp; 4)</span></td><td data-label="Example"><span class="cell-val">7,134: even &amp; sum 15 &#8594; &#247;6 &#10003;</span></td></tr>
-        <tr><td data-label="Divisor"><span class="cell-val"><strong>7</strong></span></td><td data-label="Rule"><span class="cell-val">Rest &minus; 2 &times; (last digit) is divisible by 7</span></td><td data-label="Example"><span class="cell-val">1001 &#8594; 100&minus;2 = 98 &#247; 7 = 14 &#10003;</span></td></tr>
-        <tr><td data-label="Divisor"><span class="cell-val"><strong>11</strong></span></td><td data-label="Rule"><span class="cell-val">Alternating sum of digits divisible by 11 (or 0)</span></td><td data-label="Example"><span class="cell-val">132 &#8594; 1&minus;3+2 = 0 &#10003;</span></td></tr>
-        <tr><td data-label="Divisor"><span class="cell-val"><strong>13</strong></span></td><td data-label="Rule"><span class="cell-val">Rest + 4 &times; (last digit) is divisible by 13</span></td><td data-label="Example"><span class="cell-val">169 &#8594; 16 + 36 = 52 &#247; 13 &#10003;</span></td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="grid-2">
-    <div class="mini-card">
-      <h3>Key Identities</h3>
-      <ul>
-        <li><strong>LCM &times; GCF = a &times; b</strong> (for any two positive integers).</li>
-        <li><strong>Number of divisors:</strong> if <code>N = p<sub>1</sub><sup>a</sup> p<sub>2</sub><sup>b</sup> &#8230;</code>, then count = <code>(a+1)(b+1)&#8230;</code>.</li>
-        <li><strong>Co-prime rule:</strong> split composite divisors into co-prime factors only (e.g., 12 = 3&times;4, NOT 2&times;6).</li>
-        <li><strong>Decimal remainder trick:</strong> if <code>N/d = q.frac</code>, then remainder <code>r = frac &times; d</code>.</li>
-        <li><strong>3 LCM/GCF remainder cases:</strong> same remainder <code>r</code> &rarr; <code>LCM + r</code>; constant deficit <code>(d&#8722;r)</code> &rarr; <code>LCM &#8722; (d&#8722;r)</code>; largest divisor leaving <code>r<sub>1</sub>, r<sub>2</sub></code> &rarr; <code>GCF(a&#8722;r<sub>1</sub>, b&#8722;r<sub>2</sub>)</code>.</li>
-        <li>Reversed 2-digit numbers <code>(10t+u)+(10u+t) = 11(t+u)</code> (always &#247; 11); difference = <code>9(t&#8722;u)</code> (always &#247; 9).</li>
-      </ul>
-    </div>
-    <div class="mini-card">
-      <h3>Parity Rules</h3>
-      <ul>
-        <li><code>even &plusmn; even = even</code>; <code>odd &plusmn; odd = even</code>; <code>even &plusmn; odd = odd</code>.</li>
-        <li>Product is <strong>odd</strong> <em>only if</em> ALL factors are odd.</li>
-        <li>Sum of 3 consecutive integers is always &#247; 3; if odd, endpoints are both even.</li>
-      </ul>
-    </div>
-  </div>
-  <div class="practice-row"><a class="practice-link" href="../exams/sat/sat-quantitative-reasoning.html">Practice SAT Quantitative Reasoning &rarr;</a></div>
+<section class="module" data-cat="quant" data-title="Q1 Number System and Divisibility" id="q1">
+<div class="mod-head">
+<div>
+<span class="badge quant">Q1 • Quantitative</span>
+<h2>Number System, Divisibility &amp; LCM/GCF</h2>
+</div>
+<div class="mod-actions">
+<button class="act-btn" data-bookmark="q1" title="Bookmark">☆</button>
+<button class="act-btn" data-read="q1" title="Mark as read">✓ Read</button>
+</div>
+</div>
+<p class="lead">Primes start at <strong>2</strong> (the only even prime). Composites start at <strong>4</strong>. Both <strong>0 and 1</strong> are neither prime nor composite. Division algorithm: <code>N = q·d + r</code> with <code>0 ≤ r &lt; d</code>.</p>
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+<table class="resp-table">
+<thead><tr><th>Divisor</th><th>Quick Test Rule</th><th>Fast Example</th></tr></thead>
+<tbody>
+<tr><td data-label="Divisor"><span class="cell-val"><strong>2 / 5 / 10</strong></span></td><td data-label="Rule"><span class="cell-val">Last digit even / 0 or 5 / 0</span></td><td data-label="Example"><span class="cell-val">2,365 ÷ 5 ✓</span></td></tr>
+<tr><td data-label="Divisor"><span class="cell-val"><strong>3 / 9</strong></span></td><td data-label="Rule"><span class="cell-val">Sum of digits divisible by 3 / by 9</span></td><td data-label="Example"><span class="cell-val">2,145 → 2+1+4+5 = 12 (÷3 ✓)</span></td></tr>
+<tr><td data-label="Divisor"><span class="cell-val"><strong>4 / 8</strong></span></td><td data-label="Rule"><span class="cell-val">Last 2 digits ÷ 4 / last 3 digits ÷ 8</span></td><td data-label="Example"><span class="cell-val">97,136 → 136 ÷ 8 = 17 ✓</span></td></tr>
+<tr><td data-label="Divisor"><span class="cell-val"><strong>6 / 12</strong></span></td><td data-label="Rule"><span class="cell-val">Passes coprime pair: (2 &amp; 3) / (3 &amp; 4)</span></td><td data-label="Example"><span class="cell-val">7,134: even &amp; sum 15 → ÷6 ✓</span></td></tr>
+<tr><td data-label="Divisor"><span class="cell-val"><strong>7</strong></span></td><td data-label="Rule"><span class="cell-val">Rest − 2 × (last digit) is divisible by 7</span></td><td data-label="Example"><span class="cell-val">1001 → 100−2 = 98 ÷ 7 = 14 ✓</span></td></tr>
+<tr><td data-label="Divisor"><span class="cell-val"><strong>11</strong></span></td><td data-label="Rule"><span class="cell-val">Alternating sum of digits divisible by 11 (or 0)</span></td><td data-label="Example"><span class="cell-val">132 → 1−3+2 = 0 ✓</span></td></tr>
+<tr><td data-label="Divisor"><span class="cell-val"><strong>13</strong></span></td><td data-label="Rule"><span class="cell-val">Rest + 4 × (last digit) is divisible by 13</span></td><td data-label="Example"><span class="cell-val">169 → 16 + 36 = 52 ÷ 13 ✓</span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="grid-2">
+<div class="mini-card">
+<h3>Key Identities</h3>
+<ul>
+<li><strong>LCM × GCF = a × b</strong> (for any two positive integers).</li>
+<li><strong>Number of divisors:</strong> if <code>N = p<sub>1</sub><sup>a</sup> p<sub>2</sub><sup>b</sup> …</code>, then count = <code>(a+1)(b+1)…</code>.</li>
+<li><strong>Co-prime rule:</strong> split composite divisors into co-prime factors only (e.g., 12 = 3×4, NOT 2×6).</li>
+<li><strong>Decimal remainder trick:</strong> if <code>N/d = q.frac</code>, then remainder <code>r = frac × d</code>.</li>
+<li><strong>3 LCM/GCF remainder cases:</strong> same remainder <code>r</code> → <code>LCM + r</code>; constant deficit <code>(d−r)</code> → <code>LCM − (d−r)</code>; largest divisor leaving <code>r<sub>1</sub>, r<sub>2</sub></code> → <code>GCF(a−r<sub>1</sub>, b−r<sub>2</sub>)</code>.</li>
+<li>Reversed 2-digit numbers <code>(10t+u)+(10u+t) = 11(t+u)</code> (always ÷ 11); difference = <code>9(t−u)</code> (always ÷ 9).</li>
+</ul>
+</div>
+<div class="mini-card">
+<h3>Parity Rules</h3>
+<ul>
+<li><code>even ± even = even</code>; <code>odd ± odd = even</code>; <code>even ± odd = odd</code>.</li>
+<li>Product is <strong>odd</strong> <em>only if</em> ALL factors are odd.</li>
+<li>Sum of 3 consecutive integers is always ÷ 3; if odd, endpoints are both even.</li>
+</ul>
+</div>
+</div>
+<div class="practice-row"><a class="practice-link" href="../exams/sat/sat-quantitative-reasoning.html">Practice SAT Quantitative Reasoning →</a></div>
 </section>
-
 <!-- Q2 -->
-<section class="module" id="q2" data-cat="quant" data-title="Q2 Fractions Exponents Roots and Unit Digits">
-  <div class="mod-head">
-    <div>
-      <span class="badge quant">Q2 &bull; Quantitative</span>
-      <h2>Fractions, Exponents, Roots &amp; Unit-Digit Cycles</h2>
-    </div>
-    <div class="mod-actions">
-      <button class="act-btn" data-bookmark="q2" title="Bookmark">&#9734;</button>
-      <button class="act-btn" data-read="q2" title="Mark as read">&#10003; Read</button>
-    </div>
-  </div>
-  <div class="grid-2">
-    <div class="mini-card">
-      <h3>Fractions &amp; Comparison</h3>
-      <ul>
-        <li>Cross-multiply to compare positive fractions: <code>a/b &gt; c/d &#8660; ad &gt; bc</code>.</li>
-        <li>Shortcut: <code>7/8 &lt; 8/9</code> because <code>63 &lt; 64</code>.</li>
-        <li>Adding the same positive number to both numerator &amp; denominator moves a proper fraction <strong>closer to 1</strong> (larger).</li>
-      </ul>
-    </div>
-    <div class="mini-card">
-      <h3>Exponent &amp; Root Laws</h3>
-      <ul>
-        <li><code>a<sup>m</sup>&#183;a<sup>n</sup> = a<sup>m+n</sup></code> &bull; <code>a<sup>m</sup>/a<sup>n</sup> = a<sup>m&#8722;n</sup></code> &bull; <code>(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup></code></li>
-        <li><code>a<sup>0</sup> = 1</code> (<code>a &ne; 0</code>) &bull; <code>a<sup>&#8722;n</sup> = 1/a<sup>n</sup></code></li>
-        <li><code>&#8730;(ab) = &#8730;a&#183;&#8730;b</code> &bull; Never split <code>&#8730;(a+b) &ne; &#8730;a+&#8730;b</code>!</li>
-        <li>Rationalize with conjugate: <code>1/(&#8730;a&#8722;&#8730;b) = (&#8730;a+&#8730;b)/(a&#8722;b)</code>.</li>
-        <li>Reciprocal shortcut: if <code>x + 1/x = k</code>, then <code>x&#178; + 1/x&#178; = k&#178; &#8722; 2</code>.</li>
-        <li>Custom ops (<code>x * y</code>): substitute literally into the given rule; respect parentheses.</li>
-      </ul>
-    </div>
-  </div>
-  <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
-    <table class="resp-table">
-      <thead><tr><th>Last Digit</th><th>Power Cycle (n = 1, 2, 3, 4)</th><th>Cycle Length</th></tr></thead>
-      <tbody>
-        <tr><td data-label="Digit"><span class="cell-val"><strong>0, 1, 5, 6</strong></span></td><td data-label="Cycle"><span class="cell-val">Always ends in itself (0, 1, 5, 6)</span></td><td data-label="Length"><span class="cell-val">1</span></td></tr>
-        <tr><td data-label="Digit"><span class="cell-val"><strong>4 / 9</strong></span></td><td data-label="Cycle"><span class="cell-val">4: 4, 6 (odd&#8594;4, even&#8594;6) &bull; 9: 9, 1 (odd&#8594;9, even&#8594;1)</span></td><td data-label="Length"><span class="cell-val">2</span></td></tr>
-        <tr><td data-label="Digit"><span class="cell-val"><strong>2 / 3</strong></span></td><td data-label="Cycle"><span class="cell-val">2: 2, 4, 8, 6 &bull; 3: 3, 9, 7, 1</span></td><td data-label="Length"><span class="cell-val">4 (use n mod 4; 0&#8594;4th)</span></td></tr>
-        <tr><td data-label="Digit"><span class="cell-val"><strong>7 / 8</strong></span></td><td data-label="Cycle"><span class="cell-val">7: 7, 9, 3, 1 &bull; 8: 8, 4, 2, 6</span></td><td data-label="Length"><span class="cell-val">4 (use n mod 4; 0&#8594;4th)</span></td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="practice-row"><a class="practice-link" href="../exams/sat/sat-quantitative-reasoning.html">Practice SAT Quantitative Reasoning &rarr;</a></div>
+<section class="module" data-cat="quant" data-title="Q2 Fractions Exponents Roots and Unit Digits" id="q2">
+<div class="mod-head">
+<div>
+<span class="badge quant">Q2 • Quantitative</span>
+<h2>Fractions, Exponents, Roots &amp; Unit-Digit Cycles</h2>
+</div>
+<div class="mod-actions">
+<button class="act-btn" data-bookmark="q2" title="Bookmark">☆</button>
+<button class="act-btn" data-read="q2" title="Mark as read">✓ Read</button>
+</div>
+</div>
+<div class="grid-2">
+<div class="mini-card">
+<h3>Fractions &amp; Comparison</h3>
+<ul>
+<li>Cross-multiply to compare positive fractions: <code>a/b &gt; c/d ⇔ ad &gt; bc</code>.</li>
+<li>Shortcut: <code>7/8 &lt; 8/9</code> because <code>63 &lt; 64</code>.</li>
+<li>Adding the same positive number to both numerator &amp; denominator moves a proper fraction <strong>closer to 1</strong> (larger).</li>
+</ul>
+</div>
+<div class="mini-card">
+<h3>Exponent &amp; Root Laws</h3>
+<ul>
+<li><code>a<sup>m</sup>·a<sup>n</sup> = a<sup>m+n</sup></code> • <code>a<sup>m</sup>/a<sup>n</sup> = a<sup>m−n</sup></code> • <code>(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup></code></li>
+<li><code>a<sup>0</sup> = 1</code> (<code>a ≠ 0</code>) • <code>a<sup>−n</sup> = 1/a<sup>n</sup></code></li>
+<li><code>√(ab) = √a·√b</code> • Never split <code>√(a+b) ≠ √a+√b</code>!</li>
+<li>Rationalize with conjugate: <code>1/(√a−√b) = (√a+√b)/(a−b)</code>.</li>
+<li>Reciprocal shortcut: if <code>x + 1/x = k</code>, then <code>x² + 1/x² = k² − 2</code>.</li>
+<li>Custom ops (<code>x * y</code>): substitute literally into the given rule; respect parentheses.</li>
+</ul>
+</div>
+</div>
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+<table class="resp-table">
+<thead><tr><th>Last Digit</th><th>Power Cycle (n = 1, 2, 3, 4)</th><th>Cycle Length</th></tr></thead>
+<tbody>
+<tr><td data-label="Digit"><span class="cell-val"><strong>0, 1, 5, 6</strong></span></td><td data-label="Cycle"><span class="cell-val">Always ends in itself (0, 1, 5, 6)</span></td><td data-label="Length"><span class="cell-val">1</span></td></tr>
+<tr><td data-label="Digit"><span class="cell-val"><strong>4 / 9</strong></span></td><td data-label="Cycle"><span class="cell-val">4: 4, 6 (odd→4, even→6) • 9: 9, 1 (odd→9, even→1)</span></td><td data-label="Length"><span class="cell-val">2</span></td></tr>
+<tr><td data-label="Digit"><span class="cell-val"><strong>2 / 3</strong></span></td><td data-label="Cycle"><span class="cell-val">2: 2, 4, 8, 6 • 3: 3, 9, 7, 1</span></td><td data-label="Length"><span class="cell-val">4 (use n mod 4; 0→4th)</span></td></tr>
+<tr><td data-label="Digit"><span class="cell-val"><strong>7 / 8</strong></span></td><td data-label="Cycle"><span class="cell-val">7: 7, 9, 3, 1 • 8: 8, 4, 2, 6</span></td><td data-label="Length"><span class="cell-val">4 (use n mod 4; 0→4th)</span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="practice-row"><a class="practice-link" href="../exams/sat/sat-quantitative-reasoning.html">Practice SAT Quantitative Reasoning →</a></div>
 </section>
-
 <!-- Q3 -->
-<section class="module" id="q3" data-cat="quant" data-title="Q3 Sequences Series and Pattern Recognition">
-  <div class="mod-head">
-    <div>
-      <span class="badge quant">Q3 &bull; Quantitative</span>
-      <h2>Sequences, Series &amp; Pattern Recognition</h2>
-    </div>
-    <div class="mod-actions">
-      <button class="act-btn" data-bookmark="q3" title="Bookmark">&#9734;</button>
-      <button class="act-btn" data-read="q3" title="Mark as read">&#10003; Read</button>
-    </div>
-  </div>
-  <p class="lead">Sequences account for ~10% of ESSLCE SAT Quantitative (39 of 393 questions). Always check first differences, then second differences, then ratios, then split odd/even positions.</p>
-  <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
-    <table class="resp-table">
-      <thead><tr><th>Pattern Type</th><th>Formula</th><th>Quick Diagnostic</th></tr></thead>
-      <tbody>
-        <tr><td data-label="Pattern"><span class="cell-val"><strong>Arithmetic (AP)</strong></span></td><td data-label="Formula"><span class="cell-val"><code>a<sub>n</sub> = a<sub>1</sub> + (n&#8722;1)d</code> &bull; <code>S<sub>n</sub> = (n/2)(a<sub>1</sub>+a<sub>n</sub>)</code></span></td><td data-label="Diagnostic"><span class="cell-val">Constant first difference <code>d</code></span></td></tr>
-        <tr><td data-label="Pattern"><span class="cell-val"><strong>Geometric (GP)</strong></span></td><td data-label="Formula"><span class="cell-val"><code>a<sub>n</sub> = a<sub>1</sub>r<sup>n&#8722;1</sup></code> &bull; <code>S<sub>n</sub> = a<sub>1</sub>(r<sup>n</sup>&#8722;1)/(r&#8722;1)</code></span></td><td data-label="Diagnostic"><span class="cell-val">Constant ratio <code>r</code></span></td></tr>
-        <tr><td data-label="Pattern"><span class="cell-val"><strong>Infinite GP</strong></span></td><td data-label="Formula"><span class="cell-val"><code>S<sub>&#8734;</sub> = a<sub>1</sub>/(1&#8722;r)</code> for <code>|r| &lt; 1</code></span></td><td data-label="Diagnostic"><span class="cell-val">Terms shrink toward zero</span></td></tr>
-        <tr><td data-label="Pattern"><span class="cell-val"><strong>Quadratic / 2nd Diff</strong></span></td><td data-label="Formula"><span class="cell-val">Extend constant 2nd difference up</span></td><td data-label="Diagnostic"><span class="cell-val">e.g. 2, 5, 10, 17 &#8594; diffs +3, +5, +7, +9</span></td></tr>
-        <tr><td data-label="Pattern"><span class="cell-val"><strong>Interleaved / Alt</strong></span></td><td data-label="Formula"><span class="cell-val">Check positions (1,3,5) and (2,4,6) separately</span></td><td data-label="Diagnostic"><span class="cell-val">Values jump up and down</span></td></tr>
-        <tr><td data-label="Pattern"><span class="cell-val"><strong>Inclusive Count</strong></span></td><td data-label="Formula"><span class="cell-val"><code>count = last &#8722; first + 1</code></span></td><td data-label="Diagnostic"><span class="cell-val">Prevents classic off-by-one errors</span></td></tr>
-        <tr><td data-label="Pattern"><span class="cell-val"><strong>Term from Sum</strong></span></td><td data-label="Formula"><span class="cell-val"><code>a<sub>n</sub> = S<sub>n</sub> &#8722; S<sub>n&#8722;1</sub></code> (and <code>a<sub>1</sub> = S<sub>1</sub></code>)</span></td><td data-label="Diagnostic"><span class="cell-val">Check <code>n=1</code> separately!</span></td></tr>
-        <tr><td data-label="Pattern"><span class="cell-val"><strong>Number Tree / Grid</strong></span></td><td data-label="Formula"><span class="cell-val">Test row sum, column product, or diagonal difference</span></td><td data-label="Diagnostic"><span class="cell-val">Solve 2 complete rows/trees before the blank</span></td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="practice-row"><a class="practice-link" href="../exams/sat/sat-quantitative-reasoning.html">Practice SAT Quantitative Reasoning &rarr;</a></div>
+<section class="module" data-cat="quant" data-title="Q3 Sequences Series and Pattern Recognition" id="q3">
+<div class="mod-head">
+<div>
+<span class="badge quant">Q3 • Quantitative</span>
+<h2>Sequences, Series &amp; Pattern Recognition</h2>
+</div>
+<div class="mod-actions">
+<button class="act-btn" data-bookmark="q3" title="Bookmark">☆</button>
+<button class="act-btn" data-read="q3" title="Mark as read">✓ Read</button>
+</div>
+</div>
+<p class="lead">Sequences account for ~10% of ESSLCE SAT Quantitative (39 of 393 questions). Always check first differences, then second differences, then ratios, then split odd/even positions.</p>
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+<table class="resp-table">
+<thead><tr><th>Pattern Type</th><th>Formula</th><th>Quick Diagnostic</th></tr></thead>
+<tbody>
+<tr><td data-label="Pattern"><span class="cell-val"><strong>Arithmetic (AP)</strong></span></td><td data-label="Formula"><span class="cell-val"><code>a<sub>n</sub> = a<sub>1</sub> + (n−1)d</code> • <code>S<sub>n</sub> = (n/2)(a<sub>1</sub>+a<sub>n</sub>)</code></span></td><td data-label="Diagnostic"><span class="cell-val">Constant first difference <code>d</code></span></td></tr>
+<tr><td data-label="Pattern"><span class="cell-val"><strong>Geometric (GP)</strong></span></td><td data-label="Formula"><span class="cell-val"><code>a<sub>n</sub> = a<sub>1</sub>r<sup>n−1</sup></code> • <code>S<sub>n</sub> = a<sub>1</sub>(r<sup>n</sup>−1)/(r−1)</code></span></td><td data-label="Diagnostic"><span class="cell-val">Constant ratio <code>r</code></span></td></tr>
+<tr><td data-label="Pattern"><span class="cell-val"><strong>Infinite GP</strong></span></td><td data-label="Formula"><span class="cell-val"><code>S<sub>∞</sub> = a<sub>1</sub>/(1−r)</code> for <code>|r| &lt; 1</code></span></td><td data-label="Diagnostic"><span class="cell-val">Terms shrink toward zero</span></td></tr>
+<tr><td data-label="Pattern"><span class="cell-val"><strong>Quadratic / 2nd Diff</strong></span></td><td data-label="Formula"><span class="cell-val">Extend constant 2nd difference up</span></td><td data-label="Diagnostic"><span class="cell-val">e.g. 2, 5, 10, 17 → diffs +3, +5, +7, +9</span></td></tr>
+<tr><td data-label="Pattern"><span class="cell-val"><strong>Interleaved / Alt</strong></span></td><td data-label="Formula"><span class="cell-val">Check positions (1,3,5) and (2,4,6) separately</span></td><td data-label="Diagnostic"><span class="cell-val">Values jump up and down</span></td></tr>
+<tr><td data-label="Pattern"><span class="cell-val"><strong>Inclusive Count</strong></span></td><td data-label="Formula"><span class="cell-val"><code>count = last − first + 1</code></span></td><td data-label="Diagnostic"><span class="cell-val">Prevents classic off-by-one errors</span></td></tr>
+<tr><td data-label="Pattern"><span class="cell-val"><strong>Term from Sum</strong></span></td><td data-label="Formula"><span class="cell-val"><code>a<sub>n</sub> = S<sub>n</sub> − S<sub>n−1</sub></code> (and <code>a<sub>1</sub> = S<sub>1</sub></code>)</span></td><td data-label="Diagnostic"><span class="cell-val">Check <code>n=1</code> separately!</span></td></tr>
+<tr><td data-label="Pattern"><span class="cell-val"><strong>Number Tree / Grid</strong></span></td><td data-label="Formula"><span class="cell-val">Test row sum, column product, or diagonal difference</span></td><td data-label="Diagnostic"><span class="cell-val">Solve 2 complete rows/trees before the blank</span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="practice-row"><a class="practice-link" href="../exams/sat/sat-quantitative-reasoning.html">Practice SAT Quantitative Reasoning →</a></div>
 </section>
-
 <!-- Q4 -->
-<section class="module" id="q4" data-cat="quant" data-title="Q4 Ratios Proportions Percents and Profit Loss">
-  <div class="mod-head">
-    <div>
-      <span class="badge quant">Q4 &bull; Quantitative</span>
-      <h2>Ratios, Percents, Profit/Loss &amp; Interest</h2>
-    </div>
-    <div class="mod-actions">
-      <button class="act-btn" data-bookmark="q4" title="Bookmark">&#9734;</button>
-      <button class="act-btn" data-read="q4" title="Mark as read">&#10003; Read</button>
-    </div>
+<section class="module" data-cat="quant" data-title="Q4 Ratios Proportions Percents and Profit Loss" id="q4">
+<div class="mod-head">
+<div>
+<span class="badge quant">Q4 • Quantitative</span>
+<h2>Ratios, Percents, Profit/Loss &amp; Interest</h2>
+</div>
+<div class="mod-actions">
+<button class="act-btn" data-bookmark="q4" title="Bookmark">☆</button>
+<button class="act-btn" data-read="q4" title="Mark as read">✓ Read</button>
+</div>
+</div>
+<p class="lead">The single largest Quant category in our 946-question audit (70 of 393 items). Lock in the <strong>original value</strong> as the denominator on every percent-change problem.</p>
+<div class="formula-grid">
+<div class="f-box"><span class="f-lbl">Percent Change</span><span class="math-row"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mtext>New</mtext><mo>−</mo><mtext>Original</mtext></mrow><mrow><mtext>Original</mtext></mrow></mfrac><mo>×</mo><mn>100</mn><mo>%</mo></math></span></div>
+<div class="f-box"><span class="f-lbl">Successive % Changes</span><span class="math-row"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mtext>Net</mtext><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>+</mo><mfrac><mrow><mi>a</mi><mi>b</mi></mrow><mrow><mn>100</mn></mrow></mfrac></math></span></div>
+<div class="f-box"><span class="f-lbl">Profit % / Loss %</span><span class="math-row"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mtext>SP</mtext><mo>−</mo><mtext>CP</mtext></mrow><mrow><mtext>CP</mtext></mrow></mfrac><mo>×</mo><mn>100</mn><mo>%</mo></math></span></div>
+<div class="f-box"><span class="f-lbl">Simple Interest</span><span class="math-row"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>I</mi><mo>=</mo><mi>P</mi><mo>·</mo><mi>r</mi><mo>·</mo><mi>t</mi></math></span><span class="math-row"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi><mo>=</mo><mi>P</mi><mo>(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mi>t</mi><mo>)</mo></math></span></div>
+<div class="f-box"><span class="f-lbl">Compound Interest</span><span class="math-row"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>A</mi><mo>=</mo><mi>P</mi><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mfrac><mrow><mi>r</mi></mrow><mrow><mi>n</mi></mrow></mfrac><mo>)</mo></mrow><mrow><mi>n</mi><mi>t</mi></mrow></msup></math></span></div>
+<div class="f-box"><span class="f-lbl">Direct / Inverse</span><span class="math-row"><span class="math-lbl">Direct:</span><math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mi>y</mi></mrow><mrow><mi>x</mi></mrow></mfrac><mo>=</mo><mi>k</mi></math></span><span class="math-row"><span class="math-lbl">Inverse:</span><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>·</mo><mi>y</mi><mo>=</mo><mi>k</mi></math></span></div>
+</div>
+<div class="callout warn">
+<strong>Successive % Trap:</strong> Increasing a price by 20% and then decreasing by 20% does NOT return to 100%! It gives <code>+20 − 20 + (20)(−20)/100 = −4%</code> (final price = 96%).
   </div>
-  <p class="lead">The single largest Quant category in our 946-question audit (70 of 393 items). Lock in the <strong>original value</strong> as the denominator on every percent-change problem.</p>
-  <div class="formula-grid">
-    <div class="f-box"><span class="f-lbl">Percent Change</span><span class="math-row"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><mtext>New</mtext><mo>&#8722;</mo><mtext>Original</mtext></mrow><mrow><mtext>Original</mtext></mrow></mfrac><mo>&#215;</mo><mn>100</mn><mo>%</mo></math></span></div>
-    <div class="f-box"><span class="f-lbl">Successive % Changes</span><span class="math-row"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mtext>Net</mtext><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>+</mo><mfrac><mrow><mi>a</mi><mi>b</mi></mrow><mrow><mn>100</mn></mrow></mfrac></math></span></div>
-    <div class="f-box"><span class="f-lbl">Profit % / Loss %</span><span class="math-row"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><mtext>SP</mtext><mo>&#8722;</mo><mtext>CP</mtext></mrow><mrow><mtext>CP</mtext></mrow></mfrac><mo>&#215;</mo><mn>100</mn><mo>%</mo></math></span></div>
-    <div class="f-box"><span class="f-lbl">Simple Interest</span><span class="math-row"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>I</mi><mo>=</mo><mi>P</mi><mo>&#183;</mo><mi>r</mi><mo>&#183;</mo><mi>t</mi></math></span><span class="math-row"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mo>=</mo><mi>P</mi><mo>(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mi>t</mi><mo>)</mo></math></span></div>
-    <div class="f-box"><span class="f-lbl">Compound Interest</span><span class="math-row"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mo>=</mo><mi>P</mi><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mfrac><mrow><mi>r</mi></mrow><mrow><mi>n</mi></mrow></mfrac><mo>)</mo></mrow><mrow><mi>n</mi><mi>t</mi></mrow></msup></math></span></div>
-    <div class="f-box"><span class="f-lbl">Direct / Inverse</span><span class="math-row"><span class="math-lbl">Direct:</span><math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mi>y</mi></mrow><mrow><mi>x</mi></mrow></mfrac><mo>=</mo><mi>k</mi></math></span><span class="math-row"><span class="math-lbl">Inverse:</span><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>&#183;</mo><mi>y</mi><mo>=</mo><mi>k</mi></math></span></div>
+<div class="callout emerald">
+<strong>Mixture Formula:</strong> Combine volume <code>V<sub>1</sub></code> at concentration <code>c<sub>1</sub></code> with <code>V<sub>2</sub></code> at <code>c<sub>2</sub></code>: <code>c<sub>final</sub> = (V<sub>1</sub>c<sub>1</sub> + V<sub>2</sub>c<sub>2</sub>) / (V<sub>1</sub> + V<sub>2</sub>)</code>.
   </div>
-  <div class="callout warn">
-    <strong>Successive % Trap:</strong> Increasing a price by 20% and then decreasing by 20% does NOT return to 100%! It gives <code>+20 &#8722; 20 + (20)(&#8722;20)/100 = &#8722;4%</code> (final price = 96%).
+<div class="callout emerald">
+<strong>Successive Remainder Fractions &amp; Work-Days:</strong> If someone spends <code>f<sub>1</sub></code>, then <code>f<sub>2</sub></code> of the <em>remainder</em>, then <code>f<sub>3</sub></code> of what is left: <code>Left = (1−f<sub>1</sub>)(1−f<sub>2</sub>)(1−f<sub>3</sub>) × Total</code>. For inverse crew-time problems, use <code>M<sub>1</sub>D<sub>1</sub> = M<sub>2</sub>D<sub>2</sub></code>.
   </div>
-  <div class="callout emerald">
-    <strong>Mixture Formula:</strong> Combine volume <code>V<sub>1</sub></code> at concentration <code>c<sub>1</sub></code> with <code>V<sub>2</sub></code> at <code>c<sub>2</sub></code>: <code>c<sub>final</sub> = (V<sub>1</sub>c<sub>1</sub> + V<sub>2</sub>c<sub>2</sub>) / (V<sub>1</sub> + V<sub>2</sub>)</code>.
-  </div>
-  <div class="callout emerald">
-    <strong>Successive Remainder Fractions &amp; Work-Days:</strong> If someone spends <code>f<sub>1</sub></code>, then <code>f<sub>2</sub></code> of the <em>remainder</em>, then <code>f<sub>3</sub></code> of what is left: <code>Left = (1&#8722;f<sub>1</sub>)(1&#8722;f<sub>2</sub>)(1&#8722;f<sub>3</sub>) &times; Total</code>. For inverse crew-time problems, use <code>M<sub>1</sub>D<sub>1</sub> = M<sub>2</sub>D<sub>2</sub></code>.
-  </div>
-  <div class="practice-row"><a class="practice-link" href="../exams/sat/sat-quantitative-reasoning.html">Practice SAT Quantitative Reasoning &rarr;</a></div>
+<div class="practice-row"><a class="practice-link" href="../exams/sat/sat-quantitative-reasoning.html">Practice SAT Quantitative Reasoning →</a></div>
 </section>
-
 <!-- Q5 -->
-<section class="module" id="q5" data-cat="quant" data-title="Q5 Work Rate Pipes and Speed Distance Time">
-  <div class="mod-head">
-    <div>
-      <span class="badge quant">Q5 &bull; Quantitative</span>
-      <h2>Work-Rate, Pipes &amp; Speed–Distance–Time</h2>
-    </div>
-    <div class="mod-actions">
-      <button class="act-btn" data-bookmark="q5" title="Bookmark">&#9734;</button>
-      <button class="act-btn" data-read="q5" title="Mark as read">&#10003; Read</button>
-    </div>
+<section class="module" data-cat="quant" data-title="Q5 Work Rate Pipes and Speed Distance Time" id="q5">
+<div class="mod-head">
+<div>
+<span class="badge quant">Q5 • Quantitative</span>
+<h2>Work-Rate, Pipes &amp; Speed–Distance–Time</h2>
+</div>
+<div class="mod-actions">
+<button class="act-btn" data-bookmark="q5" title="Bookmark">☆</button>
+<button class="act-btn" data-read="q5" title="Mark as read">✓ Read</button>
+</div>
+</div>
+<div class="formula-grid">
+<div class="f-box"><span class="f-lbl">Distance = Rate × Time</span><span class="math-row"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>d</mi><mo>=</mo><mi>v</mi><mo>·</mo><mi>t</mi></math></span><span class="math-row"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn><mtext> m/s</mtext><mo>=</mo><mn>3.6</mn><mtext> km/h</mtext></math></span></div>
+<div class="f-box"><span class="f-lbl">Combined Work / Pipes</span><span class="math-row"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mn>1</mn></mrow><mrow><mi>T</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>A</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>B</mi></mrow></mfrac><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mtext>Drain</mtext></mrow></mfrac></math></span></div>
+<div class="f-box"><span class="f-lbl">Equal-Distance Avg Speed</span><span class="math-row"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>v</mi><mrow><mtext>avg</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mn>2</mn><msub><mi>v</mi><mrow><mn>1</mn></mrow></msub><msub><mi>v</mi><mrow><mn>2</mn></mrow></msub></mrow><mrow><msub><mi>v</mi><mrow><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>v</mi><mrow><mn>2</mn></mrow></msub></mrow></mfrac></math></span></div>
+<div class="f-box"><span class="f-lbl">Relative Speed</span><span class="math-row"><span class="math-lbl">Opposite:</span><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>v</mi><mrow><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>v</mi><mrow><mn>2</mn></mrow></msub></math></span><span class="math-row"><span class="math-lbl">Same:</span><math xmlns="http://www.w3.org/1998/Math/MathML"><mo>|</mo><msub><mi>v</mi><mrow><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>v</mi><mrow><mn>2</mn></mrow></msub><mo>|</mo></math></span></div>
+</div>
+<div class="callout warn">
+<strong>Classic Trap:</strong> Never average two speeds with <code>(v<sub>1</sub> + v<sub>2</sub>)/2</code> unless <em>time</em> intervals are equal! Always compute <code>Total Distance ÷ Total Time</code> (harmonic mean for equal distances).
   </div>
-  <div class="formula-grid">
-    <div class="f-box"><span class="f-lbl">Distance = Rate &times; Time</span><span class="math-row"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi><mo>=</mo><mi>v</mi><mo>&#183;</mo><mi>t</mi></math></span><span class="math-row"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1</mn><mtext>&nbsp;m/s</mtext><mo>=</mo><mn>3.6</mn><mtext>&nbsp;km/h</mtext></math></span></div>
-    <div class="f-box"><span class="f-lbl">Combined Work / Pipes</span><span class="math-row"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><mn>1</mn></mrow><mrow><mi>T</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>A</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>B</mi></mrow></mfrac><mo>&#8722;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mtext>Drain</mtext></mrow></mfrac></math></span></div>
-    <div class="f-box"><span class="f-lbl">Equal-Distance Avg Speed</span><span class="math-row"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>v</mi><mrow><mtext>avg</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mn>2</mn><msub><mi>v</mi><mrow><mn>1</mn></mrow></msub><msub><mi>v</mi><mrow><mn>2</mn></mrow></msub></mrow><mrow><msub><mi>v</mi><mrow><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>v</mi><mrow><mn>2</mn></mrow></msub></mrow></mfrac></math></span></div>
-    <div class="f-box"><span class="f-lbl">Relative Speed</span><span class="math-row"><span class="math-lbl">Opposite:</span><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>v</mi><mrow><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>v</mi><mrow><mn>2</mn></mrow></msub></math></span><span class="math-row"><span class="math-lbl">Same:</span><math xmlns="http://www.w3.org/1998/Math/MathML"><mo>|</mo><msub><mi>v</mi><mrow><mn>1</mn></mrow></msub><mo>&#8722;</mo><msub><mi>v</mi><mrow><mn>2</mn></mrow></msub><mo>|</mo></math></span></div>
-  </div>
-  <div class="callout warn">
-    <strong>Classic Trap:</strong> Never average two speeds with <code>(v<sub>1</sub> + v<sub>2</sub>)/2</code> unless <em>time</em> intervals are equal! Always compute <code>Total Distance &divide; Total Time</code> (harmonic mean for equal distances).
-  </div>
-  <div class="practice-row"><a class="practice-link" href="../exams/sat/sat-quantitative-reasoning.html">Practice SAT Quantitative Reasoning &rarr;</a></div>
+<div class="practice-row"><a class="practice-link" href="../exams/sat/sat-quantitative-reasoning.html">Practice SAT Quantitative Reasoning →</a></div>
 </section>
-
 <!-- Q6 -->
-<section class="module" id="q6" data-cat="quant" data-title="Q6 Algebra Inequalities and Word Problems">
-  <div class="mod-head">
-    <div>
-      <span class="badge quant">Q6 &bull; Quantitative</span>
-      <h2>Algebra, Inequalities &amp; Word Problems</h2>
-    </div>
-    <div class="mod-actions">
-      <button class="act-btn" data-bookmark="q6" title="Bookmark">&#9734;</button>
-      <button class="act-btn" data-read="q6" title="Mark as read">&#10003; Read</button>
-    </div>
-  </div>
-  <p class="lead">Multiplying or dividing an inequality by a <strong>negative number reverses the sign</strong>. When evaluating powers or roots, check which number-line zone contains <code>x</code>:</p>
-  
+<section class="module" data-cat="quant" data-title="Q6 Algebra Inequalities and Word Problems" id="q6">
+<div class="mod-head">
+<div>
+<span class="badge quant">Q6 • Quantitative</span>
+<h2>Algebra, Inequalities &amp; Word Problems</h2>
+</div>
+<div class="mod-actions">
+<button class="act-btn" data-bookmark="q6" title="Bookmark">☆</button>
+<button class="act-btn" data-read="q6" title="Mark as read">✓ Read</button>
+</div>
+</div>
+<p class="lead">Multiplying or dividing an inequality by a <strong>negative number reverses the sign</strong>. When evaluating powers or roots, check which number-line zone contains <code>x</code>:</p>
 <div class="svg-wrap">
-<svg viewBox="0 0 640 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Number line showing inequality reversal between 0 and 1">
-  <line x1="30" y1="62" x2="610" y2="62" stroke="var(--border-strong)" stroke-width="2"/>
-  <!-- highlight 0 to 1 -->
-  <rect x="300" y="56" width="150" height="12" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4"/>
-  <!-- ticks -->
-  <g fill="var(--ink)" font-size="11" font-weight="700" text-anchor="middle">
-    <line x1="90" y1="54" x2="90" y2="70" stroke="var(--ink)" stroke-width="1.6"/>
-    <text x="90" y="88">&#8722;1</text>
-    <line x1="300" y1="52" x2="300" y2="72" stroke="var(--accent)" stroke-width="2"/>
-    <text x="300" y="88" fill="var(--accent)">0</text>
-    <line x1="450" y1="52" x2="450" y2="72" stroke="var(--accent)" stroke-width="2"/>
-    <text x="450" y="88" fill="var(--accent)">1</text>
-    <line x1="560" y1="54" x2="560" y2="70" stroke="var(--ink)" stroke-width="1.6"/>
-    <text x="560" y="88">2</text>
-  </g>
-  <text x="195" y="38" text-anchor="middle" fill="var(--muted)" font-size="10">x&#178; &gt; |x| &gt; 0  &#8226;  x&#179; &lt; x</text>
-  <text x="375" y="24" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="700">0 &lt; x &lt; 1 TRAP ZONE</text>
-  <text x="375" y="40" text-anchor="middle" fill="var(--ink)" font-size="10">x&#179; &lt; x&#178; &lt; x &lt; &#8730;x &lt; 1/x</text>
-  <text x="530" y="38" text-anchor="middle" fill="var(--muted)" font-size="10">&#8730;x &lt; x &lt; x&#178; &lt; x&#179;</text>
-  <text x="320" y="109" text-anchor="middle" fill="var(--muted)" font-size="9.5">Test boundary values {&#8722;2, &#8722;1, &#8722;&#189;, 0, &#189;, 1, 2} on every Quantitative Comparison and inequality question.</text>
+<svg aria-label="Number line showing inequality reversal between 0 and 1" role="img" viewbox="0 0 640 120" xmlns="http://www.w3.org/2000/svg">
+<line stroke="var(--border-strong)" stroke-width="2" x1="30" x2="610" y1="62" y2="62"></line>
+<!-- highlight 0 to 1 -->
+<rect fill="var(--accent-soft)" height="12" rx="4" stroke="var(--accent)" stroke-width="1.4" width="150" x="300" y="56"></rect>
+<!-- ticks -->
+<g fill="var(--ink)" font-size="11" font-weight="700" text-anchor="middle">
+<line stroke="var(--ink)" stroke-width="1.6" x1="90" x2="90" y1="54" y2="70"></line>
+<text x="90" y="88">−1</text>
+<line stroke="var(--accent)" stroke-width="2" x1="300" x2="300" y1="52" y2="72"></line>
+<text fill="var(--accent)" x="300" y="88">0</text>
+<line stroke="var(--accent)" stroke-width="2" x1="450" x2="450" y1="52" y2="72"></line>
+<text fill="var(--accent)" x="450" y="88">1</text>
+<line stroke="var(--ink)" stroke-width="1.6" x1="560" x2="560" y1="54" y2="70"></line>
+<text x="560" y="88">2</text>
+</g>
+<text fill="var(--muted)" font-size="10" text-anchor="middle" x="195" y="38">x² &gt; |x| &gt; 0  •  x³ &lt; x</text>
+<text fill="var(--accent)" font-size="10.5" font-weight="700" text-anchor="middle" x="375" y="24">0 &lt; x &lt; 1 TRAP ZONE</text>
+<text fill="var(--ink)" font-size="10" text-anchor="middle" x="375" y="40">x³ &lt; x² &lt; x &lt; √x &lt; 1/x</text>
+<text fill="var(--muted)" font-size="10" text-anchor="middle" x="530" y="38">√x &lt; x &lt; x² &lt; x³</text>
+<text fill="var(--muted)" font-size="9.5" text-anchor="middle" x="320" y="109">Test boundary values {−2, −1, −½, 0, ½, 1, 2} on every Quantitative Comparison and inequality question.</text>
 </svg>
 <div class="svg-cap">Figure 4. Power &amp; root ordering across the four critical number-line zones (Extreme Aptitude Unit 1, pp. 22–24).</div>
 </div>
-
-  <div class="grid-2">
-    <div class="mini-card">
-      <h3>Must-Know Factoring Identities</h3>
-      <ul>
-        <li><code>(a + b)&#178; = a&#178; + 2ab + b&#178;</code></li>
-        <li><code>(a &#8722; b)&#178; = a&#178; &#8722; 2ab + b&#178;</code></li>
-        <li><code>a&#178; &#8722; b&#178; = (a &#8722; b)(a + b)</code></li>
-        <li>Quadratic roots: <code>x = [&#8722;b &plusmn; &#8730;(b&#178;&#8722;4ac)] / (2a)</code></li>
-        <li>Vieta: <code>sum = &#8722;b/a</code>, <code>product = c/a</code></li>
-      </ul>
-    </div>
-    <div class="mini-card">
-      <h3>Word-Problem Translation</h3>
-      <ul>
-        <li>"<em>is / equals / was</em>" &#8594; <code>=</code></li>
-        <li>"<em>x more than y</em>" &#8594; <code>y + x</code></li>
-        <li>"<em>x less than y</em>" &#8594; <code>y &#8722; x</code> (order flips!)</li>
-        <li><strong>Age tip:</strong> shift ALL people's ages by the same <code>&plusmn;k</code> years, keep difference constant.</li>
-        <li><strong>Symmetric systems:</strong> add or subtract equations directly to grab <code>x + y</code> or <code>x &#8722; y</code> in one step.</li>
-      </ul>
-    </div>
-  </div>
-  <div class="practice-row"><a class="practice-link" href="../exams/sat/sat-quantitative-reasoning.html">Practice SAT Quantitative Reasoning &rarr;</a></div>
+<div class="grid-2">
+<div class="mini-card">
+<h3>Must-Know Factoring Identities</h3>
+<ul>
+<li><code>(a + b)² = a² + 2ab + b²</code></li>
+<li><code>(a − b)² = a² − 2ab + b²</code></li>
+<li><code>a² − b² = (a − b)(a + b)</code></li>
+<li>Quadratic roots: <code>x = [−b ± √(b²−4ac)] / (2a)</code></li>
+<li>Vieta: <code>sum = −b/a</code>, <code>product = c/a</code></li>
+</ul>
+</div>
+<div class="mini-card">
+<h3>Word-Problem Translation</h3>
+<ul>
+<li>"<em>is / equals / was</em>" → <code>=</code></li>
+<li>"<em>x more than y</em>" → <code>y + x</code></li>
+<li>"<em>x less than y</em>" → <code>y − x</code> (order flips!)</li>
+<li><strong>Age tip:</strong> shift ALL people's ages by the same <code>±k</code> years, keep difference constant.</li>
+<li><strong>Symmetric systems:</strong> add or subtract equations directly to grab <code>x + y</code> or <code>x − y</code> in one step.</li>
+</ul>
+</div>
+</div>
+<div class="practice-row"><a class="practice-link" href="../exams/sat/sat-quantitative-reasoning.html">Practice SAT Quantitative Reasoning →</a></div>
 </section>
-
 <!-- Q7 -->
-<section class="module" id="q7" data-cat="quant" data-title="Q7 Geometry Coordinate and Mensuration">
-  <div class="mod-head">
-    <div>
-      <span class="badge quant">Q7 &bull; Quantitative</span>
-      <h2>Geometry, Coordinate Geometry &amp; Mensuration</h2>
-    </div>
-    <div class="mod-actions">
-      <button class="act-btn" data-bookmark="q7" title="Bookmark">&#9734;</button>
-      <button class="act-btn" data-read="q7" title="Mark as read">&#10003; Read</button>
-    </div>
-  </div>
-  <p class="lead">Triangle inequality: <code>|a &#8722; b| &lt; c &lt; a + b</code>. Right/acute/obtuse test for longest side <code>c</code>: <code>a&#178;+b&#178; = c&#178;</code> (right), <code>&gt; c&#178;</code> (acute), <code>&lt; c&#178;</code> (obtuse). <strong>Dual-case trap:</strong> when asked for the 3rd side of a right triangle without saying which side is longest, test <em>both</em> leg and hypotenuse cases! Triples: <strong>(3,4,5), (5,12,13), (8,15,17), (7,24,25), (9,40,41)</strong>.</p>
-  
+<section class="module" data-cat="quant" data-title="Q7 Geometry Coordinate and Mensuration" id="q7">
+<div class="mod-head">
+<div>
+<span class="badge quant">Q7 • Quantitative</span>
+<h2>Geometry, Coordinate Geometry &amp; Mensuration</h2>
+</div>
+<div class="mod-actions">
+<button class="act-btn" data-bookmark="q7" title="Bookmark">☆</button>
+<button class="act-btn" data-read="q7" title="Mark as read">✓ Read</button>
+</div>
+</div>
+<p class="lead">Triangle inequality: <code>|a − b| &lt; c &lt; a + b</code>. Right/acute/obtuse test for longest side <code>c</code>: <code>a²+b² = c²</code> (right), <code>&gt; c²</code> (acute), <code>&lt; c²</code> (obtuse). <strong>Dual-case trap:</strong> when asked for the 3rd side of a right triangle without saying which side is longest, test <em>both</em> leg and hypotenuse cases! Triples: <strong>(3,4,5), (5,12,13), (8,15,17), (7,24,25), (9,40,41)</strong>.</p>
 <div class="svg-wrap">
-<svg viewBox="0 0 640 165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Special right triangles 30-60-90, 45-45-90, and Rhombus diagonals">
-  <!-- 30-60-90 -->
-  <g transform="translate(20,16)">
-    <polygon points="10,115 160,115 10,20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/>
-    <rect x="10" y="103" width="12" height="12" fill="none" stroke="var(--accent)" stroke-width="1.2"/>
-    <text x="16" y="44" fill="var(--ink)" font-size="9.5" font-weight="700">60&#176;</text>
-    <text x="128" y="110" fill="var(--ink)" font-size="9.5" font-weight="700">30&#176;</text>
-    <text x="2" y="72" text-anchor="end" fill="var(--accent)" font-size="10.5" font-weight="700">x</text>
-    <text x="85" y="131" text-anchor="middle" fill="var(--ink)" font-size="10.5" font-weight="700">x&#8730;3</text>
-    <text x="95" y="60" fill="var(--ink)" font-size="10.5" font-weight="700">2x</text>
-    <text x="85" y="10" text-anchor="middle" fill="var(--muted)" font-size="10" font-weight="700">30&#176;-60&#176;-90&#176;</text>
-  </g>
-  <!-- 45-45-90 -->
-  <g transform="translate(230,16)">
-    <polygon points="15,115 120,115 15,15" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.8"/>
-    <rect x="15" y="103" width="12" height="12" fill="none" stroke="var(--accent)" stroke-width="1.2"/>
-    <text x="22" y="40" fill="var(--ink)" font-size="9.5" font-weight="700">45&#176;</text>
-    <text x="94" y="110" fill="var(--ink)" font-size="9.5" font-weight="700">45&#176;</text>
-    <text x="7" y="70" text-anchor="end" fill="var(--accent)" font-size="10.5" font-weight="700">x</text>
-    <text x="68" y="131" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="700">x</text>
-    <text x="78" y="58" fill="var(--ink)" font-size="10.5" font-weight="700">x&#8730;2</text>
-    <text x="68" y="10" text-anchor="middle" fill="var(--muted)" font-size="10" font-weight="700">45&#176;-45&#176;-90&#176;</text>
-  </g>
-  <!-- Rhombus -->
-  <g transform="translate(425,16)">
-    <polygon points="95,12 175,66 95,120 15,66" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.8"/>
-    <line x1="95" y1="12" x2="95" y2="120" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="4 3"/>
-    <line x1="15" y1="66" x2="175" y2="66" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="4 3"/>
-    <rect x="95" y="58" width="8" height="8" fill="none" stroke="var(--accent)" stroke-width="1"/>
-    <text x="50" y="34" fill="var(--accent)" font-size="10.5" font-weight="700">a</text>
-    <text x="142" y="34" fill="var(--accent)" font-size="10.5" font-weight="700">a</text>
-    <text x="112" y="45" fill="var(--muted)" font-size="9.5">d&#8321;</text>
-    <text x="142" y="80" fill="var(--muted)" font-size="9.5">d&#8322;</text>
-    <text x="95" y="135" text-anchor="middle" fill="var(--ink)" font-size="9.5" font-weight="700">A = &#189;d&#8321;d&#8322;  &#8226;  d&#8321;&#178;+d&#8322;&#178; = 4a&#178;</text>
-    <text x="95" y="7" text-anchor="middle" fill="var(--muted)" font-size="10" font-weight="700">RHOMBUS</text>
-  </g>
+<svg aria-label="Special right triangles 30-60-90, 45-45-90, and Rhombus diagonals" role="img" viewbox="0 0 640 165" xmlns="http://www.w3.org/2000/svg">
+<!-- 30-60-90 -->
+<g transform="translate(20,16)">
+<polygon fill="var(--accent-soft)" points="10,115 160,115 10,20" stroke="var(--accent)" stroke-width="1.8"></polygon>
+<rect fill="none" height="12" stroke="var(--accent)" stroke-width="1.2" width="12" x="10" y="103"></rect>
+<text fill="var(--ink)" font-size="9.5" font-weight="700" x="16" y="44">60°</text>
+<text fill="var(--ink)" font-size="9.5" font-weight="700" x="128" y="110">30°</text>
+<text fill="var(--accent)" font-size="10.5" font-weight="700" text-anchor="end" x="2" y="72">x</text>
+<text fill="var(--ink)" font-size="10.5" font-weight="700" text-anchor="middle" x="85" y="131">x√3</text>
+<text fill="var(--ink)" font-size="10.5" font-weight="700" x="95" y="60">2x</text>
+<text fill="var(--muted)" font-size="10" font-weight="700" text-anchor="middle" x="85" y="10">30°-60°-90°</text>
+</g>
+<!-- 45-45-90 -->
+<g transform="translate(230,16)">
+<polygon fill="var(--surface-2)" points="15,115 120,115 15,15" stroke="var(--accent)" stroke-width="1.8"></polygon>
+<rect fill="none" height="12" stroke="var(--accent)" stroke-width="1.2" width="12" x="15" y="103"></rect>
+<text fill="var(--ink)" font-size="9.5" font-weight="700" x="22" y="40">45°</text>
+<text fill="var(--ink)" font-size="9.5" font-weight="700" x="94" y="110">45°</text>
+<text fill="var(--accent)" font-size="10.5" font-weight="700" text-anchor="end" x="7" y="70">x</text>
+<text fill="var(--accent)" font-size="10.5" font-weight="700" text-anchor="middle" x="68" y="131">x</text>
+<text fill="var(--ink)" font-size="10.5" font-weight="700" x="78" y="58">x√2</text>
+<text fill="var(--muted)" font-size="10" font-weight="700" text-anchor="middle" x="68" y="10">45°-45°-90°</text>
+</g>
+<!-- Rhombus -->
+<g transform="translate(425,16)">
+<polygon fill="var(--surface-2)" points="95,12 175,66 95,120 15,66" stroke="var(--accent)" stroke-width="1.8"></polygon>
+<line stroke="var(--ink)" stroke-dasharray="4 3" stroke-width="1.2" x1="95" x2="95" y1="12" y2="120"></line>
+<line stroke="var(--ink)" stroke-dasharray="4 3" stroke-width="1.2" x1="15" x2="175" y1="66" y2="66"></line>
+<rect fill="none" height="8" stroke="var(--accent)" stroke-width="1" width="8" x="95" y="58"></rect>
+<text fill="var(--accent)" font-size="10.5" font-weight="700" x="50" y="34">a</text>
+<text fill="var(--accent)" font-size="10.5" font-weight="700" x="142" y="34">a</text>
+<text fill="var(--muted)" font-size="9.5" x="112" y="45">d₁</text>
+<text fill="var(--muted)" font-size="9.5" x="142" y="80">d₂</text>
+<text fill="var(--ink)" font-size="9.5" font-weight="700" text-anchor="middle" x="95" y="135">A = ½d₁d₂  •  d₁²+d₂² = 4a²</text>
+<text fill="var(--muted)" font-size="10" font-weight="700" text-anchor="middle" x="95" y="7">RHOMBUS</text>
+</g>
 </svg>
 <div class="svg-cap">Figure 5. Special right triangles and rhombus diagonal identities (Extreme Aptitude Unit 8, pp. 144–158).</div>
 </div>
-
-  <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
-    <table class="resp-table">
-      <thead><tr><th>Shape / Solid</th><th>Area / Surface Area</th><th>Volume / Key Formula</th></tr></thead>
-      <tbody>
-        <tr><td data-label="Shape"><span class="cell-val"><strong>Triangle</strong></span></td><td data-label="Area"><span class="cell-val"><code>&#189;bh</code> &bull; Heron: <code>&#8730;[s(s&#8722;a)(s&#8722;b)(s&#8722;c)]</code></span></td><td data-label="Key"><span class="cell-val">Equilateral: <code>(&#8730;3/4)s&#178;</code></span></td></tr>
-        <tr><td data-label="Shape"><span class="cell-val"><strong>Circle</strong></span></td><td data-label="Area"><span class="cell-val"><code>&#960;r&#178;</code> &bull; Circumference <code>2&#960;r</code></span></td><td data-label="Key"><span class="cell-val">Sector = <code>(&#952;/360&#176;)&#960;r&#178;</code></span></td></tr>
-        <tr><td data-label="Shape"><span class="cell-val"><strong>Trapezoid / Rhombus / Quad</strong></span></td><td data-label="Area"><span class="cell-val">Trap: <code>&#189;(b<sub>1</sub>+b<sub>2</sub>)h</code> &bull; Rhomb: <code>&#189;d<sub>1</sub>d<sub>2</sub>=ah</code> &bull; Quad: <code>&#189;d(h<sub>1</sub>+h<sub>2</sub>)</code></span></td><td data-label="Key"><span class="cell-val">Rhombus: <code>a = &#8730;[(d<sub>1</sub>/2)&#178;+(d<sub>2</sub>/2)&#178;]</code></span></td></tr>
-        <tr><td data-label="Shape"><span class="cell-val"><strong>Box / Cube</strong></span></td><td data-label="Area"><span class="cell-val"><code>2(lw+lh+wh)</code> &bull; Cube: <code>6s&#178;</code></span></td><td data-label="Key"><span class="cell-val"><code>l&#183;w&#183;h</code> &bull; Cube: <code>s&#179;</code></span></td></tr>
-        <tr><td data-label="Shape"><span class="cell-val"><strong>Cylinder / Cone</strong></span></td><td data-label="Area"><span class="cell-val">Cyl: <code>2&#960;r&#178;+2&#960;rh</code> &bull; Cone: <code>&#960;r(r+l)</code></span></td><td data-label="Key"><span class="cell-val">Cyl: <code>&#960;r&#178;h</code> &bull; Cone: <code>&#8531;&#960;r&#178;h</code></span></td></tr>
-        <tr><td data-label="Shape"><span class="cell-val"><strong>Sphere</strong></span></td><td data-label="Area"><span class="cell-val"><code>4&#960;r&#178;</code></span></td><td data-label="Key"><span class="cell-val"><code>(4/3)&#960;r&#179;</code></span></td></tr>
-        <tr><td data-label="Shape"><span class="cell-val"><strong>Coordinate Line</strong></span></td><td data-label="Area"><span class="cell-val">Slope <code>m = (y<sub>2</sub>&#8722;y<sub>1</sub>)/(x<sub>2</sub>&#8722;x<sub>1</sub>)</code></span></td><td data-label="Key"><span class="cell-val">Dist: <code>&#8730;[(x<sub>2</sub>&#8722;x<sub>1</sub>)&#178;+(y<sub>2</sub>&#8722;y<sub>1</sub>)&#178;]</code></span></td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="practice-row"><a class="practice-link" href="../exams/sat/sat-quantitative-reasoning.html">Practice SAT Quantitative Reasoning &rarr;</a></div>
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+<table class="resp-table">
+<thead><tr><th>Shape / Solid</th><th>Area / Surface Area</th><th>Volume / Key Formula</th></tr></thead>
+<tbody>
+<tr><td data-label="Shape"><span class="cell-val"><strong>Triangle</strong></span></td><td data-label="Area"><span class="cell-val"><code>½bh</code> • Heron: <code>√[s(s−a)(s−b)(s−c)]</code></span></td><td data-label="Key"><span class="cell-val">Equilateral: <code>(√3/4)s²</code></span></td></tr>
+<tr><td data-label="Shape"><span class="cell-val"><strong>Circle</strong></span></td><td data-label="Area"><span class="cell-val"><code>πr²</code> • Circumference <code>2πr</code></span></td><td data-label="Key"><span class="cell-val">Sector = <code>(θ/360°)πr²</code></span></td></tr>
+<tr><td data-label="Shape"><span class="cell-val"><strong>Trapezoid / Rhombus / Quad</strong></span></td><td data-label="Area"><span class="cell-val">Trap: <code>½(b<sub>1</sub>+b<sub>2</sub>)h</code> • Rhomb: <code>½d<sub>1</sub>d<sub>2</sub>=ah</code> • Quad: <code>½d(h<sub>1</sub>+h<sub>2</sub>)</code></span></td><td data-label="Key"><span class="cell-val">Rhombus: <code>a = √[(d<sub>1</sub>/2)²+(d<sub>2</sub>/2)²]</code></span></td></tr>
+<tr><td data-label="Shape"><span class="cell-val"><strong>Box / Cube</strong></span></td><td data-label="Area"><span class="cell-val"><code>2(lw+lh+wh)</code> • Cube: <code>6s²</code></span></td><td data-label="Key"><span class="cell-val"><code>l·w·h</code> • Cube: <code>s³</code></span></td></tr>
+<tr><td data-label="Shape"><span class="cell-val"><strong>Cylinder / Cone</strong></span></td><td data-label="Area"><span class="cell-val">Cyl: <code>2πr²+2πrh</code> • Cone: <code>πr(r+l)</code></span></td><td data-label="Key"><span class="cell-val">Cyl: <code>πr²h</code> • Cone: <code>⅓πr²h</code></span></td></tr>
+<tr><td data-label="Shape"><span class="cell-val"><strong>Sphere</strong></span></td><td data-label="Area"><span class="cell-val"><code>4πr²</code></span></td><td data-label="Key"><span class="cell-val"><code>(4/3)πr³</code></span></td></tr>
+<tr><td data-label="Shape"><span class="cell-val"><strong>Coordinate Line</strong></span></td><td data-label="Area"><span class="cell-val">Slope <code>m = (y<sub>2</sub>−y<sub>1</sub>)/(x<sub>2</sub>−x<sub>1</sub>)</code></span></td><td data-label="Key"><span class="cell-val">Dist: <code>√[(x<sub>2</sub>−x<sub>1</sub>)²+(y<sub>2</sub>−y<sub>1</sub>)²]</code></span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="practice-row"><a class="practice-link" href="../exams/sat/sat-quantitative-reasoning.html">Practice SAT Quantitative Reasoning →</a></div>
 </section>
-
 <!-- Q8 -->
-<section class="module" id="q8" data-cat="quant" data-title="Q8 Counting Permutations and Combinations">
-  <div class="mod-head">
-    <div>
-      <span class="badge quant">Q8 &bull; Quantitative</span>
-      <h2>Counting Principles, Permutations &amp; Combinations</h2>
-    </div>
-    <div class="mod-actions">
-      <button class="act-btn" data-bookmark="q8" title="Bookmark">&#9734;</button>
-      <button class="act-btn" data-read="q8" title="Mark as read">&#10003; Read</button>
-    </div>
-  </div>
-  <p class="lead">First ask ONE question: <strong>Does order matter?</strong> If YES (ranks, passwords, seating, president/VP) &rarr; <strong>Permutation <code>P(n,r)</code></strong>. If NO (committees, handshakes, groups, lottery) &rarr; <strong>Combination <code>C(n,r)</code></strong>.</p>
-  <div class="formula-grid">
-    <div class="f-box"><span class="f-lbl">Permutation (order matters)</span><span class="math-row"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>P</mi><mo>(</mo><mi>n</mi><mo>,</mo><mi>r</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>n</mi><mo>!</mo></mrow><mrow><mo>(</mo><mi>n</mi><mo>&#8722;</mo><mi>r</mi><mo>)</mo><mo>!</mo></mrow></mfrac></math></span></div>
-    <div class="f-box"><span class="f-lbl">Combination (order ignores)</span><span class="math-row"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>C</mi><mo>(</mo><mi>n</mi><mo>,</mo><mi>r</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>n</mi><mo>!</mo></mrow><mrow><mi>r</mi><mo>!</mo><mo>(</mo><mi>n</mi><mo>&#8722;</mo><mi>r</mi><mo>)</mo><mo>!</mo></mrow></mfrac></math></span></div>
-    <div class="f-box"><span class="f-lbl">Circular Arrangement</span><code>(n &#8722; 1)!</code></div>
-    <div class="f-box"><span class="f-lbl">Identical Letters / Items</span><span class="math-row"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><mi>n</mi><mo>!</mo></mrow><mrow><msub><mi>n</mi><mrow><mn>1</mn></mrow></msub><mo>!</mo><mo>&#183;</mo><msub><mi>n</mi><mrow><mn>2</mn></mrow></msub><mo>!</mo><mo>&#8230;</mo></mrow></mfrac></math></span></div>
-  </div>
-  
+<section class="module" data-cat="quant" data-title="Q8 Counting Permutations and Combinations" id="q8">
+<div class="mod-head">
+<div>
+<span class="badge quant">Q8 • Quantitative</span>
+<h2>Counting Principles, Permutations &amp; Combinations</h2>
+</div>
+<div class="mod-actions">
+<button class="act-btn" data-bookmark="q8" title="Bookmark">☆</button>
+<button class="act-btn" data-read="q8" title="Mark as read">✓ Read</button>
+</div>
+</div>
+<p class="lead">First ask ONE question: <strong>Does order matter?</strong> If YES (ranks, passwords, seating, president/VP) → <strong>Permutation <code>P(n,r)</code></strong>. If NO (committees, handshakes, groups, lottery) → <strong>Combination <code>C(n,r)</code></strong>.</p>
+<div class="formula-grid">
+<div class="f-box"><span class="f-lbl">Permutation (order matters)</span><span class="math-row"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>P</mi><mo>(</mo><mi>n</mi><mo>,</mo><mi>r</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>n</mi><mo>!</mo></mrow><mrow><mo>(</mo><mi>n</mi><mo>−</mo><mi>r</mi><mo>)</mo><mo>!</mo></mrow></mfrac></math></span></div>
+<div class="f-box"><span class="f-lbl">Combination (order ignores)</span><span class="math-row"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>C</mi><mo>(</mo><mi>n</mi><mo>,</mo><mi>r</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>n</mi><mo>!</mo></mrow><mrow><mi>r</mi><mo>!</mo><mo>(</mo><mi>n</mi><mo>−</mo><mi>r</mi><mo>)</mo><mo>!</mo></mrow></mfrac></math></span></div>
+<div class="f-box"><span class="f-lbl">Circular Arrangement</span><code>(n − 1)!</code></div>
+<div class="f-box"><span class="f-lbl">Identical Letters / Items</span><span class="math-row"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mi>n</mi><mo>!</mo></mrow><mrow><msub><mi>n</mi><mrow><mn>1</mn></mrow></msub><mo>!</mo><mo>·</mo><msub><mi>n</mi><mrow><mn>2</mn></mrow></msub><mo>!</mo><mo>…</mo></mrow></mfrac></math></span></div>
+</div>
 <div class="svg-wrap">
-<svg viewBox="0 0 640 148" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Inclusion-exclusion overlapping sets Venn diagram">
-  <rect x="14" y="10" width="300" height="126" rx="10" fill="var(--surface-2)" stroke="var(--border)"/>
-  <circle cx="122" cy="70" r="44" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6"/>
-  <circle cx="192" cy="70" r="44" fill="var(--accent-soft)" stroke="var(--ink)" stroke-width="1.5"/>
-  <text x="98" y="74" text-anchor="middle" fill="var(--accent)" font-size="11" font-weight="700">A only</text>
-  <text x="157" y="74" text-anchor="middle" fill="var(--ink)" font-size="10" font-weight="700">A&#8745;B</text>
-  <text x="216" y="74" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="700">B only</text>
-  <text x="164" y="128" text-anchor="middle" fill="var(--muted)" font-size="9.5">Neither = Total &#8722; |A &#8746; B|</text>
-
-  <rect x="332" y="10" width="294" height="126" rx="10" fill="var(--surface-2)" stroke="var(--border)"/>
-  <text x="350" y="34" fill="var(--accent)" font-size="10.5" font-weight="700">INCLUSION–EXCLUSION LAW</text>
-  <text x="350" y="56" fill="var(--ink)" font-size="11">|A &#8746; B| = |A| + |B| &#8722; |A &#8745; B|</text>
-  <text x="350" y="76" fill="var(--ink)" font-size="11">P(A or B) = P(A) + P(B) &#8722; P(A and B)</text>
-  <line x1="350" y1="88" x2="610" y2="88" stroke="var(--border)"/>
-  <text x="350" y="107" fill="var(--muted)" font-size="10">Mutually exclusive &#8658; P(A&#8745;B) = 0</text>
-  <text x="350" y="123" fill="var(--muted)" font-size="10">Independent &#8658; P(A&#8745;B) = P(A)&#183;P(B)</text>
+<svg aria-label="Inclusion-exclusion overlapping sets Venn diagram" role="img" viewbox="0 0 640 148" xmlns="http://www.w3.org/2000/svg">
+<rect fill="var(--surface-2)" height="126" rx="10" stroke="var(--border)" width="300" x="14" y="10"></rect>
+<circle cx="122" cy="70" fill="var(--accent-soft)" r="44" stroke="var(--accent)" stroke-width="1.6"></circle>
+<circle cx="192" cy="70" fill="var(--accent-soft)" r="44" stroke="var(--ink)" stroke-width="1.5"></circle>
+<text fill="var(--accent)" font-size="11" font-weight="700" text-anchor="middle" x="98" y="74">A only</text>
+<text fill="var(--ink)" font-size="10" font-weight="700" text-anchor="middle" x="157" y="74">A∩B</text>
+<text fill="var(--ink)" font-size="11" font-weight="700" text-anchor="middle" x="216" y="74">B only</text>
+<text fill="var(--muted)" font-size="9.5" text-anchor="middle" x="164" y="128">Neither = Total − |A ∪ B|</text>
+<rect fill="var(--surface-2)" height="126" rx="10" stroke="var(--border)" width="294" x="332" y="10"></rect>
+<text fill="var(--accent)" font-size="10.5" font-weight="700" x="350" y="34">INCLUSION–EXCLUSION LAW</text>
+<text fill="var(--ink)" font-size="11" x="350" y="56">|A ∪ B| = |A| + |B| − |A ∩ B|</text>
+<text fill="var(--ink)" font-size="11" x="350" y="76">P(A or B) = P(A) + P(B) − P(A and B)</text>
+<line stroke="var(--border)" x1="350" x2="610" y1="88" y2="88"></line>
+<text fill="var(--muted)" font-size="10" x="350" y="107">Mutually exclusive ⇒ P(A∩B) = 0</text>
+<text fill="var(--muted)" font-size="10" x="350" y="123">Independent ⇒ P(A∩B) = P(A)·P(B)</text>
 </svg>
 <div class="svg-cap">Figure 6. Overlapping sets and probability addition rule — subtract the intersection once to prevent double-counting.</div>
 </div>
-
-  <div class="callout emerald">
-    <strong>3-Set Inclusion–Exclusion &amp; Handshakes:</strong> <code>|A&#8746;B&#8746;C| = |A|+|B|+|C| &#8722; (|A&#8745;B|+|B&#8745;C|+|A&#8745;C|) + |A&#8745;B&#8745;C|</code>. Total handshakes among <em>n</em> people = <code>C(n,2) = n(n&#8722;1)/2</code>. For restricted seating, treat "must sit together" as 1 glued block (multiply by internal <code>k!</code>), or compute <code>Total &#8722; Forbidden</code>.
+<div class="callout emerald">
+<strong>3-Set Inclusion–Exclusion &amp; Handshakes:</strong> <code>|A∪B∪C| = |A|+|B|+|C| − (|A∩B|+|B∩C|+|A∩C|) + |A∩B∩C|</code>. Total handshakes among <em>n</em> people = <code>C(n,2) = n(n−1)/2</code>. For restricted seating, treat "must sit together" as 1 glued block (multiply by internal <code>k!</code>), or compute <code>Total − Forbidden</code>.
   </div>
-  <div class="practice-row"><a class="practice-link" href="../exams/sat/sat-quantitative-reasoning.html">Practice SAT Quantitative Reasoning &rarr;</a></div>
+<div class="practice-row"><a class="practice-link" href="../exams/sat/sat-quantitative-reasoning.html">Practice SAT Quantitative Reasoning →</a></div>
 </section>
-
 <!-- Q9 -->
-<section class="module" id="q9" data-cat="quant" data-title="Q9 Probability and Statistics">
-  <div class="mod-head">
-    <div>
-      <span class="badge quant">Q9 &bull; Quantitative</span>
-      <h2>Probability &amp; Statistics</h2>
-    </div>
-    <div class="mod-actions">
-      <button class="act-btn" data-bookmark="q9" title="Bookmark">&#9734;</button>
-      <button class="act-btn" data-read="q9" title="Mark as read">&#10003; Read</button>
-    </div>
+<section class="module" data-cat="quant" data-title="Q9 Probability and Statistics" id="q9">
+<div class="mod-head">
+<div>
+<span class="badge quant">Q9 • Quantitative</span>
+<h2>Probability &amp; Statistics</h2>
+</div>
+<div class="mod-actions">
+<button class="act-btn" data-bookmark="q9" title="Bookmark">☆</button>
+<button class="act-btn" data-read="q9" title="Mark as read">✓ Read</button>
+</div>
+</div>
+<div class="formula-grid">
+<div class="f-box"><span class="f-lbl">Basic &amp; Complement</span><span class="math-row"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>P</mi><mo>(</mo><mi>E</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>n</mi><mo>(</mo><mi>E</mi><mo>)</mo></mrow><mrow><mi>n</mi><mo>(</mo><mi>S</mi><mo>)</mo></mrow></mfrac></math></span><span class="math-row"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>P</mi><mo>(</mo><mtext>not </mtext><mi>E</mi><mo>)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mi>P</mi><mo>(</mo><mi>E</mi><mo>)</mo></math></span></div>
+<div class="f-box"><span class="f-lbl">At Least One</span><code>P(≥1) = 1 − P(none)</code></div>
+<div class="f-box"><span class="f-lbl">Mean / Sum Link</span><span class="math-row"><math xmlns="http://www.w3.org/1998/Math/MathML"><mtext>Sum</mtext><mo>=</mo><mtext>Mean</mtext><mspace width="0.2em"></mspace><mo>×</mo><mspace width="0.2em"></mspace><mtext>Count</mtext></math></span></div>
+<div class="f-box"><span class="f-lbl">Weighted Mean</span><span class="math-row"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><msub><mi>w</mi><mrow><mn>1</mn></mrow></msub><msub><mi>x</mi><mrow><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>w</mi><mrow><mn>2</mn></mrow></msub><msub><mi>x</mi><mrow><mn>2</mn></mrow></msub></mrow><mrow><msub><mi>w</mi><mrow><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>w</mi><mrow><mn>2</mn></mrow></msub></mrow></mfrac></math></span></div>
+</div>
+<div class="callout emerald">
+<strong>Missing-Value Average Trick:</strong> If the average of 4 numbers is 30, their total is <code>4 × 30 = 120</code>. Always convert averages to <strong>totals</strong> before adding or removing a member! Sort data ascending before picking the <strong>median</strong>.
   </div>
-  <div class="formula-grid">
-    <div class="f-box"><span class="f-lbl">Basic &amp; Complement</span><span class="math-row"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>P</mi><mo>(</mo><mi>E</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>n</mi><mo>(</mo><mi>E</mi><mo>)</mo></mrow><mrow><mi>n</mi><mo>(</mo><mi>S</mi><mo>)</mo></mrow></mfrac></math></span><span class="math-row"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>P</mi><mo>(</mo><mtext>not&nbsp;</mtext><mi>E</mi><mo>)</mo><mo>=</mo><mn>1</mn><mo>&#8722;</mo><mi>P</mi><mo>(</mo><mi>E</mi><mo>)</mo></math></span></div>
-    <div class="f-box"><span class="f-lbl">At Least One</span><code>P(&ge;1) = 1 &#8722; P(none)</code></div>
-    <div class="f-box"><span class="f-lbl">Mean / Sum Link</span><code>Sum = Mean &times; Count</code></div>
-    <div class="f-box"><span class="f-lbl">Weighted Mean</span><span class="math-row"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><msub><mi>w</mi><mrow><mn>1</mn></mrow></msub><msub><mi>x</mi><mrow><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>w</mi><mrow><mn>2</mn></mrow></msub><msub><mi>x</mi><mrow><mn>2</mn></mrow></msub></mrow><mrow><msub><mi>w</mi><mrow><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>w</mi><mrow><mn>2</mn></mrow></msub></mrow></mfrac></math></span></div>
-  </div>
-  <div class="callout emerald">
-    <strong>Missing-Value Average Trick:</strong> If the average of 4 numbers is 30, their total is <code>4 &times; 30 = 120</code>. Always convert averages to <strong>totals</strong> before adding or removing a member! Sort data ascending before picking the <strong>median</strong>.
-  </div>
-  <div class="practice-row"><a class="practice-link" href="../exams/sat/sat-quantitative-reasoning.html">Practice SAT Quantitative Reasoning &rarr;</a></div>
+<div class="practice-row"><a class="practice-link" href="../exams/sat/sat-quantitative-reasoning.html">Practice SAT Quantitative Reasoning →</a></div>
 </section>
-
 <!-- Q10 -->
-<section class="module" id="q10" data-cat="quant" data-title="Q10 Data Interpretation and Quantitative Comparison">
-  <div class="mod-head">
-    <div>
-      <span class="badge quant">Q10 &bull; Quantitative</span>
-      <h2>Data Interpretation &amp; Quantitative Comparison</h2>
-    </div>
-    <div class="mod-actions">
-      <button class="act-btn" data-bookmark="q10" title="Bookmark">&#9734;</button>
-      <button class="act-btn" data-read="q10" title="Mark as read">&#10003; Read</button>
-    </div>
-  </div>
-  <p class="lead">Data interpretation makes up nearly 10% of ESSLCE SAT Quantitative (37 of 393 questions). Read <strong>axis titles, units (millions vs. thousands), and legends</strong> before doing any arithmetic.</p>
-  <div class="grid-2">
-    <div class="mini-card">
-      <h3>Chart Reading Rules</h3>
-      <ul>
-        <li><strong>Percentage point</strong> &ne; <strong>percent change</strong>: jumping from 20% to 30% is <em>+10 percentage points</em>, but a <em>+50% relative increase</em>!</li>
-        <li>Pie charts sum to <strong>360&#176; = 100%</strong>, so <code>1% = 3.6&#176;</code>.</li>
-        <li>Estimate first! If choices are far apart, round gently and save 40 seconds.</li>
-      </ul>
-    </div>
-    <div class="mini-card">
-      <h3>Quantity A vs. Quantity B</h3>
-      <ul>
-        <li>Simplify both sides identically (add/subtract anything; divide only by known <em>positive</em> values).</li>
-        <li>Test <strong>two different cases</strong> before picking A or B: plug in <code>&#8722;2, 0, &#189;, 1, 2</code>.</li>
-        <li>If one case gives A &gt; B and another gives B &gt; A &rarr; <strong>cannot be determined</strong> immediately!</li>
-        <li><strong>ZONE-F / 4-Number Test:</strong> test <code>Zero, One, Negative, Extreme, Fraction</code> before locking a comparison.</li>
-        <li><strong>Skewness QC:</strong> right-skewed tail &rarr; <code>Mean &gt; Median</code>; left-skewed tail &rarr; <code>Mean &lt; Median</code>.</li>
-      </ul>
-    </div>
-  </div>
-  <div class="practice-row"><a class="practice-link" href="../exams/sat/sat-quantitative-reasoning.html">Practice SAT Quantitative Reasoning &rarr;</a></div>
+<section class="module" data-cat="quant" data-title="Q10 Data Interpretation and Quantitative Comparison" id="q10">
+<div class="mod-head">
+<div>
+<span class="badge quant">Q10 • Quantitative</span>
+<h2>Data Interpretation &amp; Quantitative Comparison</h2>
+</div>
+<div class="mod-actions">
+<button class="act-btn" data-bookmark="q10" title="Bookmark">☆</button>
+<button class="act-btn" data-read="q10" title="Mark as read">✓ Read</button>
+</div>
+</div>
+<p class="lead">Data interpretation makes up nearly 10% of ESSLCE SAT Quantitative (37 of 393 questions). Read <strong>axis titles, units (millions vs. thousands), and legends</strong> before doing any arithmetic.</p>
+<div class="grid-2">
+<div class="mini-card">
+<h3>Chart Reading Rules</h3>
+<ul>
+<li><strong>Percentage point</strong> ≠ <strong>percent change</strong>: jumping from 20% to 30% is <em>+10 percentage points</em>, but a <em>+50% relative increase</em>!</li>
+<li>Pie charts sum to <strong>360° = 100%</strong>, so <code>1% = 3.6°</code>.</li>
+<li>Estimate first! If choices are far apart, round gently and save 40 seconds.</li>
+</ul>
+</div>
+<div class="mini-card">
+<h3>Quantity A vs. Quantity B</h3>
+<ul>
+<li>Simplify both sides identically (add/subtract anything; divide only by known <em>positive</em> values).</li>
+<li>Test <strong>two different cases</strong> before picking A or B: plug in <code>−2, 0, ½, 1, 2</code>.</li>
+<li>If one case gives A &gt; B and another gives B &gt; A → <strong>cannot be determined</strong> immediately!</li>
+<li><strong>ZONE-F / 4-Number Test:</strong> test <code>Zero, One, Negative, Extreme, Fraction</code> before locking a comparison.</li>
+<li><strong>Skewness QC:</strong> right-skewed tail → <code>Mean &gt; Median</code>; left-skewed tail → <code>Mean &lt; Median</code>.</li>
+</ul>
+</div>
+</div>
+<div class="practice-row"><a class="practice-link" href="../exams/sat/sat-quantitative-reasoning.html">Practice SAT Quantitative Reasoning →</a></div>
 </section>
-
 <!-- T1 -->
-<section class="module" id="t1" data-cat="strategy" data-title="T1 Top ESSLCE SAT Distractor Traps">
-  <div class="mod-head">
-    <div>
-      <span class="badge trap">T1 &bull; Strategy</span>
-      <h2>High-Yield ESSLCE SAT Distractor Traps</h2>
-    </div>
-    <div class="mod-actions">
-      <button class="act-btn" data-bookmark="t1" title="Bookmark">&#9734;</button>
-      <button class="act-btn" data-read="t1" title="Mark as read">&#10003; Read</button>
-    </div>
-  </div>
-  <p class="lead">Mining all 946 A/B/C/D examiner-trap explanations reveals that exam distractors are rarely random—they recycle six predictable traps year after year:</p>
-  
+<section class="module" data-cat="strategy" data-title="T1 Top ESSLCE SAT Distractor Traps" id="t1">
+<div class="mod-head">
+<div>
+<span class="badge trap">T1 • Strategy</span>
+<h2>High-Yield ESSLCE SAT Distractor Traps</h2>
+</div>
+<div class="mod-actions">
+<button class="act-btn" data-bookmark="t1" title="Bookmark">☆</button>
+<button class="act-btn" data-read="t1" title="Mark as read">✓ Read</button>
+</div>
+</div>
+<p class="lead">Mining all 946 A/B/C/D examiner-trap explanations reveals that exam distractors are rarely random—they recycle six predictable traps year after year:</p>
 <div class="svg-wrap">
-<svg viewBox="0 0 640 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Verified trap pattern frequencies across 946 ESSLCE SAT trap explanations">
-  <text x="16" y="20" fill="var(--ink)" font-size="11" font-weight="700">Top Distractor Mechanisms Mentioned Across 946 ESSLCE SAT Trap Analyses</text>
-  <!-- bars scaled to max 843 -> width 340px -->
-  <g font-size="10.2" fill="var(--ink)">
-    <text x="16" y="48">Part-of-speech mismatch</text>
-    <rect x="230" y="37" width="340" height="14" rx="4" fill="var(--accent)"/>
-    <text x="578" y="48" font-weight="700">843</text>
-
-    <text x="16" y="72">Sign / negative error</text>
-    <rect x="230" y="61" width="333" height="14" rx="4" fill="var(--accent)" opacity="0.88"/>
-    <text x="571" y="72" font-weight="700">827</text>
-
-    <text x="16" y="96">Extreme / absolute word</text>
-    <rect x="230" y="85" width="204" height="14" rx="4" fill="var(--accent)" opacity="0.76"/>
-    <text x="442" y="96" font-weight="700">506</text>
-
-    <text x="16" y="120">Opposite / polarity flip</text>
-    <rect x="230" y="109" width="125" height="14" rx="4" fill="var(--accent)" opacity="0.65"/>
-    <text x="363" y="120" font-weight="700">310</text>
-
-    <text x="16" y="144">Reversed analogy / order</text>
-    <rect x="230" y="133" width="87" height="14" rx="4" fill="var(--accent)" opacity="0.56"/>
-    <text x="325" y="144" font-weight="700">216</text>
-
-    <text x="16" y="168">Forgotten final step (x vs target)</text>
-    <rect x="230" y="157" width="80" height="14" rx="4" fill="var(--accent)" opacity="0.48"/>
-    <text x="318" y="168" font-weight="700">199</text>
-  </g>
-  <text x="16" y="193" fill="var(--muted)" font-size="9.5">Source: keyword count across all 946 A/B/C/D examiner-trap notes in SAT_ALL_946_Complete.zip (553 Verbal + 393 Quantitative).</text>
+<svg aria-label="Verified trap pattern frequencies across 946 ESSLCE SAT trap explanations" role="img" viewbox="0 0 640 205" xmlns="http://www.w3.org/2000/svg">
+<text fill="var(--ink)" font-size="11" font-weight="700" x="16" y="20">Top Distractor Mechanisms Mentioned Across 946 ESSLCE SAT Trap Analyses</text>
+<!-- bars scaled to max 843 -> width 340px -->
+<g fill="var(--ink)" font-size="10.2">
+<text x="16" y="48">Part-of-speech mismatch</text>
+<rect fill="var(--accent)" height="14" rx="4" width="340" x="230" y="37"></rect>
+<text font-weight="700" x="578" y="48">843</text>
+<text x="16" y="72">Sign / negative error</text>
+<rect fill="var(--accent)" height="14" opacity="0.88" rx="4" width="333" x="230" y="61"></rect>
+<text font-weight="700" x="571" y="72">827</text>
+<text x="16" y="96">Extreme / absolute word</text>
+<rect fill="var(--accent)" height="14" opacity="0.76" rx="4" width="204" x="230" y="85"></rect>
+<text font-weight="700" x="442" y="96">506</text>
+<text x="16" y="120">Opposite / polarity flip</text>
+<rect fill="var(--accent)" height="14" opacity="0.65" rx="4" width="125" x="230" y="109"></rect>
+<text font-weight="700" x="363" y="120">310</text>
+<text x="16" y="144">Reversed analogy / order</text>
+<rect fill="var(--accent)" height="14" opacity="0.56" rx="4" width="87" x="230" y="133"></rect>
+<text font-weight="700" x="325" y="144">216</text>
+<text x="16" y="168">Forgotten final step (x vs target)</text>
+<rect fill="var(--accent)" height="14" opacity="0.48" rx="4" width="80" x="230" y="157"></rect>
+<text font-weight="700" x="318" y="168">199</text>
+</g>
+<text fill="var(--muted)" font-size="9.5" x="16" y="193">Source: keyword count across all 946 A/B/C/D examiner-trap notes in SAT_ALL_946_Complete.zip (553 Verbal + 393 Quantitative).</text>
 </svg>
 <div class="svg-cap">Figure 7. Most frequent examiner-trap mechanisms across all 946 verified ESSLCE SAT trap explanations.</div>
 </div>
-
-  <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
-    <table class="resp-table">
-      <thead><tr><th>Trap Pattern</th><th>How It Tricks Students</th><th>5-Second Defense</th></tr></thead>
-      <tbody>
-        <tr><td data-label="Trap"><span class="cell-val"><strong>1. POS / Role Mismatch</strong></span></td><td data-label="How"><span class="cell-val">Right root or meaning, wrong part of speech (noun vs. adjective)</span></td><td data-label="Defense"><span class="cell-val">Match word class before comparing nuance</span></td></tr>
-        <tr><td data-label="Trap"><span class="cell-val"><strong>2. Sign / Negative Slip</strong></span></td><td data-label="How"><span class="cell-val">Forgetting to flip <code>&lt;/&gt;</code> on &divide;(&#8722;1), or dropping <code>(&#8722;x)</code> distribution</span></td><td data-label="Defense"><span class="cell-val">Circle every minus sign and inequality operator</span></td></tr>
-        <tr><td data-label="Trap"><span class="cell-val"><strong>3. Extreme Language</strong></span></td><td data-label="How"><span class="cell-val">Reading/logic answers sneaking in <em>always, never, only, all, must</em></span></td><td data-label="Defense"><span class="cell-val">Reject absolutes unless the stem literally says "all"</span></td></tr>
-        <tr><td data-label="Trap"><span class="cell-val"><strong>4. Polarity Flip</strong></span></td><td data-label="How"><span class="cell-val">Planting a synonym inside an antonym question (or reversed blank)</span></td><td data-label="Defense"><span class="cell-val">Write <strong>OPP</strong> or <strong>SAME</strong> in the margin beside each question</span></td></tr>
-        <tr><td data-label="Trap"><span class="cell-val"><strong>5. Reversed Analogy</strong></span></td><td data-label="How"><span class="cell-val">Correct relationship written backwards (<em>B : A</em> instead of <em>A : B</em>)</span></td><td data-label="Defense"><span class="cell-val">Read both pairs inside the exact same directional sentence</span></td></tr>
-        <tr><td data-label="Trap"><span class="cell-val"><strong>6. Solved for x, Not Target</strong></span></td><td data-label="How"><span class="cell-val">Choice A equals <code>x</code>, while the prompt asks for <code>2x + 3</code> or <code>age in 5 yrs</code></span></td><td data-label="Defense"><span class="cell-val">Underline the final question phrase before bubbling</span></td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="practice-row">
-    <a class="practice-link" href="../exams/sat/sat-verbal-reasoning.html">Practice Verbal Traps &rarr;</a>
-    <a class="practice-link" href="../exams/sat/sat-quantitative-reasoning.html">Practice Quant Traps &rarr;</a>
-  </div>
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+<table class="resp-table">
+<thead><tr><th>Trap Pattern</th><th>How It Tricks Students</th><th>5-Second Defense</th></tr></thead>
+<tbody>
+<tr><td data-label="Trap"><span class="cell-val"><strong>1. POS / Role Mismatch</strong></span></td><td data-label="How"><span class="cell-val">Right root or meaning, wrong part of speech (noun vs. adjective)</span></td><td data-label="Defense"><span class="cell-val">Match word class before comparing nuance</span></td></tr>
+<tr><td data-label="Trap"><span class="cell-val"><strong>2. Sign / Negative Slip</strong></span></td><td data-label="How"><span class="cell-val">Forgetting to flip <code>&lt;/&gt;</code> on ÷(−1), or dropping <code>(−x)</code> distribution</span></td><td data-label="Defense"><span class="cell-val">Circle every minus sign and inequality operator</span></td></tr>
+<tr><td data-label="Trap"><span class="cell-val"><strong>3. Extreme Language</strong></span></td><td data-label="How"><span class="cell-val">Reading/logic answers sneaking in <em>always, never, only, all, must</em></span></td><td data-label="Defense"><span class="cell-val">Reject absolutes unless the stem literally says "all"</span></td></tr>
+<tr><td data-label="Trap"><span class="cell-val"><strong>4. Polarity Flip</strong></span></td><td data-label="How"><span class="cell-val">Planting a synonym inside an antonym question (or reversed blank)</span></td><td data-label="Defense"><span class="cell-val">Write <strong>OPP</strong> or <strong>SAME</strong> in the margin beside each question</span></td></tr>
+<tr><td data-label="Trap"><span class="cell-val"><strong>5. Reversed Analogy</strong></span></td><td data-label="How"><span class="cell-val">Correct relationship written backwards (<em>B : A</em> instead of <em>A : B</em>)</span></td><td data-label="Defense"><span class="cell-val">Read both pairs inside the exact same directional sentence</span></td></tr>
+<tr><td data-label="Trap"><span class="cell-val"><strong>6. Solved for x, Not Target</strong></span></td><td data-label="How"><span class="cell-val">Choice A equals <code>x</code>, while the prompt asks for <code>2x + 3</code> or <code>age in 5 yrs</code></span></td><td data-label="Defense"><span class="cell-val">Underline the final question phrase before bubbling</span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="practice-row">
+<a class="practice-link" href="../exams/sat/sat-verbal-reasoning.html">Practice Verbal Traps →</a>
+<a class="practice-link" href="../exams/sat/sat-quantitative-reasoning.html">Practice Quant Traps →</a>
+</div>
 </section>
-
 <!-- T2 -->
-<section class="module" id="t2" data-cat="strategy" data-title="T2 Time Strategy Pacing and Smart Guessing">
-  <div class="mod-head">
-    <div>
-      <span class="badge trap">T2 &bull; Strategy</span>
-      <h2>120-Minute Time Strategy &amp; Smart Guessing</h2>
-    </div>
-    <div class="mod-actions">
-      <button class="act-btn" data-bookmark="t2" title="Bookmark">&#9734;</button>
-      <button class="act-btn" data-read="t2" title="Mark as read">&#10003; Read</button>
-    </div>
+<section class="module" data-cat="strategy" data-title="T2 Time Strategy Pacing and Smart Guessing" id="t2">
+<div class="mod-head">
+<div>
+<span class="badge trap">T2 • Strategy</span>
+<h2>120-Minute Time Strategy &amp; Smart Guessing</h2>
+</div>
+<div class="mod-actions">
+<button class="act-btn" data-bookmark="t2" title="Bookmark">☆</button>
+<button class="act-btn" data-read="t2" title="Mark as read">✓ Read</button>
+</div>
+</div>
+<p class="lead">Standard ESSLCE SAT has <strong>60 questions in 120 minutes</strong> (35 Verbal + 25 Quantitative = <strong>2 min/question average</strong>). Spend less on fast vocab/completion items so you bank extra minutes for reading passages and multi-step Quant.</p>
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+<table class="resp-table">
+<thead><tr><th>Phase / Block</th><th>Target Time</th><th>Pace / Triage Rule</th></tr></thead>
+<tbody>
+<tr><td data-label="Phase"><span class="cell-val"><strong>Pass 1: Fast Verbal (Vocab, Analogies, Completions)</strong></span></td><td data-label="Time"><span class="cell-val">~22 min</span></td><td data-label="Rule"><span class="cell-val">~45–60 s each; skip tough puzzles after 60 s</span></td></tr>
+<tr><td data-label="Phase"><span class="cell-val"><strong>Pass 1: Reading &amp; Logic</strong></span></td><td data-label="Time"><span class="cell-val">~33 min</span></td><td data-label="Rule"><span class="cell-val">3 min passage read, 1.5 min per question; sketch every puzzle</span></td></tr>
+<tr><td data-label="Phase"><span class="cell-val"><strong>Pass 2: Quantitative (25 items)</strong></span></td><td data-label="Time"><span class="cell-val">~50 min</span></td><td data-label="Rule"><span class="cell-val">2 min/item max; plug in numbers when algebra stalls</span></td></tr>
+<tr><td data-label="Phase"><span class="cell-val"><strong>Pass 3: Flagged Review &amp; Bubble Audit</strong></span></td><td data-label="Time"><span class="cell-val">~15 min</span></td><td data-label="Rule"><span class="cell-val">Attack skipped items, verify NO blank bubbles (no negative marking!)</span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout emerald">
+<strong>Smart Guessing Protocol:</strong> ESSLCE has <em>zero negative marking</em>—never leave a bubble blank! Eliminate 2 weak distractors (extreme word, wrong sign, wrong magnitude) to jump from 25% to 50% odds.
   </div>
-  <p class="lead">Standard ESSLCE SAT has <strong>60 questions in 120 minutes</strong> (35 Verbal + 25 Quantitative = <strong>2 min/question average</strong>). Spend less on fast vocab/completion items so you bank extra minutes for reading passages and multi-step Quant.</p>
-  <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
-    <table class="resp-table">
-      <thead><tr><th>Phase / Block</th><th>Target Time</th><th>Pace / Triage Rule</th></tr></thead>
-      <tbody>
-        <tr><td data-label="Phase"><span class="cell-val"><strong>Pass 1: Fast Verbal (Vocab, Analogies, Completions)</strong></span></td><td data-label="Time"><span class="cell-val">~22 min</span></td><td data-label="Rule"><span class="cell-val">~45–60 s each; skip tough puzzles after 60 s</span></td></tr>
-        <tr><td data-label="Phase"><span class="cell-val"><strong>Pass 1: Reading &amp; Logic</strong></span></td><td data-label="Time"><span class="cell-val">~33 min</span></td><td data-label="Rule"><span class="cell-val">3 min passage read, 1.5 min per question; sketch every puzzle</span></td></tr>
-        <tr><td data-label="Phase"><span class="cell-val"><strong>Pass 2: Quantitative (25 items)</strong></span></td><td data-label="Time"><span class="cell-val">~50 min</span></td><td data-label="Rule"><span class="cell-val">2 min/item max; plug in numbers when algebra stalls</span></td></tr>
-        <tr><td data-label="Phase"><span class="cell-val"><strong>Pass 3: Flagged Review &amp; Bubble Audit</strong></span></td><td data-label="Time"><span class="cell-val">~15 min</span></td><td data-label="Rule"><span class="cell-val">Attack skipped items, verify NO blank bubbles (no negative marking!)</span></td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="callout emerald">
-    <strong>Smart Guessing Protocol:</strong> ESSLCE has <em>zero negative marking</em>—never leave a bubble blank! Eliminate 2 weak distractors (extreme word, wrong sign, wrong magnitude) to jump from 25% to 50% odds.
-  </div>
-  <div class="practice-row">
-    <a class="practice-link" href="../exams/sat/sat-verbal-reasoning.html">Start Verbal Practice &rarr;</a>
-    <a class="practice-link" href="../exams/sat/sat-quantitative-reasoning.html">Start Quant Practice &rarr;</a>
-  </div>
+<div class="practice-row">
+<a class="practice-link" href="../exams/sat/sat-verbal-reasoning.html">Start Verbal Practice →</a>
+<a class="practice-link" href="../exams/sat/sat-quantitative-reasoning.html">Start Quant Practice →</a>
+</div>
 </section>
-
-
-  <div class="empty-msg" id="emptyMsg">No modules match your search or filter. Clear the search box to show all 18 modules.</div>
-
-  <footer>
-    Offline Study Edition &bull; Progress &amp; bookmarks saved locally on this device &bull;
-    <a class="practice-link" style="padding:2px 7px;font-size:11.5px" href="../exams/sat/sat-verbal-reasoning.html">Verbal Bank</a>
-    <a class="practice-link" style="padding:2px 7px;font-size:11.5px" href="../exams/sat/sat-quantitative-reasoning.html">Quant Bank</a>
-  </footer>
+<div class="empty-msg" id="emptyMsg">No modules match your search or filter. Clear the search box to show all 18 modules.</div>
+<footer>
+    Offline Study Edition • Progress &amp; bookmarks saved locally on this device •
+    <a class="practice-link" href="../exams/sat/sat-verbal-reasoning.html" style="padding:2px 7px;font-size:11.5px">Verbal Bank</a>
+<a class="practice-link" href="../exams/sat/sat-quantitative-reasoning.html" style="padding:2px 7px;font-size:11.5px">Quant Bank</a>
+</footer>
 </main>
-
 <script>
 (function () {
   const THEME_KEY = "esslce_sat_notes_theme_v1";
