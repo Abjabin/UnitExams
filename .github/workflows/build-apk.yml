@@ -52,7 +52,63 @@ jobs:
             cp manifest.json android/app/src/main/assets/www/
           fi
 
-      - name: Generate Android launcher icons from icons/icon-512.png
+      - name: Patch APK index.html for native offline UI
+        run: |
+          python3 - << 'EOF'
+          p = "android/app/src/main/assets/www/index.html"
+          with open(p, "r", encoding="utf-8") as f:
+              html = f.read()
+
+          patch = """<script>
+          (function(){
+            if (location.protocol !== 'file:') return;
+            var busy = false;
+            function cleanAPKUI(){
+              if (busy) return;
+              busy = true;
+              try {
+                document.querySelectorAll('button, a').forEach(function(el){
+                  var t = (el.textContent || '').trim();
+                  if (t === 'Install App' || t === 'Save All for Offline') {
+                    el.style.display = 'none';
+                  }
+                });
+                document.querySelectorAll('div, p, h1, h2, h3, span').forEach(function(el){
+                  if (el.children.length > 0) return;
+                  var t = (el.textContent || '').trim();
+                  if (t === 'Not saved for offline yet') el.textContent = 'Offline Ready';
+                  else if (t === '0 / 20 cached') el.textContent = '20 / 20 Ready';
+                  else if (t === 'Online') el.textContent = 'Offline Ready';
+                  else if (t.indexOf('Save all 20 HTML apps for offline study') === 0) {
+                    el.textContent = 'All 20 exams are bundled offline inside this app.';
+                  }
+                });
+                document.querySelectorAll('[id*="install" i], [class*="install" i]').forEach(function(el){
+                  if (el.tagName === 'BUTTON') el.style.display = 'none';
+                });
+              } finally {
+                busy = false;
+              }
+            }
+            document.addEventListener('DOMContentLoaded', function(){
+              cleanAPKUI();
+              new MutationObserver(cleanAPKUI).observe(document.body, { childList: true, subtree: true });
+            });
+            setTimeout(cleanAPKUI, 150);
+            setTimeout(cleanAPKUI, 600);
+          })();
+          </script>
+          """
+
+          if "</body>" in html:
+              html = html.replace("</body>", patch + "</body>", 1)
+          else:
+              html += patch
+          with open(p, "w", encoding="utf-8") as f:
+              f.write(html)
+          EOF
+
+      - name: Generate Android adaptive & rounded launcher icons
         run: |
           python3 -m pip install --quiet --break-system-packages Pillow || python3 -m pip install --quiet Pillow
           python3 - << 'EOF'
@@ -64,29 +120,59 @@ jobs:
               raise FileNotFoundError(f"Missing {src_path} in repository root")
 
           img = Image.open(src_path).convert("RGBA")
-
-          densities = {
-              "mipmap-mdpi": 48,
-              "mipmap-hdpi": 72,
-              "mipmap-xhdpi": 96,
-              "mipmap-xxhdpi": 144,
-              "mipmap-xxxhdpi": 192,
-          }
+          r, g, b, _ = img.getpixel((4, 4))
+          bg_hex = f"#{r:02X}{g:02X}{b:02X}"
 
           res_root = "android/app/src/main/res"
-          for folder, size in densities.items():
+          values_dir = os.path.join(res_root, "values")
+          os.makedirs(values_dir, exist_ok=True)
+          with open(os.path.join(values_dir, "ic_launcher_background.xml"), "w", encoding="utf-8") as f:
+              f.write(f'<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_bg">{bg_hex}</color>\n</resources>\n')
+
+          densities = {
+              "mipmap-mdpi": (48, 108),
+              "mipmap-hdpi": (72, 162),
+              "mipmap-xhdpi": (96, 216),
+              "mipmap-xxhdpi": (144, 324),
+              "mipmap-xxxhdpi": (192, 432),
+          }
+
+          for folder, (size, fg_size) in densities.items():
               out_dir = os.path.join(res_root, folder)
               os.makedirs(out_dir, exist_ok=True)
 
               resized = img.resize((size, size), Image.Resampling.LANCZOS)
-              resized.save(os.path.join(out_dir, "ic_launcher.png"), "PNG")
 
-              mask = Image.new("L", (size, size), 0)
-              draw = ImageDraw.Draw(mask)
-              draw.ellipse((0, 0, size - 1, size - 1), fill=255)
+              sq_mask = Image.new("L", (size, size), 0)
+              ImageDraw.Draw(sq_mask).rounded_rectangle((0, 0, size - 1, size - 1), radius=int(size * 0.22), fill=255)
+              sq_img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+              sq_img.paste(resized, (0, 0), sq_mask)
+              sq_img.save(os.path.join(out_dir, "ic_launcher.png"), "PNG")
+
+              round_mask = Image.new("L", (size, size), 0)
+              ImageDraw.Draw(round_mask).ellipse((0, 0, size - 1, size - 1), fill=255)
               round_img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-              round_img.paste(resized, (0, 0), mask)
+              round_img.paste(resized, (0, 0), round_mask)
               round_img.save(os.path.join(out_dir, "ic_launcher_round.png"), "PNG")
+
+              fg_canvas = Image.new("RGBA", (fg_size, fg_size), (0, 0, 0, 0))
+              inner = int(fg_size * 0.68)
+              fg_logo = img.resize((inner, inner), Image.Resampling.LANCZOS)
+              offset = (fg_size - inner) // 2
+              fg_canvas.paste(fg_logo, (offset, offset), fg_logo)
+              fg_canvas.save(os.path.join(out_dir, "ic_launcher_foreground.png"), "PNG")
+
+          anydpi_dir = os.path.join(res_root, "mipmap-anydpi-v26")
+          os.makedirs(anydpi_dir, exist_ok=True)
+          adaptive_xml = '''<?xml version="1.0" encoding="utf-8"?>
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@color/ic_launcher_bg"/>
+              <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
+          </adaptive-icon>
+          '''
+          for name in ("ic_launcher.xml", "ic_launcher_round.xml"):
+              with open(os.path.join(anydpi_dir, name), "w", encoding="utf-8") as f:
+                  f.write(adaptive_xml)
           EOF
 
       - name: Build Debug APK
