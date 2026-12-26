@@ -41,6 +41,154 @@ jobs:
             unzip -o UnitExams_Android_APK_Builder.zip "android/*" -d .
           fi
 
+      - name: Patch widget layout and preview for Samsung One UI compatibility
+        run: |
+          python3 - << 'EOF'
+          import os
+
+          layout_path = "android/app/src/main/res/layout/widget_countdown.xml"
+          info_path = "android/app/src/main/res/xml/countdown_widget_info.xml"
+          os.makedirs(os.path.dirname(layout_path), exist_ok=True)
+          os.makedirs(os.path.dirname(info_path), exist_ok=True)
+
+          widget_layout = '''<?xml version="1.0" encoding="utf-8"?>
+          <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:id="@+id/widget_root"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:background="@drawable/widget_bg"
+              android:gravity="center_vertical"
+              android:orientation="vertical"
+              android:paddingLeft="18dp"
+              android:paddingTop="14dp"
+              android:paddingRight="18dp"
+              android:paddingBottom="14dp">
+
+              <TextView
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:fontFamily="sans-serif-medium"
+                  android:text="@string/widget_header"
+                  android:textColor="@color/accent_emerald"
+                  android:textSize="11sp"
+                  android:textStyle="bold" />
+
+              <LinearLayout
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:layout_marginTop="6dp"
+                  android:gravity="center_vertical"
+                  android:orientation="horizontal">
+
+                  <LinearLayout
+                      android:layout_width="0dp"
+                      android:layout_height="wrap_content"
+                      android:layout_weight="1"
+                      android:orientation="vertical">
+
+                      <TextView
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"
+                          android:fontFamily="sans-serif-medium"
+                          android:text="@string/esslce_title"
+                          android:textColor="@color/text_primary"
+                          android:textSize="15sp"
+                          android:textStyle="bold" />
+
+                      <TextView
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"
+                          android:layout_marginTop="2dp"
+                          android:fontFamily="sans-serif"
+                          android:text="@string/esslce_date_eth"
+                          android:textColor="@color/text_muted"
+                          android:textSize="11sp" />
+                  </LinearLayout>
+
+                  <LinearLayout
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:gravity="end"
+                      android:orientation="vertical">
+
+                      <TextView
+                          android:id="@+id/tv_esslce_days"
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"
+                          android:fontFamily="sans-serif-medium"
+                          android:text="--"
+                          android:textColor="@color/accent_emerald"
+                          android:textSize="30sp"
+                          android:textStyle="bold" />
+
+                      <TextView
+                          android:id="@+id/tv_esslce_label"
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"
+                          android:fontFamily="sans-serif"
+                          android:text="@string/days_left"
+                          android:textColor="@color/text_muted"
+                          android:textSize="10sp" />
+                  </LinearLayout>
+              </LinearLayout>
+
+              <ImageView
+                  android:layout_width="match_parent"
+                  android:layout_height="1dp"
+                  android:layout_marginTop="10dp"
+                  android:layout_marginBottom="9dp"
+                  android:background="@color/card_stroke"
+                  android:contentDescription="@null" />
+
+              <LinearLayout
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:gravity="center_vertical"
+                  android:orientation="horizontal">
+
+                  <TextView
+                      android:layout_width="0dp"
+                      android:layout_height="wrap_content"
+                      android:layout_weight="1"
+                      android:fontFamily="sans-serif"
+                      android:text="@string/model_label_full"
+                      android:textColor="@color/text_secondary"
+                      android:textSize="12sp" />
+
+                  <TextView
+                      android:id="@+id/tv_model_days"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:fontFamily="sans-serif-medium"
+                      android:text="-- days"
+                      android:textColor="@color/text_primary"
+                      android:textSize="13sp"
+                      android:textStyle="bold" />
+              </LinearLayout>
+
+          </LinearLayout>
+          '''
+
+          widget_info = '''<?xml version="1.0" encoding="utf-8"?>
+          <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+              android:initialLayout="@layout/widget_countdown"
+              android:minWidth="250dp"
+              android:minHeight="110dp"
+              android:previewLayout="@layout/widget_countdown"
+              android:resizeMode="horizontal|vertical"
+              android:targetCellWidth="4"
+              android:targetCellHeight="2"
+              android:updatePeriodMillis="1800000"
+              android:widgetCategory="home_screen" />
+          '''
+
+          with open(layout_path, "w", encoding="utf-8") as f:
+              f.write("\n".join(line[10:] if line.startswith("          ") else line for line in widget_layout.splitlines()).strip() + "\n")
+
+          with open(info_path, "w", encoding="utf-8") as f:
+              f.write("\n".join(line[10:] if line.startswith("          ") else line for line in widget_info.splitlines()).strip() + "\n")
+          EOF
+
       - name: Copy web app assets from repo root into Android assets
         run: |
           mkdir -p android/app/src/main/assets/www
@@ -76,12 +224,13 @@ jobs:
                 document.querySelectorAll('div, p, h1, h2, h3, span').forEach(function(el){
                   if (el.children.length > 0) return;
                   var t = (el.textContent || '').trim();
-                  if (t === 'Not saved for offline yet') el.textContent = 'Offline Ready';
-                  else if (t === '0 / 20 cached') el.textContent = '20 / 20 Ready';
-                  else if (t === 'Online') el.textContent = 'Offline Ready';
-                  else if (t.indexOf('Save all 20 HTML apps for offline study') === 0) {
-                    el.textContent = 'All 20 exams are bundled offline inside this app.';
+                  if (t === 'Not saved for offline yet' || t.indexOf('Save all 20 HTML apps for offline study') === 0) {
+                    var card = el.closest('section, article, [class*="card" i], [class*="banner" i], [class*="offline" i], [id*="offline" i]');
+                    if (card && (card.textContent || '').length < 240) card.style.display = 'none';
+                    else if (el.parentElement && (el.parentElement.textContent || '').length < 240) el.parentElement.style.display = 'none';
                   }
+                  if (t === 'Online') el.textContent = 'Offline Ready';
+                  if (t === '0 / 20 cached') el.textContent = '20 / 20 Ready';
                 });
                 document.querySelectorAll('[id*="install" i], [class*="install" i]').forEach(function(el){
                   if (el.tagName === 'BUTTON') el.style.display = 'none';
