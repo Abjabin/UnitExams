@@ -512,7 +512,7 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
 
-  /* RESPONSIVE TABLES: ALWAYS wrap <td> value in .cell-val CSS grid — NEVER bare td { display: flex }! */
+  
   .table-wrap {
     width: 100%;
     overflow-x: auto;
@@ -542,14 +542,14 @@
   }
   .resp-table tbody tr:last-child td { border-bottom: none; }
   .cell-val {
-    display: grid;
-    align-content: start;
+    
+    
     line-height: 1.4;
     overflow-wrap: anywhere;
   }
   @media (max-width: 640px) {
-    .resp-table thead { display: none; }
-    .resp-table, .resp-table tbody, .resp-table tr { display: grid; grid-template-columns: 1fr; width: 100%; }
+    .resp-table thead {/* thead kept visible */}
+    .resp-table, .resp-table tbody, .resp-table tr {   width: 100%; }
     .resp-table tbody tr {
       border-bottom: 1px solid var(--border-strong);
       padding: 0.45rem 0.65rem;
@@ -557,19 +557,13 @@
     }
     .resp-table tbody tr:last-child { border-bottom: none; }
     .resp-table td {
-      display: grid;
-      grid-template-columns: 108px 1fr;
-      gap: 0.45rem;
+      
+      
+      
       padding: 0.22rem 0;
       border-bottom: none;
     }
-    .resp-table td::before {
-      content: attr(data-label);
-      font-size: 0.71rem;
-      font-weight: 800;
-      color: var(--muted);
-      line-height: 1.35;
-    }
+    .resp-table td::before {content:none !important;display:none !important;}
   }
 
   /* Worked Examples */
@@ -655,7 +649,446 @@
     padding: 0.8rem;
   }
   .is-hidden { display: none !important; }
+
+
+/* =====================================================================
+   MINIMALIST DOT-GRID JOURNAL DESIGN & SUP/SUB FIX
+   100% offline-safe · 4-theme calibrated · Zero horizontal overflow
+   ===================================================================== */
+
+/* Theme-calibrated dot-grid, sage divider, & pastel marker swipes */
+:root, [data-theme="charcoal"] {
+  --j-page: #1b1e21;
+  --j-dot: rgba(180, 190, 185, 0.14);
+  --j-sage-line: rgba(126, 168, 140, 0.26);
+  --j-mark-sage: rgba(16, 185, 129, 0.26);
+  --j-mark-yellow: rgba(234, 179, 8, 0.24);
+  --j-wash-sage: rgba(16, 185, 129, 0.08);
+  --j-wash-yellow: rgba(234, 179, 8, 0.08);
+  --j-wash-warn: rgba(239, 68, 68, 0.08);
+  --j-pen: 'Kalam', 'Patrick Hand', 'Segoe Print', 'Bradley Hand', 'Noteworthy', 'Comic Neue', Georgia, serif;
+}
+[data-theme="oled"] {
+  --j-page: #050606;
+  --j-dot: rgba(160, 175, 168, 0.15);
+  --j-sage-line: rgba(110, 165, 132, 0.26);
+  --j-mark-sage: rgba(16, 185, 129, 0.28);
+  --j-mark-yellow: rgba(250, 204, 21, 0.22);
+  --j-wash-sage: rgba(16, 185, 129, 0.10);
+  --j-wash-yellow: rgba(250, 204, 21, 0.08);
+  --j-wash-warn: rgba(248, 113, 113, 0.09);
+}
+[data-theme="paper"] {
+  --j-page: #f8f7f2;
+  --j-dot: rgba(98, 96, 88, 0.22);
+  --j-sage-line: rgba(112, 146, 122, 0.34);
+  --j-mark-sage: rgba(185, 216, 194, 0.85);
+  --j-mark-yellow: rgba(247, 232, 155, 0.88);
+  --j-wash-sage: rgba(185, 216, 194, 0.24);
+  --j-wash-yellow: rgba(247, 232, 155, 0.28);
+  --j-wash-warn: rgba(235, 190, 185, 0.26);
+}
+[data-theme="sepia"] {
+  --j-page: #f5eedb;
+  --j-dot: rgba(118, 98, 70, 0.22);
+  --j-sage-line: rgba(96, 130, 106, 0.34);
+  --j-mark-sage: rgba(173, 204, 178, 0.78);
+  --j-mark-yellow: rgba(240, 219, 136, 0.82);
+  --j-wash-sage: rgba(173, 204, 178, 0.22);
+  --j-wash-yellow: rgba(240, 219, 136, 0.25);
+  --j-wash-warn: rgba(220, 165, 155, 0.22);
+}
+
+/* Warm paper pen ink refinement */
+[data-theme="paper"] body {
+  background-color: #efede6 !important;
+  color: #22252a !important;
+}
+[data-theme="sepia"] body {
+  background-color: #ebe2cc !important;
+}
+
+/* Mandatory baseline-locked superscripts & subscripts */
+sup, sub {
+  font-size: 0.72em !important;
+  line-height: 0 !important;
+  position: relative !important;
+  vertical-align: baseline !important;
+  display: inline !important;
+}
+sup { top: -0.42em !important; }
+sub { bottom: -0.2em !important; }
+
+/* Zero horizontal page overflow + neat journal line rhythm */
+html, body {
+  max-width: 100% !important;
+  overflow-x: clip !important;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Calm sticky header */
+.top-bar {
+  box-shadow: none !important;
+  border-bottom: 1px solid var(--j-sage-line) !important;
+}
+.top-title {
+  font-family: var(--j-pen);
+  font-weight: 700;
+  font-size: 1rem !important;
+  letter-spacing: 0.01em;
+}
+
+/* Minimalist journal hero, controls, & grade headers */
+.hero, .controls, .nav-strips, .constants-card {
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  border: 1px solid var(--j-sage-line) !important;
+  background-color: var(--j-page) !important;
+}
+.hero h1 {
+  font-family: var(--j-pen);
+  font-size: 1.42rem !important;
+  line-height: 1.24 !important;
+  display: inline;
+  background: linear-gradient(transparent 56%, var(--j-mark-sage) 56%, var(--j-mark-sage) 94%, transparent 94%);
+  padding: 0 3px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.grade-banner {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid var(--j-sage-line) !important;
+  border-radius: 0 !important;
+  padding: 6px 0 10px 2px !important;
+  margin-bottom: 14px !important;
+}
+.grade-banner h2, .constants-card h2 {
+  font-family: var(--j-pen);
+  font-size: 1.24rem !important;
+  letter-spacing: 0 !important;
+  display: inline;
+  background: linear-gradient(transparent 54%, var(--j-mark-sage) 54%, var(--j-mark-sage) 94%, transparent 94%);
+  padding: 0 3px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* =====================================================================
+   CLEAN MINIMALIST DOT-GRID JOURNAL SHEET (no rings/holes)
+   ===================================================================== */
+.unit-card, .section-card, .card, .topic-card {
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  border: 1px solid var(--j-sage-line) !important;
+  margin-bottom: 18px !important;
+  position: relative;
+  background-color: var(--j-page) !important;
+  background-image:
+    radial-gradient(circle, var(--j-dot) 0.9px, transparent 1.1px) !important;
+  background-size: 18px 18px !important;
+  background-position: 9px 9px !important;
+  background-repeat: repeat !important;
+  overflow: hidden;
+}
+
+/* Transparent inner wrappers so the dot-grid flows seamlessly */
+.unit-head, .unit-body, .card-head, .card-body, .section-body, .subsec {
+  background: transparent !important;
+}
+.unit-head {
+  border-bottom: 1px solid var(--j-sage-line) !important;
+  padding: 14px 16px 11px 16px !important;
+}
+.unit-body {
+  padding: 14px 16px 18px 16px !important;
+  gap: 13px !important;
+}
+.card-body, .section-body {
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+}
+.unit-meta .badge-grade, .unit-meta .badge-pages, .unit-meta .badge-qs {
+  font-size: 9.5px !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  border-radius: 3px !important;
+  border: 1px solid var(--j-sage-line) !important;
+  background: transparent !important;
+  padding: 2px 6px !important;
+}
+.unit-title, .unit-card h2, .unit-card h3, .section-card h2, .section-card h3, .module-card h2, .module-card h3 {
+  font-family: var(--j-pen);
+  letter-spacing: 0 !important;
+  line-height: 1.32 !important;
+}
+.unit-title {
+  font-size: 1.15rem !important;
+  font-weight: 700 !important;
+}
+.sub-block + .sub-block {
+  padding-top: 10px;
+  border-top: 1px dotted var(--j-sage-line);
+}
+
+/* SIGNATURE PASTEL HIGHLIGHTER-SWIPE HEADINGS (like reference photo right page!) */
+.sub-block h4, .unit-body h4 {
+  font-family: var(--j-pen) !important;
+  font-size: 0.96rem !important;
+  font-weight: 700 !important;
+  text-transform: none !important;
+  letter-spacing: 0.01em !important;
+  color: var(--text) !important;
+  margin: 0 0 8px !important;
+  display: inline !important;
+  line-height: 1.45 !important;
+  border: none !important;
+  padding: 0 3px !important;
+  background: linear-gradient(transparent 50%, var(--j-mark-sage) 50%, var(--j-mark-sage) 94%, transparent 94%) !important;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.trap-box h4 {
+  background: linear-gradient(transparent 50%, var(--j-mark-yellow) 50%, var(--j-mark-yellow) 94%, transparent 94%) !important;
+  color: var(--text) !important;
+}
+.sub-block h4 + *, .intuition-box h4 + *, .trap-box h4 + * {
+  margin-top: 6px !important;
+}
+
+/* Soft open journal callouts (no heavy nested boxes!) */
+.intuition-box {
+  background: var(--j-wash-sage) !important;
+  border: none !important;
+  border-left: 2.5px solid var(--j-sage-line) !important;
+  border-radius: 0 4px 4px 0 !important;
+  padding: 7px 11px !important;
+}
+.trap-box {
+  background: var(--j-wash-yellow) !important;
+  border: none !important;
+  border-left: 2.5px solid #d4a72c !important;
+  border-radius: 0 4px 4px 0 !important;
+  padding: 8px 11px !important;
+}
+.quirk-box {
+  background: var(--j-wash-warn) !important;
+  border: none !important;
+  border-left: 2.5px solid #c97a70 !important;
+  border-radius: 0 4px 4px 0 !important;
+  padding: 7px 11px !important;
+}
+.formula-row {
+  background: transparent !important;
+  border: none !important;
+  border-left: 2px solid var(--accent) !important;
+  border-bottom: 1px dotted var(--j-sage-line) !important;
+  border-radius: 0 !important;
+  padding: 6px 10px !important;
+}
+.formula-name {
+  font-size: 9.5px !important;
+  letter-spacing: 0.09em !important;
+  text-transform: uppercase !important;
+  color: var(--muted) !important;
+}
+.formula-eq {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+  letter-spacing: 0 !important;
+  background: linear-gradient(transparent 62%, var(--j-mark-sage) 62%, var(--j-mark-sage) 96%, transparent 96%);
+  display: inline;
+  padding: 0 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.ex-card, .worked-example {
+  background: var(--j-wash-sage) !important;
+  border: 1px solid var(--j-sage-line) !important;
+  border-radius: 5px !important;
+  box-shadow: none !important;
+}
+mark, .hi {
+  background: var(--j-mark-yellow);
+  color: var(--text);
+  padding: 0 3px;
+  border-radius: 2px;
+}
+
+/* SVGs & code stay clean inside the journal margin */
+.fig-card {
+  background: var(--surface) !important;
+  border: 1px solid var(--j-sage-line) !important;
+  border-radius: 5px !important;
+  padding: 9px !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+}
+.fig-card svg, svg {
+  max-width: 100%;
+  height: auto;
+}
+pre, code {
+  overflow-x: auto;
+  max-width: 100%;
+}
+.clean-list {
+  line-height: 1.64 !important;
+  padding-left: 16px !important;
+  margin-top: 6px !important;
+  list-style: none !important;
+}
+.clean-list li {
+  display: list-item !important;
+  position: relative;
+}
+.clean-list li::before {
+  content: '–';
+  position: absolute;
+  left: -13px;
+  color: var(--j-sage-line);
+  font-weight: 700;
+}
+p {
+  display: block;
+}
+li {
+  display: list-item;
+}
+
+/* =====================================================================
+   CLEAN REAL HORIZONTAL STUDY-JOURNAL TABLES (NO STACKED FORM CARDS!)
+   ===================================================================== */
+.table-wrap, .tbl-wrap {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  border: 1px solid var(--j-sage-line) !important;
+  border-radius: 5px !important;
+  background: var(--j-page) !important;
+  margin: 8px 0 10px !important;
+}
+.table-wrap table, .tbl-wrap table, table.resp-table {
+  display: table !important;
+  width: 100% !important;
+  min-width: 300px;
+  border-collapse: collapse !important;
+  border-spacing: 0 !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  font-size: 12.8px !important;
+  line-height: 1.48 !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+.table-wrap thead, .tbl-wrap thead, table.resp-table thead {
+  display: table-header-group !important;
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  overflow: visible !important;
+  background: var(--j-wash-sage) !important;
+}
+.table-wrap tbody, .tbl-wrap tbody, table.resp-table tbody {
+  display: table-row-group !important;
+  width: auto !important;
+}
+.table-wrap tr, .tbl-wrap tr, table.resp-table tr {
+  display: table-row !important;
+  width: auto !important;
+  border: none !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+.table-wrap thead th, .tbl-wrap thead th, table.resp-table thead th {
+  display: table-cell !important;
+  text-align: left !important;
+  vertical-align: bottom !important;
+  padding: 7px 9px !important;
+  font-size: 9.8px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.07em !important;
+  color: var(--muted) !important;
+  background: var(--j-wash-sage) !important;
+  border: none !important;
+  border-bottom: 1px solid var(--j-sage-line) !important;
+  white-space: nowrap !important;
+}
+.table-wrap tbody td, .tbl-wrap tbody td, table.resp-table tbody td {
+  display: table-cell !important;
+  vertical-align: top !important;
+  padding: 7px 9px !important;
+  border: none !important;
+  border-bottom: 1px solid var(--j-sage-line) !important;
+  color: var(--text) !important;
+  background: transparent !important;
+  white-space: normal !important;
+  width: auto !important;
+}
+.table-wrap tbody tr:last-child td,
+.tbl-wrap tbody tr:last-child td,
+table.resp-table tbody tr:last-child td {
+  border-bottom: none !important;
+}
+.table-wrap tbody tr:nth-child(even) td,
+.tbl-wrap tbody tr:nth-child(even) td,
+table.resp-table tbody tr:nth-child(even) td {
+  background: rgba(127, 127, 127, 0.03) !important;
+}
+.table-wrap tbody td::before,
+.tbl-wrap tbody td::before,
+table.resp-table tbody td::before,
+.cell-val::before {
+  content: none !important;
+  display: none !important;
+}
+.cell-val {
+  display: block !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  min-width: 0 !important;
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+  line-height: 1.48 !important;
+}
+.cell-val sup, .cell-val sub,
+.table-wrap td sup, .table-wrap td sub,
+.tbl-wrap td sup, .tbl-wrap td sub {
+  display: inline !important;
+  position: relative !important;
+  font-size: 0.72em !important;
+  line-height: 0 !important;
+  vertical-align: baseline !important;
+}
+.cell-val b, .cell-val strong, .cell-val em, .cell-val i, .cell-val code, .cell-val span {
+  display: inline !important;
+}
+
+/* Small-screen phone tuning (360px) */
+@media (max-width: 600px) {
+  .wrap { padding-left: 7px !important; padding-right: 7px !important; }
+  .unit-head { padding: 12px 14px 10px 14px !important; }
+  .unit-body { padding: 12px 14px 16px 14px !important; }
+  .card-body, .section-body { padding-left: 14px !important; padding-right: 14px !important; }
+  .table-wrap table, .tbl-wrap table, table.resp-table {
+    font-size: 12px !important;
+  }
+  .table-wrap thead th, .tbl-wrap thead th, table.resp-table thead th {
+    padding: 6px 8px !important;
+    font-size: 9.5px !important;
+  }
+  .table-wrap tbody td, .tbl-wrap tbody td, table.resp-table tbody td {
+    padding: 6px 8px !important;
+  }
+}
 </style>
+<script>/*ue-theme-sync*/(function(){try{var u=localStorage.getItem("unitexams-theme");if(u){var m={dark:"charcoal",charcoal:"charcoal",oled:"oled",light:"paper",paper:"paper",sepia:"sepia"}[u]||"charcoal";document.documentElement.setAttribute("data-theme",m);localStorage.setItem("math_notes_theme_v1",m);}else{localStorage.setItem("unitexams-theme","dark");}}catch(e){}})();</script>
 </head>
 <body>
 
@@ -758,7 +1191,7 @@
 
     <div class="block">
       <div class="block-label">Quick Reference Table</div>
-      <div class="table-wrap"><table class="resp-table"><thead><tr><th>Notation</th><th>Meaning</th><th>Common Trap</th></tr></thead><tbody><tr><td data-label="Notation"><span class="cell-val">a ∈ A</span></td><td data-label="Meaning"><span class="cell-val">a is an element inside A</span></td><td data-label="Common Trap"><span class="cell-val">Writing {a} ∈ A unless {a} is literally listed as an element</span></td></tr><tr><td data-label="Notation"><span class="cell-val">{a} ⊆ A</span></td><td data-label="Meaning"><span class="cell-val">Every element of {a} is in A</span></td><td data-label="Common Trap"><span class="cell-val">Confusing ∅ ⊆ A (always true) with ∅ ∈ A (only if listed)</span></td></tr><tr><td data-label="Notation"><span class="cell-val">A \ B</span></td><td data-label="Meaning"><span class="cell-val">In A AND NOT in B (relative complement)</span></td><td data-label="Common Trap"><span class="cell-val">Assuming A \ B = B \ A (not commutative)</span></td></tr><tr><td data-label="Notation"><span class="cell-val">A ∩ B = ∅</span></td><td data-label="Meaning"><span class="cell-val">Disjoint sets (no common elements)</span></td><td data-label="Common Trap"><span class="cell-val">Thinking equal cardinality means equal sets (A = B requires same elements)</span></td></tr></tbody></table></div>
+      <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="resp-table"><thead><tr><th>Notation</th><th>Meaning</th><th>Common Trap</th></tr></thead><tbody><tr><td data-label="Notation"><span class="cell-val">a ∈ A</span></td><td data-label="Meaning"><span class="cell-val">a is an element inside A</span></td><td data-label="Common Trap"><span class="cell-val">Writing {a} ∈ A unless {a} is literally listed as an element</span></td></tr><tr><td data-label="Notation"><span class="cell-val">{a} ⊆ A</span></td><td data-label="Meaning"><span class="cell-val">Every element of {a} is in A</span></td><td data-label="Common Trap"><span class="cell-val">Confusing ∅ ⊆ A (always true) with ∅ ∈ A (only if listed)</span></td></tr><tr><td data-label="Notation"><span class="cell-val">A \ B</span></td><td data-label="Meaning"><span class="cell-val">In A AND NOT in B (relative complement)</span></td><td data-label="Common Trap"><span class="cell-val">Assuming A \ B = B \ A (not commutative)</span></td></tr><tr><td data-label="Notation"><span class="cell-val">A ∩ B = ∅</span></td><td data-label="Meaning"><span class="cell-val">Disjoint sets (no common elements)</span></td><td data-label="Common Trap"><span class="cell-val">Thinking equal cardinality means equal sets (A = B requires same elements)</span></td></tr></tbody></table></div>
     </div>
 
     <div class="block">
@@ -815,7 +1248,7 @@
 
     <div class="block">
       <div class="block-label">Quick Reference Table</div>
-      <div class="table-wrap"><table class="resp-table"><thead><tr><th>Divisor</th><th>Test Rule</th><th>Key Subtlety</th></tr></thead><tbody><tr><td data-label="Divisor"><span class="cell-val">3 or 9</span></td><td data-label="Test Rule"><span class="cell-val">Sum of digits divisible by 3 or 9</span></td><td data-label="Key Subtlety"><span class="cell-val">Works in base 10 because 10 ≡ 1 (mod 9)</span></td></tr><tr><td data-label="Divisor"><span class="cell-val">4 or 8</span></td><td data-label="Test Rule"><span class="cell-val">Last 2 digits ÷ 4; last 3 digits ÷ 8</span></td><td data-label="Key Subtlety"><span class="cell-val">÷2 and ÷4 does NOT guarantee ÷8</span></td></tr><tr><td data-label="Divisor"><span class="cell-val">6</span></td><td data-label="Test Rule"><span class="cell-val">Divisible by BOTH 2 and 3</span></td><td data-label="Key Subtlety"><span class="cell-val">Co-prime factors guarantee combined divisibility</span></td></tr><tr><td data-label="Divisor"><span class="cell-val">11</span></td><td data-label="Test Rule"><span class="cell-val">(Sum of odd-place digits) − (even-place) ÷ 11</span></td><td data-label="Key Subtlety"><span class="cell-val">Difference can be 0, ±11, ±22, …</span></td></tr><tr><td data-label="Divisor"><span class="cell-val">Rational vs Irrational</span></td><td data-label="Test Rule"><span class="cell-val">ℚ = terminating or repeating decimal</span></td><td data-label="Key Subtlety"><span class="cell-val">Non-terminating non-repeating (√2, π, e) = ℝ \ ℚ</span></td></tr></tbody></table></div>
+      <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="resp-table"><thead><tr><th>Divisor</th><th>Test Rule</th><th>Key Subtlety</th></tr></thead><tbody><tr><td data-label="Divisor"><span class="cell-val">3 or 9</span></td><td data-label="Test Rule"><span class="cell-val">Sum of digits divisible by 3 or 9</span></td><td data-label="Key Subtlety"><span class="cell-val">Works in base 10 because 10 ≡ 1 (mod 9)</span></td></tr><tr><td data-label="Divisor"><span class="cell-val">4 or 8</span></td><td data-label="Test Rule"><span class="cell-val">Last 2 digits ÷ 4; last 3 digits ÷ 8</span></td><td data-label="Key Subtlety"><span class="cell-val">÷2 and ÷4 does NOT guarantee ÷8</span></td></tr><tr><td data-label="Divisor"><span class="cell-val">6</span></td><td data-label="Test Rule"><span class="cell-val">Divisible by BOTH 2 and 3</span></td><td data-label="Key Subtlety"><span class="cell-val">Co-prime factors guarantee combined divisibility</span></td></tr><tr><td data-label="Divisor"><span class="cell-val">11</span></td><td data-label="Test Rule"><span class="cell-val">(Sum of odd-place digits) − (even-place) ÷ 11</span></td><td data-label="Key Subtlety"><span class="cell-val">Difference can be 0, ±11, ±22, …</span></td></tr><tr><td data-label="Divisor"><span class="cell-val">Rational vs Irrational</span></td><td data-label="Test Rule"><span class="cell-val">ℚ = terminating or repeating decimal</span></td><td data-label="Key Subtlety"><span class="cell-val">Non-terminating non-repeating (√2, π, e) = ℝ \ ℚ</span></td></tr></tbody></table></div>
     </div>
 
     <div class="block">
@@ -870,7 +1303,7 @@
 
     <div class="block">
       <div class="block-label">Quick Reference Table</div>
-      <div class="table-wrap"><table class="resp-table"><thead><tr><th>Equation Type</th><th>Core Method</th><th>Verification Check</th></tr></thead><tbody><tr><td data-label="Equation Type"><span class="cell-val">Linear System (2×2)</span></td><td data-label="Core Method"><span class="cell-val">Substitution, elimination, or ratio test</span></td><td data-label="Verification Check"><span class="cell-val">Check parallel vs coincident when determinant a₁b₂ − a₂b₁ = 0</span></td></tr><tr><td data-label="Equation Type"><span class="cell-val">Quadratic ax²+bx+c=0</span></td><td data-label="Core Method"><span class="cell-val">Factor, completing the square, or formula</span></td><td data-label="Verification Check"><span class="cell-val">Never divide both sides by x (loses x = 0 root!)</span></td></tr><tr><td data-label="Equation Type"><span class="cell-val">Absolute Value |u| = v</span></td><td data-label="Core Method"><span class="cell-val">Split into u = v and u = −v</span></td><td data-label="Verification Check"><span class="cell-val">Require v ≥ 0</span></td></tr><tr><td data-label="Equation Type"><span class="cell-val">Radical √u = v</span></td><td data-label="Core Method"><span class="cell-val">Isolate radical, square both sides</span></td><td data-label="Verification Check"><span class="cell-val">Reject any root making v &lt; 0 or u &lt; 0</span></td></tr></tbody></table></div>
+      <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="resp-table"><thead><tr><th>Equation Type</th><th>Core Method</th><th>Verification Check</th></tr></thead><tbody><tr><td data-label="Equation Type"><span class="cell-val">Linear System (2×2)</span></td><td data-label="Core Method"><span class="cell-val">Substitution, elimination, or ratio test</span></td><td data-label="Verification Check"><span class="cell-val">Check parallel vs coincident when determinant a₁b₂ − a₂b₁ = 0</span></td></tr><tr><td data-label="Equation Type"><span class="cell-val">Quadratic ax²+bx+c=0</span></td><td data-label="Core Method"><span class="cell-val">Factor, completing the square, or formula</span></td><td data-label="Verification Check"><span class="cell-val">Never divide both sides by x (loses x = 0 root!)</span></td></tr><tr><td data-label="Equation Type"><span class="cell-val">Absolute Value |u| = v</span></td><td data-label="Core Method"><span class="cell-val">Split into u = v and u = −v</span></td><td data-label="Verification Check"><span class="cell-val">Require v ≥ 0</span></td></tr><tr><td data-label="Equation Type"><span class="cell-val">Radical √u = v</span></td><td data-label="Core Method"><span class="cell-val">Isolate radical, square both sides</span></td><td data-label="Verification Check"><span class="cell-val">Reject any root making v &lt; 0 or u &lt; 0</span></td></tr></tbody></table></div>
     </div>
 
     <div class="block">
@@ -924,7 +1357,7 @@
 
     <div class="block">
       <div class="block-label">Quick Reference Table</div>
-      <div class="table-wrap"><table class="resp-table"><thead><tr><th>Form (with a &gt; 0)</th><th>If c &gt; 0</th><th>If c &lt; 0</th></tr></thead><tbody><tr><td data-label="Form (with a &gt; 0)"><span class="cell-val">|x − h| &lt; c</span></td><td data-label="If c &gt; 0"><span class="cell-val">(h − c, h + c)</span></td><td data-label="If c &lt; 0"><span class="cell-val">∅ (no solution)</span></td></tr><tr><td data-label="Form (with a &gt; 0)"><span class="cell-val">|x − h| ≤ c</span></td><td data-label="If c &gt; 0"><span class="cell-val">[h − c, h + c]</span></td><td data-label="If c &lt; 0"><span class="cell-val">∅ (no solution)</span></td></tr><tr><td data-label="Form (with a &gt; 0)"><span class="cell-val">|x − h| &gt; c</span></td><td data-label="If c &gt; 0"><span class="cell-val">(−∞, h − c) ∪ (h + c, ∞)</span></td><td data-label="If c &lt; 0"><span class="cell-val">ℝ (always true)</span></td></tr><tr><td data-label="Form (with a &gt; 0)"><span class="cell-val">|x − h| ≥ c</span></td><td data-label="If c &gt; 0"><span class="cell-val">(−∞, h − c] ∪ [h + c, ∞)</span></td><td data-label="If c &lt; 0"><span class="cell-val">ℝ (always true)</span></td></tr></tbody></table></div>
+      <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="resp-table"><thead><tr><th>Form (with a &gt; 0)</th><th>If c &gt; 0</th><th>If c &lt; 0</th></tr></thead><tbody><tr><td data-label="Form (with a &gt; 0)"><span class="cell-val">|x − h| &lt; c</span></td><td data-label="If c &gt; 0"><span class="cell-val">(h − c, h + c)</span></td><td data-label="If c &lt; 0"><span class="cell-val">∅ (no solution)</span></td></tr><tr><td data-label="Form (with a &gt; 0)"><span class="cell-val">|x − h| ≤ c</span></td><td data-label="If c &gt; 0"><span class="cell-val">[h − c, h + c]</span></td><td data-label="If c &lt; 0"><span class="cell-val">∅ (no solution)</span></td></tr><tr><td data-label="Form (with a &gt; 0)"><span class="cell-val">|x − h| &gt; c</span></td><td data-label="If c &gt; 0"><span class="cell-val">(−∞, h − c) ∪ (h + c, ∞)</span></td><td data-label="If c &lt; 0"><span class="cell-val">ℝ (always true)</span></td></tr><tr><td data-label="Form (with a &gt; 0)"><span class="cell-val">|x − h| ≥ c</span></td><td data-label="If c &gt; 0"><span class="cell-val">(−∞, h − c] ∪ [h + c, ∞)</span></td><td data-label="If c &lt; 0"><span class="cell-val">ℝ (always true)</span></td></tr></tbody></table></div>
     </div>
 
     <div class="block">
@@ -978,7 +1411,7 @@
 
     <div class="block">
       <div class="block-label">Quick Reference Table</div>
-      <div class="table-wrap"><table class="resp-table"><thead><tr><th>Angle θ</th><th>sin θ</th><th>cos θ</th><th>tan θ</th></tr></thead><tbody><tr><td data-label="Angle θ"><span class="cell-val">30° (π/6)</span></td><td data-label="sin θ"><span class="cell-val">1/2</span></td><td data-label="cos θ"><span class="cell-val">√3/2</span></td><td data-label="tan θ"><span class="cell-val">√3/3</span></td></tr><tr><td data-label="Angle θ"><span class="cell-val">45° (π/4)</span></td><td data-label="sin θ"><span class="cell-val">√2/2</span></td><td data-label="cos θ"><span class="cell-val">√2/2</span></td><td data-label="tan θ"><span class="cell-val">1</span></td></tr><tr><td data-label="Angle θ"><span class="cell-val">60° (π/3)</span></td><td data-label="sin θ"><span class="cell-val">√3/2</span></td><td data-label="cos θ"><span class="cell-val">1/2</span></td><td data-label="tan θ"><span class="cell-val">√3</span></td></tr></tbody></table></div>
+      <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="resp-table"><thead><tr><th>Angle θ</th><th>sin θ</th><th>cos θ</th><th>tan θ</th></tr></thead><tbody><tr><td data-label="Angle θ"><span class="cell-val">30° (π/6)</span></td><td data-label="sin θ"><span class="cell-val">1/2</span></td><td data-label="cos θ"><span class="cell-val">√3/2</span></td><td data-label="tan θ"><span class="cell-val">√3/3</span></td></tr><tr><td data-label="Angle θ"><span class="cell-val">45° (π/4)</span></td><td data-label="sin θ"><span class="cell-val">√2/2</span></td><td data-label="cos θ"><span class="cell-val">√2/2</span></td><td data-label="tan θ"><span class="cell-val">1</span></td></tr><tr><td data-label="Angle θ"><span class="cell-val">60° (π/3)</span></td><td data-label="sin θ"><span class="cell-val">√3/2</span></td><td data-label="cos θ"><span class="cell-val">1/2</span></td><td data-label="tan θ"><span class="cell-val">√3</span></td></tr></tbody></table></div>
     </div>
 
     <div class="block">
@@ -1061,7 +1494,7 @@
 
     <div class="block">
       <div class="block-label">Quick Reference Table</div>
-      <div class="table-wrap"><table class="resp-table"><thead><tr><th>Regular Polygon (n)</th><th>Central/Ext Angle</th><th>Each Interior</th><th>Lines of Symmetry</th></tr></thead><tbody><tr><td data-label="Regular Polygon (n)"><span class="cell-val">Pentagon (5)</span></td><td data-label="Central/Ext Angle"><span class="cell-val">72°</span></td><td data-label="Each Interior"><span class="cell-val">108°</span></td><td data-label="Lines of Symmetry"><span class="cell-val">5</span></td></tr><tr><td data-label="Regular Polygon (n)"><span class="cell-val">Hexagon (6)</span></td><td data-label="Central/Ext Angle"><span class="cell-val">60°</span></td><td data-label="Each Interior"><span class="cell-val">120°</span></td><td data-label="Lines of Symmetry"><span class="cell-val">6</span></td></tr><tr><td data-label="Regular Polygon (n)"><span class="cell-val">Octagon (8)</span></td><td data-label="Central/Ext Angle"><span class="cell-val">45°</span></td><td data-label="Each Interior"><span class="cell-val">135°</span></td><td data-label="Lines of Symmetry"><span class="cell-val">8</span></td></tr><tr><td data-label="Regular Polygon (n)"><span class="cell-val">Decagon (10)</span></td><td data-label="Central/Ext Angle"><span class="cell-val">36°</span></td><td data-label="Each Interior"><span class="cell-val">144°</span></td><td data-label="Lines of Symmetry"><span class="cell-val">10</span></td></tr></tbody></table></div>
+      <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="resp-table"><thead><tr><th>Regular Polygon (n)</th><th>Central/Ext Angle</th><th>Each Interior</th><th>Lines of Symmetry</th></tr></thead><tbody><tr><td data-label="Regular Polygon (n)"><span class="cell-val">Pentagon (5)</span></td><td data-label="Central/Ext Angle"><span class="cell-val">72°</span></td><td data-label="Each Interior"><span class="cell-val">108°</span></td><td data-label="Lines of Symmetry"><span class="cell-val">5</span></td></tr><tr><td data-label="Regular Polygon (n)"><span class="cell-val">Hexagon (6)</span></td><td data-label="Central/Ext Angle"><span class="cell-val">60°</span></td><td data-label="Each Interior"><span class="cell-val">120°</span></td><td data-label="Lines of Symmetry"><span class="cell-val">6</span></td></tr><tr><td data-label="Regular Polygon (n)"><span class="cell-val">Octagon (8)</span></td><td data-label="Central/Ext Angle"><span class="cell-val">45°</span></td><td data-label="Each Interior"><span class="cell-val">135°</span></td><td data-label="Lines of Symmetry"><span class="cell-val">8</span></td></tr><tr><td data-label="Regular Polygon (n)"><span class="cell-val">Decagon (10)</span></td><td data-label="Central/Ext Angle"><span class="cell-val">36°</span></td><td data-label="Each Interior"><span class="cell-val">144°</span></td><td data-label="Lines of Symmetry"><span class="cell-val">10</span></td></tr></tbody></table></div>
     </div>
 
     <div class="block">
@@ -1114,7 +1547,7 @@
 
     <div class="block">
       <div class="block-label">Quick Reference Table</div>
-      <div class="table-wrap"><table class="resp-table"><thead><tr><th>Dimension</th><th>Quantity</th><th>Ratio if Scale Factor = k</th></tr></thead><tbody><tr><td data-label="Dimension"><span class="cell-val">1D</span></td><td data-label="Quantity"><span class="cell-val">Sides, altitudes, medians, perimeters</span></td><td data-label="Ratio if Scale Factor = k"><span class="cell-val">k (same as side ratio)</span></td></tr><tr><td data-label="Dimension"><span class="cell-val">2D</span></td><td data-label="Quantity"><span class="cell-val">Areas of triangles, polygons, surface areas</span></td><td data-label="Ratio if Scale Factor = k"><span class="cell-val">k²</span></td></tr><tr><td data-label="Dimension"><span class="cell-val">3D</span></td><td data-label="Quantity"><span class="cell-val">Volumes of similar solids</span></td><td data-label="Ratio if Scale Factor = k"><span class="cell-val">k³</span></td></tr></tbody></table></div>
+      <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="resp-table"><thead><tr><th>Dimension</th><th>Quantity</th><th>Ratio if Scale Factor = k</th></tr></thead><tbody><tr><td data-label="Dimension"><span class="cell-val">1D</span></td><td data-label="Quantity"><span class="cell-val">Sides, altitudes, medians, perimeters</span></td><td data-label="Ratio if Scale Factor = k"><span class="cell-val">k (same as side ratio)</span></td></tr><tr><td data-label="Dimension"><span class="cell-val">2D</span></td><td data-label="Quantity"><span class="cell-val">Areas of triangles, polygons, surface areas</span></td><td data-label="Ratio if Scale Factor = k"><span class="cell-val">k²</span></td></tr><tr><td data-label="Dimension"><span class="cell-val">3D</span></td><td data-label="Quantity"><span class="cell-val">Volumes of similar solids</span></td><td data-label="Ratio if Scale Factor = k"><span class="cell-val">k³</span></td></tr></tbody></table></div>
     </div>
 
     <div class="block">
@@ -1168,7 +1601,7 @@
 
     <div class="block">
       <div class="block-label">Quick Reference Table</div>
-      <div class="table-wrap"><table class="resp-table"><thead><tr><th>Property</th><th>Formula</th><th>Trap</th></tr></thead><tbody><tr><td data-label="Property"><span class="cell-val">Triangle Inequality</span></td><td data-label="Formula"><span class="cell-val">‖u + v‖ ≤ ‖u‖ + ‖v‖</span></td><td data-label="Trap"><span class="cell-val">Equality holds ONLY when same direction</span></td></tr><tr><td data-label="Property"><span class="cell-val">Scalar Scaling of Norm</span></td><td data-label="Formula"><span class="cell-val">‖−3v‖ = 3‖v‖</span></td><td data-label="Trap"><span class="cell-val">Pulling out −3 as −3‖v‖ (norm is NEVER negative!)</span></td></tr><tr><td data-label="Property"><span class="cell-val">Head-to-Tail Vector</span></td><td data-label="Formula"><span class="cell-val">AB⃗ = (x_B − x_A, y_B − y_A)</span></td><td data-label="Trap"><span class="cell-val">Computing A − B reverses the vector direction</span></td></tr></tbody></table></div>
+      <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="resp-table"><thead><tr><th>Property</th><th>Formula</th><th>Trap</th></tr></thead><tbody><tr><td data-label="Property"><span class="cell-val">Triangle Inequality</span></td><td data-label="Formula"><span class="cell-val">‖u + v‖ ≤ ‖u‖ + ‖v‖</span></td><td data-label="Trap"><span class="cell-val">Equality holds ONLY when same direction</span></td></tr><tr><td data-label="Property"><span class="cell-val">Scalar Scaling of Norm</span></td><td data-label="Formula"><span class="cell-val">‖−3v‖ = 3‖v‖</span></td><td data-label="Trap"><span class="cell-val">Pulling out −3 as −3‖v‖ (norm is NEVER negative!)</span></td></tr><tr><td data-label="Property"><span class="cell-val">Head-to-Tail Vector</span></td><td data-label="Formula"><span class="cell-val">AB⃗ = (x_B − x_A, y_B − y_A)</span></td><td data-label="Trap"><span class="cell-val">Computing A − B reverses the vector direction</span></td></tr></tbody></table></div>
     </div>
 
     <div class="block">
@@ -1222,7 +1655,7 @@
 
     <div class="block">
       <div class="block-label">Quick Reference Table</div>
-      <div class="table-wrap"><table class="resp-table"><thead><tr><th>Measure</th><th>Best Used When</th><th>Sensitive to Outliers?</th></tr></thead><tbody><tr><td data-label="Measure"><span class="cell-val">Mean (x̄)</span></td><td data-label="Best Used When"><span class="cell-val">Symmetric quantitative data</span></td><td data-label="Sensitive to Outliers?"><span class="cell-val">Yes (strongly pulled)</span></td></tr><tr><td data-label="Measure"><span class="cell-val">Median</span></td><td data-label="Best Used When"><span class="cell-val">Skewed data or extreme outliers</span></td><td data-label="Sensitive to Outliers?"><span class="cell-val">No (resistant)</span></td></tr><tr><td data-label="Measure"><span class="cell-val">Mode</span></td><td data-label="Best Used When"><span class="cell-val">Categorical data or most frequent value</span></td><td data-label="Sensitive to Outliers?"><span class="cell-val">No (can have 0, 1, or many modes)</span></td></tr><tr><td data-label="Measure"><span class="cell-val">Probability P(E)</span></td><td data-label="Best Used When"><span class="cell-val">Ratio of favorable outcomes to sample space</span></td><td data-label="Sensitive to Outliers?"><span class="cell-val">Always lies in [0, 1]</span></td></tr></tbody></table></div>
+      <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="resp-table"><thead><tr><th>Measure</th><th>Best Used When</th><th>Sensitive to Outliers?</th></tr></thead><tbody><tr><td data-label="Measure"><span class="cell-val">Mean (x̄)</span></td><td data-label="Best Used When"><span class="cell-val">Symmetric quantitative data</span></td><td data-label="Sensitive to Outliers?"><span class="cell-val">Yes (strongly pulled)</span></td></tr><tr><td data-label="Measure"><span class="cell-val">Median</span></td><td data-label="Best Used When"><span class="cell-val">Skewed data or extreme outliers</span></td><td data-label="Sensitive to Outliers?"><span class="cell-val">No (resistant)</span></td></tr><tr><td data-label="Measure"><span class="cell-val">Mode</span></td><td data-label="Best Used When"><span class="cell-val">Categorical data or most frequent value</span></td><td data-label="Sensitive to Outliers?"><span class="cell-val">No (can have 0, 1, or many modes)</span></td></tr><tr><td data-label="Measure"><span class="cell-val">Probability P(E)</span></td><td data-label="Best Used When"><span class="cell-val">Ratio of favorable outcomes to sample space</span></td><td data-label="Sensitive to Outliers?"><span class="cell-val">Always lies in [0, 1]</span></td></tr></tbody></table></div>
     </div>
 
     <div class="block">
@@ -1276,7 +1709,7 @@
 
     <div class="block">
       <div class="block-label">Quick Reference Table</div>
-      <div class="table-wrap"><table class="resp-table"><thead><tr><th>Test / Feature</th><th>Rule</th><th>Key Condition</th></tr></thead><tbody><tr><td data-label="Test / Feature"><span class="cell-val">Vertical Line Test</span></td><td data-label="Rule"><span class="cell-val">Is relation a function?</span></td><td data-label="Key Condition"><span class="cell-val">Every vertical line intersects ≤ 1 time</span></td></tr><tr><td data-label="Test / Feature"><span class="cell-val">Domain of √(expr)</span></td><td data-label="Rule"><span class="cell-val">expr ≥ 0</span></td><td data-label="Key Condition"><span class="cell-val">Never take even root of a negative number in ℝ</span></td></tr><tr><td data-label="Test / Feature"><span class="cell-val">Domain of 1/denom</span></td><td data-label="Rule"><span class="cell-val">denom ≠ 0</span></td><td data-label="Key Condition"><span class="cell-val">Exclude all zeros of denominator</span></td></tr><tr><td data-label="Test / Feature"><span class="cell-val">Range of ax² + bx + c</span></td><td data-label="Rule"><span class="cell-val">[k, ∞) if a &gt; 0; (−∞, k] if a &lt; 0</span></td><td data-label="Key Condition"><span class="cell-val">k = c − b²/(4a) = f(−b/(2a))</span></td></tr></tbody></table></div>
+      <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="resp-table"><thead><tr><th>Test / Feature</th><th>Rule</th><th>Key Condition</th></tr></thead><tbody><tr><td data-label="Test / Feature"><span class="cell-val">Vertical Line Test</span></td><td data-label="Rule"><span class="cell-val">Is relation a function?</span></td><td data-label="Key Condition"><span class="cell-val">Every vertical line intersects ≤ 1 time</span></td></tr><tr><td data-label="Test / Feature"><span class="cell-val">Domain of √(expr)</span></td><td data-label="Rule"><span class="cell-val">expr ≥ 0</span></td><td data-label="Key Condition"><span class="cell-val">Never take even root of a negative number in ℝ</span></td></tr><tr><td data-label="Test / Feature"><span class="cell-val">Domain of 1/denom</span></td><td data-label="Rule"><span class="cell-val">denom ≠ 0</span></td><td data-label="Key Condition"><span class="cell-val">Exclude all zeros of denominator</span></td></tr><tr><td data-label="Test / Feature"><span class="cell-val">Range of ax² + bx + c</span></td><td data-label="Rule"><span class="cell-val">[k, ∞) if a &gt; 0; (−∞, k] if a &lt; 0</span></td><td data-label="Key Condition"><span class="cell-val">k = c − b²/(4a) = f(−b/(2a))</span></td></tr></tbody></table></div>
     </div>
 
     <div class="block">
@@ -1365,7 +1798,7 @@
 
     <div class="block">
       <div class="block-label">Quick Reference Table</div>
-      <div class="table-wrap"><table class="resp-table"><thead><tr><th>Multiplicity m of Zero c</th><th>Graph Behavior at (c, 0)</th><th>Example</th></tr></thead><tbody><tr><td data-label="Multiplicity m of Zero c"><span class="cell-val">Odd (m = 1, 3, 5…)</span></td><td data-label="Graph Behavior at (c, 0)"><span class="cell-val">CROSSES the x-axis (straight if m=1, flat S if m≥3)</span></td><td data-label="Example"><span class="cell-val">(x − 2) crosses at x = 2</span></td></tr><tr><td data-label="Multiplicity m of Zero c"><span class="cell-val">Even (m = 2, 4, 6…)</span></td><td data-label="Graph Behavior at (c, 0)"><span class="cell-val">TOUCHES &amp; BOUNCES off the x-axis (tangent)</span></td><td data-label="Example"><span class="cell-val">(x + 1)² bounces at x = −1</span></td></tr><tr><td data-label="Multiplicity m of Zero c"><span class="cell-val">Not a polynomial</span></td><td data-label="Graph Behavior at (c, 0)"><span class="cell-val">Negative, fractional, or variable exponent</span></td><td data-label="Example"><span class="cell-val">x⁻¹, √x, 2ˣ, 1/x</span></td></tr></tbody></table></div>
+      <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="resp-table"><thead><tr><th>Multiplicity m of Zero c</th><th>Graph Behavior at (c, 0)</th><th>Example</th></tr></thead><tbody><tr><td data-label="Multiplicity m of Zero c"><span class="cell-val">Odd (m = 1, 3, 5…)</span></td><td data-label="Graph Behavior at (c, 0)"><span class="cell-val">CROSSES the x-axis (straight if m=1, flat S if m≥3)</span></td><td data-label="Example"><span class="cell-val">(x − 2) crosses at x = 2</span></td></tr><tr><td data-label="Multiplicity m of Zero c"><span class="cell-val">Even (m = 2, 4, 6…)</span></td><td data-label="Graph Behavior at (c, 0)"><span class="cell-val">TOUCHES &amp; BOUNCES off the x-axis (tangent)</span></td><td data-label="Example"><span class="cell-val">(x + 1)² bounces at x = −1</span></td></tr><tr><td data-label="Multiplicity m of Zero c"><span class="cell-val">Not a polynomial</span></td><td data-label="Graph Behavior at (c, 0)"><span class="cell-val">Negative, fractional, or variable exponent</span></td><td data-label="Example"><span class="cell-val">x⁻¹, √x, 2ˣ, 1/x</span></td></tr></tbody></table></div>
     </div>
 
     <div class="block">
@@ -1448,7 +1881,7 @@
 
     <div class="block">
       <div class="block-label">Quick Reference Table</div>
-      <div class="table-wrap"><table class="resp-table"><thead><tr><th>Property</th><th>f(x) = bˣ (b &gt; 0, b ≠ 1)</th><th>g(x) = log_b(x)</th></tr></thead><tbody><tr><td data-label="Property"><span class="cell-val">Domain</span></td><td data-label="f(x) = bˣ (b &gt; 0, b ≠ 1)"><span class="cell-val">(−∞, ∞)</span></td><td data-label="g(x) = log_b(x)"><span class="cell-val">(0, ∞)  [strictly positive!]</span></td></tr><tr><td data-label="Property"><span class="cell-val">Range</span></td><td data-label="f(x) = bˣ (b &gt; 0, b ≠ 1)"><span class="cell-val">(0, ∞)</span></td><td data-label="g(x) = log_b(x)"><span class="cell-val">(−∞, ∞)</span></td></tr><tr><td data-label="Property"><span class="cell-val">Intercept</span></td><td data-label="f(x) = bˣ (b &gt; 0, b ≠ 1)"><span class="cell-val">y-int: (0, 1); no x-int</span></td><td data-label="g(x) = log_b(x)"><span class="cell-val">x-int: (1, 0); no y-int</span></td></tr><tr><td data-label="Property"><span class="cell-val">Asymptote</span></td><td data-label="f(x) = bˣ (b &gt; 0, b ≠ 1)"><span class="cell-val">HA: y = 0</span></td><td data-label="g(x) = log_b(x)"><span class="cell-val">VA: x = 0</span></td></tr><tr><td data-label="Property"><span class="cell-val">Monotonicity</span></td><td data-label="f(x) = bˣ (b &gt; 0, b ≠ 1)"><span class="cell-val">↑ if b &gt; 1; ↓ if 0 &lt; b &lt; 1</span></td><td data-label="g(x) = log_b(x)"><span class="cell-val">↑ if b &gt; 1; ↓ if 0 &lt; b &lt; 1</span></td></tr></tbody></table></div>
+      <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="resp-table"><thead><tr><th>Property</th><th>f(x) = bˣ (b &gt; 0, b ≠ 1)</th><th>g(x) = log_b(x)</th></tr></thead><tbody><tr><td data-label="Property"><span class="cell-val">Domain</span></td><td data-label="f(x) = bˣ (b &gt; 0, b ≠ 1)"><span class="cell-val">(−∞, ∞)</span></td><td data-label="g(x) = log_b(x)"><span class="cell-val">(0, ∞)  [strictly positive!]</span></td></tr><tr><td data-label="Property"><span class="cell-val">Range</span></td><td data-label="f(x) = bˣ (b &gt; 0, b ≠ 1)"><span class="cell-val">(0, ∞)</span></td><td data-label="g(x) = log_b(x)"><span class="cell-val">(−∞, ∞)</span></td></tr><tr><td data-label="Property"><span class="cell-val">Intercept</span></td><td data-label="f(x) = bˣ (b &gt; 0, b ≠ 1)"><span class="cell-val">y-int: (0, 1); no x-int</span></td><td data-label="g(x) = log_b(x)"><span class="cell-val">x-int: (1, 0); no y-int</span></td></tr><tr><td data-label="Property"><span class="cell-val">Asymptote</span></td><td data-label="f(x) = bˣ (b &gt; 0, b ≠ 1)"><span class="cell-val">HA: y = 0</span></td><td data-label="g(x) = log_b(x)"><span class="cell-val">VA: x = 0</span></td></tr><tr><td data-label="Property"><span class="cell-val">Monotonicity</span></td><td data-label="f(x) = bˣ (b &gt; 0, b ≠ 1)"><span class="cell-val">↑ if b &gt; 1; ↓ if 0 &lt; b &lt; 1</span></td><td data-label="g(x) = log_b(x)"><span class="cell-val">↑ if b &gt; 1; ↓ if 0 &lt; b &lt; 1</span></td></tr></tbody></table></div>
     </div>
 
     <div class="block">
@@ -1532,7 +1965,7 @@
 
     <div class="block">
       <div class="block-label">Quick Reference Table</div>
-      <div class="table-wrap"><table class="resp-table"><thead><tr><th>Function</th><th>Domain</th><th>Range</th><th>Period</th></tr></thead><tbody><tr><td data-label="Function"><span class="cell-val">sin x</span></td><td data-label="Domain"><span class="cell-val">ℝ</span></td><td data-label="Range"><span class="cell-val">[−1, 1]</span></td><td data-label="Period"><span class="cell-val">2π</span></td></tr><tr><td data-label="Function"><span class="cell-val">cos x</span></td><td data-label="Domain"><span class="cell-val">ℝ</span></td><td data-label="Range"><span class="cell-val">[−1, 1]</span></td><td data-label="Period"><span class="cell-val">2π</span></td></tr><tr><td data-label="Function"><span class="cell-val">tan x</span></td><td data-label="Domain"><span class="cell-val">ℝ \ {π/2 + nπ}</span></td><td data-label="Range"><span class="cell-val">ℝ</span></td><td data-label="Period"><span class="cell-val">π</span></td></tr><tr><td data-label="Function"><span class="cell-val">sec x = 1/cos x</span></td><td data-label="Domain"><span class="cell-val">ℝ \ {π/2 + nπ}</span></td><td data-label="Range"><span class="cell-val">(−∞, −1] ∪ [1, ∞)</span></td><td data-label="Period"><span class="cell-val">2π</span></td></tr><tr><td data-label="Function"><span class="cell-val">csc x = 1/sin x</span></td><td data-label="Domain"><span class="cell-val">ℝ \ {nπ}</span></td><td data-label="Range"><span class="cell-val">(−∞, −1] ∪ [1, ∞)</span></td><td data-label="Period"><span class="cell-val">2π</span></td></tr></tbody></table></div>
+      <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="resp-table"><thead><tr><th>Function</th><th>Domain</th><th>Range</th><th>Period</th></tr></thead><tbody><tr><td data-label="Function"><span class="cell-val">sin x</span></td><td data-label="Domain"><span class="cell-val">ℝ</span></td><td data-label="Range"><span class="cell-val">[−1, 1]</span></td><td data-label="Period"><span class="cell-val">2π</span></td></tr><tr><td data-label="Function"><span class="cell-val">cos x</span></td><td data-label="Domain"><span class="cell-val">ℝ</span></td><td data-label="Range"><span class="cell-val">[−1, 1]</span></td><td data-label="Period"><span class="cell-val">2π</span></td></tr><tr><td data-label="Function"><span class="cell-val">tan x</span></td><td data-label="Domain"><span class="cell-val">ℝ \ {π/2 + nπ}</span></td><td data-label="Range"><span class="cell-val">ℝ</span></td><td data-label="Period"><span class="cell-val">π</span></td></tr><tr><td data-label="Function"><span class="cell-val">sec x = 1/cos x</span></td><td data-label="Domain"><span class="cell-val">ℝ \ {π/2 + nπ}</span></td><td data-label="Range"><span class="cell-val">(−∞, −1] ∪ [1, ∞)</span></td><td data-label="Period"><span class="cell-val">2π</span></td></tr><tr><td data-label="Function"><span class="cell-val">csc x = 1/sin x</span></td><td data-label="Domain"><span class="cell-val">ℝ \ {nπ}</span></td><td data-label="Range"><span class="cell-val">(−∞, −1] ∪ [1, ∞)</span></td><td data-label="Period"><span class="cell-val">2π</span></td></tr></tbody></table></div>
     </div>
 
     <div class="block">
@@ -1617,7 +2050,7 @@
 
     <div class="block">
       <div class="block-label">Quick Reference Table</div>
-      <div class="table-wrap"><table class="resp-table"><thead><tr><th>Vertex Location</th><th>Angle Formula</th><th>Segment Length Theorem</th></tr></thead><tbody><tr><td data-label="Vertex Location"><span class="cell-val">At Center O</span></td><td data-label="Angle Formula"><span class="cell-val">∠ = m(arc)</span></td><td data-label="Segment Length Theorem"><span class="cell-val">All radii equal (r)</span></td></tr><tr><td data-label="Vertex Location"><span class="cell-val">On Circle</span></td><td data-label="Angle Formula"><span class="cell-val">∠ = ½ m(arc)</span></td><td data-label="Segment Length Theorem"><span class="cell-val">Tangent ⊥ radius at point of contact</span></td></tr><tr><td data-label="Vertex Location"><span class="cell-val">Inside Circle (2 chords)</span></td><td data-label="Angle Formula"><span class="cell-val">∠ = ½(arc₁ + arc₂)</span></td><td data-label="Segment Length Theorem"><span class="cell-val">PA·PB = PC·PD</span></td></tr><tr><td data-label="Vertex Location"><span class="cell-val">Outside Circle</span></td><td data-label="Angle Formula"><span class="cell-val">∠ = ½(far arc − near arc)</span></td><td data-label="Segment Length Theorem"><span class="cell-val">PA·PB = PC·PD or PT² = PA·PB</span></td></tr></tbody></table></div>
+      <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="resp-table"><thead><tr><th>Vertex Location</th><th>Angle Formula</th><th>Segment Length Theorem</th></tr></thead><tbody><tr><td data-label="Vertex Location"><span class="cell-val">At Center O</span></td><td data-label="Angle Formula"><span class="cell-val">∠ = m(arc)</span></td><td data-label="Segment Length Theorem"><span class="cell-val">All radii equal (r)</span></td></tr><tr><td data-label="Vertex Location"><span class="cell-val">On Circle</span></td><td data-label="Angle Formula"><span class="cell-val">∠ = ½ m(arc)</span></td><td data-label="Segment Length Theorem"><span class="cell-val">Tangent ⊥ radius at point of contact</span></td></tr><tr><td data-label="Vertex Location"><span class="cell-val">Inside Circle (2 chords)</span></td><td data-label="Angle Formula"><span class="cell-val">∠ = ½(arc₁ + arc₂)</span></td><td data-label="Segment Length Theorem"><span class="cell-val">PA·PB = PC·PD</span></td></tr><tr><td data-label="Vertex Location"><span class="cell-val">Outside Circle</span></td><td data-label="Angle Formula"><span class="cell-val">∠ = ½(far arc − near arc)</span></td><td data-label="Segment Length Theorem"><span class="cell-val">PA·PB = PC·PD or PT² = PA·PB</span></td></tr></tbody></table></div>
     </div>
 
     <div class="block">
@@ -1699,7 +2132,7 @@
 
     <div class="block">
       <div class="block-label">Quick Reference Table</div>
-      <div class="table-wrap"><table class="resp-table"><thead><tr><th>Solid</th><th>Lateral Surface Area</th><th>Volume</th></tr></thead><tbody><tr><td data-label="Solid"><span class="cell-val">Prism</span></td><td data-label="Lateral Surface Area"><span class="cell-val">P_base × h</span></td><td data-label="Volume"><span class="cell-val">A_base × h</span></td></tr><tr><td data-label="Solid"><span class="cell-val">Cylinder</span></td><td data-label="Lateral Surface Area"><span class="cell-val">2πrh</span></td><td data-label="Volume"><span class="cell-val">πr²h</span></td></tr><tr><td data-label="Solid"><span class="cell-val">Pyramid</span></td><td data-label="Lateral Surface Area"><span class="cell-val">½ × P_base × l</span></td><td data-label="Volume"><span class="cell-val">⅓ × A_base × h</span></td></tr><tr><td data-label="Solid"><span class="cell-val">Cone</span></td><td data-label="Lateral Surface Area"><span class="cell-val">πrl</span></td><td data-label="Volume"><span class="cell-val">⅓πr²h</span></td></tr><tr><td data-label="Solid"><span class="cell-val">Sphere</span></td><td data-label="Lateral Surface Area"><span class="cell-val">4πr² (total)</span></td><td data-label="Volume"><span class="cell-val">(4/3)πr³</span></td></tr></tbody></table></div>
+      <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="resp-table"><thead><tr><th>Solid</th><th>Lateral Surface Area</th><th>Volume</th></tr></thead><tbody><tr><td data-label="Solid"><span class="cell-val">Prism</span></td><td data-label="Lateral Surface Area"><span class="cell-val">P_base × h</span></td><td data-label="Volume"><span class="cell-val">A_base × h</span></td></tr><tr><td data-label="Solid"><span class="cell-val">Cylinder</span></td><td data-label="Lateral Surface Area"><span class="cell-val">2πrh</span></td><td data-label="Volume"><span class="cell-val">πr²h</span></td></tr><tr><td data-label="Solid"><span class="cell-val">Pyramid</span></td><td data-label="Lateral Surface Area"><span class="cell-val">½ × P_base × l</span></td><td data-label="Volume"><span class="cell-val">⅓ × A_base × h</span></td></tr><tr><td data-label="Solid"><span class="cell-val">Cone</span></td><td data-label="Lateral Surface Area"><span class="cell-val">πrl</span></td><td data-label="Volume"><span class="cell-val">⅓πr²h</span></td></tr><tr><td data-label="Solid"><span class="cell-val">Sphere</span></td><td data-label="Lateral Surface Area"><span class="cell-val">4πr² (total)</span></td><td data-label="Volume"><span class="cell-val">(4/3)πr³</span></td></tr></tbody></table></div>
     </div>
 
     <div class="block">
@@ -1754,7 +2187,7 @@
 
     <div class="block">
       <div class="block-label">Quick Reference Table</div>
-      <div class="table-wrap"><table class="resp-table"><thead><tr><th>Line Form</th><th>Equation</th><th>Slope / Intercept</th></tr></thead><tbody><tr><td data-label="Line Form"><span class="cell-val">Slope-Intercept</span></td><td data-label="Equation"><span class="cell-val">y = mx + b</span></td><td data-label="Slope / Intercept"><span class="cell-val">Slope = m, y-int = (0, b)</span></td></tr><tr><td data-label="Line Form"><span class="cell-val">Point-Slope</span></td><td data-label="Equation"><span class="cell-val">y − y₁ = m(x − x₁)</span></td><td data-label="Slope / Intercept"><span class="cell-val">Passes through (x₁, y₁) with slope m</span></td></tr><tr><td data-label="Line Form"><span class="cell-val">Intercept Form</span></td><td data-label="Equation"><span class="cell-val">x/a + y/b = 1</span></td><td data-label="Slope / Intercept"><span class="cell-val">x-int = (a, 0), y-int = (0, b)</span></td></tr><tr><td data-label="Line Form"><span class="cell-val">General Form</span></td><td data-label="Equation"><span class="cell-val">Ax + By + C = 0</span></td><td data-label="Slope / Intercept"><span class="cell-val">Slope = −A/B (for B ≠ 0)</span></td></tr></tbody></table></div>
+      <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="resp-table"><thead><tr><th>Line Form</th><th>Equation</th><th>Slope / Intercept</th></tr></thead><tbody><tr><td data-label="Line Form"><span class="cell-val">Slope-Intercept</span></td><td data-label="Equation"><span class="cell-val">y = mx + b</span></td><td data-label="Slope / Intercept"><span class="cell-val">Slope = m, y-int = (0, b)</span></td></tr><tr><td data-label="Line Form"><span class="cell-val">Point-Slope</span></td><td data-label="Equation"><span class="cell-val">y − y₁ = m(x − x₁)</span></td><td data-label="Slope / Intercept"><span class="cell-val">Passes through (x₁, y₁) with slope m</span></td></tr><tr><td data-label="Line Form"><span class="cell-val">Intercept Form</span></td><td data-label="Equation"><span class="cell-val">x/a + y/b = 1</span></td><td data-label="Slope / Intercept"><span class="cell-val">x-int = (a, 0), y-int = (0, b)</span></td></tr><tr><td data-label="Line Form"><span class="cell-val">General Form</span></td><td data-label="Equation"><span class="cell-val">Ax + By + C = 0</span></td><td data-label="Slope / Intercept"><span class="cell-val">Slope = −A/B (for B ≠ 0)</span></td></tr></tbody></table></div>
     </div>
 
     <div class="block">
@@ -1850,7 +2283,7 @@
 
     <div class="block">
       <div class="block-label">Quick Reference Table</div>
-      <div class="table-wrap"><table class="resp-table"><thead><tr><th>Function</th><th>Key Property</th><th>Classic Trap</th></tr></thead><tbody><tr><td data-label="Function"><span class="cell-val">sgn(x)</span></td><td data-label="Key Property"><span class="cell-val">Range is strictly {−1, 0, 1}</span></td><td data-label="Classic Trap"><span class="cell-val">Thinking sgn(0) is undefined (it is 0!)</span></td></tr><tr><td data-label="Function"><span class="cell-val">⌊x⌋ = [x]</span></td><td data-label="Key Property"><span class="cell-val">Constant on [n, n+1)</span></td><td data-label="Classic Trap"><span class="cell-val">Writing ⌊−1.3⌋ = −1 instead of −2</span></td></tr><tr><td data-label="Function"><span class="cell-val">f⁻¹(x) for x²+1 (x≤0)</span></td><td data-label="Key Property"><span class="cell-val">Swap x↔y, choose NEGATIVE root: −√(x−1)</span></td><td data-label="Classic Trap"><span class="cell-val">Picking +√(x−1) ignores x ≤ 0 domain!</span></td></tr><tr><td data-label="Function"><span class="cell-val">f ∘ g vs g ∘ f</span></td><td data-label="Key Property"><span class="cell-val">Order matters: NOT commutative in general</span></td><td data-label="Classic Trap"><span class="cell-val">Computing g(f(x)) when asked for (f∘g)(x)</span></td></tr></tbody></table></div>
+      <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="resp-table"><thead><tr><th>Function</th><th>Key Property</th><th>Classic Trap</th></tr></thead><tbody><tr><td data-label="Function"><span class="cell-val">sgn(x)</span></td><td data-label="Key Property"><span class="cell-val">Range is strictly {−1, 0, 1}</span></td><td data-label="Classic Trap"><span class="cell-val">Thinking sgn(0) is undefined (it is 0!)</span></td></tr><tr><td data-label="Function"><span class="cell-val">⌊x⌋ = [x]</span></td><td data-label="Key Property"><span class="cell-val">Constant on [n, n+1)</span></td><td data-label="Classic Trap"><span class="cell-val">Writing ⌊−1.3⌋ = −1 instead of −2</span></td></tr><tr><td data-label="Function"><span class="cell-val">f⁻¹(x) for x²+1 (x≤0)</span></td><td data-label="Key Property"><span class="cell-val">Swap x↔y, choose NEGATIVE root: −√(x−1)</span></td><td data-label="Classic Trap"><span class="cell-val">Picking +√(x−1) ignores x ≤ 0 domain!</span></td></tr><tr><td data-label="Function"><span class="cell-val">f ∘ g vs g ∘ f</span></td><td data-label="Key Property"><span class="cell-val">Order matters: NOT commutative in general</span></td><td data-label="Classic Trap"><span class="cell-val">Computing g(f(x)) when asked for (f∘g)(x)</span></td></tr></tbody></table></div>
     </div>
 
     <div class="block">
@@ -1935,7 +2368,7 @@
 
     <div class="block">
       <div class="block-label">Quick Reference Table</div>
-      <div class="table-wrap"><table class="resp-table"><thead><tr><th>Feature</th><th>How to Find It</th><th>Can Graph Cross It?</th></tr></thead><tbody><tr><td data-label="Feature"><span class="cell-val">Vertical Asymptote</span></td><td data-label="How to Find It"><span class="cell-val">Zeros of q(x) AFTER reducing to lowest terms</span></td><td data-label="Can Graph Cross It?"><span class="cell-val">NO (never defined there)</span></td></tr><tr><td data-label="Feature"><span class="cell-val">Hole (Removable)</span></td><td data-label="How to Find It"><span class="cell-val">Canceled common factor (x − a)</span></td><td data-label="Can Graph Cross It?"><span class="cell-val">NO (empty circle on graph)</span></td></tr><tr><td data-label="Feature"><span class="cell-val">Horizontal Asymptote</span></td><td data-label="How to Find It"><span class="cell-val">Compare deg(p) and deg(q)</span></td><td data-label="Can Graph Cross It?"><span class="cell-val">YES (controls only x → ±∞)</span></td></tr><tr><td data-label="Feature"><span class="cell-val">Oblique Asymptote</span></td><td data-label="How to Find It"><span class="cell-val">Long division when deg(p) = deg(q) + 1</span></td><td data-label="Can Graph Cross It?"><span class="cell-val">YES (ignore remainder)</span></td></tr></tbody></table></div>
+      <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="resp-table"><thead><tr><th>Feature</th><th>How to Find It</th><th>Can Graph Cross It?</th></tr></thead><tbody><tr><td data-label="Feature"><span class="cell-val">Vertical Asymptote</span></td><td data-label="How to Find It"><span class="cell-val">Zeros of q(x) AFTER reducing to lowest terms</span></td><td data-label="Can Graph Cross It?"><span class="cell-val">NO (never defined there)</span></td></tr><tr><td data-label="Feature"><span class="cell-val">Hole (Removable)</span></td><td data-label="How to Find It"><span class="cell-val">Canceled common factor (x − a)</span></td><td data-label="Can Graph Cross It?"><span class="cell-val">NO (empty circle on graph)</span></td></tr><tr><td data-label="Feature"><span class="cell-val">Horizontal Asymptote</span></td><td data-label="How to Find It"><span class="cell-val">Compare deg(p) and deg(q)</span></td><td data-label="Can Graph Cross It?"><span class="cell-val">YES (controls only x → ±∞)</span></td></tr><tr><td data-label="Feature"><span class="cell-val">Oblique Asymptote</span></td><td data-label="How to Find It"><span class="cell-val">Long division when deg(p) = deg(q) + 1</span></td><td data-label="Can Graph Cross It?"><span class="cell-val">YES (ignore remainder)</span></td></tr></tbody></table></div>
     </div>
 
     <div class="block">
@@ -1993,7 +2426,7 @@
 
     <div class="block">
       <div class="block-label">Quick Reference Table</div>
-      <div class="table-wrap"><table class="resp-table"><thead><tr><th>Property</th><th>True for Matrices?</th><th>Notes</th></tr></thead><tbody><tr><td data-label="Property"><span class="cell-val">A + B = B + A</span></td><td data-label="True for Matrices?"><span class="cell-val">YES</span></td><td data-label="Notes"><span class="cell-val">Same dimensions required</span></td></tr><tr><td data-label="Property"><span class="cell-val">AB = BA</span></td><td data-label="True for Matrices?"><span class="cell-val">NO (in general)</span></td><td data-label="Notes"><span class="cell-val">Even when both products exist</span></td></tr><tr><td data-label="Property"><span class="cell-val">(A + B)² = A² + 2AB + B²</span></td><td data-label="True for Matrices?"><span class="cell-val">NO!</span></td><td data-label="Notes"><span class="cell-val">Equals A² + AB + BA + B²</span></td></tr><tr><td data-label="Property"><span class="cell-val">AB = 0 ⇒ A=0 or B=0</span></td><td data-label="True for Matrices?"><span class="cell-val">NO!</span></td><td data-label="Notes"><span class="cell-val">Non-zero matrices can multiply to 0</span></td></tr></tbody></table></div>
+      <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="resp-table"><thead><tr><th>Property</th><th>True for Matrices?</th><th>Notes</th></tr></thead><tbody><tr><td data-label="Property"><span class="cell-val">A + B = B + A</span></td><td data-label="True for Matrices?"><span class="cell-val">YES</span></td><td data-label="Notes"><span class="cell-val">Same dimensions required</span></td></tr><tr><td data-label="Property"><span class="cell-val">AB = BA</span></td><td data-label="True for Matrices?"><span class="cell-val">NO (in general)</span></td><td data-label="Notes"><span class="cell-val">Even when both products exist</span></td></tr><tr><td data-label="Property"><span class="cell-val">(A + B)² = A² + 2AB + B²</span></td><td data-label="True for Matrices?"><span class="cell-val">NO!</span></td><td data-label="Notes"><span class="cell-val">Equals A² + AB + BA + B²</span></td></tr><tr><td data-label="Property"><span class="cell-val">AB = 0 ⇒ A=0 or B=0</span></td><td data-label="True for Matrices?"><span class="cell-val">NO!</span></td><td data-label="Notes"><span class="cell-val">Non-zero matrices can multiply to 0</span></td></tr></tbody></table></div>
     </div>
 
     <div class="block">
@@ -2053,7 +2486,7 @@
 
     <div class="block">
       <div class="block-label">Quick Reference Table</div>
-      <div class="table-wrap"><table class="resp-table"><thead><tr><th>Property</th><th>Formula (for n×n A)</th><th>Classic ESSLCE Trap</th></tr></thead><tbody><tr><td data-label="Property"><span class="cell-val">Scalar multiple</span></td><td data-label="Formula (for n×n A)"><span class="cell-val">det(kA) = kⁿ · det(A)</span></td><td data-label="Classic ESSLCE Trap"><span class="cell-val">Writing k·det(A) instead of k³·det(A) for 3×3!</span></td></tr><tr><td data-label="Property"><span class="cell-val">Adjoint Inverse</span></td><td data-label="Formula (for n×n A)"><span class="cell-val">A⁻¹ = (1/det A) · adj(A)</span></td><td data-label="Classic ESSLCE Trap"><span class="cell-val">Forgetting to TRANSPOSE the cofactor matrix!</span></td></tr><tr><td data-label="Property"><span class="cell-val">Singular matrix</span></td><td data-label="Formula (for n×n A)"><span class="cell-val">det(A) = 0</span></td><td data-label="Classic ESSLCE Trap"><span class="cell-val">Zero row/col or proportional rows ⇒ det = 0</span></td></tr><tr><td data-label="Property"><span class="cell-val">Triangular matrix</span></td><td data-label="Formula (for n×n A)"><span class="cell-val">det = product of main diagonal</span></td><td data-label="Classic ESSLCE Trap"><span class="cell-val">Works for upper, lower, and diagonal matrices</span></td></tr></tbody></table></div>
+      <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="resp-table"><thead><tr><th>Property</th><th>Formula (for n×n A)</th><th>Classic ESSLCE Trap</th></tr></thead><tbody><tr><td data-label="Property"><span class="cell-val">Scalar multiple</span></td><td data-label="Formula (for n×n A)"><span class="cell-val">det(kA) = kⁿ · det(A)</span></td><td data-label="Classic ESSLCE Trap"><span class="cell-val">Writing k·det(A) instead of k³·det(A) for 3×3!</span></td></tr><tr><td data-label="Property"><span class="cell-val">Adjoint Inverse</span></td><td data-label="Formula (for n×n A)"><span class="cell-val">A⁻¹ = (1/det A) · adj(A)</span></td><td data-label="Classic ESSLCE Trap"><span class="cell-val">Forgetting to TRANSPOSE the cofactor matrix!</span></td></tr><tr><td data-label="Property"><span class="cell-val">Singular matrix</span></td><td data-label="Formula (for n×n A)"><span class="cell-val">det(A) = 0</span></td><td data-label="Classic ESSLCE Trap"><span class="cell-val">Zero row/col or proportional rows ⇒ det = 0</span></td></tr><tr><td data-label="Property"><span class="cell-val">Triangular matrix</span></td><td data-label="Formula (for n×n A)"><span class="cell-val">det = product of main diagonal</span></td><td data-label="Classic ESSLCE Trap"><span class="cell-val">Works for upper, lower, and diagonal matrices</span></td></tr></tbody></table></div>
     </div>
 
     <div class="block">
@@ -2110,7 +2543,7 @@
 
     <div class="block">
       <div class="block-label">Quick Reference Table</div>
-      <div class="table-wrap"><table class="resp-table"><thead><tr><th>Operation</th><th>Output Type</th><th>Zero Means</th><th>Commutative?</th></tr></thead><tbody><tr><td data-label="Operation"><span class="cell-val">Dot Product (u · v)</span></td><td data-label="Output Type"><span class="cell-val">Scalar (number)</span></td><td data-label="Zero Means"><span class="cell-val">u ⊥ v (perpendicular)</span></td><td data-label="Commutative?"><span class="cell-val">YES (u·v = v·u)</span></td></tr><tr><td data-label="Operation"><span class="cell-val">Cross Product (u × v)</span></td><td data-label="Output Type"><span class="cell-val">3D Vector</span></td><td data-label="Zero Means"><span class="cell-val">u ∥ v (parallel)</span></td><td data-label="Commutative?"><span class="cell-val">NO (u×v = −v×u)</span></td></tr></tbody></table></div>
+      <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="resp-table"><thead><tr><th>Operation</th><th>Output Type</th><th>Zero Means</th><th>Commutative?</th></tr></thead><tbody><tr><td data-label="Operation"><span class="cell-val">Dot Product (u · v)</span></td><td data-label="Output Type"><span class="cell-val">Scalar (number)</span></td><td data-label="Zero Means"><span class="cell-val">u ⊥ v (perpendicular)</span></td><td data-label="Commutative?"><span class="cell-val">YES (u·v = v·u)</span></td></tr><tr><td data-label="Operation"><span class="cell-val">Cross Product (u × v)</span></td><td data-label="Output Type"><span class="cell-val">3D Vector</span></td><td data-label="Zero Means"><span class="cell-val">u ∥ v (parallel)</span></td><td data-label="Commutative?"><span class="cell-val">NO (u×v = −v×u)</span></td></tr></tbody></table></div>
     </div>
 
     <div class="block">
@@ -2194,7 +2627,7 @@
 
     <div class="block">
       <div class="block-label">Quick Reference Table</div>
-      <div class="table-wrap"><table class="resp-table"><thead><tr><th>Transformation</th><th>Image of (x, y)</th><th>Orientation</th></tr></thead><tbody><tr><td data-label="Transformation"><span class="cell-val">Translation (a, b)</span></td><td data-label="Image of (x, y)"><span class="cell-val">(x + a, y + b)</span></td><td data-label="Orientation"><span class="cell-val">Preserved</span></td></tr><tr><td data-label="Transformation"><span class="cell-val">Reflection across y = k</span></td><td data-label="Image of (x, y)"><span class="cell-val">(x, 2k − y)</span></td><td data-label="Orientation"><span class="cell-val">Reversed</span></td></tr><tr><td data-label="Transformation"><span class="cell-val">Reflection across x = h</span></td><td data-label="Image of (x, y)"><span class="cell-val">(2h − x, y)</span></td><td data-label="Orientation"><span class="cell-val">Reversed</span></td></tr><tr><td data-label="Transformation"><span class="cell-val">Reflection across y = x</span></td><td data-label="Image of (x, y)"><span class="cell-val">(y, x)</span></td><td data-label="Orientation"><span class="cell-val">Reversed</span></td></tr><tr><td data-label="Transformation"><span class="cell-val">Rotation 90° CCW about O</span></td><td data-label="Image of (x, y)"><span class="cell-val">(−y, x)</span></td><td data-label="Orientation"><span class="cell-val">Preserved</span></td></tr></tbody></table></div>
+      <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="resp-table"><thead><tr><th>Transformation</th><th>Image of (x, y)</th><th>Orientation</th></tr></thead><tbody><tr><td data-label="Transformation"><span class="cell-val">Translation (a, b)</span></td><td data-label="Image of (x, y)"><span class="cell-val">(x + a, y + b)</span></td><td data-label="Orientation"><span class="cell-val">Preserved</span></td></tr><tr><td data-label="Transformation"><span class="cell-val">Reflection across y = k</span></td><td data-label="Image of (x, y)"><span class="cell-val">(x, 2k − y)</span></td><td data-label="Orientation"><span class="cell-val">Reversed</span></td></tr><tr><td data-label="Transformation"><span class="cell-val">Reflection across x = h</span></td><td data-label="Image of (x, y)"><span class="cell-val">(2h − x, y)</span></td><td data-label="Orientation"><span class="cell-val">Reversed</span></td></tr><tr><td data-label="Transformation"><span class="cell-val">Reflection across y = x</span></td><td data-label="Image of (x, y)"><span class="cell-val">(y, x)</span></td><td data-label="Orientation"><span class="cell-val">Reversed</span></td></tr><tr><td data-label="Transformation"><span class="cell-val">Rotation 90° CCW about O</span></td><td data-label="Image of (x, y)"><span class="cell-val">(−y, x)</span></td><td data-label="Orientation"><span class="cell-val">Preserved</span></td></tr></tbody></table></div>
     </div>
 
     <div class="block">
@@ -2250,7 +2683,7 @@
 
     <div class="block">
       <div class="block-label">Quick Reference Table</div>
-      <div class="table-wrap"><table class="resp-table"><thead><tr><th>Data Transformation</th><th>Effect on Mean</th><th>Effect on Variance</th><th>Effect on SD</th></tr></thead><tbody><tr><td data-label="Data Transformation"><span class="cell-val">Add constant b (x + b)</span></td><td data-label="Effect on Mean"><span class="cell-val">+ b</span></td><td data-label="Effect on Variance"><span class="cell-val">Unchanged</span></td><td data-label="Effect on SD"><span class="cell-val">Unchanged</span></td></tr><tr><td data-label="Data Transformation"><span class="cell-val">Multiply by a (ax)</span></td><td data-label="Effect on Mean"><span class="cell-val">× a</span></td><td data-label="Effect on Variance"><span class="cell-val">× a²</span></td><td data-label="Effect on SD"><span class="cell-val">× |a|</span></td></tr><tr><td data-label="Data Transformation"><span class="cell-val">Both (ax + b)</span></td><td data-label="Effect on Mean"><span class="cell-val">ax̄ + b</span></td><td data-label="Effect on Variance"><span class="cell-val">a² · Var(x)</span></td><td data-label="Effect on SD"><span class="cell-val">|a| · SD(x)</span></td></tr></tbody></table></div>
+      <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="resp-table"><thead><tr><th>Data Transformation</th><th>Effect on Mean</th><th>Effect on Variance</th><th>Effect on SD</th></tr></thead><tbody><tr><td data-label="Data Transformation"><span class="cell-val">Add constant b (x + b)</span></td><td data-label="Effect on Mean"><span class="cell-val">+ b</span></td><td data-label="Effect on Variance"><span class="cell-val">Unchanged</span></td><td data-label="Effect on SD"><span class="cell-val">Unchanged</span></td></tr><tr><td data-label="Data Transformation"><span class="cell-val">Multiply by a (ax)</span></td><td data-label="Effect on Mean"><span class="cell-val">× a</span></td><td data-label="Effect on Variance"><span class="cell-val">× a²</span></td><td data-label="Effect on SD"><span class="cell-val">× |a|</span></td></tr><tr><td data-label="Data Transformation"><span class="cell-val">Both (ax + b)</span></td><td data-label="Effect on Mean"><span class="cell-val">ax̄ + b</span></td><td data-label="Effect on Variance"><span class="cell-val">a² · Var(x)</span></td><td data-label="Effect on SD"><span class="cell-val">|a| · SD(x)</span></td></tr></tbody></table></div>
     </div>
 
     <div class="block">
@@ -2307,7 +2740,7 @@
 
     <div class="block">
       <div class="block-label">Quick Reference Table</div>
-      <div class="table-wrap"><table class="resp-table"><thead><tr><th>Keyword / Scenario</th><th>Tool</th><th>Formula</th></tr></thead><tbody><tr><td data-label="Keyword / Scenario"><span class="cell-val">Line up n distinct items</span></td><td data-label="Tool"><span class="cell-val">Linear Permutation</span></td><td data-label="Formula"><span class="cell-val">n!</span></td></tr><tr><td data-label="Keyword / Scenario"><span class="cell-val">Seat n people at round table</span></td><td data-label="Tool"><span class="cell-val">Circular Permutation</span></td><td data-label="Formula"><span class="cell-val">(n − 1)!</span></td></tr><tr><td data-label="Keyword / Scenario"><span class="cell-val">Choose r for committee</span></td><td data-label="Tool"><span class="cell-val">Combination</span></td><td data-label="Formula"><span class="cell-val">C(n, r)</span></td></tr><tr><td data-label="Keyword / Scenario"><span class="cell-val">Mutually exclusive (disjoint)</span></td><td data-label="Tool"><span class="cell-val">Addition (no overlap)</span></td><td data-label="Formula"><span class="cell-val">P(A) + P(B)</span></td></tr><tr><td data-label="Keyword / Scenario"><span class="cell-val">Independent events</span></td><td data-label="Tool"><span class="cell-val">Multiplication</span></td><td data-label="Formula"><span class="cell-val">P(A) × P(B)</span></td></tr></tbody></table></div>
+      <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="resp-table"><thead><tr><th>Keyword / Scenario</th><th>Tool</th><th>Formula</th></tr></thead><tbody><tr><td data-label="Keyword / Scenario"><span class="cell-val">Line up n distinct items</span></td><td data-label="Tool"><span class="cell-val">Linear Permutation</span></td><td data-label="Formula"><span class="cell-val">n!</span></td></tr><tr><td data-label="Keyword / Scenario"><span class="cell-val">Seat n people at round table</span></td><td data-label="Tool"><span class="cell-val">Circular Permutation</span></td><td data-label="Formula"><span class="cell-val">(n − 1)!</span></td></tr><tr><td data-label="Keyword / Scenario"><span class="cell-val">Choose r for committee</span></td><td data-label="Tool"><span class="cell-val">Combination</span></td><td data-label="Formula"><span class="cell-val">C(n, r)</span></td></tr><tr><td data-label="Keyword / Scenario"><span class="cell-val">Mutually exclusive (disjoint)</span></td><td data-label="Tool"><span class="cell-val">Addition (no overlap)</span></td><td data-label="Formula"><span class="cell-val">P(A) + P(B)</span></td></tr><tr><td data-label="Keyword / Scenario"><span class="cell-val">Independent events</span></td><td data-label="Tool"><span class="cell-val">Multiplication</span></td><td data-label="Formula"><span class="cell-val">P(A) × P(B)</span></td></tr></tbody></table></div>
     </div>
 
     <div class="block">
@@ -2362,7 +2795,7 @@
 
     <div class="block">
       <div class="block-label">Quick Reference Table</div>
-      <div class="table-wrap"><table class="resp-table"><thead><tr><th>Geometric Ratio r</th><th>Infinite Series ∑ G₁ rᵏ⁻¹</th><th>Example</th></tr></thead><tbody><tr><td data-label="Geometric Ratio r"><span class="cell-val">|r| &lt; 1 (e.g. ½, −⅓)</span></td><td data-label="Infinite Series ∑ G₁ rᵏ⁻¹"><span class="cell-val">Converges to G₁ / (1 − r)</span></td><td data-label="Example"><span class="cell-val">1 + ½ + ¼ + … = 2</span></td></tr><tr><td data-label="Geometric Ratio r"><span class="cell-val">r = 1</span></td><td data-label="Infinite Series ∑ G₁ rᵏ⁻¹"><span class="cell-val">Diverges (Sₙ = n·G₁ → ±∞)</span></td><td data-label="Example"><span class="cell-val">3 + 3 + 3 + …</span></td></tr><tr><td data-label="Geometric Ratio r"><span class="cell-val">r = −1</span></td><td data-label="Infinite Series ∑ G₁ rᵏ⁻¹"><span class="cell-val">Oscillates / Diverges</span></td><td data-label="Example"><span class="cell-val">2 − 2 + 2 − 2 + …</span></td></tr><tr><td data-label="Geometric Ratio r"><span class="cell-val">|r| &gt; 1</span></td><td data-label="Infinite Series ∑ G₁ rᵏ⁻¹"><span class="cell-val">Diverges (terms grow unbounded)</span></td><td data-label="Example"><span class="cell-val">1 + 2 + 4 + 8 + …</span></td></tr></tbody></table></div>
+      <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="resp-table"><thead><tr><th>Geometric Ratio r</th><th>Infinite Series ∑ G₁ rᵏ⁻¹</th><th>Example</th></tr></thead><tbody><tr><td data-label="Geometric Ratio r"><span class="cell-val">|r| &lt; 1 (e.g. ½, −⅓)</span></td><td data-label="Infinite Series ∑ G₁ rᵏ⁻¹"><span class="cell-val">Converges to G₁ / (1 − r)</span></td><td data-label="Example"><span class="cell-val">1 + ½ + ¼ + … = 2</span></td></tr><tr><td data-label="Geometric Ratio r"><span class="cell-val">r = 1</span></td><td data-label="Infinite Series ∑ G₁ rᵏ⁻¹"><span class="cell-val">Diverges (Sₙ = n·G₁ → ±∞)</span></td><td data-label="Example"><span class="cell-val">3 + 3 + 3 + …</span></td></tr><tr><td data-label="Geometric Ratio r"><span class="cell-val">r = −1</span></td><td data-label="Infinite Series ∑ G₁ rᵏ⁻¹"><span class="cell-val">Oscillates / Diverges</span></td><td data-label="Example"><span class="cell-val">2 − 2 + 2 − 2 + …</span></td></tr><tr><td data-label="Geometric Ratio r"><span class="cell-val">|r| &gt; 1</span></td><td data-label="Infinite Series ∑ G₁ rᵏ⁻¹"><span class="cell-val">Diverges (terms grow unbounded)</span></td><td data-label="Example"><span class="cell-val">1 + 2 + 4 + 8 + …</span></td></tr></tbody></table></div>
     </div>
 
     <div class="block">
@@ -2455,7 +2888,7 @@
 
     <div class="block">
       <div class="block-label">Quick Reference Table</div>
-      <div class="table-wrap"><table class="resp-table"><thead><tr><th>Calculus Test</th><th>Condition</th><th>Conclusion / Trap</th></tr></thead><tbody><tr><td data-label="Calculus Test"><span class="cell-val">Critical Number c</span></td><td data-label="Condition"><span class="cell-val">f′(c) = 0 OR f′(c) DNE (c ∈ Dom f)</span></td><td data-label="Conclusion / Trap"><span class="cell-val">f′(c) = 0 alone does NOT guarantee an extremum (e.g. x³ at 0)!</span></td></tr><tr><td data-label="Calculus Test"><span class="cell-val">First Derivative Test</span></td><td data-label="Condition"><span class="cell-val">f′ switches + → − at c</span></td><td data-label="Conclusion / Trap"><span class="cell-val">Local MAXIMUM at (c, f(c))</span></td></tr><tr><td data-label="Calculus Test"><span class="cell-val">First Derivative Test</span></td><td data-label="Condition"><span class="cell-val">f′ switches − → + at c</span></td><td data-label="Conclusion / Trap"><span class="cell-val">Local MINIMUM at (c, f(c))</span></td></tr><tr><td data-label="Calculus Test"><span class="cell-val">Second Derivative Test</span></td><td data-label="Condition"><span class="cell-val">f′(c) = 0 and f″(c) &lt; 0 (concave down)</span></td><td data-label="Conclusion / Trap"><span class="cell-val">Local MAX (if f″(c) &gt; 0 → local MIN; f″(c)=0 → inconclusive!)</span></td></tr><tr><td data-label="Calculus Test"><span class="cell-val">Closed Interval [a, b]</span></td><td data-label="Condition"><span class="cell-val">Compare f(a), f(b), and f(critical pts in (a,b))</span></td><td data-label="Conclusion / Trap"><span class="cell-val">Absolute max/min can occur at ENDPOINTS!</span></td></tr></tbody></table></div>
+      <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="resp-table"><thead><tr><th>Calculus Test</th><th>Condition</th><th>Conclusion / Trap</th></tr></thead><tbody><tr><td data-label="Calculus Test"><span class="cell-val">Critical Number c</span></td><td data-label="Condition"><span class="cell-val">f′(c) = 0 OR f′(c) DNE (c ∈ Dom f)</span></td><td data-label="Conclusion / Trap"><span class="cell-val">f′(c) = 0 alone does NOT guarantee an extremum (e.g. x³ at 0)!</span></td></tr><tr><td data-label="Calculus Test"><span class="cell-val">First Derivative Test</span></td><td data-label="Condition"><span class="cell-val">f′ switches + → − at c</span></td><td data-label="Conclusion / Trap"><span class="cell-val">Local MAXIMUM at (c, f(c))</span></td></tr><tr><td data-label="Calculus Test"><span class="cell-val">First Derivative Test</span></td><td data-label="Condition"><span class="cell-val">f′ switches − → + at c</span></td><td data-label="Conclusion / Trap"><span class="cell-val">Local MINIMUM at (c, f(c))</span></td></tr><tr><td data-label="Calculus Test"><span class="cell-val">Second Derivative Test</span></td><td data-label="Condition"><span class="cell-val">f′(c) = 0 and f″(c) &lt; 0 (concave down)</span></td><td data-label="Conclusion / Trap"><span class="cell-val">Local MAX (if f″(c) &gt; 0 → local MIN; f″(c)=0 → inconclusive!)</span></td></tr><tr><td data-label="Calculus Test"><span class="cell-val">Closed Interval [a, b]</span></td><td data-label="Condition"><span class="cell-val">Compare f(a), f(b), and f(critical pts in (a,b))</span></td><td data-label="Conclusion / Trap"><span class="cell-val">Absolute max/min can occur at ENDPOINTS!</span></td></tr></tbody></table></div>
     </div>
 
     <div class="block">
@@ -2540,7 +2973,7 @@
 
     <div class="block">
       <div class="block-label">Quick Reference Table</div>
-      <div class="table-wrap"><table class="resp-table"><thead><tr><th>Sampling Technique</th><th>How It Selects</th><th>Key Feature</th></tr></thead><tbody><tr><td data-label="Sampling Technique"><span class="cell-val">Simple Random</span></td><td data-label="How It Selects"><span class="cell-val">Every subset of size n has equal chance</span></td><td data-label="Key Feature"><span class="cell-val">Lottery / random number table</span></td></tr><tr><td data-label="Sampling Technique"><span class="cell-val">Systematic</span></td><td data-label="How It Selects"><span class="cell-val">Every k-th item after a random start</span></td><td data-label="Key Feature"><span class="cell-val">k = N / n</span></td></tr><tr><td data-label="Sampling Technique"><span class="cell-val">Stratified</span></td><td data-label="How It Selects"><span class="cell-val">Split into homogeneous groups (strata), sample each</span></td><td data-label="Key Feature"><span class="cell-val">Best when strata differ (e.g. grade/gender)</span></td></tr><tr><td data-label="Sampling Technique"><span class="cell-val">Cluster</span></td><td data-label="How It Selects"><span class="cell-val">Split into natural groups, pick WHOLE clusters randomly</span></td><td data-label="Key Feature"><span class="cell-val">Practical for large geographic areas</span></td></tr></tbody></table></div>
+      <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="resp-table"><thead><tr><th>Sampling Technique</th><th>How It Selects</th><th>Key Feature</th></tr></thead><tbody><tr><td data-label="Sampling Technique"><span class="cell-val">Simple Random</span></td><td data-label="How It Selects"><span class="cell-val">Every subset of size n has equal chance</span></td><td data-label="Key Feature"><span class="cell-val">Lottery / random number table</span></td></tr><tr><td data-label="Sampling Technique"><span class="cell-val">Systematic</span></td><td data-label="How It Selects"><span class="cell-val">Every k-th item after a random start</span></td><td data-label="Key Feature"><span class="cell-val">k = N / n</span></td></tr><tr><td data-label="Sampling Technique"><span class="cell-val">Stratified</span></td><td data-label="How It Selects"><span class="cell-val">Split into homogeneous groups (strata), sample each</span></td><td data-label="Key Feature"><span class="cell-val">Best when strata differ (e.g. grade/gender)</span></td></tr><tr><td data-label="Sampling Technique"><span class="cell-val">Cluster</span></td><td data-label="How It Selects"><span class="cell-val">Split into natural groups, pick WHOLE clusters randomly</span></td><td data-label="Key Feature"><span class="cell-val">Practical for large geographic areas</span></td></tr></tbody></table></div>
     </div>
 
     <div class="block">
@@ -2627,7 +3060,7 @@
 
     <div class="block">
       <div class="block-label">Quick Reference Table</div>
-      <div class="table-wrap"><table class="resp-table"><thead><tr><th>Word Clue in Problem</th><th>Inequality Sign</th><th>Graph Line</th></tr></thead><tbody><tr><td data-label="Word Clue in Problem"><span class="cell-val">at most / no more than / max</span></td><td data-label="Inequality Sign"><span class="cell-val">≤</span></td><td data-label="Graph Line"><span class="cell-val">Solid line</span></td></tr><tr><td data-label="Word Clue in Problem"><span class="cell-val">at least / no less than / min</span></td><td data-label="Inequality Sign"><span class="cell-val">≥</span></td><td data-label="Graph Line"><span class="cell-val">Solid line</span></td></tr><tr><td data-label="Word Clue in Problem"><span class="cell-val">strictly less than / more than</span></td><td data-label="Inequality Sign"><span class="cell-val">&lt; or &gt;</span></td><td data-label="Graph Line"><span class="cell-val">Dashed line (rare in closed LP)</span></td></tr></tbody></table></div>
+      <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="resp-table"><thead><tr><th>Word Clue in Problem</th><th>Inequality Sign</th><th>Graph Line</th></tr></thead><tbody><tr><td data-label="Word Clue in Problem"><span class="cell-val">at most / no more than / max</span></td><td data-label="Inequality Sign"><span class="cell-val">≤</span></td><td data-label="Graph Line"><span class="cell-val">Solid line</span></td></tr><tr><td data-label="Word Clue in Problem"><span class="cell-val">at least / no less than / min</span></td><td data-label="Inequality Sign"><span class="cell-val">≥</span></td><td data-label="Graph Line"><span class="cell-val">Solid line</span></td></tr><tr><td data-label="Word Clue in Problem"><span class="cell-val">strictly less than / more than</span></td><td data-label="Inequality Sign"><span class="cell-val">&lt; or &gt;</span></td><td data-label="Graph Line"><span class="cell-val">Dashed line (rare in closed LP)</span></td></tr></tbody></table></div>
     </div>
 
     <div class="block">
@@ -2688,7 +3121,7 @@
 
     <div class="block">
       <div class="block-label">Quick Reference Table</div>
-      <div class="table-wrap"><table class="resp-table"><thead><tr><th>Compounding Period</th><th>Frequency m</th><th>Rate per Period i</th><th>Total Periods n</th></tr></thead><tbody><tr><td data-label="Compounding Period"><span class="cell-val">Annually</span></td><td data-label="Frequency m"><span class="cell-val">1</span></td><td data-label="Rate per Period i"><span class="cell-val">r</span></td><td data-label="Total Periods n"><span class="cell-val">t</span></td></tr><tr><td data-label="Compounding Period"><span class="cell-val">Semi-annually</span></td><td data-label="Frequency m"><span class="cell-val">2</span></td><td data-label="Rate per Period i"><span class="cell-val">r / 2</span></td><td data-label="Total Periods n"><span class="cell-val">2t</span></td></tr><tr><td data-label="Compounding Period"><span class="cell-val">Quarterly</span></td><td data-label="Frequency m"><span class="cell-val">4</span></td><td data-label="Rate per Period i"><span class="cell-val">r / 4</span></td><td data-label="Total Periods n"><span class="cell-val">4t</span></td></tr><tr><td data-label="Compounding Period"><span class="cell-val">Monthly</span></td><td data-label="Frequency m"><span class="cell-val">12</span></td><td data-label="Rate per Period i"><span class="cell-val">r / 12</span></td><td data-label="Total Periods n"><span class="cell-val">12t</span></td></tr></tbody></table></div>
+      <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="resp-table"><thead><tr><th>Compounding Period</th><th>Frequency m</th><th>Rate per Period i</th><th>Total Periods n</th></tr></thead><tbody><tr><td data-label="Compounding Period"><span class="cell-val">Annually</span></td><td data-label="Frequency m"><span class="cell-val">1</span></td><td data-label="Rate per Period i"><span class="cell-val">r</span></td><td data-label="Total Periods n"><span class="cell-val">t</span></td></tr><tr><td data-label="Compounding Period"><span class="cell-val">Semi-annually</span></td><td data-label="Frequency m"><span class="cell-val">2</span></td><td data-label="Rate per Period i"><span class="cell-val">r / 2</span></td><td data-label="Total Periods n"><span class="cell-val">2t</span></td></tr><tr><td data-label="Compounding Period"><span class="cell-val">Quarterly</span></td><td data-label="Frequency m"><span class="cell-val">4</span></td><td data-label="Rate per Period i"><span class="cell-val">r / 4</span></td><td data-label="Total Periods n"><span class="cell-val">4t</span></td></tr><tr><td data-label="Compounding Period"><span class="cell-val">Monthly</span></td><td data-label="Frequency m"><span class="cell-val">12</span></td><td data-label="Rate per Period i"><span class="cell-val">r / 12</span></td><td data-label="Total Periods n"><span class="cell-val">12t</span></td></tr></tbody></table></div>
     </div>
 
     <div class="block">
@@ -2870,5 +3303,6 @@
   applyFilters();
 })();
 </script>
+<script>/*ue-theme-sync*/(function(){try{var toUni=function(v){return {charcoal:"dark",dark:"dark",oled:"oled",paper:"light",light:"light",sepia:"sepia"}[v]||"dark";};var fromUni=function(u){return {dark:"charcoal",charcoal:"charcoal",oled:"oled",light:"paper",paper:"paper",sepia:"sepia"}[u]||"charcoal";};var syncOut=function(){var cur=document.documentElement.getAttribute("data-theme");if(cur){try{localStorage.setItem("unitexams-theme",toUni(cur));}catch(e){}}};var obs=new MutationObserver(syncOut);obs.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});window.addEventListener("storage",function(ev){if(ev.key==="unitexams-theme"&&ev.newValue){var m=fromUni(ev.newValue);if(document.documentElement.getAttribute("data-theme")!==m){document.documentElement.setAttribute("data-theme",m);}}});syncOut();}catch(e){}})();</script>
 </body>
 </html>

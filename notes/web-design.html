@@ -544,7 +544,7 @@
   .callout.trap .callout-title { color: var(--warn); }
   .callout.security .callout-title { color: var(--danger); }
 
-  /* Responsive Tables: EVERY <td> value wrapped in .cell-val CSS grid */
+  
   .table-wrap {
     margin: 10px 0 12px;
     max-width: 100%;
@@ -574,10 +574,10 @@
     border-bottom: none;
   }
   .cell-val {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    
+    
     padding: 7px 10px;
-    gap: 2px;
+    
     word-break: break-word;
   }
 
@@ -586,12 +586,10 @@
     table.resp-table tbody,
     table.resp-table tr,
     table.resp-table td {
-      display: block;
+      
       width: 100%;
     }
-    table.resp-table thead {
-      display: none;
-    }
+    table.resp-table thead {/* thead kept visible */}
     table.resp-table tbody tr {
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -606,19 +604,12 @@
       border-bottom: none;
     }
     .cell-val {
-      grid-template-columns: 108px minmax(0, 1fr);
-      gap: 8px;
-      align-items: start;
+      
+      
+      
       padding: 6px 9px;
     }
-    table.resp-table tbody td .cell-val::before {
-      content: attr(data-label);
-      font-weight: 700;
-      font-size: 0.74rem;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
+    table.resp-table tbody td .cell-val::before {content:none !important;display:none !important;}
   }
 
   /* Inline SVG Diagrams */
@@ -675,7 +666,446 @@
     color: var(--text-dim);
     text-align: center;
   }
+
+
+/* =====================================================================
+   MINIMALIST DOT-GRID JOURNAL DESIGN & SUP/SUB FIX
+   100% offline-safe · 4-theme calibrated · Zero horizontal overflow
+   ===================================================================== */
+
+/* Theme-calibrated dot-grid, sage divider, & pastel marker swipes */
+:root, [data-theme="charcoal"] {
+  --j-page: #1b1e21;
+  --j-dot: rgba(180, 190, 185, 0.14);
+  --j-sage-line: rgba(126, 168, 140, 0.26);
+  --j-mark-sage: rgba(16, 185, 129, 0.26);
+  --j-mark-yellow: rgba(234, 179, 8, 0.24);
+  --j-wash-sage: rgba(16, 185, 129, 0.08);
+  --j-wash-yellow: rgba(234, 179, 8, 0.08);
+  --j-wash-warn: rgba(239, 68, 68, 0.08);
+  --j-pen: 'Kalam', 'Patrick Hand', 'Segoe Print', 'Bradley Hand', 'Noteworthy', 'Comic Neue', Georgia, serif;
+}
+[data-theme="oled"] {
+  --j-page: #050606;
+  --j-dot: rgba(160, 175, 168, 0.15);
+  --j-sage-line: rgba(110, 165, 132, 0.26);
+  --j-mark-sage: rgba(16, 185, 129, 0.28);
+  --j-mark-yellow: rgba(250, 204, 21, 0.22);
+  --j-wash-sage: rgba(16, 185, 129, 0.10);
+  --j-wash-yellow: rgba(250, 204, 21, 0.08);
+  --j-wash-warn: rgba(248, 113, 113, 0.09);
+}
+[data-theme="paper"] {
+  --j-page: #f8f7f2;
+  --j-dot: rgba(98, 96, 88, 0.22);
+  --j-sage-line: rgba(112, 146, 122, 0.34);
+  --j-mark-sage: rgba(185, 216, 194, 0.85);
+  --j-mark-yellow: rgba(247, 232, 155, 0.88);
+  --j-wash-sage: rgba(185, 216, 194, 0.24);
+  --j-wash-yellow: rgba(247, 232, 155, 0.28);
+  --j-wash-warn: rgba(235, 190, 185, 0.26);
+}
+[data-theme="sepia"] {
+  --j-page: #f5eedb;
+  --j-dot: rgba(118, 98, 70, 0.22);
+  --j-sage-line: rgba(96, 130, 106, 0.34);
+  --j-mark-sage: rgba(173, 204, 178, 0.78);
+  --j-mark-yellow: rgba(240, 219, 136, 0.82);
+  --j-wash-sage: rgba(173, 204, 178, 0.22);
+  --j-wash-yellow: rgba(240, 219, 136, 0.25);
+  --j-wash-warn: rgba(220, 165, 155, 0.22);
+}
+
+/* Warm paper pen ink refinement */
+[data-theme="paper"] body {
+  background-color: #efede6 !important;
+  color: #22252a !important;
+}
+[data-theme="sepia"] body {
+  background-color: #ebe2cc !important;
+}
+
+/* Mandatory baseline-locked superscripts & subscripts */
+sup, sub {
+  font-size: 0.72em !important;
+  line-height: 0 !important;
+  position: relative !important;
+  vertical-align: baseline !important;
+  display: inline !important;
+}
+sup { top: -0.42em !important; }
+sub { bottom: -0.2em !important; }
+
+/* Zero horizontal page overflow + neat journal line rhythm */
+html, body {
+  max-width: 100% !important;
+  overflow-x: clip !important;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Calm sticky header */
+.top-bar {
+  box-shadow: none !important;
+  border-bottom: 1px solid var(--j-sage-line) !important;
+}
+.top-title {
+  font-family: var(--j-pen);
+  font-weight: 700;
+  font-size: 1rem !important;
+  letter-spacing: 0.01em;
+}
+
+/* Minimalist journal hero, controls, & grade headers */
+.hero, .controls, .nav-strips, .constants-card {
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  border: 1px solid var(--j-sage-line) !important;
+  background-color: var(--j-page) !important;
+}
+.hero h1 {
+  font-family: var(--j-pen);
+  font-size: 1.42rem !important;
+  line-height: 1.24 !important;
+  display: inline;
+  background: linear-gradient(transparent 56%, var(--j-mark-sage) 56%, var(--j-mark-sage) 94%, transparent 94%);
+  padding: 0 3px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.grade-banner {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid var(--j-sage-line) !important;
+  border-radius: 0 !important;
+  padding: 6px 0 10px 2px !important;
+  margin-bottom: 14px !important;
+}
+.grade-banner h2, .constants-card h2 {
+  font-family: var(--j-pen);
+  font-size: 1.24rem !important;
+  letter-spacing: 0 !important;
+  display: inline;
+  background: linear-gradient(transparent 54%, var(--j-mark-sage) 54%, var(--j-mark-sage) 94%, transparent 94%);
+  padding: 0 3px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* =====================================================================
+   CLEAN MINIMALIST DOT-GRID JOURNAL SHEET (no rings/holes)
+   ===================================================================== */
+.unit-card, .section-card, .card, .topic-card, .module-card {
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  border: 1px solid var(--j-sage-line) !important;
+  margin-bottom: 18px !important;
+  position: relative;
+  background-color: var(--j-page) !important;
+  background-image:
+    radial-gradient(circle, var(--j-dot) 0.9px, transparent 1.1px) !important;
+  background-size: 18px 18px !important;
+  background-position: 9px 9px !important;
+  background-repeat: repeat !important;
+  overflow: hidden;
+}
+
+/* Transparent inner wrappers so the dot-grid flows seamlessly */
+.unit-head, .unit-body, .card-head, .card-body, .section-body, .subsec {
+  background: transparent !important;
+}
+.unit-head {
+  border-bottom: 1px solid var(--j-sage-line) !important;
+  padding: 14px 16px 11px 16px !important;
+}
+.unit-body {
+  padding: 14px 16px 18px 16px !important;
+  gap: 13px !important;
+}
+.card-body, .section-body {
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+}
+.unit-meta .badge-grade, .unit-meta .badge-pages, .unit-meta .badge-qs {
+  font-size: 9.5px !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  border-radius: 3px !important;
+  border: 1px solid var(--j-sage-line) !important;
+  background: transparent !important;
+  padding: 2px 6px !important;
+}
+.unit-title, .unit-card h2, .unit-card h3, .section-card h2, .section-card h3, .module-card h2, .module-card h3 {
+  font-family: var(--j-pen);
+  letter-spacing: 0 !important;
+  line-height: 1.32 !important;
+}
+.unit-title {
+  font-size: 1.15rem !important;
+  font-weight: 700 !important;
+}
+.sub-block + .sub-block {
+  padding-top: 10px;
+  border-top: 1px dotted var(--j-sage-line);
+}
+
+/* SIGNATURE PASTEL HIGHLIGHTER-SWIPE HEADINGS (like reference photo right page!) */
+.sub-block h4, .unit-body h4 {
+  font-family: var(--j-pen) !important;
+  font-size: 0.96rem !important;
+  font-weight: 700 !important;
+  text-transform: none !important;
+  letter-spacing: 0.01em !important;
+  color: var(--text) !important;
+  margin: 0 0 8px !important;
+  display: inline !important;
+  line-height: 1.45 !important;
+  border: none !important;
+  padding: 0 3px !important;
+  background: linear-gradient(transparent 50%, var(--j-mark-sage) 50%, var(--j-mark-sage) 94%, transparent 94%) !important;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.trap-box h4 {
+  background: linear-gradient(transparent 50%, var(--j-mark-yellow) 50%, var(--j-mark-yellow) 94%, transparent 94%) !important;
+  color: var(--text) !important;
+}
+.sub-block h4 + *, .intuition-box h4 + *, .trap-box h4 + * {
+  margin-top: 6px !important;
+}
+
+/* Soft open journal callouts (no heavy nested boxes!) */
+.intuition-box {
+  background: var(--j-wash-sage) !important;
+  border: none !important;
+  border-left: 2.5px solid var(--j-sage-line) !important;
+  border-radius: 0 4px 4px 0 !important;
+  padding: 7px 11px !important;
+}
+.trap-box {
+  background: var(--j-wash-yellow) !important;
+  border: none !important;
+  border-left: 2.5px solid #d4a72c !important;
+  border-radius: 0 4px 4px 0 !important;
+  padding: 8px 11px !important;
+}
+.quirk-box {
+  background: var(--j-wash-warn) !important;
+  border: none !important;
+  border-left: 2.5px solid #c97a70 !important;
+  border-radius: 0 4px 4px 0 !important;
+  padding: 7px 11px !important;
+}
+.formula-row {
+  background: transparent !important;
+  border: none !important;
+  border-left: 2px solid var(--accent) !important;
+  border-bottom: 1px dotted var(--j-sage-line) !important;
+  border-radius: 0 !important;
+  padding: 6px 10px !important;
+}
+.formula-name {
+  font-size: 9.5px !important;
+  letter-spacing: 0.09em !important;
+  text-transform: uppercase !important;
+  color: var(--text-muted) !important;
+}
+.formula-eq {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+  letter-spacing: 0 !important;
+  background: linear-gradient(transparent 62%, var(--j-mark-sage) 62%, var(--j-mark-sage) 96%, transparent 96%);
+  display: inline;
+  padding: 0 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.ex-card, .worked-example {
+  background: var(--j-wash-sage) !important;
+  border: 1px solid var(--j-sage-line) !important;
+  border-radius: 5px !important;
+  box-shadow: none !important;
+}
+mark, .hi {
+  background: var(--j-mark-yellow);
+  color: var(--text);
+  padding: 0 3px;
+  border-radius: 2px;
+}
+
+/* SVGs & code stay clean inside the journal margin */
+.fig-card {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--j-sage-line) !important;
+  border-radius: 5px !important;
+  padding: 9px !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+}
+.fig-card svg, svg {
+  max-width: 100%;
+  height: auto;
+}
+pre, code {
+  overflow-x: auto;
+  max-width: 100%;
+}
+.clean-list {
+  line-height: 1.64 !important;
+  padding-left: 16px !important;
+  margin-top: 6px !important;
+  list-style: none !important;
+}
+.clean-list li {
+  display: list-item !important;
+  position: relative;
+}
+.clean-list li::before {
+  content: '–';
+  position: absolute;
+  left: -13px;
+  color: var(--j-sage-line);
+  font-weight: 700;
+}
+p {
+  display: block;
+}
+li {
+  display: list-item;
+}
+
+/* =====================================================================
+   CLEAN REAL HORIZONTAL STUDY-JOURNAL TABLES (NO STACKED FORM CARDS!)
+   ===================================================================== */
+.table-wrap, .tbl-wrap {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  border: 1px solid var(--j-sage-line) !important;
+  border-radius: 5px !important;
+  background: var(--j-page) !important;
+  margin: 8px 0 10px !important;
+}
+.table-wrap table, .tbl-wrap table, table.resp-table {
+  display: table !important;
+  width: 100% !important;
+  min-width: 300px;
+  border-collapse: collapse !important;
+  border-spacing: 0 !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  font-size: 12.8px !important;
+  line-height: 1.48 !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+.table-wrap thead, .tbl-wrap thead, table.resp-table thead {
+  display: table-header-group !important;
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  overflow: visible !important;
+  background: var(--j-wash-sage) !important;
+}
+.table-wrap tbody, .tbl-wrap tbody, table.resp-table tbody {
+  display: table-row-group !important;
+  width: auto !important;
+}
+.table-wrap tr, .tbl-wrap tr, table.resp-table tr {
+  display: table-row !important;
+  width: auto !important;
+  border: none !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+.table-wrap thead th, .tbl-wrap thead th, table.resp-table thead th {
+  display: table-cell !important;
+  text-align: left !important;
+  vertical-align: bottom !important;
+  padding: 7px 9px !important;
+  font-size: 9.8px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.07em !important;
+  color: var(--text-muted) !important;
+  background: var(--j-wash-sage) !important;
+  border: none !important;
+  border-bottom: 1px solid var(--j-sage-line) !important;
+  white-space: nowrap !important;
+}
+.table-wrap tbody td, .tbl-wrap tbody td, table.resp-table tbody td {
+  display: table-cell !important;
+  vertical-align: top !important;
+  padding: 7px 9px !important;
+  border: none !important;
+  border-bottom: 1px solid var(--j-sage-line) !important;
+  color: var(--text) !important;
+  background: transparent !important;
+  white-space: normal !important;
+  width: auto !important;
+}
+.table-wrap tbody tr:last-child td,
+.tbl-wrap tbody tr:last-child td,
+table.resp-table tbody tr:last-child td {
+  border-bottom: none !important;
+}
+.table-wrap tbody tr:nth-child(even) td,
+.tbl-wrap tbody tr:nth-child(even) td,
+table.resp-table tbody tr:nth-child(even) td {
+  background: rgba(127, 127, 127, 0.03) !important;
+}
+.table-wrap tbody td::before,
+.tbl-wrap tbody td::before,
+table.resp-table tbody td::before,
+.cell-val::before {
+  content: none !important;
+  display: none !important;
+}
+.cell-val {
+  display: block !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  min-width: 0 !important;
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+  line-height: 1.48 !important;
+}
+.cell-val sup, .cell-val sub,
+.table-wrap td sup, .table-wrap td sub,
+.tbl-wrap td sup, .tbl-wrap td sub {
+  display: inline !important;
+  position: relative !important;
+  font-size: 0.72em !important;
+  line-height: 0 !important;
+  vertical-align: baseline !important;
+}
+.cell-val b, .cell-val strong, .cell-val em, .cell-val i, .cell-val code, .cell-val span {
+  display: inline !important;
+}
+
+/* Small-screen phone tuning (360px) */
+@media (max-width: 600px) {
+  .wrap { padding-left: 7px !important; padding-right: 7px !important; }
+  .unit-head { padding: 12px 14px 10px 14px !important; }
+  .unit-body { padding: 12px 14px 16px 14px !important; }
+  .card-body, .section-body { padding-left: 14px !important; padding-right: 14px !important; }
+  .table-wrap table, .tbl-wrap table, table.resp-table {
+    font-size: 12px !important;
+  }
+  .table-wrap thead th, .tbl-wrap thead th, table.resp-table thead th {
+    padding: 6px 8px !important;
+    font-size: 9.5px !important;
+  }
+  .table-wrap tbody td, .tbl-wrap tbody td, table.resp-table tbody td {
+    padding: 6px 8px !important;
+  }
+}
 </style>
+<script>/*ue-theme-sync*/(function(){try{var u=localStorage.getItem("unitexams-theme");if(u){var m={dark:"charcoal",charcoal:"charcoal",oled:"oled",light:"paper",paper:"paper",sepia:"sepia"}[u]||"charcoal";document.documentElement.setAttribute("data-theme",m);localStorage.setItem("wd_notes_theme_v1",m);}else{localStorage.setItem("unitexams-theme","dark");}}catch(e){}})();</script>
 </head>
 <body>
 
@@ -741,7 +1171,7 @@
       <p>Code only executes decisions you already made. A site that compiles cleanly can still fail if users cannot find what they need, squint at low-contrast text, or tap cramped buttons on a phone. Designing <strong>User Experience (UX)</strong> first keeps the project anchored on human behavior before spending hours in HTML, CSS, or PHP.</p>
 
       <h4>UX vs UI Comparison</h4>
-      <div class="table-wrap">
+      <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
         <table class="resp-table">
           <thead><tr><th>Dimension</th><th>UX Design (User Experience)</th><th>UI Design (User Interface)</th></tr></thead>
           <tbody>
@@ -956,7 +1386,7 @@
       </div>
 
       <h4>Setup Options: CDN vs Local Download</h4>
-      <div class="table-wrap">
+      <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
         <table class="resp-table">
           <thead><tr><th>Method</th><th>How It Works</th><th>Best For</th></tr></thead>
           <tbody>
@@ -1016,7 +1446,7 @@
       </div>
 
       <h4>Bootstrap 5 Responsive Breakpoints (Table 1-1, PDF p. 116)</h4>
-      <div class="table-wrap">
+      <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
         <table class="resp-table">
           <thead><tr><th>Infix</th><th>Breakpoint</th><th>Container Max Width</th><th>Typical Device</th></tr></thead>
           <tbody>
@@ -1134,7 +1564,7 @@
       </div>
 
       <p>A <strong>Web Authoring Tool</strong> bridges design and development with visual tools, templates, and code assistance. <strong>WYSIWYG</strong> stands for <em>"What You See Is What You Get"</em>—editing visually resembles the final browser output.</p>
-      <div class="table-wrap">
+      <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
         <table class="resp-table">
           <thead><tr><th>Aspect</th><th>WYSIWYG / Visual Editor</th><th>Code Editor / IDE (e.g., VS Code)</th></tr></thead>
           <tbody>
@@ -1296,7 +1726,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 ?&gt;</code></pre>
       </div>
 
-      <div class="table-wrap">
+      <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
         <table class="resp-table">
           <thead><tr><th>Feature</th><th><code>$_GET</code></th><th><code>$_POST</code></th></tr></thead>
           <tbody>
@@ -1457,7 +1887,7 @@ if (password_verify($inputPassword, $user["password_hash"])) {
         <li><strong>CDA (Content Delivery Application):</strong> The frontend engine that compiles stored content + templates and serves HTML to visitors.</li>
       </ul>
 
-      <div class="table-wrap">
+      <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
         <table class="resp-table">
           <thead><tr><th>CMS Category</th><th>Examples</th><th>Key Trait</th></tr></thead>
           <tbody>
@@ -1490,7 +1920,7 @@ if (password_verify($inputPassword, $user["password_hash"])) {
       </ul>
 
       <h4>WordPress User Roles (Lowest &rarr; Highest Privilege)</h4>
-      <div class="table-wrap">
+      <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
         <table class="resp-table">
           <thead><tr><th>Role</th><th>Capabilities</th></tr></thead>
           <tbody>
@@ -1564,7 +1994,7 @@ if (password_verify($inputPassword, $user["password_hash"])) {
       <p>A <strong>business idea</strong> becomes a real <strong>opportunity</strong> only when it solves a validated problem for a reachable <strong>target market</strong> with willingness to pay. Evaluate location factors (connectivity, client proximity, rent, power) alongside digital/remote work flexibility.</p>
 
       <h4>Legal Forms of Business Ownership</h4>
-      <div class="table-wrap">
+      <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
         <table class="resp-table">
           <thead><tr><th>Form</th><th>Ownership</th><th>Liability</th><th>Key Trade-off</th></tr></thead>
           <tbody>
@@ -1790,5 +2220,6 @@ if (password_verify($inputPassword, $user["password_hash"])) {
   syncStateUI();
 })();
 </script>
+<script>/*ue-theme-sync*/(function(){try{var toUni=function(v){return {charcoal:"dark",dark:"dark",oled:"oled",paper:"light",light:"light",sepia:"sepia"}[v]||"dark";};var fromUni=function(u){return {dark:"charcoal",charcoal:"charcoal",oled:"oled",light:"paper",paper:"paper",sepia:"sepia"}[u]||"charcoal";};var syncOut=function(){var cur=document.documentElement.getAttribute("data-theme");if(cur){try{localStorage.setItem("unitexams-theme",toUni(cur));}catch(e){}}};var obs=new MutationObserver(syncOut);obs.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});window.addEventListener("storage",function(ev){if(ev.key==="unitexams-theme"&&ev.newValue){var m=fromUni(ev.newValue);if(document.documentElement.getAttribute("data-theme")!==m){document.documentElement.setAttribute("data-theme",m);}}});syncOut();}catch(e){}})();</script>
 </body>
 </html>

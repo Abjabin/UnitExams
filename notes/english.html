@@ -512,7 +512,7 @@
   }
   .rule-box p:last-child, .trap-box p:last-child { margin-bottom: 0; }
 
-  /* Responsive Tables — ALWAYS .cell-val CSS grid on narrow screens, NEVER bare td { display: flex } */
+  
   .table-wrap {
     width: 100%;
     overflow-x: auto;
@@ -555,10 +555,10 @@
     .data-table tbody,
     .data-table tr,
     .data-table td {
-      display: block;
+      
       width: 100%;
     }
-    .data-table thead { display: none; }
+    .data-table thead {/* thead kept visible */}
     .data-table tbody tr {
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -567,23 +567,14 @@
       margin-bottom: 9px;
     }
     .data-table tbody td {
-      display: grid;
-      grid-template-columns: minmax(96px, 34%) 1fr;
-      gap: 8px;
+      
+      
+      
       padding: 5px 0;
       border-bottom: 1px solid var(--border);
     }
     .data-table tbody td:last-child { border-bottom: none; }
-    .data-table tbody td::before {
-      content: attr(data-label);
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--accent);
-      line-height: 1.35;
-      padding-top: 2px;
-    }
+    .data-table tbody td::before {content:none !important;display:none !important;}
   }
 
   .site-footer {
@@ -603,7 +594,446 @@
     font-size: 14px;
   }
   .empty-state.show { display: block; }
+
+
+/* =====================================================================
+   MINIMALIST DOT-GRID JOURNAL DESIGN & SUP/SUB FIX
+   100% offline-safe · 4-theme calibrated · Zero horizontal overflow
+   ===================================================================== */
+
+/* Theme-calibrated dot-grid, sage divider, & pastel marker swipes */
+:root, [data-theme="charcoal"] {
+  --j-page: #1b1e21;
+  --j-dot: rgba(180, 190, 185, 0.14);
+  --j-sage-line: rgba(126, 168, 140, 0.26);
+  --j-mark-sage: rgba(16, 185, 129, 0.26);
+  --j-mark-yellow: rgba(234, 179, 8, 0.24);
+  --j-wash-sage: rgba(16, 185, 129, 0.08);
+  --j-wash-yellow: rgba(234, 179, 8, 0.08);
+  --j-wash-warn: rgba(239, 68, 68, 0.08);
+  --j-pen: 'Kalam', 'Patrick Hand', 'Segoe Print', 'Bradley Hand', 'Noteworthy', 'Comic Neue', Georgia, serif;
+}
+[data-theme="oled"] {
+  --j-page: #050606;
+  --j-dot: rgba(160, 175, 168, 0.15);
+  --j-sage-line: rgba(110, 165, 132, 0.26);
+  --j-mark-sage: rgba(16, 185, 129, 0.28);
+  --j-mark-yellow: rgba(250, 204, 21, 0.22);
+  --j-wash-sage: rgba(16, 185, 129, 0.10);
+  --j-wash-yellow: rgba(250, 204, 21, 0.08);
+  --j-wash-warn: rgba(248, 113, 113, 0.09);
+}
+[data-theme="paper"] {
+  --j-page: #f8f7f2;
+  --j-dot: rgba(98, 96, 88, 0.22);
+  --j-sage-line: rgba(112, 146, 122, 0.34);
+  --j-mark-sage: rgba(185, 216, 194, 0.85);
+  --j-mark-yellow: rgba(247, 232, 155, 0.88);
+  --j-wash-sage: rgba(185, 216, 194, 0.24);
+  --j-wash-yellow: rgba(247, 232, 155, 0.28);
+  --j-wash-warn: rgba(235, 190, 185, 0.26);
+}
+[data-theme="sepia"] {
+  --j-page: #f5eedb;
+  --j-dot: rgba(118, 98, 70, 0.22);
+  --j-sage-line: rgba(96, 130, 106, 0.34);
+  --j-mark-sage: rgba(173, 204, 178, 0.78);
+  --j-mark-yellow: rgba(240, 219, 136, 0.82);
+  --j-wash-sage: rgba(173, 204, 178, 0.22);
+  --j-wash-yellow: rgba(240, 219, 136, 0.25);
+  --j-wash-warn: rgba(220, 165, 155, 0.22);
+}
+
+/* Warm paper pen ink refinement */
+[data-theme="paper"] body {
+  background-color: #efede6 !important;
+  color: #22252a !important;
+}
+[data-theme="sepia"] body {
+  background-color: #ebe2cc !important;
+}
+
+/* Mandatory baseline-locked superscripts & subscripts */
+sup, sub {
+  font-size: 0.72em !important;
+  line-height: 0 !important;
+  position: relative !important;
+  vertical-align: baseline !important;
+  display: inline !important;
+}
+sup { top: -0.42em !important; }
+sub { bottom: -0.2em !important; }
+
+/* Zero horizontal page overflow + neat journal line rhythm */
+html, body {
+  max-width: 100% !important;
+  overflow-x: clip !important;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Calm sticky header */
+.top-bar {
+  box-shadow: none !important;
+  border-bottom: 1px solid var(--j-sage-line) !important;
+}
+.top-title {
+  font-family: var(--j-pen);
+  font-weight: 700;
+  font-size: 1rem !important;
+  letter-spacing: 0.01em;
+}
+
+/* Minimalist journal hero, controls, & grade headers */
+.hero, .controls, .nav-strips, .constants-card {
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  border: 1px solid var(--j-sage-line) !important;
+  background-color: var(--j-page) !important;
+}
+.hero h1 {
+  font-family: var(--j-pen);
+  font-size: 1.42rem !important;
+  line-height: 1.24 !important;
+  display: inline;
+  background: linear-gradient(transparent 56%, var(--j-mark-sage) 56%, var(--j-mark-sage) 94%, transparent 94%);
+  padding: 0 3px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.grade-banner {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid var(--j-sage-line) !important;
+  border-radius: 0 !important;
+  padding: 6px 0 10px 2px !important;
+  margin-bottom: 14px !important;
+}
+.grade-banner h2, .constants-card h2 {
+  font-family: var(--j-pen);
+  font-size: 1.24rem !important;
+  letter-spacing: 0 !important;
+  display: inline;
+  background: linear-gradient(transparent 54%, var(--j-mark-sage) 54%, var(--j-mark-sage) 94%, transparent 94%);
+  padding: 0 3px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* =====================================================================
+   CLEAN MINIMALIST DOT-GRID JOURNAL SHEET (no rings/holes)
+   ===================================================================== */
+.unit-card, .section-card, .card, .topic-card {
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  border: 1px solid var(--j-sage-line) !important;
+  margin-bottom: 18px !important;
+  position: relative;
+  background-color: var(--j-page) !important;
+  background-image:
+    radial-gradient(circle, var(--j-dot) 0.9px, transparent 1.1px) !important;
+  background-size: 18px 18px !important;
+  background-position: 9px 9px !important;
+  background-repeat: repeat !important;
+  overflow: hidden;
+}
+
+/* Transparent inner wrappers so the dot-grid flows seamlessly */
+.unit-head, .unit-body, .card-head, .card-body, .section-body, .subsec {
+  background: transparent !important;
+}
+.unit-head {
+  border-bottom: 1px solid var(--j-sage-line) !important;
+  padding: 14px 16px 11px 16px !important;
+}
+.unit-body {
+  padding: 14px 16px 18px 16px !important;
+  gap: 13px !important;
+}
+.card-body, .section-body {
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+}
+.unit-meta .badge-grade, .unit-meta .badge-pages, .unit-meta .badge-qs {
+  font-size: 9.5px !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  border-radius: 3px !important;
+  border: 1px solid var(--j-sage-line) !important;
+  background: transparent !important;
+  padding: 2px 6px !important;
+}
+.unit-title, .unit-card h2, .unit-card h3, .section-card h2, .section-card h3, .module-card h2, .module-card h3 {
+  font-family: var(--j-pen);
+  letter-spacing: 0 !important;
+  line-height: 1.32 !important;
+}
+.unit-title {
+  font-size: 1.15rem !important;
+  font-weight: 700 !important;
+}
+.sub-block + .sub-block {
+  padding-top: 10px;
+  border-top: 1px dotted var(--j-sage-line);
+}
+
+/* SIGNATURE PASTEL HIGHLIGHTER-SWIPE HEADINGS (like reference photo right page!) */
+.sub-block h4, .unit-body h4 {
+  font-family: var(--j-pen) !important;
+  font-size: 0.96rem !important;
+  font-weight: 700 !important;
+  text-transform: none !important;
+  letter-spacing: 0.01em !important;
+  color: var(--ink) !important;
+  margin: 0 0 8px !important;
+  display: inline !important;
+  line-height: 1.45 !important;
+  border: none !important;
+  padding: 0 3px !important;
+  background: linear-gradient(transparent 50%, var(--j-mark-sage) 50%, var(--j-mark-sage) 94%, transparent 94%) !important;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.trap-box h4 {
+  background: linear-gradient(transparent 50%, var(--j-mark-yellow) 50%, var(--j-mark-yellow) 94%, transparent 94%) !important;
+  color: var(--ink) !important;
+}
+.sub-block h4 + *, .intuition-box h4 + *, .trap-box h4 + * {
+  margin-top: 6px !important;
+}
+
+/* Soft open journal callouts (no heavy nested boxes!) */
+.intuition-box {
+  background: var(--j-wash-sage) !important;
+  border: none !important;
+  border-left: 2.5px solid var(--j-sage-line) !important;
+  border-radius: 0 4px 4px 0 !important;
+  padding: 7px 11px !important;
+}
+.trap-box {
+  background: var(--j-wash-yellow) !important;
+  border: none !important;
+  border-left: 2.5px solid #d4a72c !important;
+  border-radius: 0 4px 4px 0 !important;
+  padding: 8px 11px !important;
+}
+.quirk-box {
+  background: var(--j-wash-warn) !important;
+  border: none !important;
+  border-left: 2.5px solid #c97a70 !important;
+  border-radius: 0 4px 4px 0 !important;
+  padding: 7px 11px !important;
+}
+.formula-row {
+  background: transparent !important;
+  border: none !important;
+  border-left: 2px solid var(--accent) !important;
+  border-bottom: 1px dotted var(--j-sage-line) !important;
+  border-radius: 0 !important;
+  padding: 6px 10px !important;
+}
+.formula-name {
+  font-size: 9.5px !important;
+  letter-spacing: 0.09em !important;
+  text-transform: uppercase !important;
+  color: var(--ink-muted) !important;
+}
+.formula-eq {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+  letter-spacing: 0 !important;
+  background: linear-gradient(transparent 62%, var(--j-mark-sage) 62%, var(--j-mark-sage) 96%, transparent 96%);
+  display: inline;
+  padding: 0 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.ex-card, .worked-example {
+  background: var(--j-wash-sage) !important;
+  border: 1px solid var(--j-sage-line) !important;
+  border-radius: 5px !important;
+  box-shadow: none !important;
+}
+mark, .hi {
+  background: var(--j-mark-yellow);
+  color: var(--ink);
+  padding: 0 3px;
+  border-radius: 2px;
+}
+
+/* SVGs & code stay clean inside the journal margin */
+.fig-card {
+  background: var(--surface) !important;
+  border: 1px solid var(--j-sage-line) !important;
+  border-radius: 5px !important;
+  padding: 9px !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+}
+.fig-card svg, svg {
+  max-width: 100%;
+  height: auto;
+}
+pre, code {
+  overflow-x: auto;
+  max-width: 100%;
+}
+.clean-list {
+  line-height: 1.64 !important;
+  padding-left: 16px !important;
+  margin-top: 6px !important;
+  list-style: none !important;
+}
+.clean-list li {
+  display: list-item !important;
+  position: relative;
+}
+.clean-list li::before {
+  content: '–';
+  position: absolute;
+  left: -13px;
+  color: var(--j-sage-line);
+  font-weight: 700;
+}
+p {
+  display: block;
+}
+li {
+  display: list-item;
+}
+
+/* =====================================================================
+   CLEAN REAL HORIZONTAL STUDY-JOURNAL TABLES (NO STACKED FORM CARDS!)
+   ===================================================================== */
+.table-wrap, .tbl-wrap {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  border: 1px solid var(--j-sage-line) !important;
+  border-radius: 5px !important;
+  background: var(--j-page) !important;
+  margin: 8px 0 10px !important;
+}
+.table-wrap table, .tbl-wrap table, table.data-table {
+  display: table !important;
+  width: 100% !important;
+  min-width: 300px;
+  border-collapse: collapse !important;
+  border-spacing: 0 !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  font-size: 12.8px !important;
+  line-height: 1.48 !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+.table-wrap thead, .tbl-wrap thead, table.data-table thead {
+  display: table-header-group !important;
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  overflow: visible !important;
+  background: var(--j-wash-sage) !important;
+}
+.table-wrap tbody, .tbl-wrap tbody, table.data-table tbody {
+  display: table-row-group !important;
+  width: auto !important;
+}
+.table-wrap tr, .tbl-wrap tr, table.data-table tr {
+  display: table-row !important;
+  width: auto !important;
+  border: none !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+.table-wrap thead th, .tbl-wrap thead th, table.data-table thead th {
+  display: table-cell !important;
+  text-align: left !important;
+  vertical-align: bottom !important;
+  padding: 7px 9px !important;
+  font-size: 9.8px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.07em !important;
+  color: var(--ink-muted) !important;
+  background: var(--j-wash-sage) !important;
+  border: none !important;
+  border-bottom: 1px solid var(--j-sage-line) !important;
+  white-space: nowrap !important;
+}
+.table-wrap tbody td, .tbl-wrap tbody td, table.data-table tbody td {
+  display: table-cell !important;
+  vertical-align: top !important;
+  padding: 7px 9px !important;
+  border: none !important;
+  border-bottom: 1px solid var(--j-sage-line) !important;
+  color: var(--ink) !important;
+  background: transparent !important;
+  white-space: normal !important;
+  width: auto !important;
+}
+.table-wrap tbody tr:last-child td,
+.tbl-wrap tbody tr:last-child td,
+table.data-table tbody tr:last-child td {
+  border-bottom: none !important;
+}
+.table-wrap tbody tr:nth-child(even) td,
+.tbl-wrap tbody tr:nth-child(even) td,
+table.data-table tbody tr:nth-child(even) td {
+  background: rgba(127, 127, 127, 0.03) !important;
+}
+.table-wrap tbody td::before,
+.tbl-wrap tbody td::before,
+table.data-table tbody td::before,
+.cell-val::before {
+  content: none !important;
+  display: none !important;
+}
+.cell-val {
+  display: block !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  min-width: 0 !important;
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+  line-height: 1.48 !important;
+}
+.cell-val sup, .cell-val sub,
+.table-wrap td sup, .table-wrap td sub,
+.tbl-wrap td sup, .tbl-wrap td sub {
+  display: inline !important;
+  position: relative !important;
+  font-size: 0.72em !important;
+  line-height: 0 !important;
+  vertical-align: baseline !important;
+}
+.cell-val b, .cell-val strong, .cell-val em, .cell-val i, .cell-val code, .cell-val span {
+  display: inline !important;
+}
+
+/* Small-screen phone tuning (360px) */
+@media (max-width: 600px) {
+  .wrap { padding-left: 7px !important; padding-right: 7px !important; }
+  .unit-head { padding: 12px 14px 10px 14px !important; }
+  .unit-body { padding: 12px 14px 16px 14px !important; }
+  .card-body, .section-body { padding-left: 14px !important; padding-right: 14px !important; }
+  .table-wrap table, .tbl-wrap table, table.data-table {
+    font-size: 12px !important;
+  }
+  .table-wrap thead th, .tbl-wrap thead th, table.data-table thead th {
+    padding: 6px 8px !important;
+    font-size: 9.5px !important;
+  }
+  .table-wrap tbody td, .tbl-wrap tbody td, table.data-table tbody td {
+    padding: 6px 8px !important;
+  }
+}
 </style>
+<script>/*ue-theme-sync*/(function(){try{var u=localStorage.getItem("unitexams-theme");if(u){var m={dark:"charcoal",charcoal:"charcoal",oled:"oled",light:"paper",paper:"paper",sepia:"sepia"}[u]||"charcoal";document.documentElement.setAttribute("data-theme",m);localStorage.setItem("eng_notes_theme_v1",m);}else{localStorage.setItem("unitexams-theme","dark");}}catch(e){}})();</script>
 </head>
 <body>
 
@@ -674,7 +1104,7 @@
 <h3>1.1 Pronoun Case, Possessives, Reflexives &amp; Vague Reference (E01)</h3>
 <p>Pronouns change form depending on their <strong>syntactic slot</strong> inside a clause. When a pronoun acts as the doer (subject or subject complement after <em>be</em>), use the <strong>subject case</strong>. When it receives the action or follows a preposition, use the <strong>object case</strong>. The classic examiner trick is hiding a pronoun inside a compound phrase like <em>between Dawit and ___</em>: mentally delete the other noun (<em>Dawit and</em>) and your ear immediately reveals <em>between me</em>—never <em>between I</em>.</p>
 
-<div class="table-wrap">
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
 <table class="data-table">
 <thead><tr><th>Category</th><th>Forms</th><th>Core Mechanism &amp; Exam Contrast</th></tr></thead>
 <tbody>
@@ -699,7 +1129,7 @@
 
 <h3>1.3 Transitivity, No-Passive Verbs &amp; Ditransitive Patterns (E03)</h3>
 <p>A <strong>transitive verb</strong> transfers action onto a direct object (<em>She raised her hand</em>). An <strong>intransitive verb</strong> has no direct object—the action stays inside the subject (<em>The sun rose</em>). Because forming a passive requires promoting a direct object to subject position, <strong>intransitive verbs can never be passive</strong>.</p>
-<div class="table-wrap">
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
 <table class="data-table">
 <thead><tr><th>Verb Group</th><th>Key Verbs</th><th>The Rule &amp; Examiner Trap</th></tr></thead>
 <tbody>
@@ -749,7 +1179,7 @@
 <p class="lead">Tenses in English do not just mark <em>when</em> an event happens (past, present, future)—they combine <strong>time</strong> with <strong>aspect</strong> (simple = whole/fact, continuous = in progress, perfect = completed before a reference point, perfect continuous = duration up to a reference point). Once you lock onto the <strong>reference anchor</strong> in the sentence, the correct tense becomes predictable logic instead of guesswork.</p>
 
 <h3>2.1 Complete 12-Tense Matrix with Signal Markers</h3>
-<div class="table-wrap">
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
 <table class="data-table">
 <thead><tr><th>Tense</th><th>Form</th><th>Core Mechanism / Meaning</th><th>Exam Time-Marker Signals</th></tr></thead>
 <tbody>
@@ -791,7 +1221,7 @@
 <p><strong>Present Perfect Simple vs. Continuous:</strong> Use <strong>Simple</strong> for <em>how many</em> / completed counts (<em>She has read <strong>three</strong> chapters</em>) and stative verbs (<em>I have known him for years</em>). Use <strong>Continuous</strong> for <em>how long</em> / ongoing duration (<em>She has been reading for two hours</em>).</p>
 
 <h3>2.4 Three-Way Habit &amp; Function Contrast (E08)</h3>
-<div class="table-wrap">
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
 <table class="data-table">
 <thead><tr><th>Structure</th><th>Meaning</th><th>Example</th></tr></thead>
 <tbody>
@@ -838,7 +1268,7 @@
 <p class="lead">Conditionals test whether you can match the <strong>reality level</strong> (fact, real future, imaginary present, impossible past) to its exact verb tense pairing. Every conditional shifts one step further back in tense to signal greater distance from reality—what linguists call <em>backshifting for unreality</em>.</p>
 
 <h3>3.1 Complete Conditional Matrix (Types 0, I, II, III &amp; Mixed)</h3>
-<div class="table-wrap">
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
 <table class="data-table">
 <thead><tr><th>Type</th><th>If-Clause</th><th>Main Clause</th><th>Meaning &amp; Example</th></tr></thead>
 <tbody>
@@ -870,7 +1300,7 @@
 </ul>
 
 <h3>3.3 Five Wish &amp; Unreal Past Rules (E13)</h3>
-<div class="table-wrap">
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
 <table class="data-table">
 <thead><tr><th>Rule</th><th>Formula</th><th>Meaning &amp; Example</th></tr></thead>
 <tbody>
@@ -912,7 +1342,7 @@
 <p class="lead">The passive voice shifts the spotlight from the <strong>doer (agent)</strong> to the <strong>receiver (patient)</strong> or the process itself. Mechanically, every passive verb is built with one unchanging engine: <strong>BE (conjugated in the active tense) + V<sub>3</sub> (past participle)</strong>. If you know the tense of the active verb, drop that exact tense onto <em>BE</em> and attach <em>V<sub>3</sub></em>.</p>
 
 <h3>4.1 The Complete 8-Form Passive Matrix (E10)</h3>
-<div class="table-wrap">
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
 <table class="data-table">
 <thead><tr><th>Active Tense</th><th>Active Structure</th><th>Passive Structure (BE + V<sub>3</sub>)</th><th>Example</th></tr></thead>
 <tbody>
@@ -940,7 +1370,7 @@
 </ul>
 
 <h3>4.3 The Classic Trio: <em>Lie / Lay / Lie</em></h3>
-<div class="table-wrap">
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
 <table class="data-table">
 <thead><tr><th>Verb (V<sub>1</sub>)</th><th>V<sub>2</sub> (Past)</th><th>V<sub>3</sub> (Past Part.)</th><th>V-ing</th><th>Meaning &amp; Transitivity</th></tr></thead>
 <tbody>
@@ -953,7 +1383,7 @@
 
 <h3>4.4 Causative Structures (E20a)</h3>
 <p>Causatives express that a subject <strong>makes, allows, persuades, or pays</strong> someone else to do an action.</p>
-<div class="table-wrap">
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
 <table class="data-table">
 <thead><tr><th>Type</th><th>Formula</th><th>Example &amp; Key Constraint</th></tr></thead>
 <tbody>
@@ -995,7 +1425,7 @@
 
 <h3>5.1 Standard Tense Backshift Table (Past Reporting Verb)</h3>
 <p>When the reporting verb is in the past (<em>said, told, asked, explained</em>), shift every direct tense one notch deeper into the past:</p>
-<div class="table-wrap">
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
 <table class="data-table">
 <thead><tr><th>Direct Speech</th><th>Indirect (Reported) Speech</th><th>Example Transformation</th></tr></thead>
 <tbody>
@@ -1069,7 +1499,7 @@
 <p class="lead">Modal auxiliaries (<em>can, could, may, might, must, shall, should, will, would</em>) never take <em>-s</em>, never use <em>do</em> for questions/negatives, and are always followed by a <strong>bare infinitive (V<sub>1</sub>)</strong>. Their power lies in expressing the speaker's <strong>judgment</strong>—certainty, duty, permission, or hindsight regret about the past.</p>
 
 <h3>6.1 Obligation, Prohibition, Absence of Necessity &amp; Advice</h3>
-<div class="table-wrap">
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
 <table class="data-table">
 <thead><tr><th>Function</th><th>Modal / Semi-Modal</th><th>Mechanism &amp; Contrast Pair</th></tr></thead>
 <tbody>
@@ -1092,7 +1522,7 @@
 </ul>
 
 <h3>6.3 The Five Modal Perfects (Past Deduction &amp; Regret: Modal + have + V<sub>3</sub>)</h3>
-<div class="table-wrap">
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
 <table class="data-table">
 <thead><tr><th>Structure</th><th>Meaning</th><th>Exam Example</th></tr></thead>
 <tbody>
@@ -1134,7 +1564,7 @@
 <p class="lead">Clauses let you compress two or three choppy sentences into one tight academic sentence. ESSLCE tests two exact questions here: <strong>punctuation/pronoun legality</strong> in relative clauses, and <strong>clause vs. noun-phrase grammar</strong> in adverbial connectors.</p>
 
 <h3>7.1 Relative Clauses: Defining vs. Non-Defining (E14)</h3>
-<div class="table-wrap">
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
 <table class="data-table">
 <thead><tr><th>Feature</th><th>Defining (Restrictive)</th><th>Non-Defining (Non-Restrictive)</th></tr></thead>
 <tbody>
@@ -1155,7 +1585,7 @@
 </ul>
 
 <h3>7.2 Adverbial Clauses: Result, Too/Enough, Purpose, Concession &amp; Reason (E15)</h3>
-<div class="table-wrap">
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
 <table class="data-table">
 <thead><tr><th>Relation</th><th>Full Clause (S + V)</th><th>Noun / V-ing Phrase</th><th>Core Structure / Trap</th></tr></thead>
 <tbody>
@@ -1206,7 +1636,7 @@
 <p class="lead">ESSLCE SVA questions deliberately separate the true subject from its verb with prepositional phrases, appositives, or distractors—hoping your eye locks onto the closest plural noun instead of the actual grammatical head.</p>
 
 <h3>8.1 The Eight Subject-Verb Agreement Rules (E16)</h3>
-<div class="table-wrap">
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
 <table class="data-table">
 <thead><tr><th>#</th><th>Rule / Pattern</th><th>Verb</th><th>Example</th></tr></thead>
 <tbody>
@@ -1275,7 +1705,7 @@
 </ul>
 
 <h3>9.2 Five Meaning-Changing Verbs &amp; <em>Need + V-ing</em></h3>
-<div class="table-wrap">
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
 <table class="data-table">
 <thead><tr><th>Verb</th><th>+ Gerund (V-ing) — Past / Action Itself</th><th>+ Infinitive (to V<sub>1</sub>) — Duty / Future / Purpose</th></tr></thead>
 <tbody>
@@ -1332,7 +1762,7 @@
 <p class="lead">Phrasal verbs combine a simple verb with a particle (adverb or preposition) to create an idiomatic meaning you often cannot guess from the base verb alone. ESSLCE tests both their <strong>exact meaning</strong> and their <strong>pronoun placement rules</strong> (Omega U43).</p>
 
 <h3>10.1 The Four Structural Types of Phrasal Verbs (Omega U43)</h3>
-<div class="table-wrap">
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
 <table class="data-table">
 <thead><tr><th>Type</th><th>Object?</th><th>Pronoun Position Rule</th><th>Example</th></tr></thead>
 <tbody>
@@ -1353,7 +1783,7 @@
 </ul>
 
 <h3>10.3 Ten High-Frequency Dependent / Fixed Prepositions (E22b)</h3>
-<div class="table-wrap">
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
 <table class="data-table">
 <thead><tr><th>Verb / Adjective</th><th>Fixed Preposition</th><th>Contrast / Example</th></tr></thead>
 <tbody>
@@ -1408,7 +1838,7 @@
 </ul>
 
 <h3>11.2 Quantifiers, Polarity &amp; <em>Other / Another</em></h3>
-<div class="table-wrap">
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
 <table class="data-table">
 <thead><tr><th>Quantifier Pair</th><th>Countability</th><th>Meaning &amp; Polarity Effect</th></tr></thead>
 <tbody>
@@ -1543,7 +1973,7 @@
 <strong>Weather Rule:</strong> Weather adjectives describe state → <em>It is <strong>rainy / sunny / windy / foggy / cloudy</strong></em> (not <em>It has rain</em>).</p>
 
 <h3>13.3 The Fourteen High-Frequency Confusable Words (ESSLCE Favorites)</h3>
-<div class="table-wrap">
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
 <table class="data-table">
 <thead><tr><th>Pair / Trio</th><th>Exact Distinction &amp; Memory Hook</th></tr></thead>
 <tbody>
@@ -1621,7 +2051,7 @@
 </ol>
 
 <h3>14.3 Question Types &amp; Eliminating Wrong Choices</h3>
-<div class="table-wrap">
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
 <table class="data-table">
 <thead><tr><th>Question Type</th><th>How to Solve</th><th>Classic Trap Choice to Eliminate</th></tr></thead>
 <tbody>
@@ -1668,7 +2098,7 @@
 <p class="lead">Communicative Activities (Dialogues) is the <strong>single highest-count topic in the entire ESSLCE English exam</strong>. Success depends on matching <strong>social function + politeness register + exact conversational trigger</strong>—especially where literal word meaning contradicts polite English usage.</p>
 
 <h3>15.1 Ten Core Communicative Dialogue Categories</h3>
-<div class="table-wrap">
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
 <table class="data-table">
 <thead><tr><th>Function</th><th>Natural / High-Scoring Responses</th><th>Trap / Register Note</th></tr></thead>
 <tbody>
@@ -1742,7 +2172,7 @@
 <h3>16.3 Spelling &amp; Phonetics / IPA (E28)</h3>
 <p><strong>i-before-e rule:</strong> <em>"<strong>i</strong> before <strong>e</strong> except after <strong>c</strong>, or when sounded like /eɪ/ as in neighbor and weigh."</em> Classic exceptions to drill: <em><strong>weird, seize, protein, caffeine, leisure, height, either, neither</strong></em>.</p>
 <p><strong>High-Frequency Exam Spelling Words:</strong> <em>conscience, species, weird, seize, privilege, occurrence, accommodation, committee, maintenance, noticeable, arguable, questionnaire, plumber, necessary, embarrass, rhythm, separate, definitely, bureaucracy, environment</em>.</p>
-<div class="table-wrap">
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
 <table class="data-table">
 <thead><tr><th>Sound Pattern</th><th>Rule</th><th>Examples</th></tr></thead>
 <tbody>
@@ -1928,5 +2358,6 @@
   applyFilter();
 })();
 </script>
+<script>/*ue-theme-sync*/(function(){try{var toUni=function(v){return {charcoal:"dark",dark:"dark",oled:"oled",paper:"light",light:"light",sepia:"sepia"}[v]||"dark";};var fromUni=function(u){return {dark:"charcoal",charcoal:"charcoal",oled:"oled",light:"paper",paper:"paper",sepia:"sepia"}[u]||"charcoal";};var syncOut=function(){var cur=document.documentElement.getAttribute("data-theme");if(cur){try{localStorage.setItem("unitexams-theme",toUni(cur));}catch(e){}}};var obs=new MutationObserver(syncOut);obs.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});window.addEventListener("storage",function(ev){if(ev.key==="unitexams-theme"&&ev.newValue){var m=fromUni(ev.newValue);if(document.documentElement.getAttribute("data-theme")!==m){document.documentElement.setAttribute("data-theme",m);}}});syncOut();}catch(e){}})();</script>
 </body>
 </html>

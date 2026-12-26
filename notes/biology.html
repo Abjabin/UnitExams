@@ -433,7 +433,7 @@ sub { bottom: -0.22em; }
   text-align: center;
 }
 
-/* Responsive Tables using CSS Grid inside .cell-val */
+
 .tbl-wrap {
   width: 100%;
   overflow-x: auto;
@@ -462,16 +462,16 @@ table.bio-tbl tbody td {
 }
 table.bio-tbl tbody tr:last-child td { border-bottom: none; }
 .cell-val {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2px;
+  
+  
+  
   min-width: 0;
   word-break: break-word;
 }
 @media (max-width: 600px) {
-  table.bio-tbl thead { display: none; }
+  table.bio-tbl thead {/* thead kept visible */}
   table.bio-tbl, table.bio-tbl tbody, table.bio-tbl tr, table.bio-tbl td {
-    display: block;
+    
     width: 100%;
   }
   table.bio-tbl tbody tr {
@@ -485,16 +485,11 @@ table.bio-tbl tbody tr:last-child td { border-bottom: none; }
   }
   table.bio-tbl tbody td:last-child { border-bottom: none; }
   .cell-val {
-    grid-template-columns: minmax(96px, 34%) 1fr;
-    gap: 8px;
-    align-items: start;
+    
+    
+    
   }
-  .cell-val::before {
-    content: attr(data-label);
-    font-weight: 700;
-    color: var(--accent);
-    font-size: 11.5px;
-  }
+  .cell-val::before {content:none !important;display:none !important;}
 }
 
 .back-top {
@@ -512,7 +507,446 @@ table.bio-tbl tbody tr:last-child td { border-bottom: none; }
   text-decoration: none;
   box-shadow: var(--shadow);
 }
+
+
+/* =====================================================================
+   MINIMALIST DOT-GRID JOURNAL DESIGN & SUP/SUB FIX
+   100% offline-safe · 4-theme calibrated · Zero horizontal overflow
+   ===================================================================== */
+
+/* Theme-calibrated dot-grid, sage divider, & pastel marker swipes */
+:root, [data-theme="charcoal"] {
+  --j-page: #1b1e21;
+  --j-dot: rgba(180, 190, 185, 0.14);
+  --j-sage-line: rgba(126, 168, 140, 0.26);
+  --j-mark-sage: rgba(16, 185, 129, 0.26);
+  --j-mark-yellow: rgba(234, 179, 8, 0.24);
+  --j-wash-sage: rgba(16, 185, 129, 0.08);
+  --j-wash-yellow: rgba(234, 179, 8, 0.08);
+  --j-wash-warn: rgba(239, 68, 68, 0.08);
+  --j-pen: 'Kalam', 'Patrick Hand', 'Segoe Print', 'Bradley Hand', 'Noteworthy', 'Comic Neue', Georgia, serif;
+}
+[data-theme="oled"] {
+  --j-page: #050606;
+  --j-dot: rgba(160, 175, 168, 0.15);
+  --j-sage-line: rgba(110, 165, 132, 0.26);
+  --j-mark-sage: rgba(16, 185, 129, 0.28);
+  --j-mark-yellow: rgba(250, 204, 21, 0.22);
+  --j-wash-sage: rgba(16, 185, 129, 0.10);
+  --j-wash-yellow: rgba(250, 204, 21, 0.08);
+  --j-wash-warn: rgba(248, 113, 113, 0.09);
+}
+[data-theme="paper"] {
+  --j-page: #f8f7f2;
+  --j-dot: rgba(98, 96, 88, 0.22);
+  --j-sage-line: rgba(112, 146, 122, 0.34);
+  --j-mark-sage: rgba(185, 216, 194, 0.85);
+  --j-mark-yellow: rgba(247, 232, 155, 0.88);
+  --j-wash-sage: rgba(185, 216, 194, 0.24);
+  --j-wash-yellow: rgba(247, 232, 155, 0.28);
+  --j-wash-warn: rgba(235, 190, 185, 0.26);
+}
+[data-theme="sepia"] {
+  --j-page: #f5eedb;
+  --j-dot: rgba(118, 98, 70, 0.22);
+  --j-sage-line: rgba(96, 130, 106, 0.34);
+  --j-mark-sage: rgba(173, 204, 178, 0.78);
+  --j-mark-yellow: rgba(240, 219, 136, 0.82);
+  --j-wash-sage: rgba(173, 204, 178, 0.22);
+  --j-wash-yellow: rgba(240, 219, 136, 0.25);
+  --j-wash-warn: rgba(220, 165, 155, 0.22);
+}
+
+/* Warm paper pen ink refinement */
+[data-theme="paper"] body {
+  background-color: #efede6 !important;
+  color: #22252a !important;
+}
+[data-theme="sepia"] body {
+  background-color: #ebe2cc !important;
+}
+
+/* Mandatory baseline-locked superscripts & subscripts */
+sup, sub {
+  font-size: 0.72em !important;
+  line-height: 0 !important;
+  position: relative !important;
+  vertical-align: baseline !important;
+  display: inline !important;
+}
+sup { top: -0.42em !important; }
+sub { bottom: -0.2em !important; }
+
+/* Zero horizontal page overflow + neat journal line rhythm */
+html, body {
+  max-width: 100% !important;
+  overflow-x: clip !important;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Calm sticky header */
+.top-bar {
+  box-shadow: none !important;
+  border-bottom: 1px solid var(--j-sage-line) !important;
+}
+.top-title {
+  font-family: var(--j-pen);
+  font-weight: 700;
+  font-size: 1rem !important;
+  letter-spacing: 0.01em;
+}
+
+/* Minimalist journal hero, controls, & grade headers */
+.hero, .controls, .nav-strips, .constants-card {
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  border: 1px solid var(--j-sage-line) !important;
+  background-color: var(--j-page) !important;
+}
+.hero h1 {
+  font-family: var(--j-pen);
+  font-size: 1.42rem !important;
+  line-height: 1.24 !important;
+  display: inline;
+  background: linear-gradient(transparent 56%, var(--j-mark-sage) 56%, var(--j-mark-sage) 94%, transparent 94%);
+  padding: 0 3px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.grade-banner {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid var(--j-sage-line) !important;
+  border-radius: 0 !important;
+  padding: 6px 0 10px 2px !important;
+  margin-bottom: 14px !important;
+}
+.grade-banner h2, .constants-card h2 {
+  font-family: var(--j-pen);
+  font-size: 1.24rem !important;
+  letter-spacing: 0 !important;
+  display: inline;
+  background: linear-gradient(transparent 54%, var(--j-mark-sage) 54%, var(--j-mark-sage) 94%, transparent 94%);
+  padding: 0 3px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* =====================================================================
+   CLEAN MINIMALIST DOT-GRID JOURNAL SHEET (no rings/holes)
+   ===================================================================== */
+.unit-card, .section-card, .card, .topic-card {
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  border: 1px solid var(--j-sage-line) !important;
+  margin-bottom: 18px !important;
+  position: relative;
+  background-color: var(--j-page) !important;
+  background-image:
+    radial-gradient(circle, var(--j-dot) 0.9px, transparent 1.1px) !important;
+  background-size: 18px 18px !important;
+  background-position: 9px 9px !important;
+  background-repeat: repeat !important;
+  overflow: hidden;
+}
+
+/* Transparent inner wrappers so the dot-grid flows seamlessly */
+.unit-head, .unit-body, .card-head, .card-body, .section-body, .subsec {
+  background: transparent !important;
+}
+.unit-head {
+  border-bottom: 1px solid var(--j-sage-line) !important;
+  padding: 14px 16px 11px 16px !important;
+}
+.unit-body {
+  padding: 14px 16px 18px 16px !important;
+  gap: 13px !important;
+}
+.card-body, .section-body {
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+}
+.unit-meta .badge-grade, .unit-meta .badge-pages, .unit-meta .badge-qs {
+  font-size: 9.5px !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  border-radius: 3px !important;
+  border: 1px solid var(--j-sage-line) !important;
+  background: transparent !important;
+  padding: 2px 6px !important;
+}
+.unit-title, .unit-card h2, .unit-card h3, .section-card h2, .section-card h3, .module-card h2, .module-card h3 {
+  font-family: var(--j-pen);
+  letter-spacing: 0 !important;
+  line-height: 1.32 !important;
+}
+.unit-title {
+  font-size: 1.15rem !important;
+  font-weight: 700 !important;
+}
+.sub-block + .sub-block {
+  padding-top: 10px;
+  border-top: 1px dotted var(--j-sage-line);
+}
+
+/* SIGNATURE PASTEL HIGHLIGHTER-SWIPE HEADINGS (like reference photo right page!) */
+.sub-block h4, .unit-body h4 {
+  font-family: var(--j-pen) !important;
+  font-size: 0.96rem !important;
+  font-weight: 700 !important;
+  text-transform: none !important;
+  letter-spacing: 0.01em !important;
+  color: var(--text) !important;
+  margin: 0 0 8px !important;
+  display: inline !important;
+  line-height: 1.45 !important;
+  border: none !important;
+  padding: 0 3px !important;
+  background: linear-gradient(transparent 50%, var(--j-mark-sage) 50%, var(--j-mark-sage) 94%, transparent 94%) !important;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.trap-box h4 {
+  background: linear-gradient(transparent 50%, var(--j-mark-yellow) 50%, var(--j-mark-yellow) 94%, transparent 94%) !important;
+  color: var(--text) !important;
+}
+.sub-block h4 + *, .intuition-box h4 + *, .trap-box h4 + * {
+  margin-top: 6px !important;
+}
+
+/* Soft open journal callouts (no heavy nested boxes!) */
+.intuition-box {
+  background: var(--j-wash-sage) !important;
+  border: none !important;
+  border-left: 2.5px solid var(--j-sage-line) !important;
+  border-radius: 0 4px 4px 0 !important;
+  padding: 7px 11px !important;
+}
+.trap-box {
+  background: var(--j-wash-yellow) !important;
+  border: none !important;
+  border-left: 2.5px solid #d4a72c !important;
+  border-radius: 0 4px 4px 0 !important;
+  padding: 8px 11px !important;
+}
+.quirk-box {
+  background: var(--j-wash-warn) !important;
+  border: none !important;
+  border-left: 2.5px solid #c97a70 !important;
+  border-radius: 0 4px 4px 0 !important;
+  padding: 7px 11px !important;
+}
+.formula-row {
+  background: transparent !important;
+  border: none !important;
+  border-left: 2px solid var(--accent) !important;
+  border-bottom: 1px dotted var(--j-sage-line) !important;
+  border-radius: 0 !important;
+  padding: 6px 10px !important;
+}
+.formula-name {
+  font-size: 9.5px !important;
+  letter-spacing: 0.09em !important;
+  text-transform: uppercase !important;
+  color: var(--muted) !important;
+}
+.formula-eq {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+  letter-spacing: 0 !important;
+  background: linear-gradient(transparent 62%, var(--j-mark-sage) 62%, var(--j-mark-sage) 96%, transparent 96%);
+  display: inline;
+  padding: 0 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.ex-card, .worked-example {
+  background: var(--j-wash-sage) !important;
+  border: 1px solid var(--j-sage-line) !important;
+  border-radius: 5px !important;
+  box-shadow: none !important;
+}
+mark, .hi {
+  background: var(--j-mark-yellow);
+  color: var(--text);
+  padding: 0 3px;
+  border-radius: 2px;
+}
+
+/* SVGs & code stay clean inside the journal margin */
+.fig-card {
+  background: var(--surface) !important;
+  border: 1px solid var(--j-sage-line) !important;
+  border-radius: 5px !important;
+  padding: 9px !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+}
+.fig-card svg, svg {
+  max-width: 100%;
+  height: auto;
+}
+pre, code {
+  overflow-x: auto;
+  max-width: 100%;
+}
+.clean-list {
+  line-height: 1.64 !important;
+  padding-left: 16px !important;
+  margin-top: 6px !important;
+  list-style: none !important;
+}
+.clean-list li {
+  display: list-item !important;
+  position: relative;
+}
+.clean-list li::before {
+  content: '–';
+  position: absolute;
+  left: -13px;
+  color: var(--j-sage-line);
+  font-weight: 700;
+}
+p {
+  display: block;
+}
+li {
+  display: list-item;
+}
+
+/* =====================================================================
+   CLEAN REAL HORIZONTAL STUDY-JOURNAL TABLES (NO STACKED FORM CARDS!)
+   ===================================================================== */
+.table-wrap, .tbl-wrap {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  border: 1px solid var(--j-sage-line) !important;
+  border-radius: 5px !important;
+  background: var(--j-page) !important;
+  margin: 8px 0 10px !important;
+}
+.table-wrap table, .tbl-wrap table, table.bio-tbl {
+  display: table !important;
+  width: 100% !important;
+  min-width: 300px;
+  border-collapse: collapse !important;
+  border-spacing: 0 !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  font-size: 12.8px !important;
+  line-height: 1.48 !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+.table-wrap thead, .tbl-wrap thead, table.bio-tbl thead {
+  display: table-header-group !important;
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  overflow: visible !important;
+  background: var(--j-wash-sage) !important;
+}
+.table-wrap tbody, .tbl-wrap tbody, table.bio-tbl tbody {
+  display: table-row-group !important;
+  width: auto !important;
+}
+.table-wrap tr, .tbl-wrap tr, table.bio-tbl tr {
+  display: table-row !important;
+  width: auto !important;
+  border: none !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+.table-wrap thead th, .tbl-wrap thead th, table.bio-tbl thead th {
+  display: table-cell !important;
+  text-align: left !important;
+  vertical-align: bottom !important;
+  padding: 7px 9px !important;
+  font-size: 9.8px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.07em !important;
+  color: var(--muted) !important;
+  background: var(--j-wash-sage) !important;
+  border: none !important;
+  border-bottom: 1px solid var(--j-sage-line) !important;
+  white-space: nowrap !important;
+}
+.table-wrap tbody td, .tbl-wrap tbody td, table.bio-tbl tbody td {
+  display: table-cell !important;
+  vertical-align: top !important;
+  padding: 7px 9px !important;
+  border: none !important;
+  border-bottom: 1px solid var(--j-sage-line) !important;
+  color: var(--text) !important;
+  background: transparent !important;
+  white-space: normal !important;
+  width: auto !important;
+}
+.table-wrap tbody tr:last-child td,
+.tbl-wrap tbody tr:last-child td,
+table.bio-tbl tbody tr:last-child td {
+  border-bottom: none !important;
+}
+.table-wrap tbody tr:nth-child(even) td,
+.tbl-wrap tbody tr:nth-child(even) td,
+table.bio-tbl tbody tr:nth-child(even) td {
+  background: rgba(127, 127, 127, 0.03) !important;
+}
+.table-wrap tbody td::before,
+.tbl-wrap tbody td::before,
+table.bio-tbl tbody td::before,
+.cell-val::before {
+  content: none !important;
+  display: none !important;
+}
+.cell-val {
+  display: block !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  min-width: 0 !important;
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+  line-height: 1.48 !important;
+}
+.cell-val sup, .cell-val sub,
+.table-wrap td sup, .table-wrap td sub,
+.tbl-wrap td sup, .tbl-wrap td sub {
+  display: inline !important;
+  position: relative !important;
+  font-size: 0.72em !important;
+  line-height: 0 !important;
+  vertical-align: baseline !important;
+}
+.cell-val b, .cell-val strong, .cell-val em, .cell-val i, .cell-val code, .cell-val span {
+  display: inline !important;
+}
+
+/* Small-screen phone tuning (360px) */
+@media (max-width: 600px) {
+  .wrap { padding-left: 7px !important; padding-right: 7px !important; }
+  .unit-head { padding: 12px 14px 10px 14px !important; }
+  .unit-body { padding: 12px 14px 16px 14px !important; }
+  .card-body, .section-body { padding-left: 14px !important; padding-right: 14px !important; }
+  .table-wrap table, .tbl-wrap table, table.bio-tbl {
+    font-size: 12px !important;
+  }
+  .table-wrap thead th, .tbl-wrap thead th, table.bio-tbl thead th {
+    padding: 6px 8px !important;
+    font-size: 9.5px !important;
+  }
+  .table-wrap tbody td, .tbl-wrap tbody td, table.bio-tbl tbody td {
+    padding: 6px 8px !important;
+  }
+}
 </style>
+<script>/*ue-theme-sync*/(function(){try{var u=localStorage.getItem("unitexams-theme");if(u){var m={dark:"charcoal",charcoal:"charcoal",oled:"oled",light:"paper",paper:"paper",sepia:"sepia"}[u]||"charcoal";document.documentElement.setAttribute("data-theme",m);localStorage.setItem("bio_notes_theme_v1",m);}else{localStorage.setItem("unitexams-theme","dark");}}catch(e){}})();</script>
 </head>
 <body id="top">
   <header class="app-header">
@@ -580,7 +1014,7 @@ table.bio-tbl tbody tr:last-child td { border-bottom: none; }
   <li><strong>Reporting / Sharing results</strong> — publishing so other scientists can replicate.</li>
 </ol>
 <h4>Key Laboratory &amp; Field Tools</h4>
-<div class="tbl-wrap"><table class="bio-tbl"><thead><tr><th>Tool</th><th>Primary Function</th><th>Common Trap</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Tool">Centrifuge</div></td><td><div class="cell-val" data-label="Primary Function">Spins tubes at high speed to separate mixtures by <strong>density/mass</strong> (heaviest pellet settles at bottom; lightest supernatant on top)</div></td><td><div class="cell-val" data-label="Common Trap">Not for collecting insects</div></td></tr><tr><td><div class="cell-val" data-label="Tool">Burette</div></td><td><div class="cell-val" data-label="Primary Function">Graduated glass tube for dispensing <strong>exact liquid volumes</strong> during titration</div></td><td><div class="cell-val" data-label="Common Trap">Not for measuring mass (that is a balance)</div></td></tr><tr><td><div class="cell-val" data-label="Tool">Petri dish</div></td><td><div class="cell-val" data-label="Primary Function">Shallow lidded dish used to <strong>culture microorganisms</strong> on solid agar</div></td><td><div class="cell-val" data-label="Common Trap">Not for volumetric titration</div></td></tr><tr><td><div class="cell-val" data-label="Tool">Autoclave</div></td><td><div class="cell-val" data-label="Primary Function">High-pressure steam vessel (121 °C) to <strong>sterilize</strong> glassware and culture media</div></td><td><div class="cell-val" data-label="Common Trap">Not a dry-heat oven or incubator</div></td></tr><tr><td><div class="cell-val" data-label="Tool">Theodolite</div></td><td><div class="cell-val" data-label="Primary Function">Field surveying tool measuring <strong>horizontal and vertical angles</strong></div></td><td><div class="cell-val" data-label="Common Trap">Not for measuring water flow rate</div></td></tr><tr><td><div class="cell-val" data-label="Tool">Sweep net / Pooter / Pitfall trap</div></td><td><div class="cell-val" data-label="Primary Function"><strong>Field tools</strong> for collecting flying insects, tiny leaf insects, and ground-crawling invertebrates respectively</div></td><td><div class="cell-val" data-label="Common Trap">Not lab separation tools</div></td></tr><tr><td><div class="cell-val" data-label="Tool">Quadrat / Transect</div></td><td><div class="cell-val" data-label="Primary Function">Sampling sessile plants or slow-moving organisms across an area or gradient</div></td><td><div class="cell-val" data-label="Common Trap">Mark-recapture is for mobile animals</div></td></tr><tr><td><div class="cell-val" data-label="Tool">Potometer / Secchi disc</div></td><td><div class="cell-val" data-label="Primary Function">Potometer measures transpiration (water uptake rate); Secchi disc measures water transparency/turbidity</div></td><td><div class="cell-val" data-label="Common Trap">Do not swap with flow meters</div></td></tr></tbody></table></div>
+<div class="tbl-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="bio-tbl"><thead><tr><th>Tool</th><th>Primary Function</th><th>Common Trap</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Tool">Centrifuge</div></td><td><div class="cell-val" data-label="Primary Function">Spins tubes at high speed to separate mixtures by <strong>density/mass</strong> (heaviest pellet settles at bottom; lightest supernatant on top)</div></td><td><div class="cell-val" data-label="Common Trap">Not for collecting insects</div></td></tr><tr><td><div class="cell-val" data-label="Tool">Burette</div></td><td><div class="cell-val" data-label="Primary Function">Graduated glass tube for dispensing <strong>exact liquid volumes</strong> during titration</div></td><td><div class="cell-val" data-label="Common Trap">Not for measuring mass (that is a balance)</div></td></tr><tr><td><div class="cell-val" data-label="Tool">Petri dish</div></td><td><div class="cell-val" data-label="Primary Function">Shallow lidded dish used to <strong>culture microorganisms</strong> on solid agar</div></td><td><div class="cell-val" data-label="Common Trap">Not for volumetric titration</div></td></tr><tr><td><div class="cell-val" data-label="Tool">Autoclave</div></td><td><div class="cell-val" data-label="Primary Function">High-pressure steam vessel (121 °C) to <strong>sterilize</strong> glassware and culture media</div></td><td><div class="cell-val" data-label="Common Trap">Not a dry-heat oven or incubator</div></td></tr><tr><td><div class="cell-val" data-label="Tool">Theodolite</div></td><td><div class="cell-val" data-label="Primary Function">Field surveying tool measuring <strong>horizontal and vertical angles</strong></div></td><td><div class="cell-val" data-label="Common Trap">Not for measuring water flow rate</div></td></tr><tr><td><div class="cell-val" data-label="Tool">Sweep net / Pooter / Pitfall trap</div></td><td><div class="cell-val" data-label="Primary Function"><strong>Field tools</strong> for collecting flying insects, tiny leaf insects, and ground-crawling invertebrates respectively</div></td><td><div class="cell-val" data-label="Common Trap">Not lab separation tools</div></td></tr><tr><td><div class="cell-val" data-label="Tool">Quadrat / Transect</div></td><td><div class="cell-val" data-label="Primary Function">Sampling sessile plants or slow-moving organisms across an area or gradient</div></td><td><div class="cell-val" data-label="Common Trap">Mark-recapture is for mobile animals</div></td></tr><tr><td><div class="cell-val" data-label="Tool">Potometer / Secchi disc</div></td><td><div class="cell-val" data-label="Primary Function">Potometer measures transpiration (water uptake rate); Secchi disc measures water transparency/turbidity</div></td><td><div class="cell-val" data-label="Common Trap">Do not swap with flow meters</div></td></tr></tbody></table></div>
 <h4>Light Microscope Formula &amp; Handling</h4>
 <div class="formula-box">Total Magnification = Eyepiece (Ocular) mag × Objective mag
 Resolution (Resolving power) = ability to distinguish two closely spaced dots as separate (NOT mere enlargement)
@@ -634,7 +1068,7 @@ Mnemonic: "Dear King Philip Came Over For Good Soup"</div>
   <li><strong>Italicized</strong> in print (e.g., <em>Homo sapiens</em>, <em>Canis familiaris</em>, <em>Musca domestica</em>); <strong>underlined separately</strong> when handwritten.</li>
 </ul>
 <h4>The Five-Kingdom System (Whittaker)</h4>
-<div class="tbl-wrap"><table class="bio-tbl"><thead><tr><th>Kingdom</th><th>Cell Type</th><th>Organization &amp; Wall</th><th>Nutrition</th><th>Examples</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Kingdom">Monera</div></td><td><div class="cell-val" data-label="Cell Type">Prokaryotic (no nucleus)</div></td><td><div class="cell-val" data-label="Organization &amp; Wall">Unicellular; peptidoglycan wall</div></td><td><div class="cell-val" data-label="Nutrition">Autotrophic or heterotrophic</div></td><td><div class="cell-val" data-label="Examples">Bacteria, Cyanobacteria</div></td></tr><tr><td><div class="cell-val" data-label="Kingdom">Protista</div></td><td><div class="cell-val" data-label="Cell Type">Eukaryotic</div></td><td><div class="cell-val" data-label="Organization &amp; Wall">Mostly unicellular (some colonial/multicellular algae); variable wall</div></td><td><div class="cell-val" data-label="Nutrition">Autotrophic (algae) or heterotrophic (protozoa)</div></td><td><div class="cell-val" data-label="Examples"><em>Amoeba</em>, <em>Paramecium</em>, <em>Plasmodium</em>, <em>Euglena</em></div></td></tr><tr><td><div class="cell-val" data-label="Kingdom">Fungi</div></td><td><div class="cell-val" data-label="Cell Type">Eukaryotic</div></td><td><div class="cell-val" data-label="Organization &amp; Wall">Mostly multicellular hyphae (yeast unicellular); <strong>chitin</strong> wall</div></td><td><div class="cell-val" data-label="Nutrition">Heterotrophic <strong>absorptive</strong> (saprophytic/parasitic)</div></td><td><div class="cell-val" data-label="Examples">Mushrooms, molds, yeast</div></td></tr><tr><td><div class="cell-val" data-label="Kingdom">Plantae</div></td><td><div class="cell-val" data-label="Cell Type">Eukaryotic</div></td><td><div class="cell-val" data-label="Organization &amp; Wall">Multicellular; <strong>cellulose</strong> wall; plastids</div></td><td><div class="cell-val" data-label="Nutrition">Autotrophic (photosynthetic)</div></td><td><div class="cell-val" data-label="Examples">Mosses, ferns, conifers, flowering plants</div></td></tr><tr><td><div class="cell-val" data-label="Kingdom">Animalia</div></td><td><div class="cell-val" data-label="Cell Type">Eukaryotic</div></td><td><div class="cell-val" data-label="Organization &amp; Wall">Multicellular; <strong>no cell wall</strong></div></td><td><div class="cell-val" data-label="Nutrition">Heterotrophic <strong>ingestive</strong></div></td><td><div class="cell-val" data-label="Examples">Sponges, insects, fish, birds, mammals</div></td></tr></tbody></table></div>
+<div class="tbl-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="bio-tbl"><thead><tr><th>Kingdom</th><th>Cell Type</th><th>Organization &amp; Wall</th><th>Nutrition</th><th>Examples</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Kingdom">Monera</div></td><td><div class="cell-val" data-label="Cell Type">Prokaryotic (no nucleus)</div></td><td><div class="cell-val" data-label="Organization &amp; Wall">Unicellular; peptidoglycan wall</div></td><td><div class="cell-val" data-label="Nutrition">Autotrophic or heterotrophic</div></td><td><div class="cell-val" data-label="Examples">Bacteria, Cyanobacteria</div></td></tr><tr><td><div class="cell-val" data-label="Kingdom">Protista</div></td><td><div class="cell-val" data-label="Cell Type">Eukaryotic</div></td><td><div class="cell-val" data-label="Organization &amp; Wall">Mostly unicellular (some colonial/multicellular algae); variable wall</div></td><td><div class="cell-val" data-label="Nutrition">Autotrophic (algae) or heterotrophic (protozoa)</div></td><td><div class="cell-val" data-label="Examples"><em>Amoeba</em>, <em>Paramecium</em>, <em>Plasmodium</em>, <em>Euglena</em></div></td></tr><tr><td><div class="cell-val" data-label="Kingdom">Fungi</div></td><td><div class="cell-val" data-label="Cell Type">Eukaryotic</div></td><td><div class="cell-val" data-label="Organization &amp; Wall">Mostly multicellular hyphae (yeast unicellular); <strong>chitin</strong> wall</div></td><td><div class="cell-val" data-label="Nutrition">Heterotrophic <strong>absorptive</strong> (saprophytic/parasitic)</div></td><td><div class="cell-val" data-label="Examples">Mushrooms, molds, yeast</div></td></tr><tr><td><div class="cell-val" data-label="Kingdom">Plantae</div></td><td><div class="cell-val" data-label="Cell Type">Eukaryotic</div></td><td><div class="cell-val" data-label="Organization &amp; Wall">Multicellular; <strong>cellulose</strong> wall; plastids</div></td><td><div class="cell-val" data-label="Nutrition">Autotrophic (photosynthetic)</div></td><td><div class="cell-val" data-label="Examples">Mosses, ferns, conifers, flowering plants</div></td></tr><tr><td><div class="cell-val" data-label="Kingdom">Animalia</div></td><td><div class="cell-val" data-label="Cell Type">Eukaryotic</div></td><td><div class="cell-val" data-label="Organization &amp; Wall">Multicellular; <strong>no cell wall</strong></div></td><td><div class="cell-val" data-label="Nutrition">Heterotrophic <strong>ingestive</strong></div></td><td><div class="cell-val" data-label="Examples">Sponges, insects, fish, birds, mammals</div></td></tr></tbody></table></div>
 <p><strong>Ethiopian biodiversity &amp; taxonomists:</strong> Endemic fauna include Walia ibex, Gelada baboon, Ethiopian wolf, Mountain nyala, and Swayne's hartebeest; staples/endemic flora include teff (<em>Eragrostis tef</em>), enset, Hagenia abyssinica (kosso), and coffee (<em>Coffea arabica</em>). Renowned Ethiopian taxonomists (e.g., Prof. Sebsebe Demissew and Prof. Tewolde Berhan Gebre Egziabher) documented Ethiopian flora and championed biodiversity conservation.</p>
 <div class="trap-box">
   <strong class="trap-head">ESSLCE Examiner Traps</strong>
@@ -709,7 +1143,7 @@ Mnemonic: "Dear King Philip Came Over For Good Soup"</div>
 </figure>
 
 <h4>Prokaryotes vs Eukaryotes</h4>
-<div class="tbl-wrap"><table class="bio-tbl"><thead><tr><th>Feature</th><th>Prokaryote (Bacteria/Archaea)</th><th>Eukaryote (Protists/Fungi/Plants/Animals)</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Feature">Nucleus</div></td><td><div class="cell-val" data-label="Prokaryote (Bacteria/Archaea)">No nuclear membrane (nucleoid region)</div></td><td><div class="cell-val" data-label="Eukaryote (Protists/Fungi/Plants/Animals)">True membrane-bound nucleus</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Organelles</div></td><td><div class="cell-val" data-label="Prokaryote (Bacteria/Archaea)">No membrane-bound organelles</div></td><td><div class="cell-val" data-label="Eukaryote (Protists/Fungi/Plants/Animals)">Mitochondria, ER, Golgi, lysosomes, plastids</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Ribosomes</div></td><td><div class="cell-val" data-label="Prokaryote (Bacteria/Archaea)">Smaller <strong>70S</strong> ribosomes</div></td><td><div class="cell-val" data-label="Eukaryote (Protists/Fungi/Plants/Animals)">Larger <strong>80S</strong> cytoplasmic (70S inside mito/chloro)</div></td></tr><tr><td><div class="cell-val" data-label="Feature">DNA shape</div></td><td><div class="cell-val" data-label="Prokaryote (Bacteria/Archaea)">Single circular chromosome (+ plasmids)</div></td><td><div class="cell-val" data-label="Eukaryote (Protists/Fungi/Plants/Animals)">Multiple linear chromosomes with histones</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Cell size</div></td><td><div class="cell-val" data-label="Prokaryote (Bacteria/Archaea)">Typically 1–10 µm</div></td><td><div class="cell-val" data-label="Eukaryote (Protists/Fungi/Plants/Animals)">Typically 10–100 µm</div></td></tr></tbody></table></div>
+<div class="tbl-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="bio-tbl"><thead><tr><th>Feature</th><th>Prokaryote (Bacteria/Archaea)</th><th>Eukaryote (Protists/Fungi/Plants/Animals)</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Feature">Nucleus</div></td><td><div class="cell-val" data-label="Prokaryote (Bacteria/Archaea)">No nuclear membrane (nucleoid region)</div></td><td><div class="cell-val" data-label="Eukaryote (Protists/Fungi/Plants/Animals)">True membrane-bound nucleus</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Organelles</div></td><td><div class="cell-val" data-label="Prokaryote (Bacteria/Archaea)">No membrane-bound organelles</div></td><td><div class="cell-val" data-label="Eukaryote (Protists/Fungi/Plants/Animals)">Mitochondria, ER, Golgi, lysosomes, plastids</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Ribosomes</div></td><td><div class="cell-val" data-label="Prokaryote (Bacteria/Archaea)">Smaller <strong>70S</strong> ribosomes</div></td><td><div class="cell-val" data-label="Eukaryote (Protists/Fungi/Plants/Animals)">Larger <strong>80S</strong> cytoplasmic (70S inside mito/chloro)</div></td></tr><tr><td><div class="cell-val" data-label="Feature">DNA shape</div></td><td><div class="cell-val" data-label="Prokaryote (Bacteria/Archaea)">Single circular chromosome (+ plasmids)</div></td><td><div class="cell-val" data-label="Eukaryote (Protists/Fungi/Plants/Animals)">Multiple linear chromosomes with histones</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Cell size</div></td><td><div class="cell-val" data-label="Prokaryote (Bacteria/Archaea)">Typically 1–10 µm</div></td><td><div class="cell-val" data-label="Eukaryote (Protists/Fungi/Plants/Animals)">Typically 10–100 µm</div></td></tr></tbody></table></div>
 <h4>Key Organelle Functions (High-Yield)</h4>
 <ul>
   <li><strong>Nucleus:</strong> stores DNA, coordinates gene expression; <strong>nucleolus</strong> makes ribosomal subunits.</li>
@@ -848,7 +1282,7 @@ Mnemonic: "Dear King Philip Came Over For Good Soup"</div>
     
 <div class="intuition-box"><strong>Core intuition:</strong> Food supplies both raw materials for growth/repair and chemical energy for metabolism. Malnutrition occurs whenever intake fails to match biological demand—either too little (undernutrition/deficiency) or too much (overnutrition/obesity).</div>
 <h4>Essential Nutrients, Deficiencies &amp; Food Sources</h4>
-<div class="tbl-wrap"><table class="bio-tbl"><thead><tr><th>Nutrient / Vitamin / Mineral</th><th>Primary Role</th><th>Deficiency Disease</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Nutrient / Vitamin / Mineral">Proteins (e.g., meat, beans, eggs)</div></td><td><div class="cell-val" data-label="Primary Role">Growth, tissue repair, enzymes, antibodies</div></td><td><div class="cell-val" data-label="Deficiency Disease"><strong>Kwashiorkor</strong> (swollen belly/edema, normal-ish kcal, low protein)</div></td></tr><tr><td><div class="cell-val" data-label="Nutrient / Vitamin / Mineral">Total calories (Carbs + Protein + Fat)</div></td><td><div class="cell-val" data-label="Primary Role">ATP energy &amp; structural growth</div></td><td><div class="cell-val" data-label="Deficiency Disease"><strong>Marasmus</strong> (severe wasting, low calories + low protein)</div></td></tr><tr><td><div class="cell-val" data-label="Nutrient / Vitamin / Mineral">Vitamin A (carrots, leafy greens, liver)</div></td><td><div class="cell-val" data-label="Primary Role">Visual pigment (rhodopsin) &amp; epithelial health</div></td><td><div class="cell-val" data-label="Deficiency Disease">Night blindness, dry cornea (xerophthalmia)</div></td></tr><tr><td><div class="cell-val" data-label="Nutrient / Vitamin / Mineral">Vitamin B<sub>1</sub> (thiamine)</div></td><td><div class="cell-val" data-label="Primary Role">Carbohydrate metabolism / nerve function</div></td><td><div class="cell-val" data-label="Deficiency Disease">Beriberi</div></td></tr><tr><td><div class="cell-val" data-label="Nutrient / Vitamin / Mineral">Vitamin B<sub>3</sub> (niacin)</div></td><td><div class="cell-val" data-label="Primary Role">NAD<sup>+</sup>/NADP<sup>+</sup> coenzymes</div></td><td><div class="cell-val" data-label="Deficiency Disease">Pellagra (3 Ds: dermatitis, diarrhea, dementia)</div></td></tr><tr><td><div class="cell-val" data-label="Nutrient / Vitamin / Mineral">Vitamin C (citrus, peppers)</div></td><td><div class="cell-val" data-label="Primary Role">Collagen synthesis &amp; immunity</div></td><td><div class="cell-val" data-label="Deficiency Disease">Scurvy (bleeding gums)</div></td></tr><tr><td><div class="cell-val" data-label="Nutrient / Vitamin / Mineral">Vitamin D (sunlight, fish oil)</div></td><td><div class="cell-val" data-label="Primary Role">Ca<sup>2+</sup> &amp; P absorption for bone mineralization</div></td><td><div class="cell-val" data-label="Deficiency Disease">Rickets (children), osteomalacia (adults)</div></td></tr><tr><td><div class="cell-val" data-label="Nutrient / Vitamin / Mineral">Iron (Fe)</div></td><td><div class="cell-val" data-label="Primary Role">Hemoglobin O<sub>2</sub> transport</div></td><td><div class="cell-val" data-label="Deficiency Disease">Anemia (fatigue, pallor)</div></td></tr><tr><td><div class="cell-val" data-label="Nutrient / Vitamin / Mineral">Iodine (I)</div></td><td><div class="cell-val" data-label="Primary Role">Thyroxine (T<sub>4</sub>/T<sub>3</sub>) hormone synthesis</div></td><td><div class="cell-val" data-label="Deficiency Disease">Goiter (enlarged thyroid)</div></td></tr><tr><td><div class="cell-val" data-label="Nutrient / Vitamin / Mineral">Calcium (Ca) / Phosphorus (P)</div></td><td><div class="cell-val" data-label="Primary Role">Bone/tooth rigidity, muscle contraction, clotting</div></td><td><div class="cell-val" data-label="Deficiency Disease">Weak bones, osteoporosis, rickets</div></td></tr></tbody></table></div>
+<div class="tbl-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="bio-tbl"><thead><tr><th>Nutrient / Vitamin / Mineral</th><th>Primary Role</th><th>Deficiency Disease</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Nutrient / Vitamin / Mineral">Proteins (e.g., meat, beans, eggs)</div></td><td><div class="cell-val" data-label="Primary Role">Growth, tissue repair, enzymes, antibodies</div></td><td><div class="cell-val" data-label="Deficiency Disease"><strong>Kwashiorkor</strong> (swollen belly/edema, normal-ish kcal, low protein)</div></td></tr><tr><td><div class="cell-val" data-label="Nutrient / Vitamin / Mineral">Total calories (Carbs + Protein + Fat)</div></td><td><div class="cell-val" data-label="Primary Role">ATP energy &amp; structural growth</div></td><td><div class="cell-val" data-label="Deficiency Disease"><strong>Marasmus</strong> (severe wasting, low calories + low protein)</div></td></tr><tr><td><div class="cell-val" data-label="Nutrient / Vitamin / Mineral">Vitamin A (carrots, leafy greens, liver)</div></td><td><div class="cell-val" data-label="Primary Role">Visual pigment (rhodopsin) &amp; epithelial health</div></td><td><div class="cell-val" data-label="Deficiency Disease">Night blindness, dry cornea (xerophthalmia)</div></td></tr><tr><td><div class="cell-val" data-label="Nutrient / Vitamin / Mineral">Vitamin B<sub>1</sub> (thiamine)</div></td><td><div class="cell-val" data-label="Primary Role">Carbohydrate metabolism / nerve function</div></td><td><div class="cell-val" data-label="Deficiency Disease">Beriberi</div></td></tr><tr><td><div class="cell-val" data-label="Nutrient / Vitamin / Mineral">Vitamin B<sub>3</sub> (niacin)</div></td><td><div class="cell-val" data-label="Primary Role">NAD<sup>+</sup>/NADP<sup>+</sup> coenzymes</div></td><td><div class="cell-val" data-label="Deficiency Disease">Pellagra (3 Ds: dermatitis, diarrhea, dementia)</div></td></tr><tr><td><div class="cell-val" data-label="Nutrient / Vitamin / Mineral">Vitamin C (citrus, peppers)</div></td><td><div class="cell-val" data-label="Primary Role">Collagen synthesis &amp; immunity</div></td><td><div class="cell-val" data-label="Deficiency Disease">Scurvy (bleeding gums)</div></td></tr><tr><td><div class="cell-val" data-label="Nutrient / Vitamin / Mineral">Vitamin D (sunlight, fish oil)</div></td><td><div class="cell-val" data-label="Primary Role">Ca<sup>2+</sup> &amp; P absorption for bone mineralization</div></td><td><div class="cell-val" data-label="Deficiency Disease">Rickets (children), osteomalacia (adults)</div></td></tr><tr><td><div class="cell-val" data-label="Nutrient / Vitamin / Mineral">Iron (Fe)</div></td><td><div class="cell-val" data-label="Primary Role">Hemoglobin O<sub>2</sub> transport</div></td><td><div class="cell-val" data-label="Deficiency Disease">Anemia (fatigue, pallor)</div></td></tr><tr><td><div class="cell-val" data-label="Nutrient / Vitamin / Mineral">Iodine (I)</div></td><td><div class="cell-val" data-label="Primary Role">Thyroxine (T<sub>4</sub>/T<sub>3</sub>) hormone synthesis</div></td><td><div class="cell-val" data-label="Deficiency Disease">Goiter (enlarged thyroid)</div></td></tr><tr><td><div class="cell-val" data-label="Nutrient / Vitamin / Mineral">Calcium (Ca) / Phosphorus (P)</div></td><td><div class="cell-val" data-label="Primary Role">Bone/tooth rigidity, muscle contraction, clotting</div></td><td><div class="cell-val" data-label="Deficiency Disease">Weak bones, osteoporosis, rickets</div></td></tr></tbody></table></div>
 <h4>Substance Abuse &amp; Primary Target Organs</h4>
 <ul>
   <li><strong>Alcohol:</strong> primarily damages the <strong>liver</strong> (fatty liver → hepatitis → cirrhosis) and <strong>brain</strong> (impaired judgment, slowed reaction, poor decision-making increasing STI risk).</li>
@@ -898,7 +1332,7 @@ Mnemonic: "Dear King Philip Came Over For Good Soup"</div>
   <li><strong>Abiotic factors:</strong> non-living physical/chemical factors — sunlight, temperature, water, soil pH, wind, dissolved O<sub>2</sub>, salinity.</li>
 </ul>
 <h4>Major Terrestrial Biomes (Equator → Poles)</h4>
-<div class="tbl-wrap"><table class="bio-tbl"><thead><tr><th>Biome</th><th>Climate / Precipitation</th><th>Signature Flora &amp; Adaptations</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Biome">Tropical Rainforest</div></td><td><div class="cell-val" data-label="Climate / Precipitation">Hot, very high rainfall year-round</div></td><td><div class="cell-val" data-label="Signature Flora &amp; Adaptations">Tall canopy, abundant <strong>epiphytes</strong>, highest biodiversity</div></td></tr><tr><td><div class="cell-val" data-label="Biome">Savanna / Grassland</div></td><td><div class="cell-val" data-label="Climate / Precipitation">Warm, seasonal rain &amp; dry season</div></td><td><div class="cell-val" data-label="Signature Flora &amp; Adaptations">Scattered acacia trees, deep-rooted grasses, large grazers</div></td></tr><tr><td><div class="cell-val" data-label="Biome">Desert</div></td><td><div class="cell-val" data-label="Climate / Precipitation">Extreme heat/cold swings, very low rain</div></td><td><div class="cell-val" data-label="Signature Flora &amp; Adaptations">Succulents (cacti), waxy cuticle, deep roots, nocturnal animals</div></td></tr><tr><td><div class="cell-val" data-label="Biome">Temperate Deciduous Forest</div></td><td><div class="cell-val" data-label="Climate / Precipitation">Moderate rainfall, 4 distinct seasons</div></td><td><div class="cell-val" data-label="Signature Flora &amp; Adaptations">Broad-leaved trees shedding leaves in winter</div></td></tr><tr><td><div class="cell-val" data-label="Biome">Taiga (Boreal Forest)</div></td><td><div class="cell-val" data-label="Climate / Precipitation">Low–moderate precip., long cold winters</div></td><td><div class="cell-val" data-label="Signature Flora &amp; Adaptations">Coniferous evergreens (spruce, pine, fir) with needle leaves</div></td></tr><tr><td><div class="cell-val" data-label="Biome">Tundra</div></td><td><div class="cell-val" data-label="Climate / Precipitation">Very cold, low precipitation, permafrost</div></td><td><div class="cell-val" data-label="Signature Flora &amp; Adaptations">Treeless; mosses, lichens, dwarf shrubs</div></td></tr></tbody></table></div>
+<div class="tbl-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="bio-tbl"><thead><tr><th>Biome</th><th>Climate / Precipitation</th><th>Signature Flora &amp; Adaptations</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Biome">Tropical Rainforest</div></td><td><div class="cell-val" data-label="Climate / Precipitation">Hot, very high rainfall year-round</div></td><td><div class="cell-val" data-label="Signature Flora &amp; Adaptations">Tall canopy, abundant <strong>epiphytes</strong>, highest biodiversity</div></td></tr><tr><td><div class="cell-val" data-label="Biome">Savanna / Grassland</div></td><td><div class="cell-val" data-label="Climate / Precipitation">Warm, seasonal rain &amp; dry season</div></td><td><div class="cell-val" data-label="Signature Flora &amp; Adaptations">Scattered acacia trees, deep-rooted grasses, large grazers</div></td></tr><tr><td><div class="cell-val" data-label="Biome">Desert</div></td><td><div class="cell-val" data-label="Climate / Precipitation">Extreme heat/cold swings, very low rain</div></td><td><div class="cell-val" data-label="Signature Flora &amp; Adaptations">Succulents (cacti), waxy cuticle, deep roots, nocturnal animals</div></td></tr><tr><td><div class="cell-val" data-label="Biome">Temperate Deciduous Forest</div></td><td><div class="cell-val" data-label="Climate / Precipitation">Moderate rainfall, 4 distinct seasons</div></td><td><div class="cell-val" data-label="Signature Flora &amp; Adaptations">Broad-leaved trees shedding leaves in winter</div></td></tr><tr><td><div class="cell-val" data-label="Biome">Taiga (Boreal Forest)</div></td><td><div class="cell-val" data-label="Climate / Precipitation">Low–moderate precip., long cold winters</div></td><td><div class="cell-val" data-label="Signature Flora &amp; Adaptations">Coniferous evergreens (spruce, pine, fir) with needle leaves</div></td></tr><tr><td><div class="cell-val" data-label="Biome">Tundra</div></td><td><div class="cell-val" data-label="Climate / Precipitation">Very cold, low precipitation, permafrost</div></td><td><div class="cell-val" data-label="Signature Flora &amp; Adaptations">Treeless; mosses, lichens, dwarf shrubs</div></td></tr></tbody></table></div>
 <h4>Aquatic Biomes &amp; Ecological Succession</h4>
 <ul>
   <li><strong>Wetlands</strong> (marshes, swamps, bogs) filter pollutants and reduce flooding; <strong>estuaries</strong> (river-meets-sea) have variable salinity and high productivity; <strong>lakes</strong> show thermal/light zonation; <strong>invasive water hyacinth (Emboch)</strong> clogs Lake Tana.</li>
@@ -947,7 +1381,7 @@ Mnemonic: "Dear King Philip Came Over For Good Soup"</div>
     
 <div class="intuition-box"><strong>Core intuition:</strong> <strong>Pure</strong> biology discovers fundamental principles of life for understanding; <strong>applied</strong> biology puts those principles to work in medicine, farming, industry, and conservation.</div>
 <h4>Pure vs Applied Sub-fields</h4>
-<div class="tbl-wrap"><table class="bio-tbl"><thead><tr><th>Pure Sub-field (Theory)</th><th>What It Studies</th><th>Linked Applied Sub-field</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Pure Sub-field (Theory)">Botany</div></td><td><div class="cell-val" data-label="What It Studies">Plants (structure, physiology, taxonomy)</div></td><td><div class="cell-val" data-label="Linked Applied Sub-field">Horticulture, Forestry, Agronomy, Plant breeding</div></td></tr><tr><td><div class="cell-val" data-label="Pure Sub-field (Theory)">Zoology</div></td><td><div class="cell-val" data-label="What It Studies">Animals</div></td><td><div class="cell-val" data-label="Linked Applied Sub-field">Animal husbandry, Fisheries, Poultry, Apiculture</div></td></tr><tr><td><div class="cell-val" data-label="Pure Sub-field (Theory)">Microbiology</div></td><td><div class="cell-val" data-label="What It Studies">Microorganisms (bacteria, fungi, viruses)</div></td><td><div class="cell-val" data-label="Linked Applied Sub-field">Biotechnology, Food fermentation, Pharmacology</div></td></tr><tr><td><div class="cell-val" data-label="Pure Sub-field (Theory)">Genetics</div></td><td><div class="cell-val" data-label="What It Studies">Heredity &amp; variation</div></td><td><div class="cell-val" data-label="Linked Applied Sub-field">Genetic engineering, Selective breeding, Gene therapy</div></td></tr><tr><td><div class="cell-val" data-label="Pure Sub-field (Theory)">Ecology</div></td><td><div class="cell-val" data-label="What It Studies">Organism–environment interactions</div></td><td><div class="cell-val" data-label="Linked Applied Sub-field">Wildlife conservation, Environmental management</div></td></tr><tr><td><div class="cell-val" data-label="Pure Sub-field (Theory)">Anatomy / Physiology</div></td><td><div class="cell-val" data-label="What It Studies">Body structure / function</div></td><td><div class="cell-val" data-label="Linked Applied Sub-field">Medicine, Surgery, Physiotherapy</div></td></tr></tbody></table></div>
+<div class="tbl-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="bio-tbl"><thead><tr><th>Pure Sub-field (Theory)</th><th>What It Studies</th><th>Linked Applied Sub-field</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Pure Sub-field (Theory)">Botany</div></td><td><div class="cell-val" data-label="What It Studies">Plants (structure, physiology, taxonomy)</div></td><td><div class="cell-val" data-label="Linked Applied Sub-field">Horticulture, Forestry, Agronomy, Plant breeding</div></td></tr><tr><td><div class="cell-val" data-label="Pure Sub-field (Theory)">Zoology</div></td><td><div class="cell-val" data-label="What It Studies">Animals</div></td><td><div class="cell-val" data-label="Linked Applied Sub-field">Animal husbandry, Fisheries, Poultry, Apiculture</div></td></tr><tr><td><div class="cell-val" data-label="Pure Sub-field (Theory)">Microbiology</div></td><td><div class="cell-val" data-label="What It Studies">Microorganisms (bacteria, fungi, viruses)</div></td><td><div class="cell-val" data-label="Linked Applied Sub-field">Biotechnology, Food fermentation, Pharmacology</div></td></tr><tr><td><div class="cell-val" data-label="Pure Sub-field (Theory)">Genetics</div></td><td><div class="cell-val" data-label="What It Studies">Heredity &amp; variation</div></td><td><div class="cell-val" data-label="Linked Applied Sub-field">Genetic engineering, Selective breeding, Gene therapy</div></td></tr><tr><td><div class="cell-val" data-label="Pure Sub-field (Theory)">Ecology</div></td><td><div class="cell-val" data-label="What It Studies">Organism–environment interactions</div></td><td><div class="cell-val" data-label="Linked Applied Sub-field">Wildlife conservation, Environmental management</div></td></tr><tr><td><div class="cell-val" data-label="Pure Sub-field (Theory)">Anatomy / Physiology</div></td><td><div class="cell-val" data-label="What It Studies">Body structure / function</div></td><td><div class="cell-val" data-label="Linked Applied Sub-field">Medicine, Surgery, Physiotherapy</div></td></tr></tbody></table></div>
 <h4>Landmark Ethiopian Biologists &amp; Research Institutes</h4>
 <ul>
   <li><strong>Dr. Aklilu Lemma:</strong> discovered that <em>Phytolacca dodecandra</em> (<strong>Endod</strong> / soapberry) is an affordable, locally grown molluscicide that kills freshwater snails transmitting <strong>schistosomiasis (Bilharzia)</strong>.</li>
@@ -992,11 +1426,11 @@ Mnemonic: "Dear King Philip Came Over For Good Soup"</div>
   <li><strong>Gymnosperms (e.g., pine, juniper):</strong> "naked seeds" on cones, no true flowers or fruits. <strong>Ferns</strong> &amp; <strong>mosses</strong> reproduce by spores (no seeds).</li>
 </ul>
 <h4>Xylem vs Phloem &amp; Internal Anatomy</h4>
-<div class="tbl-wrap"><table class="bio-tbl"><thead><tr><th>Feature</th><th>Xylem</th><th>Phloem</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Feature">Substances moved</div></td><td><div class="cell-val" data-label="Xylem">Water &amp; dissolved mineral ions</div></td><td><div class="cell-val" data-label="Phloem">Sucrose &amp; organic assimilates (sap)</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Direction</div></td><td><div class="cell-val" data-label="Xylem"><strong>Unidirectional</strong> (roots → leaves)</div></td><td><div class="cell-val" data-label="Phloem"><strong>Bidirectional</strong> (source → sink)</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Cells</div></td><td><div class="cell-val" data-label="Xylem">Dead hollow vessels &amp; tracheids (lignified walls)</div></td><td><div class="cell-val" data-label="Phloem">Living sieve-tube elements + companion cells</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Driving mechanism</div></td><td><div class="cell-val" data-label="Xylem">Transpiration pull (cohesion–tension) + root pressure</div></td><td><div class="cell-val" data-label="Phloem">Pressure-flow hypothesis (active loading at source)</div></td></tr></tbody></table></div>
+<div class="tbl-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="bio-tbl"><thead><tr><th>Feature</th><th>Xylem</th><th>Phloem</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Feature">Substances moved</div></td><td><div class="cell-val" data-label="Xylem">Water &amp; dissolved mineral ions</div></td><td><div class="cell-val" data-label="Phloem">Sucrose &amp; organic assimilates (sap)</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Direction</div></td><td><div class="cell-val" data-label="Xylem"><strong>Unidirectional</strong> (roots → leaves)</div></td><td><div class="cell-val" data-label="Phloem"><strong>Bidirectional</strong> (source → sink)</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Cells</div></td><td><div class="cell-val" data-label="Xylem">Dead hollow vessels &amp; tracheids (lignified walls)</div></td><td><div class="cell-val" data-label="Phloem">Living sieve-tube elements + companion cells</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Driving mechanism</div></td><td><div class="cell-val" data-label="Xylem">Transpiration pull (cohesion–tension) + root pressure</div></td><td><div class="cell-val" data-label="Phloem">Pressure-flow hypothesis (active loading at source)</div></td></tr></tbody></table></div>
 <p><strong>Leaf cross-section:</strong> Waxy cuticle → upper epidermis → <strong>palisade mesophyll</strong> (packed with chloroplasts, main site of photosynthesis) → spongy mesophyll (air spaces for gas exchange) → lower epidermis with <strong>stomata</strong> flanked by <strong>guard cells</strong>. Guard cells open stomata when turgid (K<sup>+</sup> enters → H<sub>2</sub>O follows) and close when flaccid.</p>
 <p><strong>Flower parts &amp; seeds:</strong> Sepal (protection) → Petal (pollinator attraction) → <strong>Stamen</strong> (male: anther produces pollen, filament) → <strong>Pistil/Carpel</strong> (female: stigma receives pollen, style, ovary containing ovules → seeds; ovary wall → fruit). <strong>Cotyledon / endosperm</strong> nourishes the embryo until first leaves photosynthesize. Germination requires <strong>water, oxygen, and suitable temperature</strong> (most seeds do <em>not</em> need light to germinate).</p>
 <h4>Plant Hormones &amp; Tropisms</h4>
-<div class="tbl-wrap"><table class="bio-tbl"><thead><tr><th>Hormone</th><th>Main Role / Mechanism</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Hormone">Auxin (IAA)</div></td><td><div class="cell-val" data-label="Main Role / Mechanism">Cell elongation on shaded side (<strong>phototropism</strong>), apical dominance, root initiation</div></td></tr><tr><td><div class="cell-val" data-label="Hormone">Gibberellin</div></td><td><div class="cell-val" data-label="Main Role / Mechanism">Stem elongation (bolting), breaks seed dormancy, promotes fruit growth</div></td></tr><tr><td><div class="cell-val" data-label="Hormone">Cytokinin</div></td><td><div class="cell-val" data-label="Main Role / Mechanism">Stimulates cell division (cytokinesis), delays leaf senescence</div></td></tr><tr><td><div class="cell-val" data-label="Hormone">Abscisic Acid (ABA)</div></td><td><div class="cell-val" data-label="Main Role / Mechanism">Stress hormone: closes stomata during drought, induces seed dormancy</div></td></tr><tr><td><div class="cell-val" data-label="Hormone">Ethylene</div></td><td><div class="cell-val" data-label="Main Role / Mechanism">Gaseous hormone: triggers <strong>fruit ripening</strong> and leaf abscission</div></td></tr></tbody></table></div>
+<div class="tbl-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="bio-tbl"><thead><tr><th>Hormone</th><th>Main Role / Mechanism</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Hormone">Auxin (IAA)</div></td><td><div class="cell-val" data-label="Main Role / Mechanism">Cell elongation on shaded side (<strong>phototropism</strong>), apical dominance, root initiation</div></td></tr><tr><td><div class="cell-val" data-label="Hormone">Gibberellin</div></td><td><div class="cell-val" data-label="Main Role / Mechanism">Stem elongation (bolting), breaks seed dormancy, promotes fruit growth</div></td></tr><tr><td><div class="cell-val" data-label="Hormone">Cytokinin</div></td><td><div class="cell-val" data-label="Main Role / Mechanism">Stimulates cell division (cytokinesis), delays leaf senescence</div></td></tr><tr><td><div class="cell-val" data-label="Hormone">Abscisic Acid (ABA)</div></td><td><div class="cell-val" data-label="Main Role / Mechanism">Stress hormone: closes stomata during drought, induces seed dormancy</div></td></tr><tr><td><div class="cell-val" data-label="Hormone">Ethylene</div></td><td><div class="cell-val" data-label="Main Role / Mechanism">Gaseous hormone: triggers <strong>fruit ripening</strong> and leaf abscission</div></td></tr></tbody></table></div>
 <div class="trap-box">
   <strong class="trap-head">ESSLCE Examiner Traps</strong>
   <ul>
@@ -1038,7 +1472,7 @@ Mnemonic: "Dear King Philip Came Over For Good Soup"</div>
   <li><strong>Universal polar solvent</strong> &amp; <strong>ice floats</strong> (less dense than liquid water, insulating life beneath frozen lakes).</li>
 </ul>
 <h4>The Four Biological Macromolecules &amp; Food Tests</h4>
-<div class="tbl-wrap"><table class="bio-tbl"><thead><tr><th>Class</th><th>Monomer &amp; Bond</th><th>Primary Function</th><th>Diagnostic Reagent Test</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Class">Carbohydrates</div></td><td><div class="cell-val" data-label="Monomer &amp; Bond">Monosaccharides (glucose, fructose) · <strong>Glycosidic</strong> bond</div></td><td><div class="cell-val" data-label="Primary Function">Quick energy (glucose), storage (starch in plants, glycogen in animals), structure (cellulose, chitin)</div></td><td><div class="cell-val" data-label="Diagnostic Reagent Test">Reducing sugar: <strong>Benedict's</strong> (+ heat) → brick-red. Starch: <strong>Iodine</strong> → blue-black</div></td></tr><tr><td><div class="cell-val" data-label="Class">Lipids</div></td><td><div class="cell-val" data-label="Monomer &amp; Bond">Glycerol + 3 fatty acids (triglyceride) · <strong>Ester</strong> bond</div></td><td><div class="cell-val" data-label="Primary Function">Long-term energy (2× carbs), <strong>thermal insulation</strong>, membrane <strong>phospholipid bilayer</strong> (hydrophilic head, hydrophobic tail)</div></td><td><div class="cell-val" data-label="Diagnostic Reagent Test"><strong>Emulsion test</strong> (ethanol + water → milky) or Sudan III (red ring)</div></td></tr><tr><td><div class="cell-val" data-label="Class">Proteins</div></td><td><div class="cell-val" data-label="Monomer &amp; Bond">Amino acids (20 types) · <strong>Peptide</strong> bond</div></td><td><div class="cell-val" data-label="Primary Function">Enzymes, antibodies, hormones, hemoglobin, structural support (keratin, collagen)</div></td><td><div class="cell-val" data-label="Diagnostic Reagent Test"><strong>Biuret test</strong> (CuSO<sub>4</sub> + NaOH) → purple / violet</div></td></tr><tr><td><div class="cell-val" data-label="Class">Nucleic Acids</div></td><td><div class="cell-val" data-label="Monomer &amp; Bond">Nucleotides (base + pentose + PO<sub>4</sub><sup>3−</sup>) · <strong>Phosphodiester</strong> bond</div></td><td><div class="cell-val" data-label="Primary Function">Store, transmit, and express genetic code (DNA &amp; RNA)</div></td><td><div class="cell-val" data-label="Diagnostic Reagent Test">DNA/RNA absorbance (UV 260 nm)</div></td></tr></tbody></table></div>
+<div class="tbl-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="bio-tbl"><thead><tr><th>Class</th><th>Monomer &amp; Bond</th><th>Primary Function</th><th>Diagnostic Reagent Test</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Class">Carbohydrates</div></td><td><div class="cell-val" data-label="Monomer &amp; Bond">Monosaccharides (glucose, fructose) · <strong>Glycosidic</strong> bond</div></td><td><div class="cell-val" data-label="Primary Function">Quick energy (glucose), storage (starch in plants, glycogen in animals), structure (cellulose, chitin)</div></td><td><div class="cell-val" data-label="Diagnostic Reagent Test">Reducing sugar: <strong>Benedict's</strong> (+ heat) → brick-red. Starch: <strong>Iodine</strong> → blue-black</div></td></tr><tr><td><div class="cell-val" data-label="Class">Lipids</div></td><td><div class="cell-val" data-label="Monomer &amp; Bond">Glycerol + 3 fatty acids (triglyceride) · <strong>Ester</strong> bond</div></td><td><div class="cell-val" data-label="Primary Function">Long-term energy (2× carbs), <strong>thermal insulation</strong>, membrane <strong>phospholipid bilayer</strong> (hydrophilic head, hydrophobic tail)</div></td><td><div class="cell-val" data-label="Diagnostic Reagent Test"><strong>Emulsion test</strong> (ethanol + water → milky) or Sudan III (red ring)</div></td></tr><tr><td><div class="cell-val" data-label="Class">Proteins</div></td><td><div class="cell-val" data-label="Monomer &amp; Bond">Amino acids (20 types) · <strong>Peptide</strong> bond</div></td><td><div class="cell-val" data-label="Primary Function">Enzymes, antibodies, hormones, hemoglobin, structural support (keratin, collagen)</div></td><td><div class="cell-val" data-label="Diagnostic Reagent Test"><strong>Biuret test</strong> (CuSO<sub>4</sub> + NaOH) → purple / violet</div></td></tr><tr><td><div class="cell-val" data-label="Class">Nucleic Acids</div></td><td><div class="cell-val" data-label="Monomer &amp; Bond">Nucleotides (base + pentose + PO<sub>4</sub><sup>3−</sup>) · <strong>Phosphodiester</strong> bond</div></td><td><div class="cell-val" data-label="Primary Function">Store, transmit, and express genetic code (DNA &amp; RNA)</div></td><td><div class="cell-val" data-label="Diagnostic Reagent Test">DNA/RNA absorbance (UV 260 nm)</div></td></tr></tbody></table></div>
 <div class="trap-box">
   <strong class="trap-head">ESSLCE Examiner Traps</strong>
   <ul>
@@ -1122,7 +1556,7 @@ Mnemonic: "Dear King Philip Came Over For Good Soup"</div>
 </figure>
 
 <h4>Mitosis vs Meiosis (ESSLCE Classic Table)</h4>
-<div class="tbl-wrap"><table class="bio-tbl"><thead><tr><th>Feature</th><th>Mitosis</th><th>Meiosis</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Feature">Location / Purpose</div></td><td><div class="cell-val" data-label="Mitosis">Somatic cells · growth, repair, asexual repro.</div></td><td><div class="cell-val" data-label="Meiosis">Germ cells (testes/ovaries) · gametes for sexual repro.</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Number of divisions</div></td><td><div class="cell-val" data-label="Mitosis">1 division</div></td><td><div class="cell-val" data-label="Meiosis">2 divisions (Meiosis I &amp; II)</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Daughter cells</div></td><td><div class="cell-val" data-label="Mitosis"><strong>2 identical diploid (2n)</strong> cells</div></td><td><div class="cell-val" data-label="Meiosis"><strong>4 unique haploid (n)</strong> cells</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Synapsis &amp; crossing-over</div></td><td><div class="cell-val" data-label="Mitosis">Absent</div></td><td><div class="cell-val" data-label="Meiosis"><strong>Prophase I</strong> (homologous pairs exchange segments)</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Metaphase alignment</div></td><td><div class="cell-val" data-label="Mitosis">Single chromosomes line up on equator</div></td><td><div class="cell-val" data-label="Meiosis">M-I: homologous <strong>pairs</strong> · M-II: single chromosomes</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Anaphase separation</div></td><td><div class="cell-val" data-label="Mitosis">Sister chromatids separate</div></td><td><div class="cell-val" data-label="Meiosis">A-I: homologous chromosomes · A-II: sister chromatids</div></td></tr></tbody></table></div>
+<div class="tbl-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="bio-tbl"><thead><tr><th>Feature</th><th>Mitosis</th><th>Meiosis</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Feature">Location / Purpose</div></td><td><div class="cell-val" data-label="Mitosis">Somatic cells · growth, repair, asexual repro.</div></td><td><div class="cell-val" data-label="Meiosis">Germ cells (testes/ovaries) · gametes for sexual repro.</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Number of divisions</div></td><td><div class="cell-val" data-label="Mitosis">1 division</div></td><td><div class="cell-val" data-label="Meiosis">2 divisions (Meiosis I &amp; II)</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Daughter cells</div></td><td><div class="cell-val" data-label="Mitosis"><strong>2 identical diploid (2n)</strong> cells</div></td><td><div class="cell-val" data-label="Meiosis"><strong>4 unique haploid (n)</strong> cells</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Synapsis &amp; crossing-over</div></td><td><div class="cell-val" data-label="Mitosis">Absent</div></td><td><div class="cell-val" data-label="Meiosis"><strong>Prophase I</strong> (homologous pairs exchange segments)</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Metaphase alignment</div></td><td><div class="cell-val" data-label="Mitosis">Single chromosomes line up on equator</div></td><td><div class="cell-val" data-label="Meiosis">M-I: homologous <strong>pairs</strong> · M-II: single chromosomes</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Anaphase separation</div></td><td><div class="cell-val" data-label="Mitosis">Sister chromatids separate</div></td><td><div class="cell-val" data-label="Meiosis">A-I: homologous chromosomes · A-II: sister chromatids</div></td></tr></tbody></table></div>
 <p><strong>Ethiopian geneticist note:</strong> Dr. Tewolde Berhan Gebre Egziabher and modern Ethiopian agricultural geneticists championed genetic resource conservation and indigenous crop diversity.</p>
 <div class="trap-box">
   <strong class="trap-head">ESSLCE Examiner Traps</strong>
@@ -1156,7 +1590,7 @@ Mnemonic: "Dear King Philip Came Over For Good Soup"</div>
     
 <div class="intuition-box"><strong>Core intuition:</strong> Human organs cooperate as an integrated supply-and-clearance network: digestion extracts small monomers, circulation delivers them with O<sub>2</sub> to every cell, breathing swaps CO<sub>2</sub> for O<sub>2</sub> across ultra-thin alveoli, kidneys filter nitrogenous waste while balancing water, and the immune system defends self against non-self.</div>
 <h4>Digestive System &amp; Key Enzymes</h4>
-<div class="tbl-wrap"><table class="bio-tbl"><thead><tr><th>Site</th><th>Secretion / Enzyme</th><th>Substrate → Product</th><th>pH</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Site">Mouth</div></td><td><div class="cell-val" data-label="Secretion / Enzyme">Salivary amylase (ptyalin)</div></td><td><div class="cell-val" data-label="Substrate → Product">Starch → Maltose</div></td><td><div class="cell-val" data-label="pH">Neutral (~7)</div></td></tr><tr><td><div class="cell-val" data-label="Site">Stomach</div></td><td><div class="cell-val" data-label="Secretion / Enzyme">Pepsin (from pepsinogen) + HCl</div></td><td><div class="cell-val" data-label="Substrate → Product">Proteins → Peptides (HCl kills microbes)</div></td><td><div class="cell-val" data-label="pH">Acidic (~2)</div></td></tr><tr><td><div class="cell-val" data-label="Site">Duodenum (pancreas)</div></td><td><div class="cell-val" data-label="Secretion / Enzyme">Amylase, Trypsin, Lipase (+ bile emulsifies fat)</div></td><td><div class="cell-val" data-label="Substrate → Product">Starch→maltose; protein→peptides; lipid→fatty acids + glycerol</div></td><td><div class="cell-val" data-label="pH">Alkaline (~8)</div></td></tr><tr><td><div class="cell-val" data-label="Site">Small intestine (ileum)</div></td><td><div class="cell-val" data-label="Secretion / Enzyme">Maltase, Sucrase, Lactase, Peptidases</div></td><td><div class="cell-val" data-label="Substrate → Product">Disaccharides→glucose; peptides→amino acids</div></td><td><div class="cell-val" data-label="pH">Alkaline (~8)</div></td></tr></tbody></table></div>
+<div class="tbl-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="bio-tbl"><thead><tr><th>Site</th><th>Secretion / Enzyme</th><th>Substrate → Product</th><th>pH</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Site">Mouth</div></td><td><div class="cell-val" data-label="Secretion / Enzyme">Salivary amylase (ptyalin)</div></td><td><div class="cell-val" data-label="Substrate → Product">Starch → Maltose</div></td><td><div class="cell-val" data-label="pH">Neutral (~7)</div></td></tr><tr><td><div class="cell-val" data-label="Site">Stomach</div></td><td><div class="cell-val" data-label="Secretion / Enzyme">Pepsin (from pepsinogen) + HCl</div></td><td><div class="cell-val" data-label="Substrate → Product">Proteins → Peptides (HCl kills microbes)</div></td><td><div class="cell-val" data-label="pH">Acidic (~2)</div></td></tr><tr><td><div class="cell-val" data-label="Site">Duodenum (pancreas)</div></td><td><div class="cell-val" data-label="Secretion / Enzyme">Amylase, Trypsin, Lipase (+ bile emulsifies fat)</div></td><td><div class="cell-val" data-label="Substrate → Product">Starch→maltose; protein→peptides; lipid→fatty acids + glycerol</div></td><td><div class="cell-val" data-label="pH">Alkaline (~8)</div></td></tr><tr><td><div class="cell-val" data-label="Site">Small intestine (ileum)</div></td><td><div class="cell-val" data-label="Secretion / Enzyme">Maltase, Sucrase, Lactase, Peptidases</div></td><td><div class="cell-val" data-label="Substrate → Product">Disaccharides→glucose; peptides→amino acids</div></td><td><div class="cell-val" data-label="pH">Alkaline (~8)</div></td></tr></tbody></table></div>
 <p><strong>Absorption in villi:</strong> Glucose and amino acids enter <strong>blood capillaries</strong> (→ hepatic portal vein → liver). Fatty acids, glycerol, and fat-soluble vitamins (A, D, E, K) recombine as chylomicrons and enter <strong>lacteals (lymphatic capillaries)</strong>.</p>
 <h4>Circulatory System, Vessels &amp; ABO/Rh Blood Compatibility</h4>
 <ul>
@@ -1209,7 +1643,7 @@ Mnemonic: "Dear King Philip Came Over For Good Soup"</div>
   <li><strong>Pyramid of energy:</strong> ALWAYS upright (energy is lost as heat at every transfer). <strong>Pyramid of biomass/numbers</strong> can be inverted (e.g., aquatic phytoplankton vs zooplankton; one huge tree supporting thousands of insects).</li>
 </ul>
 <h4>Biogeochemical Cycles (Water, Carbon, Nitrogen)</h4>
-<div class="tbl-wrap"><table class="bio-tbl"><thead><tr><th>Cycle</th><th>Key Processes</th><th>Key Organisms / Traps</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Cycle">Water</div></td><td><div class="cell-val" data-label="Key Processes">Evaporation, <strong>transpiration</strong>, condensation, precipitation, infiltration, runoff</div></td><td><div class="cell-val" data-label="Key Organisms / Traps">Not driven by bacterial fixation</div></td></tr><tr><td><div class="cell-val" data-label="Cycle">Carbon</div></td><td><div class="cell-val" data-label="Key Processes">Photosynthesis (removes CO<sub>2</sub>), Respiration &amp; Decomposition (adds CO<sub>2</sub>), Combustion (adds CO<sub>2</sub>)</div></td><td><div class="cell-val" data-label="Key Organisms / Traps">Photosynthesis is the major biological CO<sub>2</sub> sink</div></td></tr><tr><td><div class="cell-val" data-label="Cycle">Nitrogen</div></td><td><div class="cell-val" data-label="Key Processes"><strong>N-fixation</strong> (N<sub>2</sub> → NH<sub>3</sub>/NH<sub>4</sub><sup>+</sup>), <strong>Nitrification</strong> (NH<sub>4</sub><sup>+</sup> → NO<sub>2</sub><sup>−</sup> → NO<sub>3</sub><sup>−</sup>), Assimilation, Ammonification, <strong>Denitrification</strong> (NO<sub>3</sub><sup>−</sup> → N<sub>2</sub>)</div></td><td><div class="cell-val" data-label="Key Organisms / Traps"><em>Rhizobium</em> (root nodules, fix), <em>Nitrosomonas/Nitrobacter</em> (nitrify), <em>Pseudomonas</em> (denitrify)</div></td></tr></tbody></table></div>
+<div class="tbl-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="bio-tbl"><thead><tr><th>Cycle</th><th>Key Processes</th><th>Key Organisms / Traps</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Cycle">Water</div></td><td><div class="cell-val" data-label="Key Processes">Evaporation, <strong>transpiration</strong>, condensation, precipitation, infiltration, runoff</div></td><td><div class="cell-val" data-label="Key Organisms / Traps">Not driven by bacterial fixation</div></td></tr><tr><td><div class="cell-val" data-label="Cycle">Carbon</div></td><td><div class="cell-val" data-label="Key Processes">Photosynthesis (removes CO<sub>2</sub>), Respiration &amp; Decomposition (adds CO<sub>2</sub>), Combustion (adds CO<sub>2</sub>)</div></td><td><div class="cell-val" data-label="Key Organisms / Traps">Photosynthesis is the major biological CO<sub>2</sub> sink</div></td></tr><tr><td><div class="cell-val" data-label="Cycle">Nitrogen</div></td><td><div class="cell-val" data-label="Key Processes"><strong>N-fixation</strong> (N<sub>2</sub> → NH<sub>3</sub>/NH<sub>4</sub><sup>+</sup>), <strong>Nitrification</strong> (NH<sub>4</sub><sup>+</sup> → NO<sub>2</sub><sup>−</sup> → NO<sub>3</sub><sup>−</sup>), Assimilation, Ammonification, <strong>Denitrification</strong> (NO<sub>3</sub><sup>−</sup> → N<sub>2</sub>)</div></td><td><div class="cell-val" data-label="Key Organisms / Traps"><em>Rhizobium</em> (root nodules, fix), <em>Nitrosomonas/Nitrobacter</em> (nitrify), <em>Pseudomonas</em> (denitrify)</div></td></tr></tbody></table></div>
 <div class="trap-box">
   <strong class="trap-head">ESSLCE Examiner Traps</strong>
   <ul>
@@ -1289,9 +1723,9 @@ Mnemonic: "Dear King Philip Came Over For Good Soup"</div>
     
 <div class="intuition-box"><strong>Core intuition:</strong> Animals are multicellular, eukaryotic, wall-less <strong>ingestive heterotrophs</strong>. From insects to mammals, survival balances reproductive strategy (metamorphosis, internal vs external fertilization), behavior (innate vs learned), and <strong>homeostasis</strong> (negative feedback keeping temperature, water, and blood glucose steady).</div>
 <h4>Vertebrates vs Invertebrates &amp; Reproduction</h4>
-<div class="tbl-wrap"><table class="bio-tbl"><thead><tr><th>Group</th><th>Fertilization &amp; Development</th><th>Key Diagnostic Traits</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Group">Insects (arthropods)</div></td><td><div class="cell-val" data-label="Fertilization &amp; Development">Internal; <strong>complete</strong> (egg→larva→pupa→adult, e.g., butterfly, housefly, mosquito) vs <strong>incomplete</strong> metamorphosis (egg→nymph→adult, e.g., grasshopper, locust, cockroach)</div></td><td><div class="cell-val" data-label="Key Diagnostic Traits">Chitin exoskeleton, 3 body parts, 6 legs; pollinators (bees), silk, vs vectors (mosquito, tsetse) &amp; crop pests</div></td></tr><tr><td><div class="cell-val" data-label="Group">Frogs (amphibians)</div></td><td><div class="cell-val" data-label="Fertilization &amp; Development"><strong>External</strong> fertilization in water; aquatic tadpole → metamorphosis</div></td><td><div class="cell-val" data-label="Key Diagnostic Traits">Moist skin + lungs; 3-chambered heart; ectothermic</div></td></tr><tr><td><div class="cell-val" data-label="Group">Crocodiles (reptiles)</div></td><td><div class="cell-val" data-label="Fertilization &amp; Development"><strong>Internal</strong> fertilization; amniotic leathery-shell eggs on land</div></td><td><div class="cell-val" data-label="Key Diagnostic Traits">Dry scaly skin; ectothermic; temperature-dependent sex determination</div></td></tr><tr><td><div class="cell-val" data-label="Group">Birds (aves)</div></td><td><div class="cell-val" data-label="Fertilization &amp; Development"><strong>Internal</strong> fertilization; hard-shell calcified amniotic eggs</div></td><td><div class="cell-val" data-label="Key Diagnostic Traits">Feathers, hollow bones, 4-chambered heart, <strong>endothermic</strong></div></td></tr><tr><td><div class="cell-val" data-label="Group">Rats / Mammals</div></td><td><div class="cell-val" data-label="Fertilization &amp; Development"><strong>Internal</strong> fertilization; placenta &amp; viviparous live birth</div></td><td><div class="cell-val" data-label="Key Diagnostic Traits">Hair/fur, mammary glands, 4-chambered heart, <strong>endothermic</strong></div></td></tr></tbody></table></div>
+<div class="tbl-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="bio-tbl"><thead><tr><th>Group</th><th>Fertilization &amp; Development</th><th>Key Diagnostic Traits</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Group">Insects (arthropods)</div></td><td><div class="cell-val" data-label="Fertilization &amp; Development">Internal; <strong>complete</strong> (egg→larva→pupa→adult, e.g., butterfly, housefly, mosquito) vs <strong>incomplete</strong> metamorphosis (egg→nymph→adult, e.g., grasshopper, locust, cockroach)</div></td><td><div class="cell-val" data-label="Key Diagnostic Traits">Chitin exoskeleton, 3 body parts, 6 legs; pollinators (bees), silk, vs vectors (mosquito, tsetse) &amp; crop pests</div></td></tr><tr><td><div class="cell-val" data-label="Group">Frogs (amphibians)</div></td><td><div class="cell-val" data-label="Fertilization &amp; Development"><strong>External</strong> fertilization in water; aquatic tadpole → metamorphosis</div></td><td><div class="cell-val" data-label="Key Diagnostic Traits">Moist skin + lungs; 3-chambered heart; ectothermic</div></td></tr><tr><td><div class="cell-val" data-label="Group">Crocodiles (reptiles)</div></td><td><div class="cell-val" data-label="Fertilization &amp; Development"><strong>Internal</strong> fertilization; amniotic leathery-shell eggs on land</div></td><td><div class="cell-val" data-label="Key Diagnostic Traits">Dry scaly skin; ectothermic; temperature-dependent sex determination</div></td></tr><tr><td><div class="cell-val" data-label="Group">Birds (aves)</div></td><td><div class="cell-val" data-label="Fertilization &amp; Development"><strong>Internal</strong> fertilization; hard-shell calcified amniotic eggs</div></td><td><div class="cell-val" data-label="Key Diagnostic Traits">Feathers, hollow bones, 4-chambered heart, <strong>endothermic</strong></div></td></tr><tr><td><div class="cell-val" data-label="Group">Rats / Mammals</div></td><td><div class="cell-val" data-label="Fertilization &amp; Development"><strong>Internal</strong> fertilization; placenta &amp; viviparous live birth</div></td><td><div class="cell-val" data-label="Key Diagnostic Traits">Hair/fur, mammary glands, 4-chambered heart, <strong>endothermic</strong></div></td></tr></tbody></table></div>
 <h4>Animal Behavior: Innate vs Acquired (Learned)</h4>
-<div class="tbl-wrap"><table class="bio-tbl"><thead><tr><th>Innate (Genetically Programmed)</th><th>Acquired / Learned (Experience-Based)</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Innate (Genetically Programmed)">Fixed action patterns (web weaving, chick begging, goose egg-rolling)</div></td><td><div class="cell-val" data-label="Acquired / Learned (Experience-Based)"><strong>Habituation</strong>: ignoring repeated harmless stimulus</div></td></tr><tr><td><div class="cell-val" data-label="Innate (Genetically Programmed)">Taxes (directed movement toward/away: phototaxis) &amp; kinesis (random speed shift)</div></td><td><div class="cell-val" data-label="Acquired / Learned (Experience-Based)"><strong>Classical conditioning</strong>: associating neutral stimulus with reflex (Pavlov's dog)</div></td></tr><tr><td><div class="cell-val" data-label="Innate (Genetically Programmed)">Reflex arcs &amp; honeybee <strong>waggle dance</strong></div></td><td><div class="cell-val" data-label="Acquired / Learned (Experience-Based)"><strong>Operant conditioning</strong>: trial-and-error with reward/punishment (Skinner box)</div></td></tr><tr><td><div class="cell-val" data-label="Innate (Genetically Programmed)">Circadian rhythms &amp; seasonal migration triggers</div></td><td><div class="cell-val" data-label="Acquired / Learned (Experience-Based)"><strong>Insight learning</strong>: sudden problem solving by reasoning (chimps, humans) &amp; <strong>Sensitization</strong> (amplified response to repeated strong/painful stimulus)</div></td></tr></tbody></table></div>
+<div class="tbl-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="bio-tbl"><thead><tr><th>Innate (Genetically Programmed)</th><th>Acquired / Learned (Experience-Based)</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Innate (Genetically Programmed)">Fixed action patterns (web weaving, chick begging, goose egg-rolling)</div></td><td><div class="cell-val" data-label="Acquired / Learned (Experience-Based)"><strong>Habituation</strong>: ignoring repeated harmless stimulus</div></td></tr><tr><td><div class="cell-val" data-label="Innate (Genetically Programmed)">Taxes (directed movement toward/away: phototaxis) &amp; kinesis (random speed shift)</div></td><td><div class="cell-val" data-label="Acquired / Learned (Experience-Based)"><strong>Classical conditioning</strong>: associating neutral stimulus with reflex (Pavlov's dog)</div></td></tr><tr><td><div class="cell-val" data-label="Innate (Genetically Programmed)">Reflex arcs &amp; honeybee <strong>waggle dance</strong></div></td><td><div class="cell-val" data-label="Acquired / Learned (Experience-Based)"><strong>Operant conditioning</strong>: trial-and-error with reward/punishment (Skinner box)</div></td></tr><tr><td><div class="cell-val" data-label="Innate (Genetically Programmed)">Circadian rhythms &amp; seasonal migration triggers</div></td><td><div class="cell-val" data-label="Acquired / Learned (Experience-Based)"><strong>Insight learning</strong>: sudden problem solving by reasoning (chimps, humans) &amp; <strong>Sensitization</strong> (amplified response to repeated strong/painful stimulus)</div></td></tr></tbody></table></div>
 <h4>Homeostasis: Negative Feedback Loops</h4>
 <ul>
   <li><strong>Thermoregulation:</strong> <em>Hot</em> → hypothalamus triggers sweating (evaporative cooling) + vasodilation (heat loss). <em>Cold</em> → shivering + vasoconstriction + raised hairs. <strong>Endotherms</strong> (birds, mammals) regulate internally; <strong>ectotherms</strong> (fish, amphibians, reptiles) rely on external heat/behavior.</li>
@@ -1406,7 +1840,7 @@ Mnemonic: "Dear King Philip Came Over For Good Soup"</div>
     
 <div class="intuition-box"><strong>Core intuition:</strong> DNA stores digital instructions in base triplets (<strong>codons</strong>). During S phase, DNA copies semi-conservatively; during protein synthesis, RNA copies one gene and translates codons into amino acids. Mendelian ratios arise directly from how homologous chromosomes segregate and assort independently during meiosis.</div>
 <h4>DNA vs RNA &amp; Central Dogma</h4>
-<div class="tbl-wrap"><table class="bio-tbl"><thead><tr><th>Feature</th><th>DNA</th><th>RNA</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Feature">Strands &amp; Sugar</div></td><td><div class="cell-val" data-label="DNA">Double-stranded helix · <strong>deoxyribose</strong></div></td><td><div class="cell-val" data-label="RNA">Single-stranded · <strong>ribose</strong></div></td></tr><tr><td><div class="cell-val" data-label="Feature">Bases</div></td><td><div class="cell-val" data-label="DNA">A, T, G, C (<strong>Thymine</strong>)</div></td><td><div class="cell-val" data-label="RNA">A, U, G, C (<strong>Uracil</strong> replaces T)</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Role / Types</div></td><td><div class="cell-val" data-label="DNA">Long-term genetic storage in nucleus</div></td><td><div class="cell-val" data-label="RNA"><strong>mRNA</strong> (carries codons), <strong>tRNA</strong> (delivers amino acids via anticodon), <strong>rRNA</strong> (ribosome structure)</div></td></tr></tbody></table></div>
+<div class="tbl-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="bio-tbl"><thead><tr><th>Feature</th><th>DNA</th><th>RNA</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Feature">Strands &amp; Sugar</div></td><td><div class="cell-val" data-label="DNA">Double-stranded helix · <strong>deoxyribose</strong></div></td><td><div class="cell-val" data-label="RNA">Single-stranded · <strong>ribose</strong></div></td></tr><tr><td><div class="cell-val" data-label="Feature">Bases</div></td><td><div class="cell-val" data-label="DNA">A, T, G, C (<strong>Thymine</strong>)</div></td><td><div class="cell-val" data-label="RNA">A, U, G, C (<strong>Uracil</strong> replaces T)</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Role / Types</div></td><td><div class="cell-val" data-label="DNA">Long-term genetic storage in nucleus</div></td><td><div class="cell-val" data-label="RNA"><strong>mRNA</strong> (carries codons), <strong>tRNA</strong> (delivers amino acids via anticodon), <strong>rRNA</strong> (ribosome structure)</div></td></tr></tbody></table></div>
 <p><strong>DNA replication (semi-conservative):</strong> <em>Helicase</em> unwinds helix → <em>Primase</em> lays RNA primer → <em>DNA Polymerase III</em> adds complementary nucleotides 5′→3′ (continuous <strong>leading strand</strong>, discontinuous <strong>Okazaki fragments</strong> on lagging strand) → <em>DNA Ligase</em> seals nicks.</p>
 
 <figure class="bio-fig">
@@ -1533,7 +1967,7 @@ Worked sex-linked (XᴴXʰ × XᴴY): 25% XᴴXᴴ (normal ♀), 25% XᴴXʰ (ca
 Mark–Recapture (mobile animals):     N = (M × C) / R
   Example: marked M = 100 birds, recaptured C = 100, found R = 40 marked → N = (100×100)/40 = 250 birds</div>
 <h4>Exponential (J) vs Logistic (S) Growth</h4>
-<div class="tbl-wrap"><table class="bio-tbl"><thead><tr><th>Feature</th><th>Exponential (J-Curve)</th><th>Logistic (S-Curve)</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Feature">Resources</div></td><td><div class="cell-val" data-label="Exponential (J-Curve)">Unlimited (ideal, temporary)</div></td><td><div class="cell-val" data-label="Logistic (S-Curve)">Limited (realistic)</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Carrying capacity (K)</div></td><td><div class="cell-val" data-label="Exponential (J-Curve)">No ceiling</div></td><td><div class="cell-val" data-label="Logistic (S-Curve)">Levels off at <strong>K</strong> (birth rate ≈ death rate)</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Growth rate</div></td><td><div class="cell-val" data-label="Exponential (J-Curve)">Accelerates continuously (dN/dt = rN)</div></td><td><div class="cell-val" data-label="Logistic (S-Curve)">Slows near K (density-dependent limits)</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Typical example</div></td><td><div class="cell-val" data-label="Exponential (J-Curve)">New bacteria in fresh broth</div></td><td><div class="cell-val" data-label="Logistic (S-Curve)">Fish in a fixed-size pond / deer on an island</div></td></tr></tbody></table></div>
+<div class="tbl-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="bio-tbl"><thead><tr><th>Feature</th><th>Exponential (J-Curve)</th><th>Logistic (S-Curve)</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Feature">Resources</div></td><td><div class="cell-val" data-label="Exponential (J-Curve)">Unlimited (ideal, temporary)</div></td><td><div class="cell-val" data-label="Logistic (S-Curve)">Limited (realistic)</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Carrying capacity (K)</div></td><td><div class="cell-val" data-label="Exponential (J-Curve)">No ceiling</div></td><td><div class="cell-val" data-label="Logistic (S-Curve)">Levels off at <strong>K</strong> (birth rate ≈ death rate)</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Growth rate</div></td><td><div class="cell-val" data-label="Exponential (J-Curve)">Accelerates continuously (dN/dt = rN)</div></td><td><div class="cell-val" data-label="Logistic (S-Curve)">Slows near K (density-dependent limits)</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Typical example</div></td><td><div class="cell-val" data-label="Exponential (J-Curve)">New bacteria in fresh broth</div></td><td><div class="cell-val" data-label="Logistic (S-Curve)">Fish in a fixed-size pond / deer on an island</div></td></tr></tbody></table></div>
 <ul>
   <li><strong>Density-dependent factors:</strong> competition, predation, disease, parasitism (intensify as N rises). <strong>Density-independent:</strong> floods, fires, drought, frost, traffic accidents.</li>
   <li><strong>Age pyramids:</strong> wide base = rapid growth (developing nations); uniform column = stable; narrow base = shrinking/aging.</li>
@@ -1592,7 +2026,7 @@ Mark–Recapture (mobile animals):     N = (M × C) / R
   <li><strong>Malting purpose:</strong> controlled germination activates <strong>amylases</strong> that convert starch into fermentable sugars <em>before</em> yeast fermentation starts (NOT killing spoilage microbes — that is pasteurization/boiling!).</li>
 </ul>
 <h4>Biotechnology, Genetic Engineering &amp; Bioremediation</h4>
-<div class="tbl-wrap"><table class="bio-tbl"><thead><tr><th>Application</th><th>How It Works</th><th>Key Example</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Application">Recombinant DNA / Transgenics</div></td><td><div class="cell-val" data-label="How It Works">Cut human/desired gene + plasmid with <strong>restriction enzyme</strong> → join with <strong>DNA ligase</strong> → transform bacterium → culture</div></td><td><div class="cell-val" data-label="Key Example">Human <strong>insulin</strong> produced by transgenic <em>E. coli</em>; Bt cotton; Golden Rice (β-carotene)</div></td></tr><tr><td><div class="cell-val" data-label="Application">Tissue Culture (Micropropagation)</div></td><td><div class="cell-val" data-label="How It Works">Small parent-plant explant grown on sterile <strong>agar + nutrients + auxins/cytokinins</strong> → identical plantlets</div></td><td><div class="cell-val" data-label="Key Example">Rapid disease-free clones (banana, coffee, enset)</div></td></tr><tr><td><div class="cell-val" data-label="Application">Forensics / Gel Electrophoresis</div></td><td><div class="cell-val" data-label="How It Works">DNA fragments separated by size (smaller bands move farther toward + electrode) to compare suspect vs crime-scene bands</div></td><td><div class="cell-val" data-label="Key Example">Paternity testing, criminal identification</div></td></tr><tr><td><div class="cell-val" data-label="Application">Bioremediation</div></td><td><div class="cell-val" data-label="How It Works">Using living microbes/plants to <strong>degrade or detoxify pollutants</strong> (oil spills, heavy metals, sewage)</div></td><td><div class="cell-val" data-label="Key Example"><em>Pseudomonas</em> digesting oil; anaerobic biogas digesters</div></td></tr><tr><td><div class="cell-val" data-label="Application">Biofertilizers &amp; Biopesticides</div></td><td><div class="cell-val" data-label="How It Works">Living microbes boosting soil nutrients or killing pests without synthetic chemical persistence</div></td><td><div class="cell-val" data-label="Key Example"><em>Rhizobium</em>, mycorrhizae, <em>Bacillus thuringiensis</em> (Bt)</div></td></tr></tbody></table></div>
+<div class="tbl-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="bio-tbl"><thead><tr><th>Application</th><th>How It Works</th><th>Key Example</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Application">Recombinant DNA / Transgenics</div></td><td><div class="cell-val" data-label="How It Works">Cut human/desired gene + plasmid with <strong>restriction enzyme</strong> → join with <strong>DNA ligase</strong> → transform bacterium → culture</div></td><td><div class="cell-val" data-label="Key Example">Human <strong>insulin</strong> produced by transgenic <em>E. coli</em>; Bt cotton; Golden Rice (β-carotene)</div></td></tr><tr><td><div class="cell-val" data-label="Application">Tissue Culture (Micropropagation)</div></td><td><div class="cell-val" data-label="How It Works">Small parent-plant explant grown on sterile <strong>agar + nutrients + auxins/cytokinins</strong> → identical plantlets</div></td><td><div class="cell-val" data-label="Key Example">Rapid disease-free clones (banana, coffee, enset)</div></td></tr><tr><td><div class="cell-val" data-label="Application">Forensics / Gel Electrophoresis</div></td><td><div class="cell-val" data-label="How It Works">DNA fragments separated by size (smaller bands move farther toward + electrode) to compare suspect vs crime-scene bands</div></td><td><div class="cell-val" data-label="Key Example">Paternity testing, criminal identification</div></td></tr><tr><td><div class="cell-val" data-label="Application">Bioremediation</div></td><td><div class="cell-val" data-label="How It Works">Using living microbes/plants to <strong>degrade or detoxify pollutants</strong> (oil spills, heavy metals, sewage)</div></td><td><div class="cell-val" data-label="Key Example"><em>Pseudomonas</em> digesting oil; anaerobic biogas digesters</div></td></tr><tr><td><div class="cell-val" data-label="Application">Biofertilizers &amp; Biopesticides</div></td><td><div class="cell-val" data-label="How It Works">Living microbes boosting soil nutrients or killing pests without synthetic chemical persistence</div></td><td><div class="cell-val" data-label="Key Example"><em>Rhizobium</em>, mycorrhizae, <em>Bacillus thuringiensis</em> (Bt)</div></td></tr></tbody></table></div>
 <div class="trap-box">
   <strong class="trap-head">ESSLCE Examiner Traps</strong>
   <ul>
@@ -1625,7 +2059,7 @@ Mark–Recapture (mobile animals):     N = (M × C) / R
     
 <div class="intuition-box"><strong>Core intuition:</strong> Microorganisms span three fundamentally different architectures: <strong>Eubacteria</strong> (prokaryotes with peptidoglycan walls), <strong>Archaea</strong> (prokaryote extremophiles without peptidoglycan), <strong>Fungi/Protists</strong> (eukaryotes), and <strong>Viruses</strong> (acellular obligate intracellular parasites with zero metabolism of their own).</div>
 <h4>Gram-Positive vs Gram-Negative Bacteria</h4>
-<div class="tbl-wrap"><table class="bio-tbl"><thead><tr><th>Feature</th><th>Gram-Positive (+)</th><th>Gram-Negative (−)</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Feature">Cell wall peptidoglycan</div></td><td><div class="cell-val" data-label="Gram-Positive (+)"><strong>Thick</strong> multilayer peptidoglycan + teichoic acids</div></td><td><div class="cell-val" data-label="Gram-Negative (−)"><strong>Thin</strong> peptidoglycan + <strong>outer LPS membrane</strong></div></td></tr><tr><td><div class="cell-val" data-label="Feature">Gram stain result</div></td><td><div class="cell-val" data-label="Gram-Positive (+)"><strong>Purple / violet</strong> (retains crystal violet)</div></td><td><div class="cell-val" data-label="Gram-Negative (−)"><strong>Pink / red</strong> (takes up safranin counterstain)</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Antibiotic sensitivity</div></td><td><div class="cell-val" data-label="Gram-Positive (+)">Generally more sensitive to penicillin</div></td><td><div class="cell-val" data-label="Gram-Negative (−)">More resistant (outer LPS blocks many drugs)</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Bacterial shapes</div></td><td><div class="cell-val" data-label="Gram-Positive (+)">Cocci (spheres: diplo/strepto/staphylo), Bacilli (rods), Spirilla/Spirochetes, Vibrios (comma)</div></td><td><div class="cell-val" data-label="Gram-Negative (−)">Same morphological range</div></td></tr></tbody></table></div>
+<div class="tbl-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="bio-tbl"><thead><tr><th>Feature</th><th>Gram-Positive (+)</th><th>Gram-Negative (−)</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Feature">Cell wall peptidoglycan</div></td><td><div class="cell-val" data-label="Gram-Positive (+)"><strong>Thick</strong> multilayer peptidoglycan + teichoic acids</div></td><td><div class="cell-val" data-label="Gram-Negative (−)"><strong>Thin</strong> peptidoglycan + <strong>outer LPS membrane</strong></div></td></tr><tr><td><div class="cell-val" data-label="Feature">Gram stain result</div></td><td><div class="cell-val" data-label="Gram-Positive (+)"><strong>Purple / violet</strong> (retains crystal violet)</div></td><td><div class="cell-val" data-label="Gram-Negative (−)"><strong>Pink / red</strong> (takes up safranin counterstain)</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Antibiotic sensitivity</div></td><td><div class="cell-val" data-label="Gram-Positive (+)">Generally more sensitive to penicillin</div></td><td><div class="cell-val" data-label="Gram-Negative (−)">More resistant (outer LPS blocks many drugs)</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Bacterial shapes</div></td><td><div class="cell-val" data-label="Gram-Positive (+)">Cocci (spheres: diplo/strepto/staphylo), Bacilli (rods), Spirilla/Spirochetes, Vibrios (comma)</div></td><td><div class="cell-val" data-label="Gram-Negative (−)">Same morphological range</div></td></tr></tbody></table></div>
 <p><strong>Binary fission sequence:</strong> (1) Cell elongates &amp; DNA replicates → (2) Septum forms at middle → (3) Cell wall splits → (4) Two identical daughter cells. <strong>Archaea extremophiles:</strong> <em>Halophiles</em> (extreme salt), <em>Methanogens</em> (produce CH<sub>4</sub> anaerobically), <em>Hyperthermophiles/Acidophiles</em> (volcanic vents &amp; hot springs).</p>
 <h4>Fungi, Protozoa &amp; Koch's Postulates</h4>
 <ul>
@@ -1678,7 +2112,7 @@ ATP (adenine + ribose + 3 PO₄³⁻) ⇌ ADP + Pi + Energy</div>
   <li><strong>Calvin Cycle / Light-independent (Stroma):</strong> 3 stages — (1) <strong>Carbon fixation</strong> (CO<sub>2</sub> + RuBP via <strong>RuBisCO</strong> → 3-PGA), (2) <strong>Reduction</strong> (3-PGA + ATP + NADPH → G3P sugar), (3) <strong>Regeneration</strong> (G3P + ATP → RuBP).</li>
 </ul>
 <h4>C3 vs C4 vs CAM Plants</h4>
-<div class="tbl-wrap"><table class="bio-tbl"><thead><tr><th>Feature</th><th>C3 Plants</th><th>C4 Plants</th><th>CAM Plants</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Feature">Initial CO₂ acceptor &amp; enzyme</div></td><td><div class="cell-val" data-label="C3 Plants">RuBP · <strong>RuBisCO</strong></div></td><td><div class="cell-val" data-label="C4 Plants">PEP · <strong>PEP carboxylase</strong></div></td><td><div class="cell-val" data-label="CAM Plants">PEP · <strong>PEP carboxylase</strong></div></td></tr><tr><td><div class="cell-val" data-label="Feature">First stable product</div></td><td><div class="cell-val" data-label="C3 Plants">3-PGA (3-carbon)</div></td><td><div class="cell-val" data-label="C4 Plants">Oxaloacetate → Malate (4-carbon)</div></td><td><div class="cell-val" data-label="CAM Plants">Malate stored in vacuole (4-carbon)</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Photorespiration / Separation</div></td><td><div class="cell-val" data-label="C3 Plants">High in hot/dry air (wasteful)</div></td><td><div class="cell-val" data-label="C4 Plants"><strong>Spatial separation</strong> (mesophyll → bundle sheath)</div></td><td><div class="cell-val" data-label="CAM Plants"><strong>Temporal separation</strong> (open stomata at <strong>night</strong>, Calvin by day)</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Examples</div></td><td><div class="cell-val" data-label="C3 Plants">Wheat, rice, teff, barley, soybean</div></td><td><div class="cell-val" data-label="C4 Plants">Maize, sugarcane, sorghum</div></td><td><div class="cell-val" data-label="CAM Plants">Cacti, pineapple, agave (succulents)</div></td></tr></tbody></table></div>
+<div class="tbl-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="bio-tbl"><thead><tr><th>Feature</th><th>C3 Plants</th><th>C4 Plants</th><th>CAM Plants</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Feature">Initial CO₂ acceptor &amp; enzyme</div></td><td><div class="cell-val" data-label="C3 Plants">RuBP · <strong>RuBisCO</strong></div></td><td><div class="cell-val" data-label="C4 Plants">PEP · <strong>PEP carboxylase</strong></div></td><td><div class="cell-val" data-label="CAM Plants">PEP · <strong>PEP carboxylase</strong></div></td></tr><tr><td><div class="cell-val" data-label="Feature">First stable product</div></td><td><div class="cell-val" data-label="C3 Plants">3-PGA (3-carbon)</div></td><td><div class="cell-val" data-label="C4 Plants">Oxaloacetate → Malate (4-carbon)</div></td><td><div class="cell-val" data-label="CAM Plants">Malate stored in vacuole (4-carbon)</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Photorespiration / Separation</div></td><td><div class="cell-val" data-label="C3 Plants">High in hot/dry air (wasteful)</div></td><td><div class="cell-val" data-label="C4 Plants"><strong>Spatial separation</strong> (mesophyll → bundle sheath)</div></td><td><div class="cell-val" data-label="CAM Plants"><strong>Temporal separation</strong> (open stomata at <strong>night</strong>, Calvin by day)</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Examples</div></td><td><div class="cell-val" data-label="C3 Plants">Wheat, rice, teff, barley, soybean</div></td><td><div class="cell-val" data-label="C4 Plants">Maize, sugarcane, sorghum</div></td><td><div class="cell-val" data-label="CAM Plants">Cacti, pineapple, agave (succulents)</div></td></tr></tbody></table></div>
 
 <figure class="bio-fig">
   <svg viewBox="0 0 600 155" role="img" aria-label="Aerobic cellular respiration four stages and ATP yield">
@@ -1878,7 +2312,7 @@ Carbon-14 half-life = 5,730 years:
   <li><strong>Ear:</strong> Outer (pinna, canal, eardrum) → Middle (ossicles: <strong>malleus, incus, stapes</strong> amplify sound; Eustachian tube) → Inner (<strong>cochlea</strong> = hearing; <strong>semicircular canals</strong> = rotational balance / dizziness after spinning!).</li>
 </ul>
 <h4>Endocrine Glands &amp; Key Hormones</h4>
-<div class="tbl-wrap"><table class="bio-tbl"><thead><tr><th>Gland</th><th>Hormone(s)</th><th>Main Effect</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Gland">Anterior Pituitary</div></td><td><div class="cell-val" data-label="Hormone(s)">GH, TSH, ACTH, FSH, LH, Prolactin</div></td><td><div class="cell-val" data-label="Main Effect">Master gland: growth &amp; controls thyroid, adrenal cortex, gonads</div></td></tr><tr><td><div class="cell-val" data-label="Gland">Posterior Pituitary (stores)</div></td><td><div class="cell-val" data-label="Hormone(s)"><strong>ADH</strong> &amp; <strong>Oxytocin</strong></div></td><td><div class="cell-val" data-label="Main Effect">ADH: kidney water reabsorption; Oxytocin: uterine contraction/milk letdown</div></td></tr><tr><td><div class="cell-val" data-label="Gland">Thyroid &amp; Parathyroid</div></td><td><div class="cell-val" data-label="Hormone(s)">Thyroxine (T<sub>3</sub>/T<sub>4</sub>), Calcitonin · <strong>PTH</strong></div></td><td><div class="cell-val" data-label="Main Effect">Thyroxine: metabolic rate. PTH <strong>↑ blood Ca<sup>2+</sup></strong>; Calcitonin ↓ blood Ca<sup>2+</sup></div></td></tr><tr><td><div class="cell-val" data-label="Gland">Pancreas (Islets of Langerhans)</div></td><td><div class="cell-val" data-label="Hormone(s)"><strong>Insulin</strong> (β) &amp; <strong>Glucagon</strong> (α)</div></td><td><div class="cell-val" data-label="Main Effect">Insulin ↓ blood glucose; Glucagon ↑ blood glucose</div></td></tr><tr><td><div class="cell-val" data-label="Gland">Adrenal Glands</div></td><td><div class="cell-val" data-label="Hormone(s)">Adrenaline (medulla) · Cortisol/Aldosterone (cortex)</div></td><td><div class="cell-val" data-label="Main Effect">Fight-or-flight response; stress &amp; Na<sup>+</sup>/water balance</div></td></tr><tr><td><div class="cell-val" data-label="Gland">Gonads</div></td><td><div class="cell-val" data-label="Hormone(s)">Estrogen/Progesterone (ovaries) · Testosterone (testes)</div></td><td><div class="cell-val" data-label="Main Effect">Menstrual cycle, pregnancy, secondary sex traits, spermatogenesis</div></td></tr></tbody></table></div>
+<div class="tbl-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="bio-tbl"><thead><tr><th>Gland</th><th>Hormone(s)</th><th>Main Effect</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Gland">Anterior Pituitary</div></td><td><div class="cell-val" data-label="Hormone(s)">GH, TSH, ACTH, FSH, LH, Prolactin</div></td><td><div class="cell-val" data-label="Main Effect">Master gland: growth &amp; controls thyroid, adrenal cortex, gonads</div></td></tr><tr><td><div class="cell-val" data-label="Gland">Posterior Pituitary (stores)</div></td><td><div class="cell-val" data-label="Hormone(s)"><strong>ADH</strong> &amp; <strong>Oxytocin</strong></div></td><td><div class="cell-val" data-label="Main Effect">ADH: kidney water reabsorption; Oxytocin: uterine contraction/milk letdown</div></td></tr><tr><td><div class="cell-val" data-label="Gland">Thyroid &amp; Parathyroid</div></td><td><div class="cell-val" data-label="Hormone(s)">Thyroxine (T<sub>3</sub>/T<sub>4</sub>), Calcitonin · <strong>PTH</strong></div></td><td><div class="cell-val" data-label="Main Effect">Thyroxine: metabolic rate. PTH <strong>↑ blood Ca<sup>2+</sup></strong>; Calcitonin ↓ blood Ca<sup>2+</sup></div></td></tr><tr><td><div class="cell-val" data-label="Gland">Pancreas (Islets of Langerhans)</div></td><td><div class="cell-val" data-label="Hormone(s)"><strong>Insulin</strong> (β) &amp; <strong>Glucagon</strong> (α)</div></td><td><div class="cell-val" data-label="Main Effect">Insulin ↓ blood glucose; Glucagon ↑ blood glucose</div></td></tr><tr><td><div class="cell-val" data-label="Gland">Adrenal Glands</div></td><td><div class="cell-val" data-label="Hormone(s)">Adrenaline (medulla) · Cortisol/Aldosterone (cortex)</div></td><td><div class="cell-val" data-label="Main Effect">Fight-or-flight response; stress &amp; Na<sup>+</sup>/water balance</div></td></tr><tr><td><div class="cell-val" data-label="Gland">Gonads</div></td><td><div class="cell-val" data-label="Hormone(s)">Estrogen/Progesterone (ovaries) · Testosterone (testes)</div></td><td><div class="cell-val" data-label="Main Effect">Menstrual cycle, pregnancy, secondary sex traits, spermatogenesis</div></td></tr></tbody></table></div>
 <div class="trap-box">
   <strong class="trap-head">ESSLCE Examiner Traps</strong>
   <ul>
@@ -1912,7 +2346,7 @@ Carbon-14 half-life = 5,730 years:
     
 <div class="intuition-box"><strong>Core intuition:</strong> The natural <strong>greenhouse effect</strong> keeps Earth habitable by trapping infrared heat. Burning fossil fuels, deforestation, and agriculture inject excess CO<sub>2</sub>, CH<sub>4</sub>, and N<sub>2</sub>O—amplifying heat retention and shifting long-term weather patterns (climate change).</div>
 <h4>Major Atmospheric Changes &amp; Pollutants</h4>
-<div class="tbl-wrap"><table class="bio-tbl"><thead><tr><th>Issue</th><th>Primary Cause / Gases</th><th>Mechanism &amp; Consequence</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Issue">Global Warming / Climate Change</div></td><td><div class="cell-val" data-label="Primary Cause / Gases"><strong>CO<sub>2</sub></strong> (fossil fuels, deforestation), <strong>CH<sub>4</sub></strong> (livestock, landfills), N<sub>2</sub>O, HFCs</div></td><td><div class="cell-val" data-label="Mechanism &amp; Consequence">Traps outgoing IR radiation → ↑ global temp, sea-level rise, droughts, extreme storms, shifting biomes &amp; crop stress</div></td></tr><tr><td><div class="cell-val" data-label="Issue">Ozone Layer Depletion</div></td><td><div class="cell-val" data-label="Primary Cause / Gases"><strong>CFCs</strong> (chlorofluorocarbons — old refrigerants, aerosols)</div></td><td><div class="cell-val" data-label="Mechanism &amp; Consequence">UV breaks CFCs releasing Cl radicals that catalyze O<sub>3</sub> → O<sub>2</sub> in the <strong>stratosphere</strong> → ↑ UV-B radiation (skin cancer, cataracts, mutations)</div></td></tr><tr><td><div class="cell-val" data-label="Issue">Acid Rain</div></td><td><div class="cell-val" data-label="Primary Cause / Gases"><strong>SO<sub>2</sub> &amp; NO<sub>x</sub></strong> (fossil fuels, industry)</div></td><td><div class="cell-val" data-label="Mechanism &amp; Consequence">React with rainwater → H<sub>2</sub>SO<sub>4</sub> / HNO<sub>3</sub> → acidifies lakes, kills fish, leaches soil nutrients, damages leaves &amp; buildings</div></td></tr></tbody></table></div>
+<div class="tbl-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="bio-tbl"><thead><tr><th>Issue</th><th>Primary Cause / Gases</th><th>Mechanism &amp; Consequence</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Issue">Global Warming / Climate Change</div></td><td><div class="cell-val" data-label="Primary Cause / Gases"><strong>CO<sub>2</sub></strong> (fossil fuels, deforestation), <strong>CH<sub>4</sub></strong> (livestock, landfills), N<sub>2</sub>O, HFCs</div></td><td><div class="cell-val" data-label="Mechanism &amp; Consequence">Traps outgoing IR radiation → ↑ global temp, sea-level rise, droughts, extreme storms, shifting biomes &amp; crop stress</div></td></tr><tr><td><div class="cell-val" data-label="Issue">Ozone Layer Depletion</div></td><td><div class="cell-val" data-label="Primary Cause / Gases"><strong>CFCs</strong> (chlorofluorocarbons — old refrigerants, aerosols)</div></td><td><div class="cell-val" data-label="Mechanism &amp; Consequence">UV breaks CFCs releasing Cl radicals that catalyze O<sub>3</sub> → O<sub>2</sub> in the <strong>stratosphere</strong> → ↑ UV-B radiation (skin cancer, cataracts, mutations)</div></td></tr><tr><td><div class="cell-val" data-label="Issue">Acid Rain</div></td><td><div class="cell-val" data-label="Primary Cause / Gases"><strong>SO<sub>2</sub> &amp; NO<sub>x</sub></strong> (fossil fuels, industry)</div></td><td><div class="cell-val" data-label="Mechanism &amp; Consequence">React with rainwater → H<sub>2</sub>SO<sub>4</sub> / HNO<sub>3</sub> → acidifies lakes, kills fish, leaches soil nutrients, damages leaves &amp; buildings</div></td></tr></tbody></table></div>
 <h4>International Agreements &amp; Ethiopia's Green Legacy</h4>
 <ul>
   <li><strong>UNFCCC (1992):</strong> UN framework treaty aiming to stabilize greenhouse gas concentrations to prevent dangerous human interference with the climate system.</li>
@@ -2090,5 +2524,6 @@ Carbon-14 half-life = 5,730 years:
   syncUI();
 })();
 </script>
+<script>/*ue-theme-sync*/(function(){try{var toUni=function(v){return {charcoal:"dark",dark:"dark",oled:"oled",paper:"light",light:"light",sepia:"sepia"}[v]||"dark";};var fromUni=function(u){return {dark:"charcoal",charcoal:"charcoal",oled:"oled",light:"paper",paper:"paper",sepia:"sepia"}[u]||"charcoal";};var syncOut=function(){var cur=document.documentElement.getAttribute("data-theme");if(cur){try{localStorage.setItem("unitexams-theme",toUni(cur));}catch(e){}}};var obs=new MutationObserver(syncOut);obs.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});window.addEventListener("storage",function(ev){if(ev.key==="unitexams-theme"&&ev.newValue){var m=fromUni(ev.newValue);if(document.documentElement.getAttribute("data-theme")!==m){document.documentElement.setAttribute("data-theme",m);}}});syncOut();}catch(e){}})();</script>
 </body>
 </html>

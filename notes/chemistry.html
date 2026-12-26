@@ -558,7 +558,7 @@ sub { bottom: -0.22em; }
 }
 .intuition strong { color: var(--accent-text); }
 
-/* Responsive Tables using CSS Grid inside .cell-val (NEVER bare td { display: flex }) */
+
 .table-wrap {
   margin: 10px 0 12px;
   border: 1px solid var(--border);
@@ -586,16 +586,16 @@ table.chem-tbl tbody td {
 }
 table.chem-tbl tbody tr:last-child td { border-bottom: none; }
 .cell-val {
-  display: grid;
-  grid-template-columns: 1fr;
-  align-items: start;
+  
+  
+  
   padding: 8px 10px;
   word-break: break-word;
 }
 @media (max-width: 640px) {
-  table.chem-tbl thead { display: none; }
+  table.chem-tbl thead {/* thead kept visible */}
   table.chem-tbl, table.chem-tbl tbody, table.chem-tbl tr, table.chem-tbl td {
-    display: block;
+    
     width: 100%;
   }
   table.chem-tbl tbody tr {
@@ -607,17 +607,11 @@ table.chem-tbl tbody tr:last-child td { border-bottom: none; }
     border-bottom: none;
   }
   .cell-val {
-    grid-template-columns: minmax(105px, 37%) 1fr;
-    gap: 8px;
+    
+    
     padding: 4px 10px;
   }
-  .cell-val::before {
-    content: attr(data-label);
-    font-weight: 700;
-    font-size: 11.5px;
-    color: var(--accent-text);
-    line-height: 1.4;
-  }
+  .cell-val::before {content:none !important;display:none !important;}
 }
 
 /* Inline SVG Figure Frame */
@@ -715,7 +709,446 @@ table.chem-tbl tbody tr:last-child td { border-bottom: none; }
   z-index: 50;
 }
 .back-top.visible { display: inline-flex; }
+
+
+/* =====================================================================
+   MINIMALIST DOT-GRID JOURNAL DESIGN & SUP/SUB FIX
+   100% offline-safe · 4-theme calibrated · Zero horizontal overflow
+   ===================================================================== */
+
+/* Theme-calibrated dot-grid, sage divider, & pastel marker swipes */
+:root, :root {
+  --j-page: #1b1e21;
+  --j-dot: rgba(180, 190, 185, 0.14);
+  --j-sage-line: rgba(126, 168, 140, 0.26);
+  --j-mark-sage: rgba(16, 185, 129, 0.26);
+  --j-mark-yellow: rgba(234, 179, 8, 0.24);
+  --j-wash-sage: rgba(16, 185, 129, 0.08);
+  --j-wash-yellow: rgba(234, 179, 8, 0.08);
+  --j-wash-warn: rgba(239, 68, 68, 0.08);
+  --j-pen: 'Kalam', 'Patrick Hand', 'Segoe Print', 'Bradley Hand', 'Noteworthy', 'Comic Neue', Georgia, serif;
+}
+[data-theme="oled"] {
+  --j-page: #050606;
+  --j-dot: rgba(160, 175, 168, 0.15);
+  --j-sage-line: rgba(110, 165, 132, 0.26);
+  --j-mark-sage: rgba(16, 185, 129, 0.28);
+  --j-mark-yellow: rgba(250, 204, 21, 0.22);
+  --j-wash-sage: rgba(16, 185, 129, 0.10);
+  --j-wash-yellow: rgba(250, 204, 21, 0.08);
+  --j-wash-warn: rgba(248, 113, 113, 0.09);
+}
+[data-theme="paper"] {
+  --j-page: #f8f7f2;
+  --j-dot: rgba(98, 96, 88, 0.22);
+  --j-sage-line: rgba(112, 146, 122, 0.34);
+  --j-mark-sage: rgba(185, 216, 194, 0.85);
+  --j-mark-yellow: rgba(247, 232, 155, 0.88);
+  --j-wash-sage: rgba(185, 216, 194, 0.24);
+  --j-wash-yellow: rgba(247, 232, 155, 0.28);
+  --j-wash-warn: rgba(235, 190, 185, 0.26);
+}
+[data-theme="sepia"] {
+  --j-page: #f5eedb;
+  --j-dot: rgba(118, 98, 70, 0.22);
+  --j-sage-line: rgba(96, 130, 106, 0.34);
+  --j-mark-sage: rgba(173, 204, 178, 0.78);
+  --j-mark-yellow: rgba(240, 219, 136, 0.82);
+  --j-wash-sage: rgba(173, 204, 178, 0.22);
+  --j-wash-yellow: rgba(240, 219, 136, 0.25);
+  --j-wash-warn: rgba(220, 165, 155, 0.22);
+}
+
+/* Warm paper pen ink refinement */
+[data-theme="paper"] body {
+  background-color: #efede6 !important;
+  color: #22252a !important;
+}
+[data-theme="sepia"] body {
+  background-color: #ebe2cc !important;
+}
+
+/* Mandatory baseline-locked superscripts & subscripts */
+sup, sub {
+  font-size: 0.72em !important;
+  line-height: 0 !important;
+  position: relative !important;
+  vertical-align: baseline !important;
+  display: inline !important;
+}
+sup { top: -0.42em !important; }
+sub { bottom: -0.2em !important; }
+
+/* Zero horizontal page overflow + neat journal line rhythm */
+html, body {
+  max-width: 100% !important;
+  overflow-x: clip !important;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Calm sticky header */
+.top-bar {
+  box-shadow: none !important;
+  border-bottom: 1px solid var(--j-sage-line) !important;
+}
+.top-title {
+  font-family: var(--j-pen);
+  font-weight: 700;
+  font-size: 1rem !important;
+  letter-spacing: 0.01em;
+}
+
+/* Minimalist journal hero, controls, & grade headers */
+.hero, .controls, .nav-strips, .constants-card {
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  border: 1px solid var(--j-sage-line) !important;
+  background-color: var(--j-page) !important;
+}
+.hero h1 {
+  font-family: var(--j-pen);
+  font-size: 1.42rem !important;
+  line-height: 1.24 !important;
+  display: inline;
+  background: linear-gradient(transparent 56%, var(--j-mark-sage) 56%, var(--j-mark-sage) 94%, transparent 94%);
+  padding: 0 3px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.grade-banner {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid var(--j-sage-line) !important;
+  border-radius: 0 !important;
+  padding: 6px 0 10px 2px !important;
+  margin-bottom: 14px !important;
+}
+.grade-banner h2, .constants-card h2 {
+  font-family: var(--j-pen);
+  font-size: 1.24rem !important;
+  letter-spacing: 0 !important;
+  display: inline;
+  background: linear-gradient(transparent 54%, var(--j-mark-sage) 54%, var(--j-mark-sage) 94%, transparent 94%);
+  padding: 0 3px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* =====================================================================
+   CLEAN MINIMALIST DOT-GRID JOURNAL SHEET (no rings/holes)
+   ===================================================================== */
+.unit-card, .section-card, .card, .topic-card {
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  border: 1px solid var(--j-sage-line) !important;
+  margin-bottom: 18px !important;
+  position: relative;
+  background-color: var(--j-page) !important;
+  background-image:
+    radial-gradient(circle, var(--j-dot) 0.9px, transparent 1.1px) !important;
+  background-size: 18px 18px !important;
+  background-position: 9px 9px !important;
+  background-repeat: repeat !important;
+  overflow: hidden;
+}
+
+/* Transparent inner wrappers so the dot-grid flows seamlessly */
+.unit-head, .unit-body, .card-head, .card-body, .section-body, .subsec {
+  background: transparent !important;
+}
+.unit-head {
+  border-bottom: 1px solid var(--j-sage-line) !important;
+  padding: 14px 16px 11px 16px !important;
+}
+.unit-body {
+  padding: 14px 16px 18px 16px !important;
+  gap: 13px !important;
+}
+.card-body, .section-body {
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+}
+.unit-meta .badge-grade, .unit-meta .badge-pages, .unit-meta .badge-qs {
+  font-size: 9.5px !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  border-radius: 3px !important;
+  border: 1px solid var(--j-sage-line) !important;
+  background: transparent !important;
+  padding: 2px 6px !important;
+}
+.unit-title, .unit-card h2, .unit-card h3, .section-card h2, .section-card h3, .module-card h2, .module-card h3 {
+  font-family: var(--j-pen);
+  letter-spacing: 0 !important;
+  line-height: 1.32 !important;
+}
+.unit-title {
+  font-size: 1.15rem !important;
+  font-weight: 700 !important;
+}
+.sub-block + .sub-block {
+  padding-top: 10px;
+  border-top: 1px dotted var(--j-sage-line);
+}
+
+/* SIGNATURE PASTEL HIGHLIGHTER-SWIPE HEADINGS (like reference photo right page!) */
+.sub-block h4, .unit-body h4 {
+  font-family: var(--j-pen) !important;
+  font-size: 0.96rem !important;
+  font-weight: 700 !important;
+  text-transform: none !important;
+  letter-spacing: 0.01em !important;
+  color: var(--text) !important;
+  margin: 0 0 8px !important;
+  display: inline !important;
+  line-height: 1.45 !important;
+  border: none !important;
+  padding: 0 3px !important;
+  background: linear-gradient(transparent 50%, var(--j-mark-sage) 50%, var(--j-mark-sage) 94%, transparent 94%) !important;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.trap-box h4 {
+  background: linear-gradient(transparent 50%, var(--j-mark-yellow) 50%, var(--j-mark-yellow) 94%, transparent 94%) !important;
+  color: var(--text) !important;
+}
+.sub-block h4 + *, .intuition-box h4 + *, .trap-box h4 + * {
+  margin-top: 6px !important;
+}
+
+/* Soft open journal callouts (no heavy nested boxes!) */
+.intuition-box {
+  background: var(--j-wash-sage) !important;
+  border: none !important;
+  border-left: 2.5px solid var(--j-sage-line) !important;
+  border-radius: 0 4px 4px 0 !important;
+  padding: 7px 11px !important;
+}
+.trap-box {
+  background: var(--j-wash-yellow) !important;
+  border: none !important;
+  border-left: 2.5px solid #d4a72c !important;
+  border-radius: 0 4px 4px 0 !important;
+  padding: 8px 11px !important;
+}
+.quirk-box {
+  background: var(--j-wash-warn) !important;
+  border: none !important;
+  border-left: 2.5px solid #c97a70 !important;
+  border-radius: 0 4px 4px 0 !important;
+  padding: 7px 11px !important;
+}
+.formula-row {
+  background: transparent !important;
+  border: none !important;
+  border-left: 2px solid var(--accent) !important;
+  border-bottom: 1px dotted var(--j-sage-line) !important;
+  border-radius: 0 !important;
+  padding: 6px 10px !important;
+}
+.formula-name {
+  font-size: 9.5px !important;
+  letter-spacing: 0.09em !important;
+  text-transform: uppercase !important;
+  color: var(--muted) !important;
+}
+.formula-eq {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+  letter-spacing: 0 !important;
+  background: linear-gradient(transparent 62%, var(--j-mark-sage) 62%, var(--j-mark-sage) 96%, transparent 96%);
+  display: inline;
+  padding: 0 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.ex-card, .worked-example {
+  background: var(--j-wash-sage) !important;
+  border: 1px solid var(--j-sage-line) !important;
+  border-radius: 5px !important;
+  box-shadow: none !important;
+}
+mark, .hi {
+  background: var(--j-mark-yellow);
+  color: var(--text);
+  padding: 0 3px;
+  border-radius: 2px;
+}
+
+/* SVGs & code stay clean inside the journal margin */
+.fig-card {
+  background: var(--surface) !important;
+  border: 1px solid var(--j-sage-line) !important;
+  border-radius: 5px !important;
+  padding: 9px !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+}
+.fig-card svg, svg {
+  max-width: 100%;
+  height: auto;
+}
+pre, code {
+  overflow-x: auto;
+  max-width: 100%;
+}
+.clean-list {
+  line-height: 1.64 !important;
+  padding-left: 16px !important;
+  margin-top: 6px !important;
+  list-style: none !important;
+}
+.clean-list li {
+  display: list-item !important;
+  position: relative;
+}
+.clean-list li::before {
+  content: '–';
+  position: absolute;
+  left: -13px;
+  color: var(--j-sage-line);
+  font-weight: 700;
+}
+p {
+  display: block;
+}
+li {
+  display: list-item;
+}
+
+/* =====================================================================
+   CLEAN REAL HORIZONTAL STUDY-JOURNAL TABLES (NO STACKED FORM CARDS!)
+   ===================================================================== */
+.table-wrap, .tbl-wrap {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  border: 1px solid var(--j-sage-line) !important;
+  border-radius: 5px !important;
+  background: var(--j-page) !important;
+  margin: 8px 0 10px !important;
+}
+.table-wrap table, .tbl-wrap table, table.chem-tbl {
+  display: table !important;
+  width: 100% !important;
+  min-width: 300px;
+  border-collapse: collapse !important;
+  border-spacing: 0 !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  font-size: 12.8px !important;
+  line-height: 1.48 !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+.table-wrap thead, .tbl-wrap thead, table.chem-tbl thead {
+  display: table-header-group !important;
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  overflow: visible !important;
+  background: var(--j-wash-sage) !important;
+}
+.table-wrap tbody, .tbl-wrap tbody, table.chem-tbl tbody {
+  display: table-row-group !important;
+  width: auto !important;
+}
+.table-wrap tr, .tbl-wrap tr, table.chem-tbl tr {
+  display: table-row !important;
+  width: auto !important;
+  border: none !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+.table-wrap thead th, .tbl-wrap thead th, table.chem-tbl thead th {
+  display: table-cell !important;
+  text-align: left !important;
+  vertical-align: bottom !important;
+  padding: 7px 9px !important;
+  font-size: 9.8px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.07em !important;
+  color: var(--muted) !important;
+  background: var(--j-wash-sage) !important;
+  border: none !important;
+  border-bottom: 1px solid var(--j-sage-line) !important;
+  white-space: nowrap !important;
+}
+.table-wrap tbody td, .tbl-wrap tbody td, table.chem-tbl tbody td {
+  display: table-cell !important;
+  vertical-align: top !important;
+  padding: 7px 9px !important;
+  border: none !important;
+  border-bottom: 1px solid var(--j-sage-line) !important;
+  color: var(--text) !important;
+  background: transparent !important;
+  white-space: normal !important;
+  width: auto !important;
+}
+.table-wrap tbody tr:last-child td,
+.tbl-wrap tbody tr:last-child td,
+table.chem-tbl tbody tr:last-child td {
+  border-bottom: none !important;
+}
+.table-wrap tbody tr:nth-child(even) td,
+.tbl-wrap tbody tr:nth-child(even) td,
+table.chem-tbl tbody tr:nth-child(even) td {
+  background: rgba(127, 127, 127, 0.03) !important;
+}
+.table-wrap tbody td::before,
+.tbl-wrap tbody td::before,
+table.chem-tbl tbody td::before,
+.cell-val::before {
+  content: none !important;
+  display: none !important;
+}
+.cell-val {
+  display: block !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  min-width: 0 !important;
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+  line-height: 1.48 !important;
+}
+.cell-val sup, .cell-val sub,
+.table-wrap td sup, .table-wrap td sub,
+.tbl-wrap td sup, .tbl-wrap td sub {
+  display: inline !important;
+  position: relative !important;
+  font-size: 0.72em !important;
+  line-height: 0 !important;
+  vertical-align: baseline !important;
+}
+.cell-val b, .cell-val strong, .cell-val em, .cell-val i, .cell-val code, .cell-val span {
+  display: inline !important;
+}
+
+/* Small-screen phone tuning (360px) */
+@media (max-width: 600px) {
+  .wrap { padding-left: 7px !important; padding-right: 7px !important; }
+  .unit-head { padding: 12px 14px 10px 14px !important; }
+  .unit-body { padding: 12px 14px 16px 14px !important; }
+  .card-body, .section-body { padding-left: 14px !important; padding-right: 14px !important; }
+  .table-wrap table, .tbl-wrap table, table.chem-tbl {
+    font-size: 12px !important;
+  }
+  .table-wrap thead th, .tbl-wrap thead th, table.chem-tbl thead th {
+    padding: 6px 8px !important;
+    font-size: 9.5px !important;
+  }
+  .table-wrap tbody td, .tbl-wrap tbody td, table.chem-tbl tbody td {
+    padding: 6px 8px !important;
+  }
+}
 </style>
+<script>/*ue-theme-sync*/(function(){try{var u=localStorage.getItem("unitexams-theme");if(u){var m={dark:"charcoal",charcoal:"charcoal",oled:"oled",light:"paper",paper:"paper",sepia:"sepia"}[u]||"charcoal";document.documentElement.setAttribute("data-theme",m);localStorage.setItem("chem_notes_theme_v1",m);}else{localStorage.setItem("unitexams-theme","dark");}}catch(e){}})();</script>
 </head>
 <body>
 <header class="topbar">
@@ -784,7 +1217,7 @@ table.chem-tbl tbody tr:last-child td { border-bottom: none; }
   
 <div class="intuition"><strong>Core Intuition:</strong> Chemistry studies matter — what it is made of, how its particles rearrange during change, and the energy released or absorbed. Every other natural science relies on chemistry whenever molecules react.</div>
 <h4>Main Branches of Chemistry</h4>
-<div class="table-wrap"><table class="chem-tbl"><thead><tr><th>Branch</th><th>Primary Focus</th><th>Key Example</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Branch">Organic</div></td><td><div class="cell-val" data-label="Primary Focus">Carbon-containing compounds (except carbonates, cyanides, CO, CO<sub>2</sub>)</div></td><td><div class="cell-val" data-label="Key Example">Hydrocarbons, polymers, ethanol, medicines</div></td></tr><tr><td><div class="cell-val" data-label="Branch">Inorganic</div></td><td><div class="cell-val" data-label="Primary Focus">Non-carbon compounds, minerals, metals, salts, acids, bases</div></td><td><div class="cell-val" data-label="Key Example">NaCl, Fe<sub>2</sub>O<sub>3</sub>, H<sub>2</sub>SO<sub>4</sub>, fertilizers</div></td></tr><tr><td><div class="cell-val" data-label="Branch">Physical</div></td><td><div class="cell-val" data-label="Primary Focus">Energy, rates, equilibrium, thermodynamics, quantum behavior</div></td><td><div class="cell-val" data-label="Key Example">Reaction kinetics, electrochemistry</div></td></tr><tr><td><div class="cell-val" data-label="Branch">Analytical</div></td><td><div class="cell-val" data-label="Primary Focus">Qualitative (what is present?) &amp; quantitative (how much?) analysis</div></td><td><div class="cell-val" data-label="Key Example">Titration, spectroscopy, water testing</div></td></tr><tr><td><div class="cell-val" data-label="Branch">Biochemistry</div></td><td><div class="cell-val" data-label="Primary Focus">Chemical processes inside living organisms</div></td><td><div class="cell-val" data-label="Key Example">Enzymes, DNA, respiration, photosynthesis</div></td></tr><tr><td><div class="cell-val" data-label="Branch">Environmental</div></td><td><div class="cell-val" data-label="Primary Focus">Origin, transport, fate, and effect of pollutants in air, water, soil</div></td><td><div class="cell-val" data-label="Key Example">Ozone depletion, eutrophication, acid rain</div></td></tr></tbody></table></div>
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="chem-tbl"><thead><tr><th>Branch</th><th>Primary Focus</th><th>Key Example</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Branch">Organic</div></td><td><div class="cell-val" data-label="Primary Focus">Carbon-containing compounds (except carbonates, cyanides, CO, CO<sub>2</sub>)</div></td><td><div class="cell-val" data-label="Key Example">Hydrocarbons, polymers, ethanol, medicines</div></td></tr><tr><td><div class="cell-val" data-label="Branch">Inorganic</div></td><td><div class="cell-val" data-label="Primary Focus">Non-carbon compounds, minerals, metals, salts, acids, bases</div></td><td><div class="cell-val" data-label="Key Example">NaCl, Fe<sub>2</sub>O<sub>3</sub>, H<sub>2</sub>SO<sub>4</sub>, fertilizers</div></td></tr><tr><td><div class="cell-val" data-label="Branch">Physical</div></td><td><div class="cell-val" data-label="Primary Focus">Energy, rates, equilibrium, thermodynamics, quantum behavior</div></td><td><div class="cell-val" data-label="Key Example">Reaction kinetics, electrochemistry</div></td></tr><tr><td><div class="cell-val" data-label="Branch">Analytical</div></td><td><div class="cell-val" data-label="Primary Focus">Qualitative (what is present?) &amp; quantitative (how much?) analysis</div></td><td><div class="cell-val" data-label="Key Example">Titration, spectroscopy, water testing</div></td></tr><tr><td><div class="cell-val" data-label="Branch">Biochemistry</div></td><td><div class="cell-val" data-label="Primary Focus">Chemical processes inside living organisms</div></td><td><div class="cell-val" data-label="Key Example">Enzymes, DNA, respiration, photosynthesis</div></td></tr><tr><td><div class="cell-val" data-label="Branch">Environmental</div></td><td><div class="cell-val" data-label="Primary Focus">Origin, transport, fate, and effect of pollutants in air, water, soil</div></td><td><div class="cell-val" data-label="Key Example">Ozone depletion, eutrophication, acid rain</div></td></tr></tbody></table></div>
 <h4>Chemistry in Production &amp; Ethiopian Chemical Industries</h4>
 <ul>
   <li><strong>Agriculture:</strong> Synthetic fertilizers (urea, DAP), pesticides, soil pH control.</li>
@@ -813,7 +1246,7 @@ table.chem-tbl tbody tr:last-child td { border-bottom: none; }
   
 <div class="intuition"><strong>Core Intuition:</strong> In the lab, a number without a unit is meaningless, and a number with too many digits lies about how precisely you measured it. SI units standardize <em>what</em> you measure; significant figures report <em>how sure</em> you are.</div>
 <h4>7 SI Base Units &amp; Key Derived Units</h4>
-<div class="table-wrap"><table class="chem-tbl"><thead><tr><th>Quantity</th><th>SI Unit (Symbol)</th><th>Common Lab Relation</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Quantity">Length</div></td><td><div class="cell-val" data-label="SI Unit (Symbol)">meter (m)</div></td><td><div class="cell-val" data-label="Common Lab Relation">1 nm = 10<sup>−9</sup> m; 1 Å = 10<sup>−10</sup> m</div></td></tr><tr><td><div class="cell-val" data-label="Quantity">Mass</div></td><td><div class="cell-val" data-label="SI Unit (Symbol)">kilogram (kg)</div></td><td><div class="cell-val" data-label="Common Lab Relation">1 kg = 1000 g = 10<sup>6</sup> mg</div></td></tr><tr><td><div class="cell-val" data-label="Quantity">Time</div></td><td><div class="cell-val" data-label="SI Unit (Symbol)">second (s)</div></td><td><div class="cell-val" data-label="Common Lab Relation">1 h = 3600 s</div></td></tr><tr><td><div class="cell-val" data-label="Quantity">Temperature</div></td><td><div class="cell-val" data-label="SI Unit (Symbol)">kelvin (K)</div></td><td><div class="cell-val" data-label="Common Lab Relation">K = °C + 273.15  |  °F = (9/5)°C + 32</div></td></tr><tr><td><div class="cell-val" data-label="Quantity">Amount of substance</div></td><td><div class="cell-val" data-label="SI Unit (Symbol)">mole (mol)</div></td><td><div class="cell-val" data-label="Common Lab Relation">1 mol = 6.022 × 10<sup>23</sup> particles</div></td></tr><tr><td><div class="cell-val" data-label="Quantity">Electric current</div></td><td><div class="cell-val" data-label="SI Unit (Symbol)">ampere (A)</div></td><td><div class="cell-val" data-label="Common Lab Relation">1 C = 1 A · s</div></td></tr><tr><td><div class="cell-val" data-label="Quantity">Volume (derived)</div></td><td><div class="cell-val" data-label="SI Unit (Symbol)">cubic meter (m<sup>3</sup>)</div></td><td><div class="cell-val" data-label="Common Lab Relation">1 m<sup>3</sup> = 1000 L; 1 L = 1000 mL = 1000 cm<sup>3</sup></div></td></tr><tr><td><div class="cell-val" data-label="Quantity">Density (derived)</div></td><td><div class="cell-val" data-label="SI Unit (Symbol)">kg/m<sup>3</sup></div></td><td><div class="cell-val" data-label="Common Lab Relation">ρ = m / V  (1 g/cm<sup>3</sup> = 1000 kg/m<sup>3</sup>)</div></td></tr></tbody></table></div>
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="chem-tbl"><thead><tr><th>Quantity</th><th>SI Unit (Symbol)</th><th>Common Lab Relation</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Quantity">Length</div></td><td><div class="cell-val" data-label="SI Unit (Symbol)">meter (m)</div></td><td><div class="cell-val" data-label="Common Lab Relation">1 nm = 10<sup>−9</sup> m; 1 Å = 10<sup>−10</sup> m</div></td></tr><tr><td><div class="cell-val" data-label="Quantity">Mass</div></td><td><div class="cell-val" data-label="SI Unit (Symbol)">kilogram (kg)</div></td><td><div class="cell-val" data-label="Common Lab Relation">1 kg = 1000 g = 10<sup>6</sup> mg</div></td></tr><tr><td><div class="cell-val" data-label="Quantity">Time</div></td><td><div class="cell-val" data-label="SI Unit (Symbol)">second (s)</div></td><td><div class="cell-val" data-label="Common Lab Relation">1 h = 3600 s</div></td></tr><tr><td><div class="cell-val" data-label="Quantity">Temperature</div></td><td><div class="cell-val" data-label="SI Unit (Symbol)">kelvin (K)</div></td><td><div class="cell-val" data-label="Common Lab Relation">K = °C + 273.15  |  °F = (9/5)°C + 32</div></td></tr><tr><td><div class="cell-val" data-label="Quantity">Amount of substance</div></td><td><div class="cell-val" data-label="SI Unit (Symbol)">mole (mol)</div></td><td><div class="cell-val" data-label="Common Lab Relation">1 mol = 6.022 × 10<sup>23</sup> particles</div></td></tr><tr><td><div class="cell-val" data-label="Quantity">Electric current</div></td><td><div class="cell-val" data-label="SI Unit (Symbol)">ampere (A)</div></td><td><div class="cell-val" data-label="Common Lab Relation">1 C = 1 A · s</div></td></tr><tr><td><div class="cell-val" data-label="Quantity">Volume (derived)</div></td><td><div class="cell-val" data-label="SI Unit (Symbol)">cubic meter (m<sup>3</sup>)</div></td><td><div class="cell-val" data-label="Common Lab Relation">1 m<sup>3</sup> = 1000 L; 1 L = 1000 mL = 1000 cm<sup>3</sup></div></td></tr><tr><td><div class="cell-val" data-label="Quantity">Density (derived)</div></td><td><div class="cell-val" data-label="SI Unit (Symbol)">kg/m<sup>3</sup></div></td><td><div class="cell-val" data-label="Common Lab Relation">ρ = m / V  (1 g/cm<sup>3</sup> = 1000 kg/m<sup>3</sup>)</div></td></tr></tbody></table></div>
 <h4>Significant Figures, Accuracy vs. Precision</h4>
 <ul>
   <li><strong>Non-zero digits</strong> and <strong>captive zeros</strong> (between non-zeros, e.g. 2005) are <em>always</em> significant.</li>
@@ -853,7 +1286,7 @@ table.chem-tbl tbody tr:last-child td { border-bottom: none; }
   <li><strong>Law of Multiple Proportions (Dalton):</strong> When two elements form more than one compound (e.g., CO and CO<sub>2</sub>), the masses of one element combining with a fixed mass of the other form a ratio of small whole numbers (1:2).</li>
 </ul>
 <h4>Discovery Milestones &amp; Subatomic Particles</h4>
-<div class="table-wrap"><table class="chem-tbl"><thead><tr><th>Particle</th><th>Symbol / Charge</th><th>Relative Mass (amu)</th><th>Key Discoverer / Experiment</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Particle">Electron</div></td><td><div class="cell-val" data-label="Symbol / Charge">e<sup>−</sup> (−1, −1.602×10<sup>−19</sup> C)</div></td><td><div class="cell-val" data-label="Relative Mass (amu)">0.00055 (~1/1836)</div></td><td><div class="cell-val" data-label="Key Discoverer / Experiment">J.J. Thomson (cathode ray); Millikan (oil-drop charge)</div></td></tr><tr><td><div class="cell-val" data-label="Particle">Proton</div></td><td><div class="cell-val" data-label="Symbol / Charge">p<sup>+</sup> (+1, +1.602×10<sup>−19</sup> C)</div></td><td><div class="cell-val" data-label="Relative Mass (amu)">1.0073 (~1)</div></td><td><div class="cell-val" data-label="Key Discoverer / Experiment">E. Goldstein (canal rays) / Rutherford</div></td></tr><tr><td><div class="cell-val" data-label="Particle">Neutron</div></td><td><div class="cell-val" data-label="Symbol / Charge">n<sup>0</sup> (0)</div></td><td><div class="cell-val" data-label="Relative Mass (amu)">1.0087 (~1)</div></td><td><div class="cell-val" data-label="Key Discoverer / Experiment">James Chadwick (α on beryllium)</div></td></tr></tbody></table></div>
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="chem-tbl"><thead><tr><th>Particle</th><th>Symbol / Charge</th><th>Relative Mass (amu)</th><th>Key Discoverer / Experiment</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Particle">Electron</div></td><td><div class="cell-val" data-label="Symbol / Charge">e<sup>−</sup> (−1, −1.602×10<sup>−19</sup> C)</div></td><td><div class="cell-val" data-label="Relative Mass (amu)">0.00055 (~1/1836)</div></td><td><div class="cell-val" data-label="Key Discoverer / Experiment">J.J. Thomson (cathode ray); Millikan (oil-drop charge)</div></td></tr><tr><td><div class="cell-val" data-label="Particle">Proton</div></td><td><div class="cell-val" data-label="Symbol / Charge">p<sup>+</sup> (+1, +1.602×10<sup>−19</sup> C)</div></td><td><div class="cell-val" data-label="Relative Mass (amu)">1.0073 (~1)</div></td><td><div class="cell-val" data-label="Key Discoverer / Experiment">E. Goldstein (canal rays) / Rutherford</div></td></tr><tr><td><div class="cell-val" data-label="Particle">Neutron</div></td><td><div class="cell-val" data-label="Symbol / Charge">n<sup>0</sup> (0)</div></td><td><div class="cell-val" data-label="Relative Mass (amu)">1.0087 (~1)</div></td><td><div class="cell-val" data-label="Key Discoverer / Experiment">James Chadwick (α on beryllium)</div></td></tr></tbody></table></div>
 <p><strong>Rutherford's Gold Foil Experiment:</strong> Most α-particles passed straight through (atom is mostly empty space); a tiny fraction deflected sharply back (tiny, dense, positively charged nucleus).</p>
 <div class="eq-box">A = Z + N &nbsp;|&nbsp; Avg. Atomic Mass = Σ (isotope mass × fractional abundance)<span class="eq-note">Z = atomic number (protons); A = mass number (protons + neutrons). In a neutral atom, e<sup>−</sup> = p<sup>+</sup> = Z. For an ion X<sup>q</sup>, e<sup>−</sup> = Z − q.</span></div>
 <ul>
@@ -920,7 +1353,7 @@ table.chem-tbl tbody tr:last-child td { border-bottom: none; }
   <figcaption class="fig-cap">Periodic Trends Map: Z<sub>eff</sub> pulls shells tighter left→right; extra electron shells expand radius down a group.</figcaption>
 </figure>
 
-<div class="table-wrap"><table class="chem-tbl"><thead><tr><th>Property</th><th>Across Period (Left → Right)</th><th>Down Group (Top → Bottom)</th><th>Why?</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Property">Atomic Radius</div></td><td><div class="cell-val" data-label="Across Period (Left → Right)">Decreases ↓</div></td><td><div class="cell-val" data-label="Down Group (Top → Bottom)">Increases ↑</div></td><td><div class="cell-val" data-label="Why?">More protons pull same shell tighter vs. new shells added</div></td></tr><tr><td><div class="cell-val" data-label="Property">Ionization Energy (IE<sub>1</sub>)</div></td><td><div class="cell-val" data-label="Across Period (Left → Right)">Increases ↑</div></td><td><div class="cell-val" data-label="Down Group (Top → Bottom)">Decreases ↓</div></td><td><div class="cell-val" data-label="Why?">Smaller radius &amp; higher Z<sub>eff</sub> hold e<sup>−</sup> tighter</div></td></tr><tr><td><div class="cell-val" data-label="Property">Electronegativity (EN)</div></td><td><div class="cell-val" data-label="Across Period (Left → Right)">Increases ↑ (F highest = 4.0)</div></td><td><div class="cell-val" data-label="Down Group (Top → Bottom)">Decreases ↓</div></td><td><div class="cell-val" data-label="Why?">Stronger pull on shared bonding electrons</div></td></tr><tr><td><div class="cell-val" data-label="Property">Metallic Character</div></td><td><div class="cell-val" data-label="Across Period (Left → Right)">Decreases ↓</div></td><td><div class="cell-val" data-label="Down Group (Top → Bottom)">Increases ↑</div></td><td><div class="cell-val" data-label="Why?">Easier to lose e<sup>−</sup> when far from nucleus</div></td></tr></tbody></table></div>
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="chem-tbl"><thead><tr><th>Property</th><th>Across Period (Left → Right)</th><th>Down Group (Top → Bottom)</th><th>Why?</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Property">Atomic Radius</div></td><td><div class="cell-val" data-label="Across Period (Left → Right)">Decreases ↓</div></td><td><div class="cell-val" data-label="Down Group (Top → Bottom)">Increases ↑</div></td><td><div class="cell-val" data-label="Why?">More protons pull same shell tighter vs. new shells added</div></td></tr><tr><td><div class="cell-val" data-label="Property">Ionization Energy (IE<sub>1</sub>)</div></td><td><div class="cell-val" data-label="Across Period (Left → Right)">Increases ↑</div></td><td><div class="cell-val" data-label="Down Group (Top → Bottom)">Decreases ↓</div></td><td><div class="cell-val" data-label="Why?">Smaller radius &amp; higher Z<sub>eff</sub> hold e<sup>−</sup> tighter</div></td></tr><tr><td><div class="cell-val" data-label="Property">Electronegativity (EN)</div></td><td><div class="cell-val" data-label="Across Period (Left → Right)">Increases ↑ (F highest = 4.0)</div></td><td><div class="cell-val" data-label="Down Group (Top → Bottom)">Decreases ↓</div></td><td><div class="cell-val" data-label="Why?">Stronger pull on shared bonding electrons</div></td></tr><tr><td><div class="cell-val" data-label="Property">Metallic Character</div></td><td><div class="cell-val" data-label="Across Period (Left → Right)">Decreases ↓</div></td><td><div class="cell-val" data-label="Down Group (Top → Bottom)">Increases ↑</div></td><td><div class="cell-val" data-label="Why?">Easier to lose e<sup>−</sup> when far from nucleus</div></td></tr></tbody></table></div>
 <div class="trap-box"><div class="trap-title">ESSLCE Examiner Traps</div><ul>
   <li><strong>Mendeleev vs. Modern Periodic Law:</strong> Mendeleev used <em>atomic mass</em>; Modern (Moseley) uses <em>atomic number (Z)</em>.</li>
   <li><strong>Inverted trends:</strong> Students frequently claim atomic radius increases left→right because atomic number grows — <em>false!</em> Same shell + stronger nuclear pull shrinks the atom.</li>
@@ -941,7 +1374,7 @@ table.chem-tbl tbody tr:last-child td { border-bottom: none; }
   </header>
   
 <div class="intuition"><strong>Core Intuition:</strong> Atoms bond to lower their potential energy — usually by reaching a stable noble-gas octet (8 valence e<sup>−</sup>, or 2 for H/He). <em>How</em> they get there depends on electronegativity difference (ΔEN).</div>
-<div class="table-wrap"><table class="chem-tbl"><thead><tr><th>Bond Type</th><th>How Formed</th><th>Typical ΔEN &amp; Example</th><th>Key Properties</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Bond Type">Ionic</div></td><td><div class="cell-val" data-label="How Formed">Complete e<sup>−</sup> <strong>transfer</strong> (metal → nonmetal) forming cations &amp; anions</div></td><td><div class="cell-val" data-label="Typical ΔEN &amp; Example">ΔEN ≥ 1.7 (NaCl, MgO, CaF<sub>2</sub>)</div></td><td><div class="cell-val" data-label="Key Properties">High mp/bp, crystalline solid, brittle, conducts when <em>molten or aqueous</em> (NOT solid!)</div></td></tr><tr><td><div class="cell-val" data-label="Bond Type">Covalent (Nonpolar)</div></td><td><div class="cell-val" data-label="How Formed">Equal e<sup>−</sup> <strong>sharing</strong> between atoms</div></td><td><div class="cell-val" data-label="Typical ΔEN &amp; Example">ΔEN &lt; 0.4 (Cl<sub>2</sub>, O<sub>2</sub>, CH<sub>4</sub>)</div></td><td><div class="cell-val" data-label="Key Properties">Low mp/bp, gases/liquids/soft solids, non-conductors</div></td></tr><tr><td><div class="cell-val" data-label="Bond Type">Covalent (Polar)</div></td><td><div class="cell-val" data-label="How Formed">Unequal e<sup>−</sup> sharing creating δ<sup>+</sup> / δ<sup>−</sup> dipole</div></td><td><div class="cell-val" data-label="Typical ΔEN &amp; Example">0.4 ≤ ΔEN &lt; 1.7 (HCl, H<sub>2</sub>O, NH<sub>3</sub>)</div></td><td><div class="cell-val" data-label="Key Properties">Intermediate mp/bp, soluble in polar solvents</div></td></tr><tr><td><div class="cell-val" data-label="Bond Type">Coordinate (Dative)</div></td><td><div class="cell-val" data-label="How Formed">Both shared e<sup>−</sup> come from <strong>one</strong> donor atom</div></td><td><div class="cell-val" data-label="Typical ΔEN &amp; Example">NH<sub>4</sub><sup>+</sup> (N→H<sup>+</sup>), H<sub>3</sub>O<sup>+</sup></div></td><td><div class="cell-val" data-label="Key Properties">Behaves like a normal covalent bond once formed</div></td></tr><tr><td><div class="cell-val" data-label="Bond Type">Metallic</div></td><td><div class="cell-val" data-label="How Formed">Positive metal ions in a delocalized “sea” of mobile valence e<sup>−</sup></div></td><td><div class="cell-val" data-label="Typical ΔEN &amp; Example">Fe, Cu, Al, Na</div></td><td><div class="cell-val" data-label="Key Properties">Conducts electricity &amp; heat in solid state, malleable, ductile, lustrous</div></td></tr></tbody></table></div>
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="chem-tbl"><thead><tr><th>Bond Type</th><th>How Formed</th><th>Typical ΔEN &amp; Example</th><th>Key Properties</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Bond Type">Ionic</div></td><td><div class="cell-val" data-label="How Formed">Complete e<sup>−</sup> <strong>transfer</strong> (metal → nonmetal) forming cations &amp; anions</div></td><td><div class="cell-val" data-label="Typical ΔEN &amp; Example">ΔEN ≥ 1.7 (NaCl, MgO, CaF<sub>2</sub>)</div></td><td><div class="cell-val" data-label="Key Properties">High mp/bp, crystalline solid, brittle, conducts when <em>molten or aqueous</em> (NOT solid!)</div></td></tr><tr><td><div class="cell-val" data-label="Bond Type">Covalent (Nonpolar)</div></td><td><div class="cell-val" data-label="How Formed">Equal e<sup>−</sup> <strong>sharing</strong> between atoms</div></td><td><div class="cell-val" data-label="Typical ΔEN &amp; Example">ΔEN &lt; 0.4 (Cl<sub>2</sub>, O<sub>2</sub>, CH<sub>4</sub>)</div></td><td><div class="cell-val" data-label="Key Properties">Low mp/bp, gases/liquids/soft solids, non-conductors</div></td></tr><tr><td><div class="cell-val" data-label="Bond Type">Covalent (Polar)</div></td><td><div class="cell-val" data-label="How Formed">Unequal e<sup>−</sup> sharing creating δ<sup>+</sup> / δ<sup>−</sup> dipole</div></td><td><div class="cell-val" data-label="Typical ΔEN &amp; Example">0.4 ≤ ΔEN &lt; 1.7 (HCl, H<sub>2</sub>O, NH<sub>3</sub>)</div></td><td><div class="cell-val" data-label="Key Properties">Intermediate mp/bp, soluble in polar solvents</div></td></tr><tr><td><div class="cell-val" data-label="Bond Type">Coordinate (Dative)</div></td><td><div class="cell-val" data-label="How Formed">Both shared e<sup>−</sup> come from <strong>one</strong> donor atom</div></td><td><div class="cell-val" data-label="Typical ΔEN &amp; Example">NH<sub>4</sub><sup>+</sup> (N→H<sup>+</sup>), H<sub>3</sub>O<sup>+</sup></div></td><td><div class="cell-val" data-label="Key Properties">Behaves like a normal covalent bond once formed</div></td></tr><tr><td><div class="cell-val" data-label="Bond Type">Metallic</div></td><td><div class="cell-val" data-label="How Formed">Positive metal ions in a delocalized “sea” of mobile valence e<sup>−</sup></div></td><td><div class="cell-val" data-label="Typical ΔEN &amp; Example">Fe, Cu, Al, Na</div></td><td><div class="cell-val" data-label="Key Properties">Conducts electricity &amp; heat in solid state, malleable, ductile, lustrous</div></td></tr></tbody></table></div>
 <h4>Counting Bonds &amp; Writing Formulas (Criss-Cross Rule)</h4>
 <p>Swap ion charges (absolute values) to subscripts and reduce to lowest whole numbers: e.g. Al<sup>3+</sup> + O<sup>2−</sup> → <strong>Al<sub>2</sub>O<sub>3</sub></strong>; Ca<sup>2+</sup> + PO<sub>4</sub><sup>3−</sup> → <strong>Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub></strong>.</p>
 <p>Single bond = 1 shared pair (2 e<sup>−</sup>); Double bond = 2 pairs (4 e<sup>−</sup>, e.g., O=O); Triple bond = 3 pairs (6 e<sup>−</sup>, e.g., N≡N). Shorter bond = higher bond energy.</p>
@@ -1013,7 +1446,7 @@ Empirical → Molecular: n = Molar Mass / Empirical Mass<br>
   
 <div class="intuition"><strong>Core Intuition:</strong> “Like dissolves like” — a solution forms spontaneously when solute–solvent attractions compensate for breaking solute–solute and solvent–solvent attractions. Molarity depends on temperature (volume expands); molality does not.</div>
 <h4>Mixtures: Solutions vs. Colloids vs. Suspensions</h4>
-<div class="table-wrap"><table class="chem-tbl"><thead><tr><th>Property</th><th>True Solution</th><th>Colloid</th><th>Suspension</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Property">Particle size</div></td><td><div class="cell-val" data-label="True Solution">&lt; 1 nm</div></td><td><div class="cell-val" data-label="Colloid">1 – 1000 nm</div></td><td><div class="cell-val" data-label="Suspension">&gt; 1000 nm</div></td></tr><tr><td><div class="cell-val" data-label="Property">Settling / Filter</div></td><td><div class="cell-val" data-label="True Solution">Does not settle / passes filter</div></td><td><div class="cell-val" data-label="Colloid">Does not settle / passes ordinary filter</div></td><td><div class="cell-val" data-label="Suspension">Settles on standing / trapped by filter</div></td></tr><tr><td><div class="cell-val" data-label="Property">Tyndall effect</div></td><td><div class="cell-val" data-label="True Solution">No (clear beam)</div></td><td><div class="cell-val" data-label="Colloid"><strong>Yes</strong> (scatters light)</div></td><td><div class="cell-val" data-label="Suspension">Scatters / opaque</div></td></tr><tr><td><div class="cell-val" data-label="Property">Example</div></td><td><div class="cell-val" data-label="True Solution">Salt water, air, brass</div></td><td><div class="cell-val" data-label="Colloid">Milk, fog, starch sol</div></td><td><div class="cell-val" data-label="Suspension">Muddy water, chalk in water</div></td></tr></tbody></table></div>
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="chem-tbl"><thead><tr><th>Property</th><th>True Solution</th><th>Colloid</th><th>Suspension</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Property">Particle size</div></td><td><div class="cell-val" data-label="True Solution">&lt; 1 nm</div></td><td><div class="cell-val" data-label="Colloid">1 – 1000 nm</div></td><td><div class="cell-val" data-label="Suspension">&gt; 1000 nm</div></td></tr><tr><td><div class="cell-val" data-label="Property">Settling / Filter</div></td><td><div class="cell-val" data-label="True Solution">Does not settle / passes filter</div></td><td><div class="cell-val" data-label="Colloid">Does not settle / passes ordinary filter</div></td><td><div class="cell-val" data-label="Suspension">Settles on standing / trapped by filter</div></td></tr><tr><td><div class="cell-val" data-label="Property">Tyndall effect</div></td><td><div class="cell-val" data-label="True Solution">No (clear beam)</div></td><td><div class="cell-val" data-label="Colloid"><strong>Yes</strong> (scatters light)</div></td><td><div class="cell-val" data-label="Suspension">Scatters / opaque</div></td></tr><tr><td><div class="cell-val" data-label="Property">Example</div></td><td><div class="cell-val" data-label="True Solution">Salt water, air, brass</div></td><td><div class="cell-val" data-label="Colloid">Milk, fog, starch sol</div></td><td><div class="cell-val" data-label="Suspension">Muddy water, chalk in water</div></td></tr></tbody></table></div>
 <h4>Energetics of Solution Formation &amp; Solubility</h4>
 <ul>
   <li><strong>Three Steps:</strong> ΔH<sub>soln</sub> = ΔH<sub>1</sub> (separate solute, +) + ΔH<sub>2</sub> (separate solvent, +) + ΔH<sub>3</sub> (solvation/hydration, −).</li>
@@ -1051,7 +1484,7 @@ Normality (N) = equivalents / V<sub>(L)</sub> = n<sub>eq</sub> × M &nbsp;|&nbsp
   
 <div class="intuition"><strong>Core Intuition:</strong> Inorganic compounds split into four families — oxides, acids, bases, and salts — whose reactions revolve around proton transfer (H<sup>+</sup>) and oxygen bridges. Knowing the <em>metal vs. nonmetal</em> origin instantly predicts oxide behavior.</div>
 <h4>Classification of Oxides</h4>
-<div class="table-wrap"><table class="chem-tbl"><thead><tr><th>Oxide Type</th><th>Typical Origin</th><th>Key Examples</th><th>Reaction Behavior</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Oxide Type">Acidic (acid anhydride)</div></td><td><div class="cell-val" data-label="Typical Origin">Nonmetal + O<sub>2</sub></div></td><td><div class="cell-val" data-label="Key Examples">CO<sub>2</sub>, SO<sub>2</sub>, SO<sub>3</sub>, NO<sub>2</sub>, P<sub>4</sub>O<sub>10</sub></div></td><td><div class="cell-val" data-label="Reaction Behavior">Reacts with water → acid; with base → salt + H<sub>2</sub>O</div></td></tr><tr><td><div class="cell-val" data-label="Oxide Type">Basic (basic anhydride)</div></td><td><div class="cell-val" data-label="Typical Origin">Active metal + O<sub>2</sub></div></td><td><div class="cell-val" data-label="Key Examples">Na<sub>2</sub>O, K<sub>2</sub>O, CaO, MgO</div></td><td><div class="cell-val" data-label="Reaction Behavior">Reacts with water → base; with acid → salt + H<sub>2</sub>O</div></td></tr><tr><td><div class="cell-val" data-label="Oxide Type">Amphoteric</div></td><td><div class="cell-val" data-label="Typical Origin">Metalloids / certain metals</div></td><td><div class="cell-val" data-label="Key Examples">Al<sub>2</sub>O<sub>3</sub>, ZnO, PbO, SnO, BeO</div></td><td><div class="cell-val" data-label="Reaction Behavior">Reacts with <strong>both</strong> acids and strong bases</div></td></tr><tr><td><div class="cell-val" data-label="Oxide Type">Neutral</div></td><td><div class="cell-val" data-label="Typical Origin">Special nonmetal oxides</div></td><td><div class="cell-val" data-label="Key Examples">CO, NO, N<sub>2</sub>O, H<sub>2</sub>O</div></td><td><div class="cell-val" data-label="Reaction Behavior">Reacts with neither acids nor bases</div></td></tr><tr><td><div class="cell-val" data-label="Oxide Type">Peroxides</div></td><td><div class="cell-val" data-label="Typical Origin">Contains O<sub>2</sub><sup>2−</sup> bridge (ON = −1)</div></td><td><div class="cell-val" data-label="Key Examples">H<sub>2</sub>O<sub>2</sub>, Na<sub>2</sub>O<sub>2</sub>, BaO<sub>2</sub></div></td><td><div class="cell-val" data-label="Reaction Behavior">Powerful oxidizing agents; liberate O<sub>2</sub></div></td></tr></tbody></table></div>
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="chem-tbl"><thead><tr><th>Oxide Type</th><th>Typical Origin</th><th>Key Examples</th><th>Reaction Behavior</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Oxide Type">Acidic (acid anhydride)</div></td><td><div class="cell-val" data-label="Typical Origin">Nonmetal + O<sub>2</sub></div></td><td><div class="cell-val" data-label="Key Examples">CO<sub>2</sub>, SO<sub>2</sub>, SO<sub>3</sub>, NO<sub>2</sub>, P<sub>4</sub>O<sub>10</sub></div></td><td><div class="cell-val" data-label="Reaction Behavior">Reacts with water → acid; with base → salt + H<sub>2</sub>O</div></td></tr><tr><td><div class="cell-val" data-label="Oxide Type">Basic (basic anhydride)</div></td><td><div class="cell-val" data-label="Typical Origin">Active metal + O<sub>2</sub></div></td><td><div class="cell-val" data-label="Key Examples">Na<sub>2</sub>O, K<sub>2</sub>O, CaO, MgO</div></td><td><div class="cell-val" data-label="Reaction Behavior">Reacts with water → base; with acid → salt + H<sub>2</sub>O</div></td></tr><tr><td><div class="cell-val" data-label="Oxide Type">Amphoteric</div></td><td><div class="cell-val" data-label="Typical Origin">Metalloids / certain metals</div></td><td><div class="cell-val" data-label="Key Examples">Al<sub>2</sub>O<sub>3</sub>, ZnO, PbO, SnO, BeO</div></td><td><div class="cell-val" data-label="Reaction Behavior">Reacts with <strong>both</strong> acids and strong bases</div></td></tr><tr><td><div class="cell-val" data-label="Oxide Type">Neutral</div></td><td><div class="cell-val" data-label="Typical Origin">Special nonmetal oxides</div></td><td><div class="cell-val" data-label="Key Examples">CO, NO, N<sub>2</sub>O, H<sub>2</sub>O</div></td><td><div class="cell-val" data-label="Reaction Behavior">Reacts with neither acids nor bases</div></td></tr><tr><td><div class="cell-val" data-label="Oxide Type">Peroxides</div></td><td><div class="cell-val" data-label="Typical Origin">Contains O<sub>2</sub><sup>2−</sup> bridge (ON = −1)</div></td><td><div class="cell-val" data-label="Key Examples">H<sub>2</sub>O<sub>2</sub>, Na<sub>2</sub>O<sub>2</sub>, BaO<sub>2</sub></div></td><td><div class="cell-val" data-label="Reaction Behavior">Powerful oxidizing agents; liberate O<sub>2</sub></div></td></tr></tbody></table></div>
 <h4>Acids, Bases &amp; Salts</h4>
 <ul>
   <li><strong>Strong Acids (100% ionized):</strong> HCl, HBr, HI, HNO<sub>3</sub>, H<sub>2</sub>SO<sub>4</sub>, HClO<sub>4</sub>. <strong>Weak Acids (partial):</strong> CH<sub>3</sub>COOH, H<sub>2</sub>CO<sub>3</sub>, H<sub>3</sub>PO<sub>4</sub>, HF, H<sub>2</sub>S.</li>
@@ -1116,7 +1549,7 @@ Normality (N) = equivalents / V<sub>(L)</sub> = n<sub>eq</sub> × M &nbsp;|&nbsp
 <div class="eq-box"><strong>Calorimetry:</strong> q = m · c · ΔT &nbsp;(ΔT = T<sub>final</sub> − T<sub>initial</sub>)<br>
 <strong>Reaction enthalpy:</strong> ΔH = H<sub>products</sub> − H<sub>reactants</sub> &nbsp;(Exothermic: ΔH &lt; 0, T<sub>surroundings</sub> ↑)<span class="eq-note">When dissolving NaOH in water raises water temperature by 5 °C, the water gained heat (q &gt; 0) so the dissolution is EXOTHERMIC (ΔH &lt; 0)!</span></div>
 <h4>Galvanic (Voltaic) vs. Electrolytic Cells</h4>
-<div class="table-wrap"><table class="chem-tbl"><thead><tr><th>Feature</th><th>Galvanic (Voltaic) Cell</th><th>Electrolytic Cell</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Feature">Energy conversion</div></td><td><div class="cell-val" data-label="Galvanic (Voltaic) Cell">Chemical → Electrical</div></td><td><div class="cell-val" data-label="Electrolytic Cell">Electrical → Chemical</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Spontaneity</div></td><td><div class="cell-val" data-label="Galvanic (Voltaic) Cell">Spontaneous (ΔG &lt; 0, E<sub>cell</sub> &gt; 0)</div></td><td><div class="cell-val" data-label="Electrolytic Cell">Non-spontaneous (needs external battery)</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Anode (Oxidation)</div></td><td><div class="cell-val" data-label="Galvanic (Voltaic) Cell"><strong>Negative (−)</strong> electrode</div></td><td><div class="cell-val" data-label="Electrolytic Cell"><strong>Positive (+)</strong> electrode</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Cathode (Reduction)</div></td><td><div class="cell-val" data-label="Galvanic (Voltaic) Cell"><strong>Positive (+)</strong> electrode</div></td><td><div class="cell-val" data-label="Electrolytic Cell"><strong>Negative (−)</strong> electrode</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Example</div></td><td><div class="cell-val" data-label="Galvanic (Voltaic) Cell">Daniell cell (Zn/Cu), dry cell, lead-acid</div></td><td><div class="cell-val" data-label="Electrolytic Cell">Electrolysis of molten NaCl, electroplating</div></td></tr></tbody></table></div>
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="chem-tbl"><thead><tr><th>Feature</th><th>Galvanic (Voltaic) Cell</th><th>Electrolytic Cell</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Feature">Energy conversion</div></td><td><div class="cell-val" data-label="Galvanic (Voltaic) Cell">Chemical → Electrical</div></td><td><div class="cell-val" data-label="Electrolytic Cell">Electrical → Chemical</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Spontaneity</div></td><td><div class="cell-val" data-label="Galvanic (Voltaic) Cell">Spontaneous (ΔG &lt; 0, E<sub>cell</sub> &gt; 0)</div></td><td><div class="cell-val" data-label="Electrolytic Cell">Non-spontaneous (needs external battery)</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Anode (Oxidation)</div></td><td><div class="cell-val" data-label="Galvanic (Voltaic) Cell"><strong>Negative (−)</strong> electrode</div></td><td><div class="cell-val" data-label="Electrolytic Cell"><strong>Positive (+)</strong> electrode</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Cathode (Reduction)</div></td><td><div class="cell-val" data-label="Galvanic (Voltaic) Cell"><strong>Positive (+)</strong> electrode</div></td><td><div class="cell-val" data-label="Electrolytic Cell"><strong>Negative (−)</strong> electrode</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Example</div></td><td><div class="cell-val" data-label="Galvanic (Voltaic) Cell">Daniell cell (Zn/Cu), dry cell, lead-acid</div></td><td><div class="cell-val" data-label="Electrolytic Cell">Electrolysis of molten NaCl, electroplating</div></td></tr></tbody></table></div>
 <div class="trap-box"><div class="trap-title">ESSLCE Examiner Traps</div><ul>
   <li><strong>Sign of q vs. ΔH in calorimetry:</strong> use total solution mass <code>m = m<sub>solute</sub> + m<sub>water</sub></code> when asked for heat absorbed by the solution, and remember <code>q<sub>reaction</sub> = −q<sub>solution</sub></code>!</li>
   <li><strong>Anode/Cathode polarity swap:</strong> the <em>sign</em> (+/−) flips between galvanic and electrolytic cells, but the <em>process</em> NEVER flips — <strong>Anode = Oxidation, Cathode = Reduction</strong> (AN OX, RED CAT) in every cell.</li>
@@ -1138,7 +1571,7 @@ Normality (N) = equivalents / V<sub>(L)</sub> = n<sub>eq</sub> × M &nbsp;|&nbsp
   
 <div class="intuition"><strong>Core Intuition:</strong> Metals hold valence electrons loosely (good conductors, malleable, form basic oxides and cations). How we extract a metal from its ore depends on how tightly it holds oxygen: very reactive metals need <em>electrolysis</em>; medium ones need <em>carbon reduction</em>.</div>
 <h4>Key Ores &amp; Extraction Processes</h4>
-<div class="table-wrap"><table class="chem-tbl"><thead><tr><th>Metal</th><th>Main Ore</th><th>Extraction Method</th><th>Key Equation / Condition</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Metal">Aluminum (Al)</div></td><td><div class="cell-val" data-label="Main Ore">Bauxite (Al<sub>2</sub>O<sub>3</sub>·2H<sub>2</sub>O)</div></td><td><div class="cell-val" data-label="Extraction Method"><strong>Hall–Héroult</strong> electrolysis (dissolved in molten cryolite Na<sub>3</sub>AlF<sub>6</sub>)</div></td><td><div class="cell-val" data-label="Key Equation / Condition">2Al<sub>2</sub>O<sub>3</sub> → 4Al + 3O<sub>2</sub> (cryolite lowers mp ~2050 °C → ~950 °C)</div></td></tr><tr><td><div class="cell-val" data-label="Metal">Iron (Fe)</div></td><td><div class="cell-val" data-label="Main Ore">Hematite (Fe<sub>2</sub>O<sub>3</sub>), Magnetite (Fe<sub>3</sub>O<sub>4</sub>)</div></td><td><div class="cell-val" data-label="Extraction Method"><strong>Blast Furnace</strong> (coke, limestone CaCO<sub>3</sub>, hot air)</div></td><td><div class="cell-val" data-label="Key Equation / Condition">Fe<sub>2</sub>O<sub>3</sub> + 3CO → 2Fe + 3CO<sub>2</sub>; CaO + SiO<sub>2</sub> → CaSiO<sub>3</sub> (slag)</div></td></tr><tr><td><div class="cell-val" data-label="Metal">Copper (Cu)</div></td><td><div class="cell-val" data-label="Main Ore">Chalcopyrite (CuFeS<sub>2</sub>)</div></td><td><div class="cell-val" data-label="Extraction Method">Roasting + Smelting + Electrolytic refining</div></td><td><div class="cell-val" data-label="Key Equation / Condition">Impurities settle as anode mud (Ag, Au)</div></td></tr></tbody></table></div>
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="chem-tbl"><thead><tr><th>Metal</th><th>Main Ore</th><th>Extraction Method</th><th>Key Equation / Condition</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Metal">Aluminum (Al)</div></td><td><div class="cell-val" data-label="Main Ore">Bauxite (Al<sub>2</sub>O<sub>3</sub>·2H<sub>2</sub>O)</div></td><td><div class="cell-val" data-label="Extraction Method"><strong>Hall–Héroult</strong> electrolysis (dissolved in molten cryolite Na<sub>3</sub>AlF<sub>6</sub>)</div></td><td><div class="cell-val" data-label="Key Equation / Condition">2Al<sub>2</sub>O<sub>3</sub> → 4Al + 3O<sub>2</sub> (cryolite lowers mp ~2050 °C → ~950 °C)</div></td></tr><tr><td><div class="cell-val" data-label="Metal">Iron (Fe)</div></td><td><div class="cell-val" data-label="Main Ore">Hematite (Fe<sub>2</sub>O<sub>3</sub>), Magnetite (Fe<sub>3</sub>O<sub>4</sub>)</div></td><td><div class="cell-val" data-label="Extraction Method"><strong>Blast Furnace</strong> (coke, limestone CaCO<sub>3</sub>, hot air)</div></td><td><div class="cell-val" data-label="Key Equation / Condition">Fe<sub>2</sub>O<sub>3</sub> + 3CO → 2Fe + 3CO<sub>2</sub>; CaO + SiO<sub>2</sub> → CaSiO<sub>3</sub> (slag)</div></td></tr><tr><td><div class="cell-val" data-label="Metal">Copper (Cu)</div></td><td><div class="cell-val" data-label="Main Ore">Chalcopyrite (CuFeS<sub>2</sub>)</div></td><td><div class="cell-val" data-label="Extraction Method">Roasting + Smelting + Electrolytic refining</div></td><td><div class="cell-val" data-label="Key Equation / Condition">Impurities settle as anode mud (Ag, Au)</div></td></tr></tbody></table></div>
 <h4>Production of Important Nonmetals</h4>
 <ul>
   <li><strong>Nitrogen (N<sub>2</sub>):</strong> Fractional distillation of liquid air (~78% N<sub>2</sub>, bp −196 °C).</li>
@@ -1168,7 +1601,7 @@ Normality (N) = equivalents / V<sub>(L)</sub> = n<sub>eq</sub> × M &nbsp;|&nbsp
   </header>
   
 <div class="intuition"><strong>Core Intuition:</strong> Carbon forms 4 stable covalent bonds and chains endlessly (catenation). Single-bond alkanes are unreactive and undergo <em>substitution</em>; double/triple-bond alkenes &amp; alkynes are electron-rich and undergo <em>addition</em>; aromatic benzene keeps its delocalized ring via <em>electrophilic substitution</em>.</div>
-<div class="table-wrap"><table class="chem-tbl"><thead><tr><th>Family</th><th>General Formula</th><th>Bonding / Hybrid</th><th>Signature Reaction &amp; Test</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Family">Alkanes</div></td><td><div class="cell-val" data-label="General Formula">C<sub>n</sub>H<sub>2n+2</sub></div></td><td><div class="cell-val" data-label="Bonding / Hybrid">All single (σ), sp<sup>3</sup></div></td><td><div class="cell-val" data-label="Signature Reaction &amp; Test">Combustion &amp; free-radical substitution (Cl<sub>2</sub>/UV). Does NOT decolorize Br<sub>2</sub> water in dark.</div></td></tr><tr><td><div class="cell-val" data-label="Family">Alkenes</div></td><td><div class="cell-val" data-label="General Formula">C<sub>n</sub>H<sub>2n</sub></div></td><td><div class="cell-val" data-label="Bonding / Hybrid">One C=C (σ+π), sp<sup>2</sup></div></td><td><div class="cell-val" data-label="Signature Reaction &amp; Test"><strong>Addition</strong>: H<sub>2</sub>/Pt → alkane; Br<sub>2</sub> (decolorizes reddish-brown!). Markovnikov rule with HX.</div></td></tr><tr><td><div class="cell-val" data-label="Family">Alkynes</div></td><td><div class="cell-val" data-label="General Formula">C<sub>n</sub>H<sub>2n−2</sub></div></td><td><div class="cell-val" data-label="Bonding / Hybrid">One C≡C (σ+2π), sp</div></td><td><div class="cell-val" data-label="Signature Reaction &amp; Test">Addition (2 eq Br<sub>2</sub>/H<sub>2</sub>). Lab prep of C<sub>2</sub>H<sub>2</sub>: CaC<sub>2</sub> + 2H<sub>2</sub>O → C<sub>2</sub>H<sub>2</sub>↑ + Ca(OH)<sub>2</sub></div></td></tr><tr><td><div class="cell-val" data-label="Family">Cycloalkanes</div></td><td><div class="cell-val" data-label="General Formula">C<sub>n</sub>H<sub>2n</sub></div></td><td><div class="cell-val" data-label="Bonding / Hybrid">Ring of single bonds</div></td><td><div class="cell-val" data-label="Signature Reaction &amp; Test">Functional isomers of alkenes (same formula, different structure)</div></td></tr><tr><td><div class="cell-val" data-label="Family">Benzene</div></td><td><div class="cell-val" data-label="General Formula">C<sub>6</sub>H<sub>6</sub></div></td><td><div class="cell-val" data-label="Bonding / Hybrid">Delocalized 6π ring, sp<sup>2</sup></div></td><td><div class="cell-val" data-label="Signature Reaction &amp; Test"><strong>Substitution</strong> (resists addition!). Nitration (HNO<sub>3</sub>/H<sub>2</sub>SO<sub>4</sub>), halogenation (Br<sub>2</sub>/FeBr<sub>3</sub>)</div></td></tr></tbody></table></div>
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="chem-tbl"><thead><tr><th>Family</th><th>General Formula</th><th>Bonding / Hybrid</th><th>Signature Reaction &amp; Test</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Family">Alkanes</div></td><td><div class="cell-val" data-label="General Formula">C<sub>n</sub>H<sub>2n+2</sub></div></td><td><div class="cell-val" data-label="Bonding / Hybrid">All single (σ), sp<sup>3</sup></div></td><td><div class="cell-val" data-label="Signature Reaction &amp; Test">Combustion &amp; free-radical substitution (Cl<sub>2</sub>/UV). Does NOT decolorize Br<sub>2</sub> water in dark.</div></td></tr><tr><td><div class="cell-val" data-label="Family">Alkenes</div></td><td><div class="cell-val" data-label="General Formula">C<sub>n</sub>H<sub>2n</sub></div></td><td><div class="cell-val" data-label="Bonding / Hybrid">One C=C (σ+π), sp<sup>2</sup></div></td><td><div class="cell-val" data-label="Signature Reaction &amp; Test"><strong>Addition</strong>: H<sub>2</sub>/Pt → alkane; Br<sub>2</sub> (decolorizes reddish-brown!). Markovnikov rule with HX.</div></td></tr><tr><td><div class="cell-val" data-label="Family">Alkynes</div></td><td><div class="cell-val" data-label="General Formula">C<sub>n</sub>H<sub>2n−2</sub></div></td><td><div class="cell-val" data-label="Bonding / Hybrid">One C≡C (σ+2π), sp</div></td><td><div class="cell-val" data-label="Signature Reaction &amp; Test">Addition (2 eq Br<sub>2</sub>/H<sub>2</sub>). Lab prep of C<sub>2</sub>H<sub>2</sub>: CaC<sub>2</sub> + 2H<sub>2</sub>O → C<sub>2</sub>H<sub>2</sub>↑ + Ca(OH)<sub>2</sub></div></td></tr><tr><td><div class="cell-val" data-label="Family">Cycloalkanes</div></td><td><div class="cell-val" data-label="General Formula">C<sub>n</sub>H<sub>2n</sub></div></td><td><div class="cell-val" data-label="Bonding / Hybrid">Ring of single bonds</div></td><td><div class="cell-val" data-label="Signature Reaction &amp; Test">Functional isomers of alkenes (same formula, different structure)</div></td></tr><tr><td><div class="cell-val" data-label="Family">Benzene</div></td><td><div class="cell-val" data-label="General Formula">C<sub>6</sub>H<sub>6</sub></div></td><td><div class="cell-val" data-label="Bonding / Hybrid">Delocalized 6π ring, sp<sup>2</sup></div></td><td><div class="cell-val" data-label="Signature Reaction &amp; Test"><strong>Substitution</strong> (resists addition!). Nitration (HNO<sub>3</sub>/H<sub>2</sub>SO<sub>4</sub>), halogenation (Br<sub>2</sub>/FeBr<sub>3</sub>)</div></td></tr></tbody></table></div>
 <ul>
   <li><strong>Markovnikov's Rule:</strong> When adding H–X to an unsymmetrical alkene, the <strong>H</strong> goes to the carbon with <em>more</em> hydrogens (rich get richer); the halide goes to the more substituted carbon.</li>
   <li><strong>Polymerization of ethene:</strong> n CH<sub>2</sub>=CH<sub>2</sub> → —(CH<sub>2</sub>—CH<sub>2</sub>)<sub>n</sub>— (polyethylene).</li>
@@ -1261,7 +1694,7 @@ Normality (N) = equivalents / V<sub>(L)</sub> = n<sub>eq</sub> × M &nbsp;|&nbsp
 </figure>
 
 <h4>The Four Quantum Numbers (n, l, m<sub>l</sub>, m<sub>s</sub>)</h4>
-<div class="table-wrap"><table class="chem-tbl"><thead><tr><th>Symbol</th><th>Name</th><th>Allowed Values</th><th>Determines</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Symbol">n</div></td><td><div class="cell-val" data-label="Name">Principal</div></td><td><div class="cell-val" data-label="Allowed Values">1, 2, 3, … (positive integers)</div></td><td><div class="cell-val" data-label="Determines">Shell, main energy, size (max e<sup>−</sup> = 2n<sup>2</sup>)</div></td></tr><tr><td><div class="cell-val" data-label="Symbol">l</div></td><td><div class="cell-val" data-label="Name">Azimuthal / Angular</div></td><td><div class="cell-val" data-label="Allowed Values">0 to (n − 1)  (s=0, p=1, d=2, f=3)</div></td><td><div class="cell-val" data-label="Determines">Subshell shape (s sphere, p dumbbell, d cloverleaf)</div></td></tr><tr><td><div class="cell-val" data-label="Symbol">m<sub>l</sub></div></td><td><div class="cell-val" data-label="Name">Magnetic</div></td><td><div class="cell-val" data-label="Allowed Values">−l, …, 0, …, +l  (2l+1 orbitals)</div></td><td><div class="cell-val" data-label="Determines">3D orientation of orbital in space</div></td></tr><tr><td><div class="cell-val" data-label="Symbol">m<sub>s</sub></div></td><td><div class="cell-val" data-label="Name">Spin</div></td><td><div class="cell-val" data-label="Allowed Values">+½ or −½</div></td><td><div class="cell-val" data-label="Determines">Electron spin (max 2 e<sup>−</sup> per orbital, opposite spins)</div></td></tr></tbody></table></div>
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="chem-tbl"><thead><tr><th>Symbol</th><th>Name</th><th>Allowed Values</th><th>Determines</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Symbol">n</div></td><td><div class="cell-val" data-label="Name">Principal</div></td><td><div class="cell-val" data-label="Allowed Values">1, 2, 3, … (positive integers)</div></td><td><div class="cell-val" data-label="Determines">Shell, main energy, size (max e<sup>−</sup> = 2n<sup>2</sup>)</div></td></tr><tr><td><div class="cell-val" data-label="Symbol">l</div></td><td><div class="cell-val" data-label="Name">Azimuthal / Angular</div></td><td><div class="cell-val" data-label="Allowed Values">0 to (n − 1)  (s=0, p=1, d=2, f=3)</div></td><td><div class="cell-val" data-label="Determines">Subshell shape (s sphere, p dumbbell, d cloverleaf)</div></td></tr><tr><td><div class="cell-val" data-label="Symbol">m<sub>l</sub></div></td><td><div class="cell-val" data-label="Name">Magnetic</div></td><td><div class="cell-val" data-label="Allowed Values">−l, …, 0, …, +l  (2l+1 orbitals)</div></td><td><div class="cell-val" data-label="Determines">3D orientation of orbital in space</div></td></tr><tr><td><div class="cell-val" data-label="Symbol">m<sub>s</sub></div></td><td><div class="cell-val" data-label="Name">Spin</div></td><td><div class="cell-val" data-label="Allowed Values">+½ or −½</div></td><td><div class="cell-val" data-label="Determines">Electron spin (max 2 e<sup>−</sup> per orbital, opposite spins)</div></td></tr></tbody></table></div>
 <ul>
   <li><strong>Aufbau Principle:</strong> Fill lowest-energy subshells first (1s → 2s → 2p → 3s → 3p → 4s → 3d → 4p…).</li>
   <li><strong>Pauli Exclusion:</strong> No two electrons in the same atom can share all 4 identical quantum numbers.</li>
@@ -1363,7 +1796,7 @@ Normality (N) = equivalents / V<sub>(L)</sub> = n<sub>eq</sub> × M &nbsp;|&nbsp
   <figcaption class="fig-cap">Lone pairs repel harder than bonding pairs (LP–LP &gt; LP–BP &gt; BP–BP), compressing bond angles from 109.5° → 107° → 104.5°.</figcaption>
 </figure>
 
-<div class="table-wrap"><table class="chem-tbl"><thead><tr><th>Steric # (e⁻ groups)</th><th>Hybridization</th><th>LP = 0 (Ideal)</th><th>LP = 1</th><th>LP = 2</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Steric # (e⁻ groups)">2</div></td><td><div class="cell-val" data-label="Hybridization">sp</div></td><td><div class="cell-val" data-label="LP = 0 (Ideal)">Linear (180°)</div></td><td><div class="cell-val" data-label="LP = 1">—</div></td><td><div class="cell-val" data-label="LP = 2">—</div></td></tr><tr><td><div class="cell-val" data-label="Steric # (e⁻ groups)">3</div></td><td><div class="cell-val" data-label="Hybridization">sp<sup>2</sup></div></td><td><div class="cell-val" data-label="LP = 0 (Ideal)">Trigonal planar (120°)</div></td><td><div class="cell-val" data-label="LP = 1">Bent (&lt;120°: SO<sub>2</sub>)</div></td><td><div class="cell-val" data-label="LP = 2">—</div></td></tr><tr><td><div class="cell-val" data-label="Steric # (e⁻ groups)">4</div></td><td><div class="cell-val" data-label="Hybridization">sp<sup>3</sup></div></td><td><div class="cell-val" data-label="LP = 0 (Ideal)">Tetrahedral (109.5°)</div></td><td><div class="cell-val" data-label="LP = 1">Trig. pyramidal (~107°: NH<sub>3</sub>)</div></td><td><div class="cell-val" data-label="LP = 2">Bent (~104.5°: H<sub>2</sub>O)</div></td></tr><tr><td><div class="cell-val" data-label="Steric # (e⁻ groups)">5</div></td><td><div class="cell-val" data-label="Hybridization">sp<sup>3</sup>d</div></td><td><div class="cell-val" data-label="LP = 0 (Ideal)">Trig. bipyramidal (90°/120°)</div></td><td><div class="cell-val" data-label="LP = 1">Seesaw (SF<sub>4</sub>)</div></td><td><div class="cell-val" data-label="LP = 2">T-shaped (ClF<sub>3</sub>)</div></td></tr><tr><td><div class="cell-val" data-label="Steric # (e⁻ groups)">6</div></td><td><div class="cell-val" data-label="Hybridization">sp<sup>3</sup>d<sup>2</sup></div></td><td><div class="cell-val" data-label="LP = 0 (Ideal)">Octahedral (90°)</div></td><td><div class="cell-val" data-label="LP = 1">Square pyramidal (BrF<sub>5</sub>)</div></td><td><div class="cell-val" data-label="LP = 2">Square planar (XeF<sub>4</sub>)</div></td></tr></tbody></table></div>
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="chem-tbl"><thead><tr><th>Steric # (e⁻ groups)</th><th>Hybridization</th><th>LP = 0 (Ideal)</th><th>LP = 1</th><th>LP = 2</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Steric # (e⁻ groups)">2</div></td><td><div class="cell-val" data-label="Hybridization">sp</div></td><td><div class="cell-val" data-label="LP = 0 (Ideal)">Linear (180°)</div></td><td><div class="cell-val" data-label="LP = 1">—</div></td><td><div class="cell-val" data-label="LP = 2">—</div></td></tr><tr><td><div class="cell-val" data-label="Steric # (e⁻ groups)">3</div></td><td><div class="cell-val" data-label="Hybridization">sp<sup>2</sup></div></td><td><div class="cell-val" data-label="LP = 0 (Ideal)">Trigonal planar (120°)</div></td><td><div class="cell-val" data-label="LP = 1">Bent (&lt;120°: SO<sub>2</sub>)</div></td><td><div class="cell-val" data-label="LP = 2">—</div></td></tr><tr><td><div class="cell-val" data-label="Steric # (e⁻ groups)">4</div></td><td><div class="cell-val" data-label="Hybridization">sp<sup>3</sup></div></td><td><div class="cell-val" data-label="LP = 0 (Ideal)">Tetrahedral (109.5°)</div></td><td><div class="cell-val" data-label="LP = 1">Trig. pyramidal (~107°: NH<sub>3</sub>)</div></td><td><div class="cell-val" data-label="LP = 2">Bent (~104.5°: H<sub>2</sub>O)</div></td></tr><tr><td><div class="cell-val" data-label="Steric # (e⁻ groups)">5</div></td><td><div class="cell-val" data-label="Hybridization">sp<sup>3</sup>d</div></td><td><div class="cell-val" data-label="LP = 0 (Ideal)">Trig. bipyramidal (90°/120°)</div></td><td><div class="cell-val" data-label="LP = 1">Seesaw (SF<sub>4</sub>)</div></td><td><div class="cell-val" data-label="LP = 2">T-shaped (ClF<sub>3</sub>)</div></td></tr><tr><td><div class="cell-val" data-label="Steric # (e⁻ groups)">6</div></td><td><div class="cell-val" data-label="Hybridization">sp<sup>3</sup>d<sup>2</sup></div></td><td><div class="cell-val" data-label="LP = 0 (Ideal)">Octahedral (90°)</div></td><td><div class="cell-val" data-label="LP = 1">Square pyramidal (BrF<sub>5</sub>)</div></td><td><div class="cell-val" data-label="LP = 2">Square planar (XeF<sub>4</sub>)</div></td></tr></tbody></table></div>
 <h4>Molecular Orbital (MO) Theory &amp; Bond Order</h4>
 <div class="eq-box"><strong>Bond Order (BO) = ½ (N<sub>b</sub> − N<sub>a</sub>)</strong><span class="eq-note">N<sub>b</sub> = bonding MO electrons; N<sub>a</sub> = antibonding (σ*, π*) MO electrons. BO = 0 → molecule does NOT exist (e.g., He<sub>2</sub>). Higher BO = shorter, stronger bond.</span></div>
 <ul>
@@ -1429,7 +1862,7 @@ Rate = −(1/a)Δ[A]/Δt = −(1/b)Δ[B]/Δt = +(1/c)Δ[C]/Δt = +(1/d)Δ[D]/Δt
 <strong>Rate Law:</strong> Rate = k [A]<sup>m</sup> [B]<sup>n</sup> &nbsp;(m, n found ONLY experimentally!)<br>
 <strong>Arrhenius:</strong> k = A e<sup>−E<sub>a</sub>/RT</sup> &nbsp;|&nbsp; ln(k<sub>2</sub>/k<sub>1</sub>) = (E<sub>a</sub>/R)(1/T<sub>1</sub> − 1/T<sub>2</sub>)</div>
 <h4>Integrated Rate Laws &amp; Half-Life</h4>
-<div class="table-wrap"><table class="chem-tbl"><thead><tr><th>Order</th><th>Integrated Form</th><th>Linear Plot</th><th>Half-Life (t<sub>½</sub>)</th><th>Units of k</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Order">Zero (0)</div></td><td><div class="cell-val" data-label="Integrated Form">[A] = [A]<sub>0</sub> − kt</div></td><td><div class="cell-val" data-label="Linear Plot">[A] vs. t (slope = −k)</div></td><td><div class="cell-val" data-label="Half-Life (t<sub>½</sub>)">[A]<sub>0</sub> / (2k)</div></td><td><div class="cell-val" data-label="Units of k">mol·L<sup>−1</sup>·s<sup>−1</sup></div></td></tr><tr><td><div class="cell-val" data-label="Order">First (1)</div></td><td><div class="cell-val" data-label="Integrated Form">ln[A] = ln[A]<sub>0</sub> − kt</div></td><td><div class="cell-val" data-label="Linear Plot">ln[A] vs. t (slope = −k)</div></td><td><div class="cell-val" data-label="Half-Life (t<sub>½</sub>)">0.693 / k  (independent of [A]<sub>0</sub>!)</div></td><td><div class="cell-val" data-label="Units of k">s<sup>−1</sup></div></td></tr><tr><td><div class="cell-val" data-label="Order">Second (2)</div></td><td><div class="cell-val" data-label="Integrated Form">1/[A] = 1/[A]<sub>0</sub> + kt</div></td><td><div class="cell-val" data-label="Linear Plot">1/[A] vs. t (slope = +k)</div></td><td><div class="cell-val" data-label="Half-Life (t<sub>½</sub>)">1 / (k[A]<sub>0</sub>)</div></td><td><div class="cell-val" data-label="Units of k">L·mol<sup>−1</sup>·s<sup>−1</sup></div></td></tr></tbody></table></div>
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="chem-tbl"><thead><tr><th>Order</th><th>Integrated Form</th><th>Linear Plot</th><th>Half-Life (t<sub>½</sub>)</th><th>Units of k</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Order">Zero (0)</div></td><td><div class="cell-val" data-label="Integrated Form">[A] = [A]<sub>0</sub> − kt</div></td><td><div class="cell-val" data-label="Linear Plot">[A] vs. t (slope = −k)</div></td><td><div class="cell-val" data-label="Half-Life (t<sub>½</sub>)">[A]<sub>0</sub> / (2k)</div></td><td><div class="cell-val" data-label="Units of k">mol·L<sup>−1</sup>·s<sup>−1</sup></div></td></tr><tr><td><div class="cell-val" data-label="Order">First (1)</div></td><td><div class="cell-val" data-label="Integrated Form">ln[A] = ln[A]<sub>0</sub> − kt</div></td><td><div class="cell-val" data-label="Linear Plot">ln[A] vs. t (slope = −k)</div></td><td><div class="cell-val" data-label="Half-Life (t<sub>½</sub>)">0.693 / k  (independent of [A]<sub>0</sub>!)</div></td><td><div class="cell-val" data-label="Units of k">s<sup>−1</sup></div></td></tr><tr><td><div class="cell-val" data-label="Order">Second (2)</div></td><td><div class="cell-val" data-label="Integrated Form">1/[A] = 1/[A]<sub>0</sub> + kt</div></td><td><div class="cell-val" data-label="Linear Plot">1/[A] vs. t (slope = +k)</div></td><td><div class="cell-val" data-label="Half-Life (t<sub>½</sub>)">1 / (k[A]<sub>0</sub>)</div></td><td><div class="cell-val" data-label="Units of k">L·mol<sup>−1</sup>·s<sup>−1</sup></div></td></tr></tbody></table></div>
 <ul>
   <li><strong>Factors Affecting Rate:</strong> Nature of reactants, <strong>concentration</strong> (or gas pressure), <strong>surface area</strong> (crushed solids react faster), <strong>temperature</strong> (raises both collision frequency &amp; fraction with E ≥ E<sub>a</sub>), and <strong>catalyst</strong> (provides alternate pathway with lower E<sub>a</sub>).</li>
   <li><strong>Rate-Determining Step (RDS):</strong> The <strong>slowest</strong> elementary step controls the overall rate law. Intermediates are produced then consumed; catalysts are consumed then regenerated.</li>
@@ -1464,7 +1897,7 @@ K<sub>c</sub> = [C]<sup>c</sup>[D]<sup>d</sup> / ([A]<sup>a</sup>[B]<sup>b</sup>
   <li><strong>Manipulating K:</strong> Reversing equation → <code>1/K</code>. Multiplying by <em>n</em> → <code>K<sup>n</sup></code>. Adding two reactions → <code>K<sub>1</sub> × K<sub>2</sub></code>.</li>
 </ul>
 <h4>Le Chatelier's Principle</h4>
-<div class="table-wrap"><table class="chem-tbl"><thead><tr><th>Stress Applied</th><th>Shift Direction</th><th>Changes K?</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Stress Applied">Add reactant / remove product</div></td><td><div class="cell-val" data-label="Shift Direction">Right (→ products)</div></td><td><div class="cell-val" data-label="Changes K?">No</div></td></tr><tr><td><div class="cell-val" data-label="Stress Applied">Increase Pressure (↓ Volume)</div></td><td><div class="cell-val" data-label="Shift Direction">Toward <strong>fewer moles of gas</strong></div></td><td><div class="cell-val" data-label="Changes K?">No</div></td></tr><tr><td><div class="cell-val" data-label="Stress Applied">Increase T (exothermic, ΔH &lt; 0)</div></td><td><div class="cell-val" data-label="Shift Direction">Left (← reactants)</div></td><td><div class="cell-val" data-label="Changes K?"><strong>YES (K ↓)</strong></div></td></tr><tr><td><div class="cell-val" data-label="Stress Applied">Increase T (endothermic, ΔH &gt; 0)</div></td><td><div class="cell-val" data-label="Shift Direction">Right (→ products)</div></td><td><div class="cell-val" data-label="Changes K?"><strong>YES (K ↑)</strong></div></td></tr><tr><td><div class="cell-val" data-label="Stress Applied">Add Catalyst</div></td><td><div class="cell-val" data-label="Shift Direction"><strong>No shift</strong> (reaches eq. faster)</div></td><td><div class="cell-val" data-label="Changes K?">No</div></td></tr><tr><td><div class="cell-val" data-label="Stress Applied">Add inert gas at constant V</div></td><td><div class="cell-val" data-label="Shift Direction"><strong>No shift</strong> (partial P unchanged)</div></td><td><div class="cell-val" data-label="Changes K?">No</div></td></tr></tbody></table></div>
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="chem-tbl"><thead><tr><th>Stress Applied</th><th>Shift Direction</th><th>Changes K?</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Stress Applied">Add reactant / remove product</div></td><td><div class="cell-val" data-label="Shift Direction">Right (→ products)</div></td><td><div class="cell-val" data-label="Changes K?">No</div></td></tr><tr><td><div class="cell-val" data-label="Stress Applied">Increase Pressure (↓ Volume)</div></td><td><div class="cell-val" data-label="Shift Direction">Toward <strong>fewer moles of gas</strong></div></td><td><div class="cell-val" data-label="Changes K?">No</div></td></tr><tr><td><div class="cell-val" data-label="Stress Applied">Increase T (exothermic, ΔH &lt; 0)</div></td><td><div class="cell-val" data-label="Shift Direction">Left (← reactants)</div></td><td><div class="cell-val" data-label="Changes K?"><strong>YES (K ↓)</strong></div></td></tr><tr><td><div class="cell-val" data-label="Stress Applied">Increase T (endothermic, ΔH &gt; 0)</div></td><td><div class="cell-val" data-label="Shift Direction">Right (→ products)</div></td><td><div class="cell-val" data-label="Changes K?"><strong>YES (K ↑)</strong></div></td></tr><tr><td><div class="cell-val" data-label="Stress Applied">Add Catalyst</div></td><td><div class="cell-val" data-label="Shift Direction"><strong>No shift</strong> (reaches eq. faster)</div></td><td><div class="cell-val" data-label="Changes K?">No</div></td></tr><tr><td><div class="cell-val" data-label="Stress Applied">Add inert gas at constant V</div></td><td><div class="cell-val" data-label="Shift Direction"><strong>No shift</strong> (partial P unchanged)</div></td><td><div class="cell-val" data-label="Changes K?">No</div></td></tr></tbody></table></div>
 <p><strong>Industrial Equilibrium — Haber Process:</strong> N<sub>2</sub>(g) + 3H<sub>2</sub>(g) ⇌ 2NH<sub>3</sub>(g), ΔH = −92 kJ/mol. Compromise conditions: <strong>~450 °C</strong> (too low = too slow; too high = low yield), <strong>~200 atm</strong> (4 mol gas → 2 mol gas), <strong>Fe catalyst</strong>, continuous NH<sub>3</sub> removal.</p>
 <div class="trap-box"><div class="trap-title">ESSLCE Examiner Traps</div><ul>
   <li><strong>Forgetting to drop (s) and (l):</strong> in H<sub>2</sub>S(g) + I<sub>2</sub>(s) ⇌ 2HI(g) + S(s), <code>K<sub>p</sub> = P<sub>HI</sub><sup>2</sup> / P<sub>H<sub>2</sub>S</sub></code> — never include I<sub>2</sub> or S!</li>
@@ -1486,7 +1919,7 @@ K<sub>c</sub> = [C]<sup>c</sup>[D]<sup>d</sup> / ([A]<sup>a</sup>[B]<sup>b</sup>
   </header>
   
 <div class="intuition"><strong>Core Intuition:</strong> Adding oxygen creates polar functional groups that dramatically raise boiling points (especially when an −OH allows hydrogen bonding) and give each family a predictable oxidation ladder: <strong>1° Alcohol → Aldehyde → Carboxylic Acid</strong>.</div>
-<div class="table-wrap"><table class="chem-tbl"><thead><tr><th>Class</th><th>Functional Group</th><th>Suffix / Example</th><th>H-Bonding (self)? &amp; BP</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Class">Alcohol</div></td><td><div class="cell-val" data-label="Functional Group">R−OH</div></td><td><div class="cell-val" data-label="Suffix / Example"><em>−ol</em> (ethanol, propan-2-ol)</div></td><td><div class="cell-val" data-label="H-Bonding (self)? &amp; BP">Yes (high BP)</div></td></tr><tr><td><div class="cell-val" data-label="Class">Ether</div></td><td><div class="cell-val" data-label="Functional Group">R−O−R′</div></td><td><div class="cell-val" data-label="Suffix / Example"><em>alkoxyalkane</em> (methoxyethane)</div></td><td><div class="cell-val" data-label="H-Bonding (self)? &amp; BP">No (low BP; isomer of alcohol)</div></td></tr><tr><td><div class="cell-val" data-label="Class">Aldehyde</div></td><td><div class="cell-val" data-label="Functional Group">R−CHO</div></td><td><div class="cell-val" data-label="Suffix / Example"><em>−al</em> (ethanal, propanal)</div></td><td><div class="cell-val" data-label="H-Bonding (self)? &amp; BP">No (dipole-dipole, moderate BP)</div></td></tr><tr><td><div class="cell-val" data-label="Class">Ketone</div></td><td><div class="cell-val" data-label="Functional Group">R−CO−R′</div></td><td><div class="cell-val" data-label="Suffix / Example"><em>−one</em> (propanone / acetone)</div></td><td><div class="cell-val" data-label="H-Bonding (self)? &amp; BP">No (dipole-dipole, moderate BP)</div></td></tr><tr><td><div class="cell-val" data-label="Class">Carboxylic Acid</div></td><td><div class="cell-val" data-label="Functional Group">R−COOH</div></td><td><div class="cell-val" data-label="Suffix / Example"><em>−oic acid</em> (ethanoic acid)</div></td><td><div class="cell-val" data-label="H-Bonding (self)? &amp; BP"><strong>Strongest</strong> (forms H-bonded dimers!)</div></td></tr><tr><td><div class="cell-val" data-label="Class">Ester</div></td><td><div class="cell-val" data-label="Functional Group">R−COO−R′</div></td><td><div class="cell-val" data-label="Suffix / Example"><em>alkyl −oate</em> (ethyl ethanoate)</div></td><td><div class="cell-val" data-label="H-Bonding (self)? &amp; BP">No (pleasant fruity odors)</div></td></tr></tbody></table></div>
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="chem-tbl"><thead><tr><th>Class</th><th>Functional Group</th><th>Suffix / Example</th><th>H-Bonding (self)? &amp; BP</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Class">Alcohol</div></td><td><div class="cell-val" data-label="Functional Group">R−OH</div></td><td><div class="cell-val" data-label="Suffix / Example"><em>−ol</em> (ethanol, propan-2-ol)</div></td><td><div class="cell-val" data-label="H-Bonding (self)? &amp; BP">Yes (high BP)</div></td></tr><tr><td><div class="cell-val" data-label="Class">Ether</div></td><td><div class="cell-val" data-label="Functional Group">R−O−R′</div></td><td><div class="cell-val" data-label="Suffix / Example"><em>alkoxyalkane</em> (methoxyethane)</div></td><td><div class="cell-val" data-label="H-Bonding (self)? &amp; BP">No (low BP; isomer of alcohol)</div></td></tr><tr><td><div class="cell-val" data-label="Class">Aldehyde</div></td><td><div class="cell-val" data-label="Functional Group">R−CHO</div></td><td><div class="cell-val" data-label="Suffix / Example"><em>−al</em> (ethanal, propanal)</div></td><td><div class="cell-val" data-label="H-Bonding (self)? &amp; BP">No (dipole-dipole, moderate BP)</div></td></tr><tr><td><div class="cell-val" data-label="Class">Ketone</div></td><td><div class="cell-val" data-label="Functional Group">R−CO−R′</div></td><td><div class="cell-val" data-label="Suffix / Example"><em>−one</em> (propanone / acetone)</div></td><td><div class="cell-val" data-label="H-Bonding (self)? &amp; BP">No (dipole-dipole, moderate BP)</div></td></tr><tr><td><div class="cell-val" data-label="Class">Carboxylic Acid</div></td><td><div class="cell-val" data-label="Functional Group">R−COOH</div></td><td><div class="cell-val" data-label="Suffix / Example"><em>−oic acid</em> (ethanoic acid)</div></td><td><div class="cell-val" data-label="H-Bonding (self)? &amp; BP"><strong>Strongest</strong> (forms H-bonded dimers!)</div></td></tr><tr><td><div class="cell-val" data-label="Class">Ester</div></td><td><div class="cell-val" data-label="Functional Group">R−COO−R′</div></td><td><div class="cell-val" data-label="Suffix / Example"><em>alkyl −oate</em> (ethyl ethanoate)</div></td><td><div class="cell-val" data-label="H-Bonding (self)? &amp; BP">No (pleasant fruity odors)</div></td></tr></tbody></table></div>
 <h4>Key Reactions &amp; Oxidation Ladder</h4>
 <ul>
   <li><strong>Alcohol Classification:</strong> Count carbons attached to the C bearing −OH → <strong>1°</strong> (primary, e.g., CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>2</sub>OH), <strong>2°</strong> (secondary, propan-2-ol), <strong>3°</strong> (tertiary, 2-methylpropan-2-ol).</li>
@@ -1527,7 +1960,7 @@ K<sub>c</sub> = [C]<sup>c</sup>[D]<sup>d</sup> / ([A]<sup>a</sup>[B]<sup>b</sup>
   
 <div class="intuition"><strong>Core Intuition:</strong> Acid-base equilibria is the single highest-yield Grade 12 unit on the ESSLCE. Everything comes down to three ideas: how completely an acid transfers H<sup>+</sup> (K<sub>a</sub>), how conjugates push back in water (hydrolysis &amp; buffers), and where moles of acid equal moles of base (equivalence point).</div>
 <h4>Three Acid–Base Definitions</h4>
-<div class="table-wrap"><table class="chem-tbl"><thead><tr><th>Theory</th><th>Acid</th><th>Base</th><th>Scope / Key Example</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Theory">Arrhenius</div></td><td><div class="cell-val" data-label="Acid">Produces H<sup>+</sup>/H<sub>3</sub>O<sup>+</sup> in water</div></td><td><div class="cell-val" data-label="Base">Produces OH<sup>−</sup> in water</div></td><td><div class="cell-val" data-label="Scope / Key Example">Aqueous only; misses NH<sub>3</sub> &amp; BF<sub>3</sub></div></td></tr><tr><td><div class="cell-val" data-label="Theory">Brønsted–Lowry</div></td><td><div class="cell-val" data-label="Acid"><strong>Proton (H<sup>+</sup>) donor</strong></div></td><td><div class="cell-val" data-label="Base"><strong>Proton (H<sup>+</sup>) acceptor</strong></div></td><td><div class="cell-val" data-label="Scope / Key Example">Conjugate pairs differ by 1 H<sup>+</sup>; amphiprotic: H<sub>2</sub>O, HCO<sub>3</sub><sup>−</sup>, H<sub>2</sub>PO<sub>4</sub><sup>−</sup></div></td></tr><tr><td><div class="cell-val" data-label="Theory">Lewis</div></td><td><div class="cell-val" data-label="Acid"><strong>Electron-pair acceptor</strong></div></td><td><div class="cell-val" data-label="Base"><strong>Electron-pair donor</strong></div></td><td><div class="cell-val" data-label="Scope / Key Example">Broadest! BF<sub>3</sub>, AlCl<sub>3</sub>, Fe<sup>3+</sup> (acids); NH<sub>3</sub>, Cl<sup>−</sup> (bases)</div></td></tr></tbody></table></div>
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="chem-tbl"><thead><tr><th>Theory</th><th>Acid</th><th>Base</th><th>Scope / Key Example</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Theory">Arrhenius</div></td><td><div class="cell-val" data-label="Acid">Produces H<sup>+</sup>/H<sub>3</sub>O<sup>+</sup> in water</div></td><td><div class="cell-val" data-label="Base">Produces OH<sup>−</sup> in water</div></td><td><div class="cell-val" data-label="Scope / Key Example">Aqueous only; misses NH<sub>3</sub> &amp; BF<sub>3</sub></div></td></tr><tr><td><div class="cell-val" data-label="Theory">Brønsted–Lowry</div></td><td><div class="cell-val" data-label="Acid"><strong>Proton (H<sup>+</sup>) donor</strong></div></td><td><div class="cell-val" data-label="Base"><strong>Proton (H<sup>+</sup>) acceptor</strong></div></td><td><div class="cell-val" data-label="Scope / Key Example">Conjugate pairs differ by 1 H<sup>+</sup>; amphiprotic: H<sub>2</sub>O, HCO<sub>3</sub><sup>−</sup>, H<sub>2</sub>PO<sub>4</sub><sup>−</sup></div></td></tr><tr><td><div class="cell-val" data-label="Theory">Lewis</div></td><td><div class="cell-val" data-label="Acid"><strong>Electron-pair acceptor</strong></div></td><td><div class="cell-val" data-label="Base"><strong>Electron-pair donor</strong></div></td><td><div class="cell-val" data-label="Scope / Key Example">Broadest! BF<sub>3</sub>, AlCl<sub>3</sub>, Fe<sup>3+</sup> (acids); NH<sub>3</sub>, Cl<sup>−</sup> (bases)</div></td></tr></tbody></table></div>
 <h4>Key Equilibrium Equations (at 25 °C)</h4>
 <div class="eq-box">K<sub>w</sub> = [H<sub>3</sub>O<sup>+</sup>][OH<sup>−</sup>] = 1.0 × 10<sup>−14</sup> &nbsp;|&nbsp; pH + pOH = 14 &nbsp;|&nbsp; pH = −log[H<sub>3</sub>O<sup>+</sup>]<br>
 <strong>Conjugate pair:</strong> K<sub>a</sub> × K<sub>b</sub> = K<sub>w</sub> &nbsp;|&nbsp; pK<sub>a</sub> + pK<sub>b</sub> = 14<br>
@@ -1671,7 +2104,7 @@ K<sub>c</sub> = [C]<sup>c</sup>[D]<sup>d</sup> / ([A]<sup>a</sup>[B]<sup>b</sup>
   
 <div class="intuition"><strong>Core Intuition:</strong> Industrial chemistry scales lab equations up to thousands of tons safely, cheaply, and continuously — trading peak theoretical yield for smart compromises in temperature, pressure, catalysts, and recycling of unreacted gases.</div>
 <h4>Major Inorganic Industrial Processes</h4>
-<div class="table-wrap"><table class="chem-tbl"><thead><tr><th>Product</th><th>Process Name</th><th>Key Equation &amp; Conditions</th><th>Catalyst</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Product">NH<sub>3</sub></div></td><td><div class="cell-val" data-label="Process Name"><strong>Haber–Bosch</strong></div></td><td><div class="cell-val" data-label="Key Equation &amp; Conditions">N<sub>2</sub> + 3H<sub>2</sub> ⇌ 2NH<sub>3</sub>; ~450 °C, 200 atm</div></td><td><div class="cell-val" data-label="Catalyst">Fe (K<sub>2</sub>O/Al<sub>2</sub>O<sub>3</sub> promoter)</div></td></tr><tr><td><div class="cell-val" data-label="Product">HNO<sub>3</sub></div></td><td><div class="cell-val" data-label="Process Name"><strong>Ostwald</strong></div></td><td><div class="cell-val" data-label="Key Equation &amp; Conditions">4NH<sub>3</sub> + 5O<sub>2</sub> → 4NO + 6H<sub>2</sub>O → NO<sub>2</sub> → HNO<sub>3</sub></div></td><td><div class="cell-val" data-label="Catalyst">Pt–Rh gauze</div></td></tr><tr><td><div class="cell-val" data-label="Product">H<sub>2</sub>SO<sub>4</sub></div></td><td><div class="cell-val" data-label="Process Name"><strong>Contact</strong></div></td><td><div class="cell-val" data-label="Key Equation &amp; Conditions">2SO<sub>2</sub> + O<sub>2</sub> ⇌ 2SO<sub>3</sub> → oleum (H<sub>2</sub>S<sub>2</sub>O<sub>7</sub>) → H<sub>2</sub>SO<sub>4</sub></div></td><td><div class="cell-val" data-label="Catalyst">V<sub>2</sub>O<sub>5</sub> (450 °C)</div></td></tr><tr><td><div class="cell-val" data-label="Product">Na<sub>2</sub>CO<sub>3</sub></div></td><td><div class="cell-val" data-label="Process Name"><strong>Solvay</strong></div></td><td><div class="cell-val" data-label="Key Equation &amp; Conditions">Brine + NH<sub>3</sub> + CO<sub>2</sub> → NaHCO<sub>3</sub>↓ →<sup>Δ</sup> Na<sub>2</sub>CO<sub>3</sub></div></td><td><div class="cell-val" data-label="Catalyst">NH<sub>3</sub> recycled!</div></td></tr><tr><td><div class="cell-val" data-label="Product">NaOH</div></td><td><div class="cell-val" data-label="Process Name"><strong>Castner–Kellner / Nelson Diaphragm</strong></div></td><td><div class="cell-val" data-label="Key Equation &amp; Conditions">Electrolysis of saturated NaCl (brine) → NaOH + Cl<sub>2</sub> + H<sub>2</sub></div></td><td><div class="cell-val" data-label="Catalyst">Hg / diaphragm</div></td></tr></tbody></table></div>
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="chem-tbl"><thead><tr><th>Product</th><th>Process Name</th><th>Key Equation &amp; Conditions</th><th>Catalyst</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Product">NH<sub>3</sub></div></td><td><div class="cell-val" data-label="Process Name"><strong>Haber–Bosch</strong></div></td><td><div class="cell-val" data-label="Key Equation &amp; Conditions">N<sub>2</sub> + 3H<sub>2</sub> ⇌ 2NH<sub>3</sub>; ~450 °C, 200 atm</div></td><td><div class="cell-val" data-label="Catalyst">Fe (K<sub>2</sub>O/Al<sub>2</sub>O<sub>3</sub> promoter)</div></td></tr><tr><td><div class="cell-val" data-label="Product">HNO<sub>3</sub></div></td><td><div class="cell-val" data-label="Process Name"><strong>Ostwald</strong></div></td><td><div class="cell-val" data-label="Key Equation &amp; Conditions">4NH<sub>3</sub> + 5O<sub>2</sub> → 4NO + 6H<sub>2</sub>O → NO<sub>2</sub> → HNO<sub>3</sub></div></td><td><div class="cell-val" data-label="Catalyst">Pt–Rh gauze</div></td></tr><tr><td><div class="cell-val" data-label="Product">H<sub>2</sub>SO<sub>4</sub></div></td><td><div class="cell-val" data-label="Process Name"><strong>Contact</strong></div></td><td><div class="cell-val" data-label="Key Equation &amp; Conditions">2SO<sub>2</sub> + O<sub>2</sub> ⇌ 2SO<sub>3</sub> → oleum (H<sub>2</sub>S<sub>2</sub>O<sub>7</sub>) → H<sub>2</sub>SO<sub>4</sub></div></td><td><div class="cell-val" data-label="Catalyst">V<sub>2</sub>O<sub>5</sub> (450 °C)</div></td></tr><tr><td><div class="cell-val" data-label="Product">Na<sub>2</sub>CO<sub>3</sub></div></td><td><div class="cell-val" data-label="Process Name"><strong>Solvay</strong></div></td><td><div class="cell-val" data-label="Key Equation &amp; Conditions">Brine + NH<sub>3</sub> + CO<sub>2</sub> → NaHCO<sub>3</sub>↓ →<sup>Δ</sup> Na<sub>2</sub>CO<sub>3</sub></div></td><td><div class="cell-val" data-label="Catalyst">NH<sub>3</sub> recycled!</div></td></tr><tr><td><div class="cell-val" data-label="Product">NaOH</div></td><td><div class="cell-val" data-label="Process Name"><strong>Castner–Kellner / Nelson Diaphragm</strong></div></td><td><div class="cell-val" data-label="Key Equation &amp; Conditions">Electrolysis of saturated NaCl (brine) → NaOH + Cl<sub>2</sub> + H<sub>2</sub></div></td><td><div class="cell-val" data-label="Catalyst">Hg / diaphragm</div></td></tr></tbody></table></div>
 <h4>Key Manufacturing Industries in Ethiopia</h4>
 <ul>
   <li><strong>Glass:</strong> Silica sand (SiO<sub>2</sub>) + soda ash (Na<sub>2</sub>CO<sub>3</sub>) + limestone (CaCO<sub>3</sub>) fused → annealed (slowly cooled to relieve stress).</li>
@@ -1704,7 +2137,7 @@ K<sub>c</sub> = [C]<sup>c</sup>[D]<sup>d</sup> / ([A]<sup>a</sup>[B]<sup>b</sup>
   
 <div class="intuition"><strong>Core Intuition:</strong> Polymers are giant macromolecules built by repeating small monomers. Think of two joining styles: <em>addition</em> snaps double-bond monomers together with zero waste; <em>condensation</em> links bifunctional monomers while kicking out a small molecule (usually H<sub>2</sub>O).</div>
 <h4>Addition vs. Condensation Polymerization</h4>
-<div class="table-wrap"><table class="chem-tbl"><thead><tr><th>Feature</th><th>Addition Polymerization</th><th>Condensation Polymerization</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Feature">Monomer requirement</div></td><td><div class="cell-val" data-label="Addition Polymerization">Unsaturated (<strong>C=C</strong> double or triple bond)</div></td><td><div class="cell-val" data-label="Condensation Polymerization">At least <strong>two functional groups</strong> per monomer (bifunctional)</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Byproduct</div></td><td><div class="cell-val" data-label="Addition Polymerization"><strong>None</strong> (100% atom economy)</div></td><td><div class="cell-val" data-label="Condensation Polymerization">Releases small molecule (H<sub>2</sub>O, HCl, CH<sub>3</sub>OH)</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Backbone / Linkage</div></td><td><div class="cell-val" data-label="Addition Polymerization">Usually C–C chain</div></td><td><div class="cell-val" data-label="Condensation Polymerization">Ester (−COO−) or Amide (−CONH−)</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Key Examples</div></td><td><div class="cell-val" data-label="Addition Polymerization">PE, PP, PVC, PTFE (Teflon), Polystyrene, PMMA, Natural rubber</div></td><td><div class="cell-val" data-label="Condensation Polymerization"><strong>Nylon-6,6</strong> (polyamide), <strong>PET/Dacron</strong> (polyester), Bakelite, proteins, starch</div></td></tr></tbody></table></div>
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="chem-tbl"><thead><tr><th>Feature</th><th>Addition Polymerization</th><th>Condensation Polymerization</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Feature">Monomer requirement</div></td><td><div class="cell-val" data-label="Addition Polymerization">Unsaturated (<strong>C=C</strong> double or triple bond)</div></td><td><div class="cell-val" data-label="Condensation Polymerization">At least <strong>two functional groups</strong> per monomer (bifunctional)</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Byproduct</div></td><td><div class="cell-val" data-label="Addition Polymerization"><strong>None</strong> (100% atom economy)</div></td><td><div class="cell-val" data-label="Condensation Polymerization">Releases small molecule (H<sub>2</sub>O, HCl, CH<sub>3</sub>OH)</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Backbone / Linkage</div></td><td><div class="cell-val" data-label="Addition Polymerization">Usually C–C chain</div></td><td><div class="cell-val" data-label="Condensation Polymerization">Ester (−COO−) or Amide (−CONH−)</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Key Examples</div></td><td><div class="cell-val" data-label="Addition Polymerization">PE, PP, PVC, PTFE (Teflon), Polystyrene, PMMA, Natural rubber</div></td><td><div class="cell-val" data-label="Condensation Polymerization"><strong>Nylon-6,6</strong> (polyamide), <strong>PET/Dacron</strong> (polyester), Bakelite, proteins, starch</div></td></tr></tbody></table></div>
 <ul>
   <li><strong>Nylon-6,6:</strong> Adipic acid (6 C) + hexamethylenediamine (6 C) → polyamide (ropes, clothing, stockings, combs).</li>
   <li><strong>PET (Dacron / Terylene):</strong> Terephthalic acid + ethylene glycol → polyester (bottles, fibers).</li>
@@ -1733,7 +2166,7 @@ K<sub>c</sub> = [C]<sup>c</sup>[D]<sup>d</sup> / ([A]<sup>a</sup>[B]<sup>b</sup>
   
 <div class="intuition"><strong>Core Intuition:</strong> Environmental chemistry tracks pollutants across Earth's four spheres (atmosphere, hydrosphere, lithosphere, biosphere). Green chemistry goes one step upstream: design reactions so hazardous waste is <em>never created</em> in the first place.</div>
 <h4>Major Pollution Mechanisms</h4>
-<div class="table-wrap"><table class="chem-tbl"><thead><tr><th>Issue</th><th>Primary Pollutants</th><th>Core Chemistry / Impact</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Issue">Acid Rain (pH &lt; 5.6)</div></td><td><div class="cell-val" data-label="Primary Pollutants">SO<sub>2</sub>, NO<sub>x</sub></div></td><td><div class="cell-val" data-label="Core Chemistry / Impact">Oxidize to H<sub>2</sub>SO<sub>4</sub> &amp; HNO<sub>3</sub>; corrodes limestone (CaCO<sub>3</sub>), harms lakes</div></td></tr><tr><td><div class="cell-val" data-label="Issue">Ozone Depletion</div></td><td><div class="cell-val" data-label="Primary Pollutants">CFCs (CCl<sub>2</sub>F<sub>2</sub>)</div></td><td><div class="cell-val" data-label="Core Chemistry / Impact">UV splits C–Cl → Cl• radical catalyzes O<sub>3</sub> → O<sub>2</sub> in stratosphere</div></td></tr><tr><td><div class="cell-val" data-label="Issue">Photochemical Smog</div></td><td><div class="cell-val" data-label="Primary Pollutants">NO<sub>x</sub> + VOCs + sunlight</div></td><td><div class="cell-val" data-label="Core Chemistry / Impact">Produces ground-level O<sub>3</sub> (toxic irritant), PAN</div></td></tr><tr><td><div class="cell-val" data-label="Issue">Global Warming</div></td><td><div class="cell-val" data-label="Primary Pollutants">CO<sub>2</sub>, CH<sub>4</sub>, N<sub>2</sub>O, CFCs, H<sub>2</sub>O</div></td><td><div class="cell-val" data-label="Core Chemistry / Impact">Trap outgoing infrared (IR) radiation → rising average T</div></td></tr><tr><td><div class="cell-val" data-label="Issue">Eutrophication</div></td><td><div class="cell-val" data-label="Primary Pollutants">Excess NO<sub>3</sub><sup>−</sup>, PO<sub>4</sub><sup>3−</sup> (fertilizer runoff)</div></td><td><div class="cell-val" data-label="Core Chemistry / Impact">Algal bloom → decomposition consumes dissolved O<sub>2</sub> (hypoxia) → fish kill</div></td></tr></tbody></table></div>
+<div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="chem-tbl"><thead><tr><th>Issue</th><th>Primary Pollutants</th><th>Core Chemistry / Impact</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Issue">Acid Rain (pH &lt; 5.6)</div></td><td><div class="cell-val" data-label="Primary Pollutants">SO<sub>2</sub>, NO<sub>x</sub></div></td><td><div class="cell-val" data-label="Core Chemistry / Impact">Oxidize to H<sub>2</sub>SO<sub>4</sub> &amp; HNO<sub>3</sub>; corrodes limestone (CaCO<sub>3</sub>), harms lakes</div></td></tr><tr><td><div class="cell-val" data-label="Issue">Ozone Depletion</div></td><td><div class="cell-val" data-label="Primary Pollutants">CFCs (CCl<sub>2</sub>F<sub>2</sub>)</div></td><td><div class="cell-val" data-label="Core Chemistry / Impact">UV splits C–Cl → Cl• radical catalyzes O<sub>3</sub> → O<sub>2</sub> in stratosphere</div></td></tr><tr><td><div class="cell-val" data-label="Issue">Photochemical Smog</div></td><td><div class="cell-val" data-label="Primary Pollutants">NO<sub>x</sub> + VOCs + sunlight</div></td><td><div class="cell-val" data-label="Core Chemistry / Impact">Produces ground-level O<sub>3</sub> (toxic irritant), PAN</div></td></tr><tr><td><div class="cell-val" data-label="Issue">Global Warming</div></td><td><div class="cell-val" data-label="Primary Pollutants">CO<sub>2</sub>, CH<sub>4</sub>, N<sub>2</sub>O, CFCs, H<sub>2</sub>O</div></td><td><div class="cell-val" data-label="Core Chemistry / Impact">Trap outgoing infrared (IR) radiation → rising average T</div></td></tr><tr><td><div class="cell-val" data-label="Issue">Eutrophication</div></td><td><div class="cell-val" data-label="Primary Pollutants">Excess NO<sub>3</sub><sup>−</sup>, PO<sub>4</sub><sup>3−</sup> (fertilizer runoff)</div></td><td><div class="cell-val" data-label="Core Chemistry / Impact">Algal bloom → decomposition consumes dissolved O<sub>2</sub> (hypoxia) → fish kill</div></td></tr></tbody></table></div>
 <h4>Green Chemistry &amp; Atom Economy</h4>
 <div class="eq-box"><strong>% Atom Economy = (Molar mass of desired product / Total molar mass of all reactants) × 100%</strong><span class="eq-note">Addition &amp; rearrangement reactions hit 100% atom economy; substitution/elimination reactions lose atoms to byproducts.</span></div>
 <ul>
@@ -1945,5 +2378,6 @@ K<sub>c</sub> = [C]<sup>c</sup>[D]<sup>d</sup> / ([A]<sup>a</sup>[B]<sup>b</sup>
   applyFilters();
 })();
 </script>
+<script>/*ue-theme-sync*/(function(){try{var toUni=function(v){return {charcoal:"dark",dark:"dark",oled:"oled",paper:"light",light:"light",sepia:"sepia"}[v]||"dark";};var fromUni=function(u){return {dark:"charcoal",charcoal:"charcoal",oled:"oled",light:"paper",paper:"paper",sepia:"sepia"}[u]||"charcoal";};var syncOut=function(){var cur=document.documentElement.getAttribute("data-theme");if(cur){try{localStorage.setItem("unitexams-theme",toUni(cur));}catch(e){}}};var obs=new MutationObserver(syncOut);obs.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});window.addEventListener("storage",function(ev){if(ev.key==="unitexams-theme"&&ev.newValue){var m=fromUni(ev.newValue);if(document.documentElement.getAttribute("data-theme")!==m){document.documentElement.setAttribute("data-theme",m);}}});syncOut();}catch(e){}})();</script>
 </body>
 </html>

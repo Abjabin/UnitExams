@@ -558,7 +558,7 @@
   }
   .mini-card p { margin: 0; }
 
-  /* ================= RESPONSIVE TABLES (.cell-val CSS GRID) ================= */
+  
   .table-wrap {
     margin: 10px 0;
     width: 100%;
@@ -584,16 +584,16 @@
     vertical-align: top;
   }
   table.rtable tbody td .cell-val {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 2px;
+    
+    
+    
     min-width: 0;
     word-break: break-word;
   }
   @media (max-width: 640px) {
-    table.rtable thead { display: none; }
+    table.rtable thead {/* thead kept visible */}
     table.rtable, table.rtable tbody, table.rtable tr {
-      display: block;
+      
       width: 100%;
     }
     table.rtable tr {
@@ -604,23 +604,16 @@
       overflow: hidden;
     }
     table.rtable tbody td {
-      display: grid;
-      grid-template-columns: 112px 1fr;
-      gap: 8px;
+      
+      
+      
       align-items: start;
       border: none;
       border-bottom: 1px solid var(--border);
       padding: 7px 10px;
     }
     table.rtable tbody td:last-child { border-bottom: none; }
-    table.rtable tbody td::before {
-      content: attr(data-label);
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
+    table.rtable tbody td::before {content:none !important;display:none !important;}
   }
 
   /* ================= INLINE SVGs ================= */
@@ -718,7 +711,446 @@
     font-size: 12px;
     text-align: center;
   }
+
+
+/* =====================================================================
+   MINIMALIST DOT-GRID JOURNAL DESIGN & SUP/SUB FIX
+   100% offline-safe · 4-theme calibrated · Zero horizontal overflow
+   ===================================================================== */
+
+/* Theme-calibrated dot-grid, sage divider, & pastel marker swipes */
+:root, [data-theme="charcoal"] {
+  --j-page: #1b1e21;
+  --j-dot: rgba(180, 190, 185, 0.14);
+  --j-sage-line: rgba(126, 168, 140, 0.26);
+  --j-mark-sage: rgba(16, 185, 129, 0.26);
+  --j-mark-yellow: rgba(234, 179, 8, 0.24);
+  --j-wash-sage: rgba(16, 185, 129, 0.08);
+  --j-wash-yellow: rgba(234, 179, 8, 0.08);
+  --j-wash-warn: rgba(239, 68, 68, 0.08);
+  --j-pen: 'Kalam', 'Patrick Hand', 'Segoe Print', 'Bradley Hand', 'Noteworthy', 'Comic Neue', Georgia, serif;
+}
+[data-theme="oled"] {
+  --j-page: #050606;
+  --j-dot: rgba(160, 175, 168, 0.15);
+  --j-sage-line: rgba(110, 165, 132, 0.26);
+  --j-mark-sage: rgba(16, 185, 129, 0.28);
+  --j-mark-yellow: rgba(250, 204, 21, 0.22);
+  --j-wash-sage: rgba(16, 185, 129, 0.10);
+  --j-wash-yellow: rgba(250, 204, 21, 0.08);
+  --j-wash-warn: rgba(248, 113, 113, 0.09);
+}
+[data-theme="paper"] {
+  --j-page: #f8f7f2;
+  --j-dot: rgba(98, 96, 88, 0.22);
+  --j-sage-line: rgba(112, 146, 122, 0.34);
+  --j-mark-sage: rgba(185, 216, 194, 0.85);
+  --j-mark-yellow: rgba(247, 232, 155, 0.88);
+  --j-wash-sage: rgba(185, 216, 194, 0.24);
+  --j-wash-yellow: rgba(247, 232, 155, 0.28);
+  --j-wash-warn: rgba(235, 190, 185, 0.26);
+}
+[data-theme="sepia"] {
+  --j-page: #f5eedb;
+  --j-dot: rgba(118, 98, 70, 0.22);
+  --j-sage-line: rgba(96, 130, 106, 0.34);
+  --j-mark-sage: rgba(173, 204, 178, 0.78);
+  --j-mark-yellow: rgba(240, 219, 136, 0.82);
+  --j-wash-sage: rgba(173, 204, 178, 0.22);
+  --j-wash-yellow: rgba(240, 219, 136, 0.25);
+  --j-wash-warn: rgba(220, 165, 155, 0.22);
+}
+
+/* Warm paper pen ink refinement */
+[data-theme="paper"] body {
+  background-color: #efede6 !important;
+  color: #22252a !important;
+}
+[data-theme="sepia"] body {
+  background-color: #ebe2cc !important;
+}
+
+/* Mandatory baseline-locked superscripts & subscripts */
+sup, sub {
+  font-size: 0.72em !important;
+  line-height: 0 !important;
+  position: relative !important;
+  vertical-align: baseline !important;
+  display: inline !important;
+}
+sup { top: -0.42em !important; }
+sub { bottom: -0.2em !important; }
+
+/* Zero horizontal page overflow + neat journal line rhythm */
+html, body {
+  max-width: 100% !important;
+  overflow-x: clip !important;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Calm sticky header */
+.top-bar {
+  box-shadow: none !important;
+  border-bottom: 1px solid var(--j-sage-line) !important;
+}
+.top-title {
+  font-family: var(--j-pen);
+  font-weight: 700;
+  font-size: 1rem !important;
+  letter-spacing: 0.01em;
+}
+
+/* Minimalist journal hero, controls, & grade headers */
+.hero, .controls, .nav-strips, .constants-card {
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  border: 1px solid var(--j-sage-line) !important;
+  background-color: var(--j-page) !important;
+}
+.hero h1 {
+  font-family: var(--j-pen);
+  font-size: 1.42rem !important;
+  line-height: 1.24 !important;
+  display: inline;
+  background: linear-gradient(transparent 56%, var(--j-mark-sage) 56%, var(--j-mark-sage) 94%, transparent 94%);
+  padding: 0 3px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.grade-banner {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid var(--j-sage-line) !important;
+  border-radius: 0 !important;
+  padding: 6px 0 10px 2px !important;
+  margin-bottom: 14px !important;
+}
+.grade-banner h2, .constants-card h2 {
+  font-family: var(--j-pen);
+  font-size: 1.24rem !important;
+  letter-spacing: 0 !important;
+  display: inline;
+  background: linear-gradient(transparent 54%, var(--j-mark-sage) 54%, var(--j-mark-sage) 94%, transparent 94%);
+  padding: 0 3px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* =====================================================================
+   CLEAN MINIMALIST DOT-GRID JOURNAL SHEET (no rings/holes)
+   ===================================================================== */
+.unit-card, .section-card, .card, .topic-card, .module-card {
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  border: 1px solid var(--j-sage-line) !important;
+  margin-bottom: 18px !important;
+  position: relative;
+  background-color: var(--j-page) !important;
+  background-image:
+    radial-gradient(circle, var(--j-dot) 0.9px, transparent 1.1px) !important;
+  background-size: 18px 18px !important;
+  background-position: 9px 9px !important;
+  background-repeat: repeat !important;
+  overflow: hidden;
+}
+
+/* Transparent inner wrappers so the dot-grid flows seamlessly */
+.unit-head, .unit-body, .card-head, .card-body, .section-body, .subsec {
+  background: transparent !important;
+}
+.unit-head {
+  border-bottom: 1px solid var(--j-sage-line) !important;
+  padding: 14px 16px 11px 16px !important;
+}
+.unit-body {
+  padding: 14px 16px 18px 16px !important;
+  gap: 13px !important;
+}
+.card-body, .section-body {
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+}
+.unit-meta .badge-grade, .unit-meta .badge-pages, .unit-meta .badge-qs {
+  font-size: 9.5px !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  border-radius: 3px !important;
+  border: 1px solid var(--j-sage-line) !important;
+  background: transparent !important;
+  padding: 2px 6px !important;
+}
+.unit-title, .unit-card h2, .unit-card h3, .section-card h2, .section-card h3, .module-card h2, .module-card h3 {
+  font-family: var(--j-pen);
+  letter-spacing: 0 !important;
+  line-height: 1.32 !important;
+}
+.unit-title {
+  font-size: 1.15rem !important;
+  font-weight: 700 !important;
+}
+.sub-block + .sub-block {
+  padding-top: 10px;
+  border-top: 1px dotted var(--j-sage-line);
+}
+
+/* SIGNATURE PASTEL HIGHLIGHTER-SWIPE HEADINGS (like reference photo right page!) */
+.sub-block h4, .unit-body h4 {
+  font-family: var(--j-pen) !important;
+  font-size: 0.96rem !important;
+  font-weight: 700 !important;
+  text-transform: none !important;
+  letter-spacing: 0.01em !important;
+  color: var(--text) !important;
+  margin: 0 0 8px !important;
+  display: inline !important;
+  line-height: 1.45 !important;
+  border: none !important;
+  padding: 0 3px !important;
+  background: linear-gradient(transparent 50%, var(--j-mark-sage) 50%, var(--j-mark-sage) 94%, transparent 94%) !important;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.trap-box h4 {
+  background: linear-gradient(transparent 50%, var(--j-mark-yellow) 50%, var(--j-mark-yellow) 94%, transparent 94%) !important;
+  color: var(--text) !important;
+}
+.sub-block h4 + *, .intuition-box h4 + *, .trap-box h4 + * {
+  margin-top: 6px !important;
+}
+
+/* Soft open journal callouts (no heavy nested boxes!) */
+.intuition-box {
+  background: var(--j-wash-sage) !important;
+  border: none !important;
+  border-left: 2.5px solid var(--j-sage-line) !important;
+  border-radius: 0 4px 4px 0 !important;
+  padding: 7px 11px !important;
+}
+.trap-box {
+  background: var(--j-wash-yellow) !important;
+  border: none !important;
+  border-left: 2.5px solid #d4a72c !important;
+  border-radius: 0 4px 4px 0 !important;
+  padding: 8px 11px !important;
+}
+.quirk-box {
+  background: var(--j-wash-warn) !important;
+  border: none !important;
+  border-left: 2.5px solid #c97a70 !important;
+  border-radius: 0 4px 4px 0 !important;
+  padding: 7px 11px !important;
+}
+.formula-row {
+  background: transparent !important;
+  border: none !important;
+  border-left: 2px solid var(--accent) !important;
+  border-bottom: 1px dotted var(--j-sage-line) !important;
+  border-radius: 0 !important;
+  padding: 6px 10px !important;
+}
+.formula-name {
+  font-size: 9.5px !important;
+  letter-spacing: 0.09em !important;
+  text-transform: uppercase !important;
+  color: var(--muted) !important;
+}
+.formula-eq {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+  letter-spacing: 0 !important;
+  background: linear-gradient(transparent 62%, var(--j-mark-sage) 62%, var(--j-mark-sage) 96%, transparent 96%);
+  display: inline;
+  padding: 0 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.ex-card, .worked-example {
+  background: var(--j-wash-sage) !important;
+  border: 1px solid var(--j-sage-line) !important;
+  border-radius: 5px !important;
+  box-shadow: none !important;
+}
+mark, .hi {
+  background: var(--j-mark-yellow);
+  color: var(--text);
+  padding: 0 3px;
+  border-radius: 2px;
+}
+
+/* SVGs & code stay clean inside the journal margin */
+.fig-card {
+  background: var(--card) !important;
+  border: 1px solid var(--j-sage-line) !important;
+  border-radius: 5px !important;
+  padding: 9px !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+}
+.fig-card svg, svg {
+  max-width: 100%;
+  height: auto;
+}
+pre, code {
+  overflow-x: auto;
+  max-width: 100%;
+}
+.clean-list {
+  line-height: 1.64 !important;
+  padding-left: 16px !important;
+  margin-top: 6px !important;
+  list-style: none !important;
+}
+.clean-list li {
+  display: list-item !important;
+  position: relative;
+}
+.clean-list li::before {
+  content: '–';
+  position: absolute;
+  left: -13px;
+  color: var(--j-sage-line);
+  font-weight: 700;
+}
+p {
+  display: block;
+}
+li {
+  display: list-item;
+}
+
+/* =====================================================================
+   CLEAN REAL HORIZONTAL STUDY-JOURNAL TABLES (NO STACKED FORM CARDS!)
+   ===================================================================== */
+.table-wrap, .tbl-wrap {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  border: 1px solid var(--j-sage-line) !important;
+  border-radius: 5px !important;
+  background: var(--j-page) !important;
+  margin: 8px 0 10px !important;
+}
+.table-wrap table, .tbl-wrap table, table.rtable {
+  display: table !important;
+  width: 100% !important;
+  min-width: 300px;
+  border-collapse: collapse !important;
+  border-spacing: 0 !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  font-size: 12.8px !important;
+  line-height: 1.48 !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+.table-wrap thead, .tbl-wrap thead, table.rtable thead {
+  display: table-header-group !important;
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  overflow: visible !important;
+  background: var(--j-wash-sage) !important;
+}
+.table-wrap tbody, .tbl-wrap tbody, table.rtable tbody {
+  display: table-row-group !important;
+  width: auto !important;
+}
+.table-wrap tr, .tbl-wrap tr, table.rtable tr {
+  display: table-row !important;
+  width: auto !important;
+  border: none !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+.table-wrap thead th, .tbl-wrap thead th, table.rtable thead th {
+  display: table-cell !important;
+  text-align: left !important;
+  vertical-align: bottom !important;
+  padding: 7px 9px !important;
+  font-size: 9.8px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.07em !important;
+  color: var(--muted) !important;
+  background: var(--j-wash-sage) !important;
+  border: none !important;
+  border-bottom: 1px solid var(--j-sage-line) !important;
+  white-space: nowrap !important;
+}
+.table-wrap tbody td, .tbl-wrap tbody td, table.rtable tbody td {
+  display: table-cell !important;
+  vertical-align: top !important;
+  padding: 7px 9px !important;
+  border: none !important;
+  border-bottom: 1px solid var(--j-sage-line) !important;
+  color: var(--text) !important;
+  background: transparent !important;
+  white-space: normal !important;
+  width: auto !important;
+}
+.table-wrap tbody tr:last-child td,
+.tbl-wrap tbody tr:last-child td,
+table.rtable tbody tr:last-child td {
+  border-bottom: none !important;
+}
+.table-wrap tbody tr:nth-child(even) td,
+.tbl-wrap tbody tr:nth-child(even) td,
+table.rtable tbody tr:nth-child(even) td {
+  background: rgba(127, 127, 127, 0.03) !important;
+}
+.table-wrap tbody td::before,
+.tbl-wrap tbody td::before,
+table.rtable tbody td::before,
+.cell-val::before {
+  content: none !important;
+  display: none !important;
+}
+.cell-val {
+  display: block !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  min-width: 0 !important;
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+  line-height: 1.48 !important;
+}
+.cell-val sup, .cell-val sub,
+.table-wrap td sup, .table-wrap td sub,
+.tbl-wrap td sup, .tbl-wrap td sub {
+  display: inline !important;
+  position: relative !important;
+  font-size: 0.72em !important;
+  line-height: 0 !important;
+  vertical-align: baseline !important;
+}
+.cell-val b, .cell-val strong, .cell-val em, .cell-val i, .cell-val code, .cell-val span {
+  display: inline !important;
+}
+
+/* Small-screen phone tuning (360px) */
+@media (max-width: 600px) {
+  .wrap { padding-left: 7px !important; padding-right: 7px !important; }
+  .unit-head { padding: 12px 14px 10px 14px !important; }
+  .unit-body { padding: 12px 14px 16px 14px !important; }
+  .card-body, .section-body { padding-left: 14px !important; padding-right: 14px !important; }
+  .table-wrap table, .tbl-wrap table, table.rtable {
+    font-size: 12px !important;
+  }
+  .table-wrap thead th, .tbl-wrap thead th, table.rtable thead th {
+    padding: 6px 8px !important;
+    font-size: 9.5px !important;
+  }
+  .table-wrap tbody td, .tbl-wrap tbody td, table.rtable tbody td {
+    padding: 6px 8px !important;
+  }
+}
 </style>
+<script>/*ue-theme-sync*/(function(){try{var u=localStorage.getItem("unitexams-theme");if(u){var m={dark:"charcoal",charcoal:"charcoal",oled:"oled",light:"paper",paper:"paper",sepia:"sepia"}[u]||"charcoal";document.documentElement.setAttribute("data-theme",m);localStorage.setItem("it_notes_theme_v1",JSON.stringify(m));}else{localStorage.setItem("unitexams-theme","dark");}}catch(e){}})();</script>
 </head>
 <body>
 
@@ -801,7 +1233,7 @@
         <p>Because technology evolves faster than traditional laws and professional codes (unlike medicine or education), digital tools create brand-new situations involving privacy, copying, consent, automation, waste, and human health.</p>
 
         <h4>1.1.1 Ethical &amp; Legal Issues (Book pp. 2–5)</h4>
-        <div class="table-wrap">
+        <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
           <table class="rtable">
             <thead><tr><th>Issue</th><th>Core Meaning</th><th>Key Mechanism &amp; Ethiopian Context</th></tr></thead>
             <tbody>
@@ -854,7 +1286,7 @@
         <h3>1.2 Intellectual Property Rights (Book pp. 14–17)</h3>
         <p>Under <strong>Ethiopian Intellectual Property Office Establishment Proclamation No. 320/2003</strong>, intellectual property is a legal right over a creative work of the human intellect — managed online through the <strong>EIPO</strong> portal (<code>https://eipo.gov.et/</code>). Definitions in the textbook follow the World Intellectual Property Organization (<strong>WIPO</strong>).</p>
 
-        <div class="table-wrap">
+        <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
           <table class="rtable">
             <thead><tr><th>IP Type</th><th>What It Protects</th><th>Duration &amp; Registration</th><th>Textbook Examples</th></tr></thead>
             <tbody>
@@ -914,7 +1346,7 @@
           <div class="svg-cap">Figure 1: Three components of Digital Collaboration (Grade 12 IT, Section 1.4.1, pp. 19–20).</div>
         </div>
 
-        <div class="table-wrap">
+        <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
           <table class="rtable">
             <thead><tr><th>Tool Category</th><th>Core Features</th><th>Textbook Examples</th></tr></thead>
             <tbody>
@@ -1031,7 +1463,7 @@
           <li><strong>6 Limitations:</strong> Server/internet downtime, security &amp; privacy risk, data ownership &amp; transparency, inflexibility (vendor lock-in to formats/apps), lack of customer support, and unexpected hidden fees/cost.</li>
         </ul>
 
-        <div class="table-wrap">
+        <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
           <table class="rtable">
             <thead><tr><th>Cloud Type</th><th>Who Uses / Owns It</th><th>Key Advantage &amp; Use Case</th></tr></thead>
             <tbody>
@@ -1059,7 +1491,7 @@
           </table>
         </div>
 
-        <div class="table-wrap">
+        <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
           <table class="rtable">
             <thead><tr><th>Service Model</th><th>What Provider Gives You</th><th>Analogy / Core Trait</th><th>Textbook Examples</th></tr></thead>
             <tbody>
@@ -1128,7 +1560,7 @@
 
         <p><strong>IoT Advantages:</strong> Efficiency (voice assistants: Siri, Alexa, Google Home, Cortana), technical optimization, convenience, improved customer experience, conservation (smart cities), personalization. <strong>IoT Limitations:</strong> Security &amp; privacy risks, connectivity &amp; power dependence, complexity/incompatibility of standards, and higher deployment cost.</p>
 
-        <div class="table-wrap">
+        <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
           <table class="rtable">
             <thead><tr><th>IoT Industry / Area (Table 2.1)</th><th>Textbook Applications</th></tr></thead>
             <tbody>
@@ -1212,7 +1644,7 @@
 
       <section class="subsec">
         <h3>3.2 SQL Taxonomy &amp; MS Access Workflow (Book pp. 64–68)</h3>
-        <div class="table-wrap">
+        <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
           <table class="rtable">
             <thead><tr><th>SQL Category</th><th>Purpose</th><th>Core Commands</th></tr></thead>
             <tbody>
@@ -1239,7 +1671,7 @@
 
       <section class="subsec">
         <h3>3.2.2 DDL &amp; MS Access SQL Data Types (Book pp. 69–78)</h3>
-        <div class="table-wrap">
+        <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
           <table class="rtable">
             <thead><tr><th>MS Access SQL Type</th><th>Description</th><th>Size / Range</th></tr></thead>
             <tbody>
@@ -1434,7 +1866,7 @@ WHERE COURSE.Course_id = CourseOffering.Course_code
 
       <section class="subsec">
         <h3>4.2 HTML vs. XML Comparison (Table 4.2, Book pp. 117–119)</h3>
-        <div class="table-wrap">
+        <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
           <table class="rtable">
             <thead><tr><th>Parameter</th><th>XML</th><th>HTML</th></tr></thead>
             <tbody>
@@ -1507,7 +1939,7 @@ WHERE COURSE.Course_id = CourseOffering.Course_code
       <section class="subsec">
         <h3>5.2 Software Troubleshooting &amp; 5.3 System Speedup Tools (Book pp. 142–150)</h3>
         <p><strong>Troubleshooting</strong> is a systematic approach to locating a fault and identifying its cause. <em>Hardware troubleshooting</em> covers physical devices (mouse, monitor, printer, modem); <em>software troubleshooting</em> covers OS, apps, and malware.</p>
-        <div class="table-wrap">
+        <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
           <table class="rtable">
             <thead><tr><th>Windows Tool / Action</th><th>What It Does</th><th>When to Use / Access</th></tr></thead>
             <tbody>
@@ -1564,7 +1996,7 @@ WHERE COURSE.Course_id = CourseOffering.Course_code
           <div class="svg-cap">Figure 6: Repeatable 7-step network troubleshooting process (Grade 12 IT, pp. 154–156).</div>
         </div>
 
-        <div class="table-wrap">
+        <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
           <table class="rtable">
             <thead><tr><th>CLI Command (<code>cmd</code>)</th><th>Protocol / Purpose</th><th>Example / Exam Clue</th></tr></thead>
             <tbody>
@@ -1579,7 +2011,7 @@ WHERE COURSE.Course_id = CourseOffering.Course_code
         <p><em>Standalone software tools:</em> packet sniffer, port scanner, protocol analyzer, Wi-Fi analyzer.</p>
 
         <h3>5.5 Hardware Maintenance Tools (Book pp. 158–160)</h3>
-        <div class="table-wrap">
+        <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
           <table class="rtable">
             <thead><tr><th>Hardware Tool</th><th>Primary Function</th></tr></thead>
             <tbody>
@@ -1655,7 +2087,7 @@ else:
 
       <section class="subsec">
         <h3>6.1.2 Loops, <code>range()</code>, <code>break</code> &amp; <code>continue</code> (Book pp. 178–186)</h3>
-        <div class="table-wrap">
+        <div class="table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
           <table class="rtable">
             <thead><tr><th><code>range()</code> Form</th><th>Generated Sequence</th><th>Key Rule</th></tr></thead>
             <tbody>
@@ -2003,5 +2435,6 @@ else:
   syncStateUI();
 })();
 </script>
+<script>/*ue-theme-sync*/(function(){try{var toUni=function(v){return {charcoal:"dark",dark:"dark",oled:"oled",paper:"light",light:"light",sepia:"sepia"}[v]||"dark";};var fromUni=function(u){return {dark:"charcoal",charcoal:"charcoal",oled:"oled",light:"paper",paper:"paper",sepia:"sepia"}[u]||"charcoal";};var syncOut=function(){var cur=document.documentElement.getAttribute("data-theme");if(cur){try{localStorage.setItem("unitexams-theme",toUni(cur));}catch(e){}}};var obs=new MutationObserver(syncOut);obs.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});window.addEventListener("storage",function(ev){if(ev.key==="unitexams-theme"&&ev.newValue){var m=fromUni(ev.newValue);if(document.documentElement.getAttribute("data-theme")!==m){document.documentElement.setAttribute("data-theme",m);}}});syncOut();}catch(e){}})();</script>
 </body>
 </html>
