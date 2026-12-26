@@ -925,6 +925,59 @@ table.resp-table tbody td::before,
     padding: 6px 8px !important;
   }
 }
+
+/* === Textbook Native MathML Polish === */
+math {
+  font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", "Liberation Serif", Georgia, serif;
+  font-size: 1.06em;
+  line-height: 1.5;
+  color: inherit;
+}
+math mfrac {
+  padding: 0 2px;
+}
+.math-row {
+  display: block;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 3px 0;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+.math-row + .math-row {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dotted var(--border, rgba(128,128,128,0.28));
+}
+.math-lbl {
+  font-family: var(--font, system-ui, sans-serif);
+  font-size: 0.78em;
+  font-weight: 600;
+  opacity: 0.82;
+  margin-right: 4px;
+}
+
+.f-box {
+  display: block !important;
+}
+.f-box .f-lbl {
+  display: block;
+  margin-bottom: 5px;
+}
+.f-box .math-row {
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+.f-box code {
+  font-family: "STIX Two Math", "Cambria Math", "Liberation Serif", Georgia, serif;
+  font-size: 14.5px;
+  font-weight: 600;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
 </style>
 <script>/*ue-theme-sync*/(function(){try{var u=localStorage.getItem("unitexams-theme");if(u){var m={dark:"charcoal",charcoal:"charcoal",oled:"oled",light:"paper",paper:"paper",sepia:"sepia"}[u]||"charcoal";document.documentElement.setAttribute("data-theme",m);localStorage.setItem("esslce_sat_notes_theme_v1",m);}else{localStorage.setItem("unitexams-theme","dark");}}catch(e){}})();</script>
 </head>
@@ -1482,12 +1535,12 @@ table.resp-table tbody td::before,
   </div>
   <p class="lead">The single largest Quant category in our 946-question audit (70 of 393 items). Lock in the <strong>original value</strong> as the denominator on every percent-change problem.</p>
   <div class="formula-grid">
-    <div class="f-box"><span class="f-lbl">Percent Change</span><code>(New &#8722; Original) / Original &times; 100%</code></div>
-    <div class="f-box"><span class="f-lbl">Successive % Changes</span><code>Net = a + b + (ab)/100</code></div>
-    <div class="f-box"><span class="f-lbl">Profit % / Loss %</span><code>(SP &#8722; CP) / CP &times; 100%</code></div>
-    <div class="f-box"><span class="f-lbl">Simple Interest</span><code>I = P&#183;r&#183;t</code> &bull; <code>A = P(1 + rt)</code></div>
-    <div class="f-box"><span class="f-lbl">Compound Interest</span><code>A = P(1 + r/n)<sup>nt</sup></code></div>
-    <div class="f-box"><span class="f-lbl">Direct / Inverse</span><code>Direct: y/x = k</code> &bull; <code>Inverse: x&#183;y = k</code></div>
+    <div class="f-box"><span class="f-lbl">Percent Change</span><span class="math-row"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><mtext>New</mtext><mo>&#8722;</mo><mtext>Original</mtext></mrow><mrow><mtext>Original</mtext></mrow></mfrac><mo>&#215;</mo><mn>100</mn><mo>%</mo></math></span></div>
+    <div class="f-box"><span class="f-lbl">Successive % Changes</span><span class="math-row"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mtext>Net</mtext><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>+</mo><mfrac><mrow><mi>a</mi><mi>b</mi></mrow><mrow><mn>100</mn></mrow></mfrac></math></span></div>
+    <div class="f-box"><span class="f-lbl">Profit % / Loss %</span><span class="math-row"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><mtext>SP</mtext><mo>&#8722;</mo><mtext>CP</mtext></mrow><mrow><mtext>CP</mtext></mrow></mfrac><mo>&#215;</mo><mn>100</mn><mo>%</mo></math></span></div>
+    <div class="f-box"><span class="f-lbl">Simple Interest</span><span class="math-row"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>I</mi><mo>=</mo><mi>P</mi><mo>&#183;</mo><mi>r</mi><mo>&#183;</mo><mi>t</mi></math></span><span class="math-row"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mo>=</mo><mi>P</mi><mo>(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mi>t</mi><mo>)</mo></math></span></div>
+    <div class="f-box"><span class="f-lbl">Compound Interest</span><span class="math-row"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mo>=</mo><mi>P</mi><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mfrac><mrow><mi>r</mi></mrow><mrow><mi>n</mi></mrow></mfrac><mo>)</mo></mrow><mrow><mi>n</mi><mi>t</mi></mrow></msup></math></span></div>
+    <div class="f-box"><span class="f-lbl">Direct / Inverse</span><span class="math-row"><span class="math-lbl">Direct:</span><math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mi>y</mi></mrow><mrow><mi>x</mi></mrow></mfrac><mo>=</mo><mi>k</mi></math></span><span class="math-row"><span class="math-lbl">Inverse:</span><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi><mo>&#183;</mo><mi>y</mi><mo>=</mo><mi>k</mi></math></span></div>
   </div>
   <div class="callout warn">
     <strong>Successive % Trap:</strong> Increasing a price by 20% and then decreasing by 20% does NOT return to 100%! It gives <code>+20 &#8722; 20 + (20)(&#8722;20)/100 = &#8722;4%</code> (final price = 96%).
@@ -1514,10 +1567,10 @@ table.resp-table tbody td::before,
     </div>
   </div>
   <div class="formula-grid">
-    <div class="f-box"><span class="f-lbl">Distance = Rate &times; Time</span><code>d = v&#183;t</code> &bull; <code>1 m/s = 3.6 km/h</code></div>
-    <div class="f-box"><span class="f-lbl">Combined Work / Pipes</span><code>1/T = 1/A + 1/B &#8722; 1/Drain</code></div>
-    <div class="f-box"><span class="f-lbl">Equal-Distance Avg Speed</span><code>v<sub>avg</sub> = 2v<sub>1</sub>v<sub>2</sub> / (v<sub>1</sub> + v<sub>2</sub>)</code></div>
-    <div class="f-box"><span class="f-lbl">Relative Speed</span><code>Opposite: v<sub>1</sub> + v<sub>2</sub></code> &bull; <code>Same: |v<sub>1</sub> &#8722; v<sub>2</sub>|</code></div>
+    <div class="f-box"><span class="f-lbl">Distance = Rate &times; Time</span><span class="math-row"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi><mo>=</mo><mi>v</mi><mo>&#183;</mo><mi>t</mi></math></span><span class="math-row"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1</mn><mtext>&nbsp;m/s</mtext><mo>=</mo><mn>3.6</mn><mtext>&nbsp;km/h</mtext></math></span></div>
+    <div class="f-box"><span class="f-lbl">Combined Work / Pipes</span><span class="math-row"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><mn>1</mn></mrow><mrow><mi>T</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>A</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>B</mi></mrow></mfrac><mo>&#8722;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mtext>Drain</mtext></mrow></mfrac></math></span></div>
+    <div class="f-box"><span class="f-lbl">Equal-Distance Avg Speed</span><span class="math-row"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>v</mi><mrow><mtext>avg</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mn>2</mn><msub><mi>v</mi><mrow><mn>1</mn></mrow></msub><msub><mi>v</mi><mrow><mn>2</mn></mrow></msub></mrow><mrow><msub><mi>v</mi><mrow><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>v</mi><mrow><mn>2</mn></mrow></msub></mrow></mfrac></math></span></div>
+    <div class="f-box"><span class="f-lbl">Relative Speed</span><span class="math-row"><span class="math-lbl">Opposite:</span><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>v</mi><mrow><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>v</mi><mrow><mn>2</mn></mrow></msub></math></span><span class="math-row"><span class="math-lbl">Same:</span><math xmlns="http://www.w3.org/1998/Math/MathML"><mo>|</mo><msub><mi>v</mi><mrow><mn>1</mn></mrow></msub><mo>&#8722;</mo><msub><mi>v</mi><mrow><mn>2</mn></mrow></msub><mo>|</mo></math></span></div>
   </div>
   <div class="callout warn">
     <strong>Classic Trap:</strong> Never average two speeds with <code>(v<sub>1</sub> + v<sub>2</sub>)/2</code> unless <em>time</em> intervals are equal! Always compute <code>Total Distance &divide; Total Time</code> (harmonic mean for equal distances).
@@ -1675,10 +1728,10 @@ table.resp-table tbody td::before,
   </div>
   <p class="lead">First ask ONE question: <strong>Does order matter?</strong> If YES (ranks, passwords, seating, president/VP) &rarr; <strong>Permutation <code>P(n,r)</code></strong>. If NO (committees, handshakes, groups, lottery) &rarr; <strong>Combination <code>C(n,r)</code></strong>.</p>
   <div class="formula-grid">
-    <div class="f-box"><span class="f-lbl">Permutation (order matters)</span><code>P(n,r) = n! / (n &#8722; r)!</code></div>
-    <div class="f-box"><span class="f-lbl">Combination (order ignores)</span><code>C(n,r) = n! / [r!(n &#8722; r)!]</code></div>
+    <div class="f-box"><span class="f-lbl">Permutation (order matters)</span><span class="math-row"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>P</mi><mo>(</mo><mi>n</mi><mo>,</mo><mi>r</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>n</mi><mo>!</mo></mrow><mrow><mo>(</mo><mi>n</mi><mo>&#8722;</mo><mi>r</mi><mo>)</mo><mo>!</mo></mrow></mfrac></math></span></div>
+    <div class="f-box"><span class="f-lbl">Combination (order ignores)</span><span class="math-row"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>C</mi><mo>(</mo><mi>n</mi><mo>,</mo><mi>r</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>n</mi><mo>!</mo></mrow><mrow><mi>r</mi><mo>!</mo><mo>(</mo><mi>n</mi><mo>&#8722;</mo><mi>r</mi><mo>)</mo><mo>!</mo></mrow></mfrac></math></span></div>
     <div class="f-box"><span class="f-lbl">Circular Arrangement</span><code>(n &#8722; 1)!</code></div>
-    <div class="f-box"><span class="f-lbl">Identical Letters / Items</span><code>n! / (n<sub>1</sub>! &#183; n<sub>2</sub>! &#8230;)</code></div>
+    <div class="f-box"><span class="f-lbl">Identical Letters / Items</span><span class="math-row"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><mi>n</mi><mo>!</mo></mrow><mrow><msub><mi>n</mi><mrow><mn>1</mn></mrow></msub><mo>!</mo><mo>&#183;</mo><msub><mi>n</mi><mrow><mn>2</mn></mrow></msub><mo>!</mo><mo>&#8230;</mo></mrow></mfrac></math></span></div>
   </div>
   
 <div class="svg-wrap">
@@ -1721,10 +1774,10 @@ table.resp-table tbody td::before,
     </div>
   </div>
   <div class="formula-grid">
-    <div class="f-box"><span class="f-lbl">Basic &amp; Complement</span><code>P(E) = n(E)/n(S)</code> &bull; <code>P(not E) = 1 &#8722; P(E)</code></div>
+    <div class="f-box"><span class="f-lbl">Basic &amp; Complement</span><span class="math-row"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>P</mi><mo>(</mo><mi>E</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>n</mi><mo>(</mo><mi>E</mi><mo>)</mo></mrow><mrow><mi>n</mi><mo>(</mo><mi>S</mi><mo>)</mo></mrow></mfrac></math></span><span class="math-row"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>P</mi><mo>(</mo><mtext>not&nbsp;</mtext><mi>E</mi><mo>)</mo><mo>=</mo><mn>1</mn><mo>&#8722;</mo><mi>P</mi><mo>(</mo><mi>E</mi><mo>)</mo></math></span></div>
     <div class="f-box"><span class="f-lbl">At Least One</span><code>P(&ge;1) = 1 &#8722; P(none)</code></div>
     <div class="f-box"><span class="f-lbl">Mean / Sum Link</span><code>Sum = Mean &times; Count</code></div>
-    <div class="f-box"><span class="f-lbl">Weighted Mean</span><code>(w<sub>1</sub>x<sub>1</sub> + w<sub>2</sub>x<sub>2</sub>) / (w<sub>1</sub> + w<sub>2</sub>)</code></div>
+    <div class="f-box"><span class="f-lbl">Weighted Mean</span><span class="math-row"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><msub><mi>w</mi><mrow><mn>1</mn></mrow></msub><msub><mi>x</mi><mrow><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>w</mi><mrow><mn>2</mn></mrow></msub><msub><mi>x</mi><mrow><mn>2</mn></mrow></msub></mrow><mrow><msub><mi>w</mi><mrow><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>w</mi><mrow><mn>2</mn></mrow></msub></mrow></mfrac></math></span></div>
   </div>
   <div class="callout emerald">
     <strong>Missing-Value Average Trick:</strong> If the average of 4 numbers is 30, their total is <code>4 &times; 30 = 120</code>. Always convert averages to <strong>totals</strong> before adding or removing a member! Sort data ascending before picking the <strong>median</strong>.

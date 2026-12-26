@@ -1147,6 +1147,44 @@ table.chem-tbl tbody td::before,
     padding: 6px 8px !important;
   }
 }
+
+/* === Textbook Native MathML Polish === */
+math {
+  font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", "Liberation Serif", Georgia, serif;
+  font-size: 1.06em;
+  line-height: 1.5;
+  color: inherit;
+}
+math mfrac {
+  padding: 0 2px;
+}
+.math-row {
+  display: block;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 3px 0;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+.math-row + .math-row {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dotted var(--border, rgba(128,128,128,0.28));
+}
+.math-lbl {
+  font-family: var(--font, system-ui, sans-serif);
+  font-size: 0.78em;
+  font-weight: 600;
+  opacity: 0.82;
+  margin-right: 4px;
+}
+
+.formula-eq {
+  font-family: "STIX Two Math", "Cambria Math", "Liberation Serif", Georgia, serif !important;
+  font-size: 15.5px !important;
+  letter-spacing: 0.01em !important;
+}
+
 </style>
 <script>/*ue-theme-sync*/(function(){try{var u=localStorage.getItem("unitexams-theme");if(u){var m={dark:"charcoal",charcoal:"charcoal",oled:"oled",light:"paper",paper:"paper",sepia:"sepia"}[u]||"charcoal";document.documentElement.setAttribute("data-theme",m);localStorage.setItem("chem_notes_theme_v1",m);}else{localStorage.setItem("unitexams-theme","dark");}}catch(e){}})();</script>
 </head>
