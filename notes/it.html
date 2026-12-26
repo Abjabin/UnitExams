@@ -1,0 +1,2007 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="charcoal">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Comprehensive offline Grade 12 Information Technology (IT) Short Notes covering Units 1–6 of the Ethiopian MoE New Curriculum textbook.">
+<title>IT Notes — Grade 12 Information Technology</title>
+<style>
+  /* ================= THEME TOKENS ================= */
+  :root, [data-theme="charcoal"] {
+    --bg: #141619;
+    --bg-elev: #1b1e23;
+    --card: #1f2329;
+    --card-alt: #252a32;
+    --border: #313742;
+    --text: #e8eaed;
+    --muted: #a0a8b4;
+    --code-bg: #101215;
+    --code-text: #d8e2dc;
+    --accent: #10b981;
+    --accent-soft: rgba(16, 185, 129, 0.14);
+    --accent-border: rgba(16, 185, 129, 0.42);
+    --warn-bg: rgba(245, 158, 11, 0.12);
+    --warn-border: rgba(245, 158, 11, 0.45);
+    --warn-text: #fbbf24;
+    --err-bg: rgba(239, 68, 68, 0.12);
+    --err-border: rgba(239, 68, 68, 0.42);
+    --err-text: #f87171;
+    --shadow: 0 2px 10px rgba(0,0,0,0.28);
+  }
+  [data-theme="oled"] {
+    --bg: #000000;
+    --bg-elev: #08090a;
+    --card: #0e1012;
+    --card-alt: #15181c;
+    --border: #262a30;
+    --text: #f2f4f7;
+    --muted: #9aa3af;
+    --code-bg: #050607;
+    --code-text: #e1f2ea;
+    --accent: #10b981;
+    --accent-soft: rgba(16, 185, 129, 0.16);
+    --accent-border: rgba(16, 185, 129, 0.5);
+    --warn-bg: rgba(245, 158, 11, 0.12);
+    --warn-border: rgba(245, 158, 11, 0.48);
+    --warn-text: #fbbf24;
+    --err-bg: rgba(239, 68, 68, 0.12);
+    --err-border: rgba(239, 68, 68, 0.45);
+    --err-text: #f87171;
+    --shadow: none;
+  }
+  [data-theme="paper"] {
+    --bg: #faf6ee;
+    --bg-elev: #f3ede0;
+    --card: #ffffff;
+    --card-alt: #f7f2e8;
+    --border: #dfd6c5;
+    --text: #1f1d18;
+    --muted: #5c564b;
+    --code-bg: #f1ece1;
+    --code-text: #1f2421;
+    --accent: #059669;
+    --accent-soft: rgba(16, 185, 129, 0.11);
+    --accent-border: rgba(5, 150, 105, 0.4);
+    --warn-bg: rgba(217, 119, 6, 0.09);
+    --warn-border: rgba(217, 119, 6, 0.4);
+    --warn-text: #92400e;
+    --err-bg: rgba(220, 38, 38, 0.08);
+    --err-border: rgba(220, 38, 38, 0.35);
+    --err-text: #991b1b;
+    --shadow: 0 1px 6px rgba(31, 29, 24, 0.06);
+  }
+  [data-theme="sepia"] {
+    --bg: #f1e7d0;
+    --bg-elev: #e7dbc0;
+    --card: #f7efe0;
+    --card-alt: #ede2cb;
+    --border: #cfc0a2;
+    --text: #342818;
+    --muted: #66543c;
+    --code-bg: #e5d7bb;
+    --code-text: #2a2216;
+    --accent: #047857;
+    --accent-soft: rgba(4, 120, 87, 0.11);
+    --accent-border: rgba(4, 120, 87, 0.42);
+    --warn-bg: rgba(180, 83, 9, 0.1);
+    --warn-border: rgba(180, 83, 9, 0.42);
+    --warn-text: #78350f;
+    --err-bg: rgba(185, 28, 28, 0.09);
+    --err-border: rgba(185, 28, 28, 0.38);
+    --err-text: #7f1d1d;
+    --shadow: 0 1px 5px rgba(52, 40, 24, 0.08);
+  }
+
+  /* ================= RESET & BASE ================= */
+  *, *::before, *::after { box-sizing: border-box; }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15.5px;
+    line-height: 1.62;
+    overflow-x: hidden;
+    padding-bottom: 56px;
+  }
+
+  /* Baseline-locked sup/sub */
+  sup, sub {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+  sup { top: -0.5em; }
+  sub { bottom: -0.25em; }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 0.87em;
+    background: var(--code-bg);
+    color: var(--accent);
+    padding: 1px 5px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+  }
+  pre {
+    margin: 10px 0;
+    background: var(--code-bg);
+    color: var(--code-text);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 12px 13px;
+    overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  pre code {
+    background: none;
+    border: none;
+    padding: 0;
+    color: inherit;
+    font-size: inherit;
+  }
+  .code-label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: -4px;
+  }
+
+  /* ================= 3-PART HEADER ================= */
+  .app-header {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+    height: 52px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px;
+  }
+  .hub-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .hub-link:hover { border-color: var(--accent); text-decoration: none; }
+  .header-title {
+    margin: 0;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .theme-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .theme-btn:hover { border-color: var(--accent); }
+  .theme-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: inline-block;
+  }
+
+  /* Progress strip */
+  .progress-rail {
+    height: 3px;
+    background: var(--border);
+    position: sticky;
+    top: 52px;
+    z-index: 59;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    transition: width 0.25s ease;
+  }
+
+  /* ================= TOOLBAR: SEARCH + UNIT PILLS ================= */
+  .controls-wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 12px 12px 0;
+  }
+  .search-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .search-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .search-input {
+    width: 100%;
+    padding: 10px 36px 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--accent); }
+  .search-clear {
+    position: absolute;
+    right: 8px;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 16px;
+    cursor: pointer;
+    padding: 4px;
+    display: none;
+  }
+  .search-clear.visible { display: inline-flex; }
+  .search-meta {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .pill-strip {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+  .pill {
+    flex: 0 0 auto;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .pill:hover, .pill.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  /* ================= MAIN CONTAINER ================= */
+  .container {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 8px 12px 24px;
+  }
+
+  /* Hero card */
+  .hero {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .hero h2 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    line-height: 1.25;
+  }
+  .hero p {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  @media (min-width: 560px) {
+    .stat-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+  .stat-box {
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .stat-val { font-size: 16px; font-weight: 700; color: var(--accent); }
+  .stat-lbl { font-size: 11.5px; color: var(--muted); }
+
+  /* Filter row for bookmarks */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 10px 0 14px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .filter-btn {
+    padding: 5px 10px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--card-alt);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .filter-btn.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* ================= UNIT SECTIONS ================= */
+  .unit {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .unit.hidden-by-filter { display: none; }
+  .unit-head {
+    padding: 14px 16px;
+    background: var(--card-alt);
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    align-items: start;
+  }
+  .unit-kicker {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    margin-bottom: 3px;
+  }
+  .unit-head h2 {
+    margin: 0;
+    font-size: 18.5px;
+    line-height: 1.25;
+  }
+  .unit-pages {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .unit-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 9px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .icon-btn.on {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .unit-body {
+    padding: 14px 16px 18px;
+  }
+
+  /* Subsections */
+  .subsec {
+    padding: 12px 0;
+    border-bottom: 1px dashed var(--border);
+  }
+  .subsec:last-child { border-bottom: none; padding-bottom: 0; }
+  .subsec.hidden-by-search { display: none; }
+  .subsec h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    color: var(--accent);
+    line-height: 1.3;
+  }
+  .subsec h4 {
+    margin: 12px 0 6px;
+    font-size: 14.5px;
+    color: var(--text);
+  }
+  .subsec p { margin: 0 0 9px; }
+  .subsec ul, .subsec ol {
+    margin: 6px 0 10px;
+    padding-left: 20px;
+  }
+  .subsec li { margin-bottom: 4px; }
+
+  /* Callouts */
+  .callout {
+    margin: 10px 0;
+    padding: 10px 12px;
+    border-radius: 9px;
+    border: 1px solid var(--accent-border);
+    background: var(--accent-soft);
+    font-size: 14px;
+  }
+  .callout strong.tag {
+    display: inline-block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    margin-right: 6px;
+  }
+  .trap {
+    margin: 10px 0;
+    padding: 10px 12px;
+    border-radius: 9px;
+    border: 1px solid var(--warn-border);
+    background: var(--warn-bg);
+    font-size: 14px;
+  }
+  .trap strong.tag {
+    display: inline-block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--warn-text);
+    margin-right: 6px;
+  }
+  .bug {
+    margin: 10px 0;
+    padding: 10px 12px;
+    border-radius: 9px;
+    border: 1px solid var(--err-border);
+    background: var(--err-bg);
+    font-size: 14px;
+  }
+  .bug strong.tag {
+    display: inline-block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--err-text);
+    margin-right: 6px;
+  }
+
+  /* Two-column mini cards */
+  .card-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin: 10px 0;
+  }
+  @media (min-width: 640px) {
+    .card-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .mini-card {
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+  .mini-card h5 {
+    margin: 0 0 4px;
+    font-size: 13.5px;
+    color: var(--accent);
+  }
+  .mini-card p { margin: 0; }
+
+  /* ================= RESPONSIVE TABLES (.cell-val CSS GRID) ================= */
+  .table-wrap {
+    margin: 10px 0;
+    width: 100%;
+    overflow-x: auto;
+  }
+  table.rtable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  table.rtable thead th {
+    text-align: left;
+    padding: 9px 10px;
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 12.5px;
+  }
+  table.rtable tbody td {
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table.rtable tbody td .cell-val {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2px;
+    min-width: 0;
+    word-break: break-word;
+  }
+  @media (max-width: 640px) {
+    table.rtable thead { display: none; }
+    table.rtable, table.rtable tbody, table.rtable tr {
+      display: block;
+      width: 100%;
+    }
+    table.rtable tr {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      margin-bottom: 9px;
+      background: var(--card-alt);
+      overflow: hidden;
+    }
+    table.rtable tbody td {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 8px;
+      align-items: start;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      padding: 7px 10px;
+    }
+    table.rtable tbody td:last-child { border-bottom: none; }
+    table.rtable tbody td::before {
+      content: attr(data-label);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+  }
+
+  /* ================= INLINE SVGs ================= */
+  .svg-box {
+    margin: 12px 0;
+    padding: 12px;
+    border-radius: 10px;
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    text-align: center;
+  }
+  .svg-box svg {
+    width: 100%;
+    max-width: 640px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+  .svg-cap {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* ================= COLLAPSIBLE REVIEW / WORKED ================= */
+  details.qa {
+    margin: 8px 0;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--card-alt);
+    overflow: hidden;
+  }
+  details.qa summary {
+    padding: 9px 12px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13.5px;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  details.qa summary::-webkit-details-marker { display: none; }
+  details.qa summary::after {
+    content: "+";
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1;
+  }
+  details.qa[open] summary::after { content: "−"; }
+  details.qa .qa-body {
+    padding: 0 12px 11px;
+    border-top: 1px solid var(--border);
+    font-size: 13.5px;
+    padding-top: 9px;
+  }
+
+  /* Highlight search */
+  mark.hl {
+    background: rgba(16, 185, 129, 0.3);
+    color: inherit;
+    border-radius: 3px;
+    padding: 0 2px;
+  }
+
+  /* Back to top */
+  .top-btn {
+    position: fixed;
+    right: 14px;
+    bottom: 14px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--accent-border);
+    background: var(--card);
+    color: var(--accent);
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 55;
+  }
+  .top-btn.show { display: flex; }
+
+  .site-footer {
+    max-width: 920px;
+    margin: 18px auto 0;
+    padding: 0 12px;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= 3-PART HEADER ================= -->
+<header class="app-header">
+  <a class="hub-link" href="../index.html" aria-label="Back to Study Hub">&#8249; Hub</a>
+  <h1 class="header-title">IT Notes</h1>
+  <button class="theme-btn" id="themeBtn" type="button" title="Switch Reading Theme" aria-label="Switch Reading Theme">
+    <span class="theme-dot"></span>
+    <span id="themeLabel">Charcoal</span>
+  </button>
+</header>
+<div class="progress-rail" aria-hidden="true">
+  <div class="progress-fill" id="progressFill"></div>
+</div>
+
+<!-- ================= SEARCH & UNIT PILLS ================= -->
+<div class="controls-wrap">
+  <div class="search-row">
+    <div class="search-input-wrap">
+      <input class="search-input" id="searchInput" type="search" placeholder="Search concepts, SQL, XML, Python, CLI tools…" aria-label="Search IT notes">
+      <button class="search-clear" id="searchClear" type="button" aria-label="Clear search">&times;</button>
+    </div>
+    <div class="search-meta" id="searchMeta">6 units</div>
+  </div>
+  <nav class="pill-strip" aria-label="Quick-jump to unit">
+    <a class="pill active" href="#unit-1">U1 · IS &amp; Ethics</a>
+    <a class="pill" href="#unit-2">U2 · Emerging Tech</a>
+    <a class="pill" href="#unit-3">U3 · DBMS &amp; SQL</a>
+    <a class="pill" href="#unit-4">U4 · XML &amp; Web</a>
+    <a class="pill" href="#unit-5">U5 · Maintenance</a>
+    <a class="pill" href="#unit-6">U6 · Python</a>
+  </nav>
+</div>
+
+<main class="container">
+
+  <!-- HERO OVERVIEW -->
+  <section class="hero">
+    <h2>Grade 12 Information Technology — Deep Short Notes</h2>
+    <p>Authoritative coverage of <strong>all 6 units</strong> from Ethiopia’s New Curriculum <em>Grade 12 IT Student Textbook</em> (MoE, August 2023; Book pp. 1–200 / PDF pp. 8–207). Grades 9–11 IT textbooks are not in Drive; everything here is grounded directly in Grade 12 IT.</p>
+    <div class="stat-grid">
+      <div class="stat-box"><div class="stat-val">6 Units</div><div class="stat-lbl">Complete Coverage</div></div>
+      <div class="stat-box"><div class="stat-val">200 pp.</div><div class="stat-lbl">Book pp. (210 PDF)</div></div>
+      <div class="stat-box"><div class="stat-val" id="readCount">0 / 6</div><div class="stat-lbl">Units Marked Read</div></div>
+      <div class="stat-box"><div class="stat-val" id="bmCount">0</div><div class="stat-lbl">Bookmarked</div></div>
+    </div>
+  </section>
+
+  <!-- FILTER BAR -->
+  <div class="filter-bar">
+    <span id="filterStatus">Showing all units · Progress saved locally</span>
+    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+      <button class="filter-btn active" data-filter="all" type="button">All</button>
+      <button class="filter-btn" data-filter="bookmarked" type="button">Bookmarked</button>
+      <button class="filter-btn" data-filter="unread" type="button">Unread</button>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       UNIT 1: INFORMATION SYSTEMS AND THEIR APPLICATIONS
+  ================================================================ -->
+  <article class="unit" id="unit-1" data-unit="u1">
+    <header class="unit-head">
+      <div>
+        <span class="unit-kicker">Unit 1 · Foundations &amp; Society</span>
+        <h2>Information Systems and Their Applications</h2>
+        <div class="unit-pages">Book pp. 1–28 · PDF pp. 8–35</div>
+      </div>
+      <div class="unit-actions">
+        <button class="icon-btn bm-btn" data-target="u1" type="button" aria-label="Bookmark Unit 1">Bookmark</button>
+        <button class="icon-btn read-btn" data-target="u1" type="button" aria-label="Mark Unit 1 as read">Mark Read</button>
+      </div>
+    </header>
+    <div class="unit-body">
+
+      <section class="subsec">
+        <h3>1.1 Mechanism First: Why Information Systems Create New Dilemmas</h3>
+        <p>An <strong>Information System (IS)</strong> is a set of interrelated components working together to collect, process, store, and disseminate information to support decision-making. <strong>Information Technology (IT)</strong> refers specifically to the computers, storage, networking, physical devices, infrastructure, and processes used to create, process, store, secure, and exchange electronic data.</p>
+        <p>Because technology evolves faster than traditional laws and professional codes (unlike medicine or education), digital tools create brand-new situations involving privacy, copying, consent, automation, waste, and human health.</p>
+
+        <h4>1.1.1 Ethical &amp; Legal Issues (Book pp. 2–5)</h4>
+        <div class="table-wrap">
+          <table class="rtable">
+            <thead><tr><th>Issue</th><th>Core Meaning</th><th>Key Mechanism &amp; Ethiopian Context</th></tr></thead>
+            <tbody>
+              <tr>
+                <td data-label="Issue"><span class="cell-val"><strong>Privacy</strong></span></td>
+                <td data-label="Meaning"><span class="cell-val">Protecting personal data stored in digital systems from unauthorized viewing or access.</span></td>
+                <td data-label="Context"><span class="cell-val">Accounts (email, social media, banking) must be guarded by passwords. Employers monitoring staff computers must still respect individual privacy.</span></td>
+              </tr>
+              <tr>
+                <td data-label="Issue"><span class="cell-val"><strong>Digital Ownership</strong></span></td>
+                <td data-label="Meaning"><span class="cell-val">Ability to access, use, and protect data/knowledge about ourselves or works we own.</span></td>
+                <td data-label="Context"><span class="cell-val">Copy–paste makes digital works hard to control. Using others’ work without permission violates ownership rights and risks legal action.</span></td>
+              </tr>
+              <tr>
+                <td data-label="Issue"><span class="cell-val"><strong>Information Gathering</strong></span></td>
+                <td data-label="Meaning"><span class="cell-val">Apps and systems collecting user data, credentials, or behavior during operation.</span></td>
+                <td data-label="Context"><span class="cell-val">Raises the critical question of <strong>consent</strong>—what is gathered and why. Inspect third-party requests before sharing personal credentials.</span></td>
+              </tr>
+              <tr>
+                <td data-label="Issue"><span class="cell-val"><strong>Information Security &amp; Liability</strong></span></td>
+                <td data-label="Meaning"><span class="cell-val">Protecting online financial/personal records from breaches that cause liability or <strong>identity theft</strong>.</span></td>
+                <td data-label="Context"><span class="cell-val">In Ethiopia, cyber breaches must be reported promptly to the designated national body: <strong>INSA</strong> (Information Network Security Agency / Administration).</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout"><strong class="tag">Key Term</strong><strong>Cyber Warrior:</strong> A well-trained, skilled IT or information security professional who manages computer networks and system operations to defend personal, organizational, and national digital sovereignty.</div>
+      </section>
+
+      <section class="subsec">
+        <h3>1.1.2 Social, 1.1.3 Environmental &amp; 1.1.4 Health Issues (Book pp. 5–13)</h3>
+        <div class="card-grid">
+          <div class="mini-card">
+            <h5>Social Benefits vs. Negative Social Issues</h5>
+            <p><strong>Benefits:</strong> Narrowing the digital divide, AI &amp; AR public tools, digital platforms for business and entertainment.<br>
+            <strong>Negatives:</strong> (1) <strong>Socialization gaps</strong> (devices replacing family/cafe conversation); (2) <strong>Cyberbullying</strong> (malicious online content, harassment, online GBV); (3) <strong>Social media &amp; gaming addiction</strong> (behavioral addiction impairing academics &amp; mental health); (4) <strong>Plagiarism</strong> (presenting another’s work/ideas as your own without acknowledgement — Oxford definition); (5) <strong>Cybercrime</strong> (using a computer for illegal ends such as fraud, identity theft, or privacy/IP violations); (6) <strong>Job displacement &amp; creation</strong> (automation replaces routine roles like cashiers/data entry clerks while demanding higher skills).</p>
+          </div>
+          <div class="mini-card">
+            <h5>Environmental Issues &amp; Green Solutions</h5>
+            <p>Electronics contain non-biodegradable materials and toxic heavy metals — <strong>cadmium, lead, and mercury</strong> — that leak into soil, water, plants, and animals.<br>
+            <strong>E-waste management:</strong> Systematic gathering, recovery, safe recycling, and low-impact disposal.<br>
+            <strong>Green / Clean technologies:</strong> Solar panels, electric vehicles, smart meters, wind turbines, natural gas.<br>
+            <strong>Paperless &amp; virtual labs:</strong> Email, online portals, and remote virtual collaboration cut deforestation and travel carbon emissions.</p>
+          </div>
+        </div>
+        <div class="callout"><strong class="tag">Health Dual Effect</strong><strong>Health Information Systems (HIS)</strong> improve care delivery, real-time monitoring, and patient messaging via mobile devices. However, <em>unmanaged device use</em> causes sleeping disorders, stress, loss of attention, reduced productivity, <strong>musculoskeletal pain</strong> (back, neck, shoulders, arms, chest, feet), vision problems / eye strain, headaches, and obesity from prolonged sitting.</div>
+      </section>
+
+      <section class="subsec">
+        <h3>1.2 Intellectual Property Rights (Book pp. 14–17)</h3>
+        <p>Under <strong>Ethiopian Intellectual Property Office Establishment Proclamation No. 320/2003</strong>, intellectual property is a legal right over a creative work of the human intellect — managed online through the <strong>EIPO</strong> portal (<code>https://eipo.gov.et/</code>). Definitions in the textbook follow the World Intellectual Property Organization (<strong>WIPO</strong>).</p>
+
+        <div class="table-wrap">
+          <table class="rtable">
+            <thead><tr><th>IP Type</th><th>What It Protects</th><th>Duration &amp; Registration</th><th>Textbook Examples</th></tr></thead>
+            <tbody>
+              <tr>
+                <td data-label="IP Type"><span class="cell-val"><strong>Trade Secret</strong></span></td>
+                <td data-label="Protects"><span class="cell-val">Confidential business information giving a competitive edge; may be sold or licensed.</span></td>
+                <td data-label="Duration"><span class="cell-val">As long as kept secret (unfair disclosure is a violation).</span></td>
+                <td data-label="Examples"><span class="cell-val">Customer lists, source code, software processes, Coca-Cola / Pepsi / Sprite recipes.</span></td>
+              </tr>
+              <tr>
+                <td data-label="IP Type"><span class="cell-val"><strong>Patent</strong></span></td>
+                <td data-label="Protects"><span class="cell-val">Exclusive right for an <strong>invention</strong> (new, non-obvious, useful) in exchange for public disclosure.</span></td>
+                <td data-label="Duration"><span class="cell-val">Limited duration; must apply &amp; meet authority standards.</span></td>
+                <td data-label="Examples"><span class="cell-val">Light bulb, telephone, Bluetooth, Amazon One-Click, Google PageRank algorithm.</span></td>
+              </tr>
+              <tr>
+                <td data-label="IP Type"><span class="cell-val"><strong>Copyright</strong></span></td>
+                <td data-label="Protects"><span class="cell-val">Original works of authorship (literary, music, art, computer software, architecture, GUIs).</span></td>
+                <td data-label="Duration"><span class="cell-val"><strong>Automatic upon creation</strong> (expires over time); registration needed to sue for infringement.</span></td>
+                <td data-label="Examples"><span class="cell-val">Books, songs, codebases, graphical user interfaces (GUIs).</span></td>
+              </tr>
+              <tr>
+                <td data-label="IP Type"><span class="cell-val"><strong>Trademark</strong></span></td>
+                <td data-label="Protects"><span class="cell-val">A sign, word, phrase, or symbol distinguishing goods/services of one enterprise from another.</span></td>
+                <td data-label="Duration"><span class="cell-val">Can be held <strong>indefinitely</strong> through continued use; registration adds protection.</span></td>
+                <td data-label="Examples"><span class="cell-val">Meta, Microsoft, RIDE logos/names.</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="trap"><strong class="tag">Exam Trap</strong><strong>Copyright vs. Patent vs. Trademark:</strong> Copyright protects <em>expression/authorship</em> automatically upon creation. Patent protects <em>inventions</em> (requires filing + public disclosure + limited duration). Trademark protects <em>brand identity/signs</em> and can last <strong>indefinitely</strong>.</div>
+      </section>
+
+      <section class="subsec">
+        <h3>1.3 Digital Identity, 1.4 Collaboration &amp; 1.5 Digital Citizenship (Book pp. 17–23)</h3>
+        <p><strong>Digital Identity:</strong> A collection of information about an individual, organization, or electronic device that exists online. Good digital identity management involves <em>limiting shared data, avoiding excessive/redundant storage, checking what is stored, and correcting inaccurate data</em>. Verification methods include database checks, document/ID verification, and <strong>biometric verification</strong> (e.g., fingerprint). Ethiopia’s <strong>National ID project</strong> is part of the <strong>Digital Ethiopia 2025</strong> strategy.</p>
+
+        <div class="svg-box">
+          <svg viewBox="0 0 600 185" role="img" aria-label="Digital Collaboration Triangle: People, Collaborative Tools, and Devices">
+            <rect x="0" y="0" width="600" height="185" fill="none"/>
+            <line x1="300" y1="36" x2="120" y2="145" stroke="currentColor" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="5 4"/>
+            <line x1="300" y1="36" x2="480" y2="145" stroke="currentColor" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="5 4"/>
+            <line x1="120" y1="145" x2="480" y2="145" stroke="currentColor" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="5 4"/>
+            <rect x="210" y="12" width="180" height="48" rx="10" fill="#10b981" fill-opacity="0.16" stroke="#10b981" stroke-width="2"/>
+            <text x="300" y="34" text-anchor="middle" fill="currentColor" font-size="14" font-weight="700">1. People</text>
+            <text x="300" y="51" text-anchor="middle" fill="currentColor" font-size="11" opacity="0.8">Workflows &amp; Communication</text>
+            <rect x="24" y="120" width="192" height="52" rx="10" fill="#10b981" fill-opacity="0.12" stroke="#10b981" stroke-width="1.8"/>
+            <text x="120" y="143" text-anchor="middle" fill="currentColor" font-size="14" font-weight="700">2. Collaborative Tools</text>
+            <text x="120" y="160" text-anchor="middle" fill="currentColor" font-size="11" opacity="0.8">Chat · Files · PM · Viz · Notes</text>
+            <rect x="384" y="120" width="192" height="52" rx="10" fill="#10b981" fill-opacity="0.12" stroke="#10b981" stroke-width="1.8"/>
+            <text x="480" y="143" text-anchor="middle" fill="currentColor" font-size="14" font-weight="700">3. Devices</text>
+            <text x="480" y="160" text-anchor="middle" fill="currentColor" font-size="11" opacity="0.8">Smartphones · Tablets · Laptops</text>
+            <circle cx="300" cy="112" r="24" fill="none" stroke="#10b981" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <text x="300" y="110" text-anchor="middle" fill="#10b981" font-size="10" font-weight="700">Digital</text>
+            <text x="300" y="122" text-anchor="middle" fill="#10b981" font-size="10" font-weight="700">Synergy</text>
+          </svg>
+          <div class="svg-cap">Figure 1: Three components of Digital Collaboration (Grade 12 IT, Section 1.4.1, pp. 19–20).</div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="rtable">
+            <thead><tr><th>Tool Category</th><th>Core Features</th><th>Textbook Examples</th></tr></thead>
+            <tbody>
+              <tr>
+                <td data-label="Category"><span class="cell-val"><strong>Communication</strong></span></td>
+                <td data-label="Features"><span class="cell-val">Messaging, conference calling, video chats with screen sharing, privacy/access settings.</span></td>
+                <td data-label="Examples"><span class="cell-val">Microsoft Teams, Skype, Google Meet, Zoom, Cisco Webex, Slack, Microsoft Yammer.</span></td>
+              </tr>
+              <tr>
+                <td data-label="Category"><span class="cell-val"><strong>Docs &amp; File Sharing</strong></span></td>
+                <td data-label="Features"><span class="cell-val">Comments, track changes, versioning, editing permissions, folder sharing.</span></td>
+                <td data-label="Examples"><span class="cell-val">Google Drive, Google Docs, Dropbox, MS SharePoint, MediaFire.</span></td>
+              </tr>
+              <tr>
+                <td data-label="Category"><span class="cell-val"><strong>Project Management</strong></span></td>
+                <td data-label="Features"><span class="cell-val">Project planning, task tracking, assignment workflows.</span></td>
+                <td data-label="Examples"><span class="cell-val">Trello, Asana (textbook typo: Asena), ClickUp.</span></td>
+              </tr>
+              <tr>
+                <td data-label="Category"><span class="cell-val"><strong>Data Visualization</strong></span></td>
+                <td data-label="Features"><span class="cell-val">Multiple visual styles, fast rendering, large data handling.</span></td>
+                <td data-label="Examples"><span class="cell-val">Google Charts, Tableau, Power BI, Grafana, Chartist, FusionCharts, Datawrapper, Infogram.</span></td>
+              </tr>
+              <tr>
+                <td data-label="Category"><span class="cell-val"><strong>Notetaking</strong></span></td>
+                <td data-label="Features"><span class="cell-val">Quickly capturing and organizing notes, ideas, and web clippings.</span></td>
+                <td data-label="Examples"><span class="cell-val">Evernote, Microsoft OneNote, Google Keep.</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p><strong>Digital Citizenship (1.5):</strong> Responsible, positive, critical, and empathetic use of technology to engage with society. Textbook stresses the <strong>do’s</strong> (not just don’ts): using tech to improve your community, engaging respectfully with differing beliefs, voicing concerns to public leaders, and verifying the validity of online sources. <strong>Textbook Example:</strong> The 2021 Ethiopian <code>#It_is_my_dam</code> movement on Twitter, Facebook, Instagram, and LinkedIn supporting the Grand Ethiopian Renaissance Dam (<strong>GERD</strong>).</p>
+
+        <details class="qa">
+          <summary>Unit 1 Review Focus &amp; Worked Answers (Book pp. 26–27)</summary>
+          <div class="qa-body">
+            <ul>
+              <li><strong>True/False:</strong> Q1 <strong>True</strong> · Q2 <strong>True</strong> · Q3 <strong>False</strong> (ethical/legal concerns become <em>more</em> important) · Q4 <strong>False</strong> (physical locks don’t solve digital breaches) · Q5 <strong>True</strong> · Q6 <strong>True</strong>.</li>
+              <li><strong>MCQ:</strong> Q1 <strong>A (Data Creation)</strong> — the 4 issues are Privacy, Digital Ownership, Information Gathering, and Security/Liability · Q3 <strong>A (Environmental Information Systems)</strong> · Q4 <strong>A (Adaptability to use technology)</strong> — positive, not negative · Q5 <strong>D (Copyright)</strong> protects expressions like art/writing.</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+    </div>
+  </article>
+
+  <!-- ================================================================
+       UNIT 2: EMERGING TECHNOLOGIES
+  ================================================================ -->
+  <article class="unit" id="unit-2" data-unit="u2">
+    <header class="unit-head">
+      <div>
+        <span class="unit-kicker">Unit 2 · Data, Cloud &amp; Connected Devices</span>
+        <h2>Emerging Technologies</h2>
+        <div class="unit-pages">Book pp. 29–59 · PDF pp. 36–66</div>
+      </div>
+      <div class="unit-actions">
+        <button class="icon-btn bm-btn" data-target="u2" type="button" aria-label="Bookmark Unit 2">Bookmark</button>
+        <button class="icon-btn read-btn" data-target="u2" type="button" aria-label="Mark Unit 2 as read">Mark Read</button>
+      </div>
+    </header>
+    <div class="unit-body">
+
+      <section class="subsec">
+        <h3>2.1 Big Data &amp; the 5 V’s (Book pp. 30–37)</h3>
+        <p><strong>Big Data</strong> refers to data collections so massive and complex that conventional data-processing software or standard database tools cannot handle them. Sources include PoS transactional logs, IoT endpoints, social media posts, smartphone location data, and customer surveys — moved through a <strong>data pipeline</strong> from generation to enterprise storage.</p>
+
+        <div class="svg-box">
+          <svg viewBox="0 0 600 120" role="img" aria-label="The 5 Vs of Big Data">
+            <g font-family="system-ui, sans-serif">
+              <rect x="8" y="16" width="108" height="86" rx="10" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-width="1.8"/>
+              <text x="62" y="42" text-anchor="middle" fill="#10b981" font-size="14" font-weight="800">Volume</text>
+              <text x="62" y="64" text-anchor="middle" fill="currentColor" font-size="11">Massive scale</text>
+              <text x="62" y="80" text-anchor="middle" fill="currentColor" font-size="10.5" opacity="0.75">generated daily</text>
+
+              <rect x="127" y="16" width="108" height="86" rx="10" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-width="1.8"/>
+              <text x="181" y="42" text-anchor="middle" fill="#10b981" font-size="14" font-weight="800">Variety</text>
+              <text x="181" y="64" text-anchor="middle" fill="currentColor" font-size="11">Structured, semi,</text>
+              <text x="181" y="80" text-anchor="middle" fill="currentColor" font-size="10.5" opacity="0.75">unstructured</text>
+
+              <rect x="246" y="16" width="108" height="86" rx="10" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-width="1.8"/>
+              <text x="300" y="42" text-anchor="middle" fill="#10b981" font-size="14" font-weight="800">Velocity</text>
+              <text x="300" y="64" text-anchor="middle" fill="currentColor" font-size="11">Speed of creation</text>
+              <text x="300" y="80" text-anchor="middle" fill="currentColor" font-size="10.5" opacity="0.75">in real time</text>
+
+              <rect x="365" y="16" width="108" height="86" rx="10" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-width="1.8"/>
+              <text x="419" y="42" text-anchor="middle" fill="#10b981" font-size="14" font-weight="800">Veracity</text>
+              <text x="419" y="64" text-anchor="middle" fill="currentColor" font-size="11">Reliability &amp;</text>
+              <text x="419" y="80" text-anchor="middle" fill="currentColor" font-size="10.5" opacity="0.75">trustworthiness</text>
+
+              <rect x="484" y="16" width="108" height="86" rx="10" fill="#10b981" fill-opacity="0.22" stroke="#10b981" stroke-width="2"/>
+              <text x="538" y="42" text-anchor="middle" fill="#10b981" font-size="14" font-weight="800">Value</text>
+              <text x="538" y="64" text-anchor="middle" fill="currentColor" font-size="11">Actionable insights</text>
+              <text x="538" y="80" text-anchor="middle" fill="currentColor" font-size="10.5" opacity="0.75">worth storing</text>
+            </g>
+          </svg>
+          <div class="svg-cap">Figure 2: The 5 V’s of Big Data (Grade 12 IT, pp. 31–32). Note: emails, PDFs, photos, video, and audio illustrate Variety.</div>
+        </div>
+
+        <ul>
+          <li><strong>Ethiopian Initiatives:</strong> Ethiopian Airlines, Ethio Telecom, the Artificial Intelligence Center, and local banks use Big Data to improve customer service and segmentation.</li>
+          <li><strong>6 Benefits:</strong> Customer acquisition &amp; retention (Amazon, Netflix, Spotify personalization), targeted ads, product development, price optimization, risk management, and faster/better decision-making.</li>
+          <li><strong>7 Sectors:</strong> Healthcare (medical records, telemedicine, wearables), Education (personalized &amp; blended learning, admissions), Banking (real-time fraud detection, auditing/compliance), Agriculture (smart/precision farming: rainfall, water, fertilizer), Manufacturing (predicting faults), Retail (PoS, inventory, loyalty cards), Transportation (route optimization, traffic/congestion control).</li>
+          <li><strong>4 Challenges:</strong> (1) Managing rapid growth/storage, (2) Shortage of data professionals (data scientists, analysts, engineers), (3) Securing huge data repositories, (4) Integrating diverse multi-source data.</li>
+        </ul>
+      </section>
+
+      <section class="subsec">
+        <h3>2.2 Cloud Computing: Deployment &amp; Service Models (Book pp. 37–46)</h3>
+        <p><strong>Cloud Computing</strong> means storing and accessing data and computing services (servers, storage, networking, databases) <strong>on-demand over the Internet</strong> instead of your local computer (e.g., Gmail, Google Maps, Amazon, Netflix, PayPal, Spotify, Adobe Creative Cloud, Kindle).</p>
+        <ul>
+          <li><strong>5 Benefits:</strong> Accessibility &amp; mobility (supports <em>inclusive education</em> tools like voice recognition, word prediction, text-to-speech), flexibility (real-time sharing), automatic updates &amp; scalability, optimized security, and controlled <strong>pay-as-you-go</strong> costs (hosting a site on the cloud vs. buying physical server hardware + public IP + OS setup).</li>
+          <li><strong>6 Limitations:</strong> Server/internet downtime, security &amp; privacy risk, data ownership &amp; transparency, inflexibility (vendor lock-in to formats/apps), lack of customer support, and unexpected hidden fees/cost.</li>
+        </ul>
+
+        <div class="table-wrap">
+          <table class="rtable">
+            <thead><tr><th>Cloud Type</th><th>Who Uses / Owns It</th><th>Key Advantage &amp; Use Case</th></tr></thead>
+            <tbody>
+              <tr>
+                <td data-label="Type"><span class="cell-val"><strong>Public Cloud</strong></span></td>
+                <td data-label="Model"><span class="cell-val">Provider’s shared hardware logically isolated across clients.</span></td>
+                <td data-label="Use Case"><span class="cell-val">Lowest upfront cost; e.g., renting 10 GB of cloud storage.</span></td>
+              </tr>
+              <tr>
+                <td data-label="Type"><span class="cell-val"><strong>Private Cloud</strong></span></td>
+                <td data-label="Model"><span class="cell-val">All resources dedicated to one organization (on-prem or hosted).</span></td>
+                <td data-label="Use Case"><span class="cell-val">Maximum security/privacy control for sensitive data.</span></td>
+              </tr>
+              <tr>
+                <td data-label="Type"><span class="cell-val"><strong>Hybrid Cloud</strong></span></td>
+                <td data-label="Model"><span class="cell-val">Combination of Public + Private clouds.</span></td>
+                <td data-label="Use Case"><span class="cell-val">Public-facing apps on public cloud; confidential data on private cloud.</span></td>
+              </tr>
+              <tr>
+                <td data-label="Type"><span class="cell-val"><strong>Community Cloud</strong></span></td>
+                <td data-label="Model"><span class="cell-val">Multi-tenant platform shared by organizations in the same field.</span></td>
+                <td data-label="Use Case"><span class="cell-val">Shared compliance/security (government, healthcare, finance).</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-wrap">
+          <table class="rtable">
+            <thead><tr><th>Service Model</th><th>What Provider Gives You</th><th>Analogy / Core Trait</th><th>Textbook Examples</th></tr></thead>
+            <tbody>
+              <tr>
+                <td data-label="Model"><span class="cell-val"><strong>SaaS</strong> (Software as a Service)</span></td>
+                <td data-label="Provides"><span class="cell-val">Ready-to-use applications accessed via browser/Internet on subscription.</span></td>
+                <td data-label="Trait"><span class="cell-val">No local install or maintenance; works on any Internet device.</span></td>
+                <td data-label="Examples"><span class="cell-val">Google Workspace, Dropbox, MS Office 365, Slack, Cisco WebEx, Concur, GoToMeeting.</span></td>
+              </tr>
+              <tr>
+                <td data-label="Model"><span class="cell-val"><strong>PaaS</strong> (Platform as a Service)</span></td>
+                <td data-label="Provides"><span class="cell-val">Cloud dev/deploy environment (storage, networking, testing, hosting).</span></td>
+                <td data-label="Trait"><span class="cell-val">School gives you paper, paint &amp; brushes — you paint the picture.</span></td>
+                <td data-label="Examples"><span class="cell-val">Windows Azure, Heroku, Force.com, Google App Engine, Apache Stratos, OpenShift.</span></td>
+              </tr>
+              <tr>
+                <td data-label="Model"><span class="cell-val"><strong>IaaS</strong> (Infrastructure as a Service)</span></td>
+                <td data-label="Provides"><span class="cell-val">Virtualized computing resources (VMs, storage, networks) online.</span></td>
+                <td data-label="Trait"><span class="cell-val">Fundamental compute package for cutting IT hardware costs.</span></td>
+                <td data-label="Examples"><span class="cell-val">AWS (Amazon Web Services), Cisco Metapod, Microsoft Azure, Google Compute Engine (GCE).</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="subsec">
+        <h3>2.3 Fog Computing &amp; 2.4 Internet of Things (IoT) (Book pp. 46–55)</h3>
+        <p><strong>Fog Computing</strong> extends the cloud by placing <strong>fog nodes</strong> closer to the data source (at the edge) with local processing and storage. Instead of sending every raw stream (such as continuous video surveillance) across congested backbone networks to a central cloud, fog nodes decide what to analyze locally and what to push to the cloud — <strong>reducing latency</strong>, improving mobility, and raising Quality of Service.</p>
+
+        <div class="svg-box">
+          <svg viewBox="0 0 600 130" role="img" aria-label="4-Component IoT and Fog-to-Cloud Architecture">
+            <rect x="8" y="24" width="124" height="72" rx="10" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-width="1.8"/>
+            <text x="70" y="50" text-anchor="middle" fill="#10b981" font-size="12.5" font-weight="700">1. Sensors</text>
+            <text x="70" y="68" text-anchor="middle" fill="currentColor" font-size="10.5">Temp, smoke, GPS,</text>
+            <text x="70" y="82" text-anchor="middle" fill="currentColor" font-size="10.5">humidity, motion</text>
+
+            <polygon points="138,56 154,60 138,64" fill="#10b981"/>
+            <line x1="132" y1="60" x2="146" y2="60" stroke="#10b981" stroke-width="2"/>
+
+            <rect x="158" y="24" width="124" height="72" rx="10" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-width="1.8"/>
+            <text x="220" y="50" text-anchor="middle" fill="#10b981" font-size="12.5" font-weight="700">2. Connectivity</text>
+            <text x="220" y="68" text-anchor="middle" fill="currentColor" font-size="10.5">Wi-Fi, Bluetooth,</text>
+            <text x="220" y="82" text-anchor="middle" fill="currentColor" font-size="10.5">Cellular, Ethernet</text>
+
+            <polygon points="288,56 304,60 288,64" fill="#10b981"/>
+            <line x1="282" y1="60" x2="296" y2="60" stroke="#10b981" stroke-width="2"/>
+
+            <rect x="308" y="24" width="128" height="72" rx="10" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.8"/>
+            <text x="372" y="50" text-anchor="middle" fill="#10b981" font-size="12.5" font-weight="700">3. Data Process</text>
+            <text x="372" y="68" text-anchor="middle" fill="currentColor" font-size="10.5">Fog / Cloud logic,</text>
+            <text x="372" y="82" text-anchor="middle" fill="currentColor" font-size="10.5">AI / computer vision</text>
+
+            <polygon points="442,56 458,60 442,64" fill="#10b981"/>
+            <line x1="436" y1="60" x2="450" y2="60" stroke="#10b981" stroke-width="2"/>
+
+            <rect x="462" y="24" width="130" height="72" rx="10" fill="#10b981" fill-opacity="0.22" stroke="#10b981" stroke-width="2"/>
+            <text x="527" y="50" text-anchor="middle" fill="#10b981" font-size="12.5" font-weight="700">4. User Interface</text>
+            <text x="527" y="68" text-anchor="middle" fill="currentColor" font-size="10.5">Alerts, mobile app,</text>
+            <text x="527" y="82" text-anchor="middle" fill="currentColor" font-size="10.5">auto rules/actions</text>
+
+            <text x="300" y="118" text-anchor="middle" fill="currentColor" font-size="10.5" opacity="0.75">Edge / Fog nodes sit between Sensors (1) and Central Cloud (3) to cut latency.</text>
+          </svg>
+          <div class="svg-cap">Figure 3: Complete 4-component IoT workflow (Grade 12 IT, Section 2.4.2, pp. 51–52).</div>
+        </div>
+
+        <p><strong>IoT Advantages:</strong> Efficiency (voice assistants: Siri, Alexa, Google Home, Cortana), technical optimization, convenience, improved customer experience, conservation (smart cities), personalization. <strong>IoT Limitations:</strong> Security &amp; privacy risks, connectivity &amp; power dependence, complexity/incompatibility of standards, and higher deployment cost.</p>
+
+        <div class="table-wrap">
+          <table class="rtable">
+            <thead><tr><th>IoT Industry / Area (Table 2.1)</th><th>Textbook Applications</th></tr></thead>
+            <tbody>
+              <tr><td data-label="Area"><span class="cell-val"><strong>Home</strong></span></td><td data-label="Uses"><span class="cell-val">Smoke detector, lights, door/window locks, smart thermostat, heating control, smart outlets.</span></td></tr>
+              <tr><td data-label="Area"><span class="cell-val"><strong>Health</strong></span></td><td data-label="Uses"><span class="cell-val">Remote patient monitoring, diabetes monitor implant, calorie/temperature/heart tracking.</span></td></tr>
+              <tr><td data-label="Area"><span class="cell-val"><strong>Fitness &amp; Wellness</strong></span></td><td data-label="Uses"><span class="cell-val">Tracking heart rate, activity levels, and training plans via wearables.</span></td></tr>
+              <tr><td data-label="Area"><span class="cell-val"><strong>Factory &amp; Industry</strong></span></td><td data-label="Uses"><span class="cell-val">Production line control, supply chain real-time goods &amp; asset tracking.</span></td></tr>
+              <tr><td data-label="Area"><span class="cell-val"><strong>Agriculture</strong></span></td><td data-label="Uses"><span class="cell-val">Automatic watering and soil monitoring.</span></td></tr>
+              <tr><td data-label="Area"><span class="cell-val"><strong>Cars &amp; Smart Cities</strong></span></td><td data-label="Uses"><span class="cell-val">Connected cars (auto billing/insurance/parking); traffic, waste &amp; water management.</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <details class="qa">
+          <summary>Unit 2 Review Focus &amp; Worked Answers (Book pp. 57–58)</summary>
+          <div class="qa-body">
+            <ul>
+              <li><strong>MCQ:</strong> Q1 <strong>B</strong> (Big Data is <em>not</em> processed using conventional techniques) · Q2 <strong>A (Velocity)</strong> · Q3 <strong>A (True)</strong> · Q4 <strong>D (Word Processing Applications)</strong>.</li>
+              <li><strong>Matching II(a):</strong> Hybrid Cloud → <strong>B</strong> · PaaS → <strong>C (Windows Azure)</strong> · MS Office 365 → <strong>A (SaaS)</strong> · Public Cloud → <strong>E</strong>.</li>
+              <li><strong>Matching II(b):</strong> Home → <strong>B (Smoke Detector)</strong> · Health → <strong>E</strong> · Fitness → <strong>C</strong> · Factory → <strong>F (Asset Tracking)</strong> · Agriculture → <strong>D (Soil Monitoring)</strong> · Smart Cities → <strong>A (Traffic management)</strong>.</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+    </div>
+  </article>
+
+  <!-- ================================================================
+       UNIT 3: DATABASE MANAGEMENT SYSTEM
+  ================================================================ -->
+  <article class="unit" id="unit-3" data-unit="u3">
+    <header class="unit-head">
+      <div>
+        <span class="unit-kicker">Unit 3 · RDBMS &amp; SQL</span>
+        <h2>Database Management System</h2>
+        <div class="unit-pages">Book pp. 60–99 · PDF pp. 67–106</div>
+      </div>
+      <div class="unit-actions">
+        <button class="icon-btn bm-btn" data-target="u3" type="button" aria-label="Bookmark Unit 3">Bookmark</button>
+        <button class="icon-btn read-btn" data-target="u3" type="button" aria-label="Mark Unit 3 as read">Mark Read</button>
+      </div>
+    </header>
+    <div class="unit-body">
+
+      <section class="subsec">
+        <h3>3.1 Relational Database Fundamentals (Book pp. 61–64)</h3>
+        <p>A <strong>Relational Database Management System (RDBMS)</strong> creates, maintains, and controls access to data stored in two-dimensional <strong>tables (relations)</strong>. Examples: <em>Microsoft Access, Oracle, Microsoft SQL Server, MySQL, SQLite, IBM DB2, PostgreSQL</em>. Major objects in MS Access: <strong>Tables, Queries, Forms, and Reports</strong>.</p>
+        <ul>
+          <li><strong>Column / Field / Attribute:</strong> A property describing an entity (e.g., <code>Sid</code>, <code>SName</code>, <code>FName</code>). Each field has a name and a <strong>data type</strong>.</li>
+          <li><strong>Row / Record / Tuple:</strong> One complete instance of the entity containing one value per column.</li>
+          <li><strong>Primary Key (PK):</strong> A field that <em>uniquely identifies</em> every record in a table (no duplicates allowed, e.g., <code>Sid</code> in <code>Students</code>).</li>
+          <li><strong>Foreign Key (FK):</strong> A field in a child table referencing the PK of a parent table to build a relationship (e.g., <code>Sid</code> in <code>MarkList</code> can repeat across multiple courses!).</li>
+        </ul>
+
+        <div class="svg-box">
+          <svg viewBox="0 0 600 165" role="img" aria-label="Relational Database Primary Key to Foreign Key One-to-Many Schema">
+            <rect x="14" y="18" width="175" height="122" rx="8" fill="#10b981" fill-opacity="0.1" stroke="#10b981" stroke-width="1.8"/>
+            <rect x="14" y="18" width="175" height="28" rx="8" fill="#10b981" fill-opacity="0.26"/>
+            <text x="101" y="37" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">DEPARTMENT</text>
+            <text x="26" y="66" fill="#10b981" font-size="11.5" font-weight="700">PK  D_Number CHAR(10)</text>
+            <text x="26" y="88" fill="currentColor" font-size="11.5">    D_Name TEXT(20)</text>
+            <text x="26" y="110" fill="currentColor" font-size="11.5">    D_Location TEXT</text>
+
+            <line x1="189" y1="62" x2="295" y2="62" stroke="#10b981" stroke-width="2.2"/>
+            <text x="202" y="54" fill="#10b981" font-size="13" font-weight="800">1</text>
+            <text x="275" y="54" fill="#10b981" font-size="16" font-weight="800">&#8734;</text>
+            <text x="242" y="79" text-anchor="middle" fill="currentColor" font-size="10.5" opacity="0.8">1-to-many</text>
+
+            <rect x="295" y="12" width="290" height="140" rx="8" fill="#10b981" fill-opacity="0.08" stroke="#10b981" stroke-width="1.8"/>
+            <rect x="295" y="12" width="290" height="28" rx="8" fill="#10b981" fill-opacity="0.22"/>
+            <text x="440" y="31" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">COURSE</text>
+            <text x="309" y="61" fill="#10b981" font-size="11.5" font-weight="700">FK  C_Department CHAR(10) REFERENCES DEPT</text>
+            <text x="309" y="82" fill="#10b981" font-size="11.5" font-weight="700">PK  C_Code CHAR(20)</text>
+            <text x="309" y="103" fill="currentColor" font-size="11.5">    C_Name TEXT(20)</text>
+            <text x="309" y="122" fill="currentColor" font-size="11.5">    C_Description TEXT</text>
+            <text x="309" y="141" fill="currentColor" font-size="11.5">    Contact_Hr INT</text>
+          </svg>
+          <div class="svg-cap">Figure 4: PK–FK relationship (<code>1</code> = one side, <code>∞</code> = many side). Both keys MUST share the exact same data type and size!</div>
+        </div>
+      </section>
+
+      <section class="subsec">
+        <h3>3.2 SQL Taxonomy &amp; MS Access Workflow (Book pp. 64–68)</h3>
+        <div class="table-wrap">
+          <table class="rtable">
+            <thead><tr><th>SQL Category</th><th>Purpose</th><th>Core Commands</th></tr></thead>
+            <tbody>
+              <tr>
+                <td data-label="Category"><span class="cell-val"><strong>DDL</strong> (Data Definition)</span></td>
+                <td data-label="Purpose"><span class="cell-val">Create, alter, or delete database <em>structure</em> (tables &amp; relationships).</span></td>
+                <td data-label="Commands"><span class="cell-val"><code>CREATE TABLE</code>, <code>ALTER TABLE</code>, <code>DROP TABLE</code></span></td>
+              </tr>
+              <tr>
+                <td data-label="Category"><span class="cell-val"><strong>DML</strong> (Data Manipulation)</span></td>
+                <td data-label="Purpose"><span class="cell-val">Insert, modify, or delete <em>records/data</em> inside tables.</span></td>
+                <td data-label="Commands"><span class="cell-val"><code>INSERT INTO</code>, <code>UPDATE</code>, <code>DELETE</code></span></td>
+              </tr>
+              <tr>
+                <td data-label="Category"><span class="cell-val"><strong>DQL</strong> (Data Query)</span></td>
+                <td data-label="Purpose"><span class="cell-val">Query and retrieve all or subsets of records.</span></td>
+                <td data-label="Commands"><span class="cell-val"><code>SELECT</code> (with <code>FROM</code>, <code>WHERE</code>, <code>ORDER BY</code>)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Running SQL in MS Access:</strong> Open Access → <em>Blank database</em> → <strong>Create</strong> tab → <strong>Query Design</strong> → close the <em>Show Table</em> popup → switch dropdown (top-left) to <strong>SQL View</strong> → write SQL → click <strong>Run</strong> (Design tab → Results group) or double-click a saved query.</p>
+      </section>
+
+      <section class="subsec">
+        <h3>3.2.2 DDL &amp; MS Access SQL Data Types (Book pp. 69–78)</h3>
+        <div class="table-wrap">
+          <table class="rtable">
+            <thead><tr><th>MS Access SQL Type</th><th>Description</th><th>Size / Range</th></tr></thead>
+            <tbody>
+              <tr><td data-label="Type"><span class="cell-val"><code>CHAR</code> / <code>CHAR(n)</code></span></td><td data-label="Desc"><span class="cell-val">Text or non-calculated numbers (phone, IDs). Truncates values longer than <code>n</code>.</span></td><td data-label="Size"><span class="cell-val">Up to 255 chars</span></td></tr>
+              <tr><td data-label="Type"><span class="cell-val"><code>TEXT</code> / <code>TEXT(n)</code></span></td><td data-label="Desc"><span class="cell-val">Lengthy text or text+number combinations.</span></td><td data-label="Size"><span class="cell-val">Up to 63,999 chars</span></td></tr>
+              <tr><td data-label="Type"><span class="cell-val"><code>INTEGER</code> / <code>INT</code></span></td><td data-label="Desc"><span class="cell-val">Long integer; cannot specify a custom size limit.</span></td><td data-label="Size"><span class="cell-val">-2,147,483,648 to 2,147,483,647</span></td></tr>
+              <tr><td data-label="Type"><span class="cell-val"><code>DATETIME</code></span></td><td data-label="Desc"><span class="cell-val">Dates (<code>dd-mm-yyyy</code> / <code>yyyy-mm-dd</code>) &amp; times (<code>hh:mm:ss</code>).</span></td><td data-label="Size"><span class="cell-val">Years 100–9999; 01:00:00–23:59:59</span></td></tr>
+              <tr><td data-label="Type"><span class="cell-val"><code>CURRENCY</code></span></td><td data-label="Desc"><span class="cell-val">Monetary values used in calculations.</span></td><td data-label="Size"><span class="cell-val">8 bytes</span></td></tr>
+              <tr><td data-label="Type"><span class="cell-val"><code>COUNTER</code></span></td><td data-label="Desc"><span class="cell-val">Auto-incrementing unique number (by 1) or random ID.</span></td><td data-label="Size"><span class="cell-val">4 bytes</span></td></tr>
+              <tr><td data-label="Type"><span class="cell-val"><code>Yes/No</code></span></td><td data-label="Desc"><span class="cell-val">Boolean (Yes/No, True/False, On/Off).</span></td><td data-label="Size"><span class="cell-val">1 bit</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <span class="code-label">DDL Syntax Examples (Create · Alter · Drop)</span>
+<pre><code>-- Create parent table with PRIMARY KEY
+CREATE TABLE DEPARTMENT (
+    D_Number   CHAR(10) PRIMARY KEY,
+    D_Name     TEXT(20),
+    D_Location TEXT
+);
+
+-- Create child table with FOREIGN KEY
+CREATE TABLE COURSE (
+    Contact_Hr    INT,
+    C_Name        TEXT(20),
+    C_Description TEXT,
+    C_Department  CHAR(10) REFERENCES DEPARTMENT(D_Number),
+    C_Code        CHAR(20) PRIMARY KEY
+);
+
+-- Modify column size, add/drop column, add PK or FK
+ALTER TABLE COURSE ALTER COLUMN C_Department CHAR(10);
+ALTER TABLE COURSE DROP COLUMN C_Department;
+ALTER TABLE COURSE ADD COLUMN C_Department CHAR(10);
+ALTER TABLE TEACHER ADD PRIMARY KEY (teacher_id);
+ALTER TABLE COURSE ADD FOREIGN KEY (C_Department)
+    REFERENCES DEPARTMENT (D_Number);
+
+-- Permanently remove table AND all its records (irreversible!)
+DROP TABLE COURSE;</code></pre>
+        <div class="trap"><strong class="tag">Exam Trap</strong>Always define table relationships <strong>before inserting records</strong>, and verify PK &amp; FK share the <em>same data type and size</em>. If a string exceeds <code>TEXT(20)</code>, MS Access silently truncates extra characters (spaces count as 1 character!).</div>
+      </section>
+
+      <section class="subsec">
+        <h3>3.2.3 DML &amp; 3.2.4 DQL — SELECT Queries (Book pp. 78–94)</h3>
+        <span class="code-label">DML: INSERT · UPDATE · DELETE</span>
+<pre><code>-- INSERT Option 1 (all columns, positional order)
+INSERT INTO COURSE VALUES (3, 'Chemistry', 'Organic chemistry', '105', 'NS1421');
+
+-- INSERT Option 2 (selected columns; omitted columns stay blank/default)
+INSERT INTO COURSE (Contact_Hr, C_Name, C_Department, C_Code)
+VALUES (4, 'Biology', '102', 'NS2323');
+
+-- UPDATE (always include WHERE unless updating EVERY row!)
+UPDATE Teacher SET T_Salary = 15000 WHERE T_Salary &lt; 10000;
+UPDATE Teacher SET T_Salary = 20000 WHERE T_sex = 'female';
+
+-- DELETE (use PK in WHERE; omit WHERE =&gt; deletes ALL rows!)
+DELETE FROM Teacher WHERE T_IDNO = 'Teach/2312/91';
+DELETE FROM table_name;    -- deletes all rows (structure stays)
+DELETE * FROM table_name;  -- MS Access form to delete all rows</code></pre>
+        <div class="callout"><strong class="tag">Referential Rule</strong>In a 1-to-many relationship, you <strong>cannot delete a parent record</strong> (one side, e.g., a <code>DEPARTMENT</code>) while matching child records (many side: <code>Students</code>, <code>Teacher</code>, <code>Course</code>) still reference it. Delete or reassign the child rows first.</div>
+
+        <span class="code-label">DQL: SELECT · WHERE · BETWEEN · AND/OR · ORDER BY · 2-Table Join</span>
+<pre><code>-- All columns &amp; rows
+SELECT * FROM COURSE;
+
+-- Specific columns + single criterion (SQL standard uses single quotes for strings)
+SELECT S_Fname, S_MName, S_LName, S_sex
+FROM STUDENT
+WHERE s_sex = 'male';
+
+-- DATETIME &amp; logical operators (AND, OR, BETWEEN ... AND)
+SELECT CustomerId, SalesDate, Amount FROM SALES
+WHERE SalesDate &gt;= '01-05-2020' AND Amount &gt; 12000;
+
+SELECT CustomerId, SalesDate FROM SALES
+WHERE SalesDate BETWEEN '01-01-2020' AND '30-02-2020';  -- inclusive endpoints!
+
+SELECT CustomerId, SalesDate, Amount FROM SALES
+WHERE Amount &lt; 1000 OR Amount &gt; 15000;
+
+-- Sorting (ASC is default; DESC reverses order)
+SELECT T_First_Name, T_Middle_Name, T_Sex, T_Salary
+FROM TEACHER
+ORDER BY T_Salary DESC;
+
+-- Joining TWO tables (qualify column names as Table.Column to prevent clashes)
+SELECT COURSE.Course_id, COURSE.Course_name, COURSE.Grade, CourseOffering.Semester
+FROM COURSE, CourseOffering
+WHERE COURSE.Course_id = CourseOffering.Course_code
+  AND Semester = 'I';</code></pre>
+
+        <div class="bug"><strong class="tag">Textbook Typo Alert</strong>On <strong>Book pp. 97–98 (Review Q10–12)</strong>, the printed textbook accidentally pasted <em>“Which of the following is used to define a header for HTML tables?”</em> as the prompt for three SQL questions! Look at the options: Q10 tests valid <code>INSERT INTO</code> (<strong>B</strong>), Q11 tests valid <code>UPDATE ... SET</code> (<strong>B</strong>), and Q12 tests valid <code>DELETE FROM ... WHERE</code> (<strong>C</strong>).</div>
+
+        <details class="qa">
+          <summary>Worked Debugging: Activity 3.5 Q3 &amp; 3.9 Q2 + Review Answers</summary>
+          <div class="qa-body">
+            <ul>
+              <li><strong>Activity 3.5 Q3 fixes:</strong> (a) Missing comma before <code>P_Age</code> and missing closing <code>)</code>. (b) Missing keyword <code>TABLE</code> after <code>CREATE</code>. (c) Missing parentheses around <code>Patient(pid)</code> and misspelled <code>REFERENCE</code> + missing table name (should be <code>REFERENCES Physician(id)</code>).</li>
+              <li><strong>Activity 3.9 Q2 fixes:</strong> (a) <code>INSERT IN TO</code> has a space (must be <code>INSERT INTO</code>) and only 3 values supplied for 4 columns. (b) Strings `'teacher_id'`, `'Sex'`, `'Age'` are literal text labels, not real records/data types. (c) 3 columns listed `(Student_id, Name, Sex)` but only 2 values given.</li>
+              <li><strong>Review MCQs (pp. 96–98):</strong> Q1 <strong>D (DDL)</strong> · Q2 <strong>C (DML)</strong> · Q3 <strong>B (application)</strong> · Q4 <strong>B (DELETE)</strong> · Q5 <strong>A (CREATE)</strong> · Q6 <strong>A (DELETE)</strong> · Q7 <strong>C (SQL)</strong> · Q8 <strong>B (RDBMS)</strong> · Q9 <strong>C</strong> (<code>PASSWORD</code> is alphanumeric so needs <code>char(15)</code>, not <code>int</code>) · Q13 <strong>D</strong> (<code>SELECT All</code> is invalid; use <code>SELECT *</code>).</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+    </div>
+  </article>
+
+  <!-- ================================================================
+       UNIT 4: WEB AUTHORING (XML & PUBLISHING)
+  ================================================================ -->
+  <article class="unit" id="unit-4" data-unit="u4">
+    <header class="unit-head">
+      <div>
+        <span class="unit-kicker">Unit 4 · XML &amp; Website Publishing</span>
+        <h2>Web Authoring</h2>
+        <div class="unit-pages">Book pp. 100–134 · PDF pp. 107–141</div>
+      </div>
+      <div class="unit-actions">
+        <button class="icon-btn bm-btn" data-target="u4" type="button" aria-label="Bookmark Unit 4">Bookmark</button>
+        <button class="icon-btn read-btn" data-target="u4" type="button" aria-label="Mark Unit 4 as read">Mark Read</button>
+      </div>
+    </header>
+    <div class="unit-body">
+
+      <section class="subsec">
+        <h3>4.1 XML Anatomy, DTD &amp; Tree Structure (Book pp. 101–107)</h3>
+        <p><strong>XML (eXtensible Markup Language)</strong> is a markup language designed to <strong>store, structure, and exchange data</strong> using custom user-defined tags. Presentational languages (HTML, RTF, PDF) describe <em>how data looks</em>; XML describes <em>what data is</em>. XML <strong>complements</strong> HTML rather than replacing it.</p>
+
+        <span class="code-label">Complete XML Document with Internal DTD (Book p. 103)</span>
+<pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;     &lt;!-- 1. XML Declaration --&gt;
+&lt;!DOCTYPE people [                         &lt;!-- 2. Document Type Declaration --&gt;
+  &lt;!ELEMENT people (person+)&gt;              &lt;!-- 3. Internal DTD subset --&gt;
+  &lt;!ELEMENT person (name)&gt;                 &lt;!--    + means one or more --&gt;
+  &lt;!ELEMENT name (first, last)&gt;
+  &lt;!ELEMENT first (#PCDATA)&gt;               &lt;!--    Parsed Character Data --&gt;
+  &lt;!ELEMENT last (#PCDATA)&gt;
+]&gt;
+&lt;people&gt;                                   &lt;!-- 5. Single Root Element --&gt;
+  &lt;person&gt;                                 &lt;!-- 4. Content / Info set --&gt;
+    &lt;name personid="101"&gt;                  &lt;!--    Attribute (quoted!) --&gt;
+      &lt;first&gt;Haile&lt;/first&gt;                 &lt;!-- 6–9. Start tag, Data, End tag --&gt;
+      &lt;last&gt;Gebrselassie&lt;/last&gt;
+    &lt;/name&gt;
+  &lt;/person&gt;
+&lt;/people&gt;</code></pre>
+
+        <div class="svg-box">
+          <svg viewBox="0 0 600 170" role="img" aria-label="XML Upside-Down Tree Structure">
+            <rect x="242" y="10" width="116" height="32" rx="7" fill="#10b981" fill-opacity="0.24" stroke="#10b981" stroke-width="2"/>
+            <text x="300" y="31" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">&lt;College&gt; (root)</text>
+            <line x1="275" y1="42" x2="170" y2="68" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.8"/>
+            <line x1="325" y1="42" x2="430" y2="68" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.8"/>
+
+            <rect x="96" y="68" width="148" height="30" rx="7" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-width="1.6"/>
+            <text x="170" y="88" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="700">&lt;Department&gt; ICT</text>
+
+            <rect x="356" y="68" width="148" height="30" rx="7" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-width="1.6"/>
+            <text x="430" y="88" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="700">&lt;Department&gt; Chem</text>
+
+            <line x1="125" y1="98" x2="80" y2="128" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.5"/>
+            <line x1="170" y1="98" x2="170" y2="128" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.5"/>
+            <line x1="215" y1="98" x2="260" y2="128" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.5"/>
+
+            <rect x="26" y="128" width="108" height="28" rx="6" fill="none" stroke="#10b981" stroke-width="1.4"/>
+            <text x="80" y="147" text-anchor="middle" fill="currentColor" font-size="11">&lt;Name&gt; / &lt;dNumber&gt;</text>
+            <rect x="142" y="128" width="90" height="28" rx="6" fill="none" stroke="#10b981" stroke-width="1.4"/>
+            <text x="187" y="147" text-anchor="middle" fill="currentColor" font-size="11">&lt;Course&gt;</text>
+            <rect x="240" y="128" width="76" height="28" rx="6" fill="none" stroke="#10b981" stroke-width="1.4"/>
+            <text x="278" y="147" text-anchor="middle" fill="currentColor" font-size="11">&lt;Student&gt;</text>
+            <text x="430" y="146" text-anchor="middle" fill="currentColor" font-size="11" opacity="0.75">sub-elements: Course, Teacher, Student</text>
+          </svg>
+          <div class="svg-cap">Figure 5: XML upside-down tree hierarchy (modeled on College XML, Book pp. 120–124 &amp; XML Notepad view on PDF p. 130).</div>
+        </div>
+      </section>
+
+      <section class="subsec">
+        <h3>4.1.2 7 Well-Formed XML Rules, Naming &amp; Entities (Book pp. 107–116)</h3>
+        <ol>
+          <li><strong>One root element</strong> encloses all other elements (opening and closing tags must match).</li>
+          <li><strong>Case-sensitive:</strong> <code>&lt;Name&gt;</code> ≠ <code>&lt;name&gt;</code> ≠ <code>&lt;NAME&gt;</code>.</li>
+          <li><strong>Proper nesting (no overlap):</strong> <code>&lt;Student&gt;&lt;Name&gt;Almaz&lt;/Name&gt;&lt;/Student&gt;</code>.</li>
+          <li><strong>Attribute values must be quoted</strong> (single <code>' '</code> or double <code>" "</code>). Use single quotes if the value itself contains double quotes.</li>
+          <li><strong>Comments:</strong> <code>&lt;!-- comment --&gt;</code> (ignored by parser).</li>
+          <li><strong>Whitespace preserved:</strong> XML does <em>not</em> collapse multiple spaces (unlike HTML).</li>
+          <li><strong>Entity References</strong> escape special characters: <code>&lt;</code> (<code>&amp;lt;</code>), <code>&gt;</code> (<code>&amp;gt;</code>), <code>&amp;</code> (<code>&amp;amp;</code>), <code>'</code> (<code>&amp;apos;</code>), <code>"</code> (<code>&amp;quot;</code>). Strictly illegal inside element text: <code>&lt;</code> and <code>&amp;</code>.</li>
+        </ol>
+        <p><strong>Element Naming Rules:</strong> Case-sensitive; must start with a letter or underscore (<code>_</code>); <strong>cannot</strong> start with digits or the letters <code>XML</code>; can contain letters, digits, hyphens, underscores, and periods; <strong>no spaces</strong>. Empty elements can be <code>&lt;el&gt;&lt;/el&gt;</code> or self-closing <code>&lt;el /&gt;</code>. Custom internal parsed entities: <code>&lt;!ENTITY publisher "Berhanena Selam Printing"&gt;</code> invoked as <code>&amp;publisher;</code>. Tools: any text editor, browsers (color-coded tree with +/−), <strong>XML Notepad</strong> (Tree View &amp; <strong>XSL Output</strong> — XSL is to XML what CSS is to HTML), or oXygen.</p>
+      </section>
+
+      <section class="subsec">
+        <h3>4.2 HTML vs. XML Comparison (Table 4.2, Book pp. 117–119)</h3>
+        <div class="table-wrap">
+          <table class="rtable">
+            <thead><tr><th>Parameter</th><th>XML</th><th>HTML</th></tr></thead>
+            <tbody>
+              <tr><td data-label="Parameter"><span class="cell-val"><strong>Purpose</strong></span></td><td data-label="XML"><span class="cell-val">Store &amp; transfer data (content-driven)</span></td><td data-label="HTML"><span class="cell-val">Display / present data (format-driven)</span></td></tr>
+              <tr><td data-label="Parameter"><span class="cell-val"><strong>Tags</strong></span></td><td data-label="XML"><span class="cell-val">Custom, user-defined framework</span></td><td data-label="HTML"><span class="cell-val">Predefined (<code>&lt;body&gt;</code>, <code>&lt;b&gt;</code>, <code>&lt;i&gt;</code>)</span></td></tr>
+              <tr><td data-label="Parameter"><span class="cell-val"><strong>Case Sensitivity</strong></span></td><td data-label="XML"><span class="cell-val">Case-sensitive</span></td><td data-label="HTML"><span class="cell-val">Case-insensitive</span></td></tr>
+              <tr><td data-label="Parameter"><span class="cell-val"><strong>Closing Tags &amp; Nesting</strong></span></td><td data-label="XML"><span class="cell-val">Mandatory; strict nesting required</span></td><td data-label="HTML"><span class="cell-val">Not always required; forgiving</span></td></tr>
+              <tr><td data-label="Parameter"><span class="cell-val"><strong>Attribute Quotes</strong></span></td><td data-label="XML"><span class="cell-val">Strictly required</span></td><td data-label="HTML"><span class="cell-val">Optional in many cases</span></td></tr>
+              <tr><td data-label="Parameter"><span class="cell-val"><strong>Coding Errors</strong></span></td><td data-label="XML"><span class="cell-val">No errors allowed</span></td><td data-label="HTML"><span class="cell-val">Small errors ignored</span></td></tr>
+              <tr><td data-label="Parameter"><span class="cell-val"><strong>Whitespace</strong></span></td><td data-label="XML"><span class="cell-val">Preserved</span></td><td data-label="HTML"><span class="cell-val">Collapsed to single space</span></td></tr>
+              <tr><td data-label="Parameter"><span class="cell-val"><strong>Extension</strong></span></td><td data-label="XML"><span class="cell-val"><code>.xml</code></span></td><td data-label="HTML"><span class="cell-val"><code>.html</code> or <code>.htm</code></span></td></tr>
+              <tr><td data-label="Parameter"><span class="cell-val"><strong>Learning Curve &amp; Size</strong></span></td><td data-label="XML"><span class="cell-val">Steeper (XPath, Schema, DOM); verbose</span></td><td data-label="HTML"><span class="cell-val">Simple stack; concise</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="bug"><strong class="tag">Textbook Typo Alert</strong>On <strong>Book p. 119 (Table 4.3)</strong>, the textbook lists <em>“It does not allow users to create their tags”</em> under XML disadvantages. Ignore that line — the defining feature of XML is that it <strong>does</strong> allow custom tags! Real disadvantages listed are: requires a processing application, no intrinsic data type support, redundant/verbose syntax, and confusion with other text-based formats.</div>
+      </section>
+
+      <section class="subsec">
+        <h3>4.3 Website Publishing, Domains &amp; HTTPS/SSL (Book pp. 119–128)</h3>
+        <p><strong>Website publishing</strong> uploads your site’s root directory to a remote <strong>web server</strong> provided by a <strong>web host</strong>. Standard folder structure:</p>
+        <ul>
+          <li><code>root/</code> — top-level site folder (e.g., <code>moe.gov.et</code>)</li>
+          <li><code>index.html</code> — default homepage returned when no filename is given</li>
+          <li><code>pages/</code> — secondary pages (About, Contact) · <code>images/</code> — <code>.jpg</code>, <code>.gif</code> · <code>css/</code> — stylesheets · <code>scripts/</code> — JavaScript interactivity</li>
+        </ul>
+        <p><strong>Domain Name &amp; TLDs:</strong> Unique address after <code>www</code>. Common top-level domain extensions: <code>.com</code> (commercial), <code>.edu</code> (education), <code>.gov</code> (government), <code>.org</code> (non-profit), <code>.mil</code> (military), <code>.net</code> (network).</p>
+        <p><strong>Security — HTTP vs. HTTPS &amp; SSL:</strong> <strong>HTTPS</strong> (Hypertext Transfer Protocol Secure) protects data in transit between visitor and server/database. Enabling HTTPS requires an <strong>SSL Certificate</strong> (Secure Sockets Layer), which encrypts traffic and shows a padlock icon in the browser address bar (unsecured sites show <em>“Not secure”</em>).</p>
+
+        <details class="qa">
+          <summary>Worked Fixes (Activity 4.5) &amp; Unit 4 Review Answers (pp. 132–134)</summary>
+          <div class="qa-body">
+            <ul>
+              <li><strong>Activity 4.5:</strong> <code>&lt;note&gt;&lt;to&gt;Lucy&lt;/to&gt;&lt;from&gt;Hadar&lt;/from&gt;&lt;/note&gt;</code> · <code>&lt;student id="1010"&gt;</code> (quoted) · <code>&lt;birth_date&gt;...&lt;/birth_date&gt;</code> (matching case) · <code>&lt;compare&gt;10&amp;gt;5&lt;/compare&gt;</code> (good habit) · <code>&lt;FullName&gt;...&lt;/FullName&gt;</code> (matching case).</li>
+              <li><strong>Matching:</strong> 1→E, 2→A, 3→B, 4→C, 5→G.</li>
+              <li><strong>MCQ:</strong> Q1 <strong>C</strong> · Q2 <strong>B</strong> (note: valid syntax is <code>&lt;?xml version="1.0"?&gt;</code>) · Q3 <strong>B (Document Type Definition)</strong> · Q4 <strong>C (<code>&lt;1dollar&gt;</code>)</strong> cannot start with a digit · Q5 <strong>A (HTML)</strong> · Q6 <strong>A</strong> (XML does not replace HTML) · Q7 <strong>C (SSL certificate)</strong> · Q8 <strong>A</strong> (single root, properly nested) · Q9 <strong>A</strong> · Q10 <strong>D</strong>.</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+    </div>
+  </article>
+
+  <!-- ================================================================
+       UNIT 5: MAINTENANCE AND TROUBLESHOOTING
+  ================================================================ -->
+  <article class="unit" id="unit-5" data-unit="u5">
+    <header class="unit-head">
+      <div>
+        <span class="unit-kicker">Unit 5 · System &amp; Network Care</span>
+        <h2>Maintenance and Troubleshooting</h2>
+        <div class="unit-pages">Book pp. 135–163 · PDF pp. 142–170</div>
+      </div>
+      <div class="unit-actions">
+        <button class="icon-btn bm-btn" data-target="u5" type="button" aria-label="Bookmark Unit 5">Bookmark</button>
+        <button class="icon-btn read-btn" data-target="u5" type="button" aria-label="Mark Unit 5 as read">Mark Read</button>
+      </div>
+    </header>
+    <div class="unit-body">
+
+      <section class="subsec">
+        <h3>5.1 Software Installation &amp; Uninstallation (Book pp. 136–141)</h3>
+        <p><strong>Installation</strong> prepares software (plus <strong>device drivers</strong> and plugins) to execute. A <strong>device driver</strong> controls a specific hardware device attached to a computer. Download only from <strong>trusted sources</strong> (CD/DVD/USB, Apple App Store, Google Play, Amazon Appstore, Samsung Galaxy Apps, Huawei AppGallery) to prevent malware.</p>
+        <ul>
+          <li><strong>Windows PC Install (7 steps):</strong> Insert media → Run Setup / AutoPlay (or right-click drive → Install/Run) → Follow prompts (pass <strong>UAC</strong> admin warning, accept license, enter serial key, pick folder) → Wait for completion → Close wizard → Restart if prompted → Launch program.</li>
+          <li><strong>Windows PC Uninstall:</strong> Control Panel → <em>Uninstall a Program</em> (Programs &amp; Features) → Select program → Click <em>Uninstall/Change</em> → Confirm UAC → Follow wizard. On mobile: Manage Apps / long-press icon → Uninstall (system apps can only be <em>disabled</em>).</li>
+        </ul>
+      </section>
+
+      <section class="subsec">
+        <h3>5.2 Software Troubleshooting &amp; 5.3 System Speedup Tools (Book pp. 142–150)</h3>
+        <p><strong>Troubleshooting</strong> is a systematic approach to locating a fault and identifying its cause. <em>Hardware troubleshooting</em> covers physical devices (mouse, monitor, printer, modem); <em>software troubleshooting</em> covers OS, apps, and malware.</p>
+        <div class="table-wrap">
+          <table class="rtable">
+            <thead><tr><th>Windows Tool / Action</th><th>What It Does</th><th>When to Use / Access</th></tr></thead>
+            <tbody>
+              <tr><td data-label="Tool"><span class="cell-val"><strong>Disk Defragmenter</strong></span></td><td data-label="Does"><span class="cell-val">Rearranges fragmented file pieces into continuous sequences for faster retrieval.</span></td><td data-label="Use"><span class="cell-val">Slow hard disk access. Search <em>Disk Defragment</em>.</span></td></tr>
+              <tr><td data-label="Tool"><span class="cell-val"><strong>Disk Cleanup</strong></span></td><td data-label="Does"><span class="cell-val">Deletes temporary, unused, garbage &amp; old Internet cache files to free space.</span></td><td data-label="Use"><span class="cell-val">Run <strong>weekly</strong>. Search <em>Disk Cleanup</em>.</span></td></tr>
+              <tr><td data-label="Tool"><span class="cell-val"><strong>Windows Update</strong></span></td><td data-label="Does"><span class="cell-val">Downloads latest security patches, bug fixes &amp; features from Microsoft servers.</span></td><td data-label="Use"><span class="cell-val">Requires Internet. Search <em>Windows Update</em>.</span></td></tr>
+              <tr><td data-label="Tool"><span class="cell-val"><strong>Check Disk</strong></span></td><td data-label="Does"><span class="cell-val">Scans and fixes disk errors.</span></td><td data-label="Use"><span class="cell-val">Run <strong>weekly</strong>. C: Properties → Check.</span></td></tr>
+              <tr><td data-label="Tool"><span class="cell-val"><strong>Task Manager</strong></span></td><td data-label="Does"><span class="cell-val">Force-closes frozen/unresponsive apps (Processes → End Task).</span></td><td data-label="Use"><span class="cell-val">Shortcut: <code>Ctrl+Alt+Delete</code>.</span></td></tr>
+              <tr><td data-label="Tool"><span class="cell-val"><strong>System Restore</strong></span></td><td data-label="Does"><span class="cell-val">Saves/reverts system files, installed apps, Registry &amp; settings to a prior restore point.</span></td><td data-label="Use"><span class="cell-val">Before installing major software or after malfunctions.</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>No Sound Checklist (Example 3):</strong> Check system volume &amp; mute → Check media player’s separate volume → Verify speakers/audio/USB port or Bluetooth pairing → Update audio driver in <strong>Device Manager</strong>.</p>
+      </section>
+
+      <section class="subsec">
+        <h3>5.4 Network Troubleshooting Steps &amp; CLI Tools (Book pp. 151–158)</h3>
+        <p><strong>Local network</strong> = under your control (can fix yourself); <strong>outside network</strong> = managed by ISP/external provider. <strong>6 Basic Network Problems:</strong> (1) Cable problem, (2) Connectivity/port fault, (3) Out of reach (wireless distance/obstruction), (4) Configuration/routing issue, (5) Software/version mismatch, (6) Traffic overload.</p>
+
+        <div class="svg-box">
+          <svg viewBox="0 0 600 112" role="img" aria-label="7-Step Network Troubleshooting Process">
+            <g font-family="system-ui, sans-serif" font-size="10.2" font-weight="700" text-anchor="middle">
+              <rect x="4" y="28" width="76" height="50" rx="8" fill="#10b981" fill-opacity="0.16" stroke="#10b981" stroke-width="1.6"/>
+              <text x="42" y="50" fill="#10b981">1. Identify</text><text x="42" y="64" fill="currentColor" font-weight="400">Problem</text>
+              <line x1="80" y1="53" x2="90" y2="53" stroke="#10b981" stroke-width="1.8"/>
+
+              <rect x="90" y="28" width="76" height="50" rx="8" fill="#10b981" fill-opacity="0.16" stroke="#10b981" stroke-width="1.6"/>
+              <text x="128" y="50" fill="#10b981">2. Develop</text><text x="128" y="64" fill="currentColor" font-weight="400">Scenario</text>
+              <line x1="166" y1="53" x2="176" y2="53" stroke="#10b981" stroke-width="1.8"/>
+
+              <rect x="176" y="28" width="76" height="50" rx="8" fill="#10b981" fill-opacity="0.16" stroke="#10b981" stroke-width="1.6"/>
+              <text x="214" y="50" fill="#10b981">3. Test</text><text x="214" y="64" fill="currentColor" font-weight="400">Scenario</text>
+              <line x1="252" y1="53" x2="262" y2="53" stroke="#10b981" stroke-width="1.8"/>
+
+              <rect x="262" y="28" width="76" height="50" rx="8" fill="#10b981" fill-opacity="0.16" stroke="#10b981" stroke-width="1.6"/>
+              <text x="300" y="50" fill="#10b981">4. Plan of</text><text x="300" y="64" fill="currentColor" font-weight="400">Action</text>
+              <line x1="338" y1="53" x2="348" y2="53" stroke="#10b981" stroke-width="1.8"/>
+
+              <rect x="348" y="28" width="76" height="50" rx="8" fill="#10b981" fill-opacity="0.16" stroke="#10b981" stroke-width="1.6"/>
+              <text x="386" y="50" fill="#10b981">5. Imple-</text><text x="386" y="64" fill="currentColor" font-weight="400">ment Fix</text>
+              <line x1="424" y1="53" x2="434" y2="53" stroke="#10b981" stroke-width="1.8"/>
+
+              <rect x="434" y="28" width="76" height="50" rx="8" fill="#10b981" fill-opacity="0.16" stroke="#10b981" stroke-width="1.6"/>
+              <text x="472" y="50" fill="#10b981">6. Verify</text><text x="472" y="64" fill="currentColor" font-weight="400">System</text>
+              <line x1="510" y1="53" x2="520" y2="53" stroke="#10b981" stroke-width="1.8"/>
+
+              <rect x="520" y="28" width="76" height="50" rx="8" fill="#10b981" fill-opacity="0.24" stroke="#10b981" stroke-width="2"/>
+              <text x="558" y="50" fill="#10b981">7. Docu-</text><text x="558" y="64" fill="currentColor" font-weight="400">ment</text>
+
+              <path d="M 214 78 L 214 96 L 128 96 L 128 79" fill="none" stroke="#10b981" stroke-width="1.4" stroke-dasharray="4 3"/>
+              <text x="171" y="108" fill="currentColor" font-size="9.5" opacity="0.8">If scenario fails, return to Step 2</text>
+            </g>
+          </svg>
+          <div class="svg-cap">Figure 6: Repeatable 7-step network troubleshooting process (Grade 12 IT, pp. 154–156).</div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="rtable">
+            <thead><tr><th>CLI Command (<code>cmd</code>)</th><th>Protocol / Purpose</th><th>Example / Exam Clue</th></tr></thead>
+            <tbody>
+              <tr><td data-label="Command"><span class="cell-val"><code>ipconfig</code></span></td><td data-label="Purpose"><span class="cell-val">Displays host IP address, subnet mask, and default gateway.</span></td><td data-label="Clue"><span class="cell-val">First check for local TCP/IP settings.</span></td></tr>
+              <tr><td data-label="Command"><span class="cell-val"><code>ping</code></span></td><td data-label="Purpose"><span class="cell-val">Sends a datagram to a host and checks if it replies.</span></td><td data-label="Clue"><span class="cell-val"><code>ping 192.168.0.1</code> or <code>ping 8.8.8.8</code></span></td></tr>
+              <tr><td data-label="Command"><span class="cell-val"><code>tracert</code></span></td><td data-label="Purpose"><span class="cell-val">Shows hop-by-hop route packets take to a destination.</span></td><td data-label="Clue"><span class="cell-val">Finds <em>where</em> packets are being dropped.</span></td></tr>
+              <tr><td data-label="Command"><span class="cell-val"><code>nslookup</code></span></td><td data-label="Purpose"><span class="cell-val">Resolves hostname ↔ IP address via DNS.</span></td><td data-label="Clue"><span class="cell-val">Diagnoses DNS issues (e.g., <code>8.8.8.8</code>).</span></td></tr>
+              <tr><td data-label="Command"><span class="cell-val"><code>netstat</code></span></td><td data-label="Purpose"><span class="cell-val">Lists status of all active network connections.</span></td><td data-label="Clue"><span class="cell-val">Shows running network services/ports.</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><em>Standalone software tools:</em> packet sniffer, port scanner, protocol analyzer, Wi-Fi analyzer.</p>
+
+        <h3>5.5 Hardware Maintenance Tools (Book pp. 158–160)</h3>
+        <div class="table-wrap">
+          <table class="rtable">
+            <thead><tr><th>Hardware Tool</th><th>Primary Function</th></tr></thead>
+            <tbody>
+              <tr><td data-label="Tool"><span class="cell-val"><strong>Wire Crimper</strong></span></td><td data-label="Function"><span class="cell-val">Attaches media connectors (e.g., RJ-45) to cable ends to make/modify network cables.</span></td></tr>
+              <tr><td data-label="Tool"><span class="cell-val"><strong>Cable / Line Tester</strong></span></td><td data-label="Function"><span class="cell-val">Verifies whether a signal transmits properly across a UTP/network cable.</span></td></tr>
+              <tr><td data-label="Tool"><span class="cell-val"><strong>Punch Down Tool</strong></span></td><td data-label="Function"><span class="cell-val">Connects cable wires directly to a patch panel or punch-down block in a wiring closet.</span></td></tr>
+              <tr><td data-label="Tool"><span class="cell-val"><strong>Tone Generator</strong></span></td><td data-label="Function"><span class="cell-val">Sends an electrical signal through a pair of UTP wires to trace cables / confirm connectivity.</span></td></tr>
+              <tr><td data-label="Tool"><span class="cell-val"><strong>Multimeter</strong></span></td><td data-label="Function"><span class="cell-val">Measures electrical properties: <strong>voltage, current, and resistance</strong> (handheld or bench-top).</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <details class="qa">
+          <summary>Unit 5 Review Answers (Book p. 162)</summary>
+          <div class="qa-body">
+            <p><strong>MCQ:</strong> Q1 <strong>A (Network troubleshooting)</strong> · Q2 <strong>D (All)</strong> · Q3 <strong>A (Finding the source)</strong> · Q4 <strong>A (Develop a scenario)</strong> · Q5 <strong>B (<code>ipconfig</code>)</strong>.</p>
+          </div>
+        </details>
+      </section>
+    </div>
+  </article>
+
+  <!-- ================================================================
+       UNIT 6: FUNDAMENTALS OF PROGRAMMING (PYTHON)
+  ================================================================ -->
+  <article class="unit" id="unit-6" data-unit="u6">
+    <header class="unit-head">
+      <div>
+        <span class="unit-kicker">Unit 6 · Python Flow, PVM &amp; Debugging</span>
+        <h2>Fundamentals of Programming</h2>
+        <div class="unit-pages">Book pp. 164–200 · PDF pp. 171–207</div>
+      </div>
+      <div class="unit-actions">
+        <button class="icon-btn bm-btn" data-target="u6" type="button" aria-label="Bookmark Unit 6">Bookmark</button>
+        <button class="icon-btn read-btn" data-target="u6" type="button" aria-label="Mark Unit 6 as read">Mark Read</button>
+      </div>
+    </header>
+    <div class="unit-body">
+
+      <section class="subsec">
+        <h3>6.1 Flow Control &amp; 6.1.1 Conditionals (Book pp. 165–178)</h3>
+        <p><strong>Program flow control</strong> is the order in which statements execute. Python uses three constructs: <strong>Sequential</strong> (line-by-line), <strong>Conditional / Branching</strong> (<code>if</code>, <code>if…else</code>, <code>if…elif…else</code>), and <strong>Iterative / Looping</strong> (<code>for</code>, <code>while</code>).</p>
+        <p><strong>Comparison Operators (Table 6.1):</strong> <code>==</code> (equals — <em>not</em> <code>=</code> which assigns!), <code>!=</code> (not equal), <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>. Logical operators: <code>and</code>, <code>or</code>, <code>not</code>.</p>
+
+        <span class="code-label">Python Conditionals + Logical Operators (Book pp. 171–177)</span>
+<pre><code># Even or Odd check (if...else)
+num = int(input("Input integer number: "))
+if num % 2 == 0:
+    print(num, "is Even number")
+else:
+    print(num, "is Odd number")
+
+# Multi-branch age classification (if...elif...else)
+age = 80
+if age &lt; 13:
+    print("You are a Child!")
+elif age &lt; 18:
+    print("You are Adolescent!")
+elif age &lt; 60:
+    print("You are Adult!")
+else:
+    print("You are Senior Adult!")   # prints this for age = 80
+
+# Combining conditions with 'and' / 'or'
+isBodyTemperatureHigh = True
+isCoughing = True
+if isBodyTemperatureHigh and isCoughing:
+    print("Advice to test Covid 19")
+else:
+    print("You are healthy")</code></pre>
+        <div class="trap"><strong class="tag">Syntax Trap (Fig. 6.5)</strong>In Python, <strong>indentation defines code blocks</strong> (minimum 1 space, consistent within the same block — NOT just for readability!). Common errors: (1) missing colon <code>:</code> after condition, (2) missing indentation (<code>SyntaxError: expected an indented block</code>), (3) inconsistent spaces in the same block (<code>SyntaxError: unexpected indent</code>), (4) empty <code>if</code> body. Parentheses around the condition are optional.</div>
+      </section>
+
+      <section class="subsec">
+        <h3>6.1.2 Loops, <code>range()</code>, <code>break</code> &amp; <code>continue</code> (Book pp. 178–186)</h3>
+        <div class="table-wrap">
+          <table class="rtable">
+            <thead><tr><th><code>range()</code> Form</th><th>Generated Sequence</th><th>Key Rule</th></tr></thead>
+            <tbody>
+              <tr><td data-label="Syntax"><span class="cell-val"><code>range(5)</code></span></td><td data-label="Output"><span class="cell-val"><code>0, 1, 2, 3, 4</code></span></td><td data-label="Rule"><span class="cell-val">Starts at <code>0</code>, stops <strong>before</strong> <code>5</code> (excludes stop value!).</span></td></tr>
+              <tr><td data-label="Syntax"><span class="cell-val"><code>range(5, 9)</code></span></td><td data-label="Output"><span class="cell-val"><code>5, 6, 7, 8</code></span></td><td data-label="Rule"><span class="cell-val">Starts at <code>x</code>, ends before <code>y</code>, step = <code>+1</code>.</span></td></tr>
+              <tr><td data-label="Syntax"><span class="cell-val"><code>range(9, 41, 4)</code></span></td><td data-label="Output"><span class="cell-val"><code>9, 13, 17, 21, 25, 29, 33, 37</code></span></td><td data-label="Rule"><span class="cell-val">Starts at <code>x</code>, ends before <code>y</code>, step = <code>z</code>.</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <span class="code-label">for · while · break · continue (Book pp. 180–186)</span>
+<pre><code># break: exits loop completely (Fig. 6.18 -&gt; prints Java, Python)
+languages = ["Java", "Python", "C++", "C Sharp", "Java Script"]
+for lang in languages:
+    print(lang)
+    if lang == "Python":
+        break
+
+# continue: skips ONLY current iteration (Fig. 6.19 -&gt; skips C++)
+for lang in languages:
+    if lang == "C++":
+        continue
+    print(lang)
+
+# while loop (must increment count, otherwise INFINITE LOOP!)
+count = 1
+while count &lt; 5:
+    print(count)
+    count += 1          # prints 1, 2, 3, 4
+
+# Subtle placement trap (Fig. 6.23, escape = 7):
+escape = 7
+count = 1
+while count &lt; 10:
+    count += 1          # incremented BEFORE print!
+    if count == escape:
+        continue
+    print(count)        # prints 2, 3, 4, 5, 6, 8, 9, 10 (skips 1 and 7!)</code></pre>
+      </section>
+
+      <section class="subsec">
+        <h3>6.2 Comments, 6.3 Python Interpreter &amp; 6.4 Debugging (Book pp. 186–194)</h3>
+        <ul>
+          <li><strong>Comments (<code>#</code>):</strong> Non-executable text ignored by the interpreter. In IDLE: Format menu → <em>Comment Out Region</em> (<code>Alt+3</code>) and <em>Uncomment Region</em> (<code>Alt+4</code>).</li>
+          <li><strong>Python Interpreters:</strong> IDLE, CPython, Jython, PyPy, IronPython, online editors.</li>
+        </ul>
+
+        <div class="svg-box">
+          <svg viewBox="0 0 600 105" role="img" aria-label="Python Interpreter Pipeline: .py to .pyc to PVM to Output">
+            <rect x="12" y="22" width="128" height="58" rx="9" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-width="1.8"/>
+            <text x="76" y="47" text-anchor="middle" fill="#10b981" font-size="12.5" font-weight="700">Source Code</text>
+            <text x="76" y="65" text-anchor="middle" fill="currentColor" font-size="11"><code>script.py</code></text>
+
+            <line x1="140" y1="51" x2="178" y2="51" stroke="#10b981" stroke-width="2.2"/>
+            <polygon points="175,46 185,51 175,56" fill="#10b981"/>
+            <text x="160" y="41" text-anchor="middle" fill="currentColor" font-size="9.5" opacity="0.8">compile</text>
+
+            <rect x="186" y="22" width="132" height="58" rx="9" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.8"/>
+            <text x="252" y="47" text-anchor="middle" fill="#10b981" font-size="12.5" font-weight="700">Bytecode</text>
+            <text x="252" y="65" text-anchor="middle" fill="currentColor" font-size="11"><code>script.pyc</code></text>
+
+            <line x1="318" y1="51" x2="356" y2="51" stroke="#10b981" stroke-width="2.2"/>
+            <polygon points="353,46 363,51 353,56" fill="#10b981"/>
+            <text x="339" y="41" text-anchor="middle" fill="currentColor" font-size="9.5" opacity="0.8">load</text>
+
+            <rect x="364" y="22" width="126" height="58" rx="9" fill="#10b981" fill-opacity="0.22" stroke="#10b981" stroke-width="2"/>
+            <text x="427" y="47" text-anchor="middle" fill="#10b981" font-size="12.5" font-weight="700">PVM Runtime</text>
+            <text x="427" y="65" text-anchor="middle" fill="currentColor" font-size="10.5">Python Virtual Machine</text>
+
+            <line x1="490" y1="51" x2="520" y2="51" stroke="#10b981" stroke-width="2.2"/>
+            <polygon points="517,46 527,51 517,56" fill="#10b981"/>
+
+            <rect x="528" y="22" width="60" height="58" rx="9" fill="#10b981" fill-opacity="0.28" stroke="#10b981" stroke-width="2"/>
+            <text x="558" y="55" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="700">Output</text>
+          </svg>
+          <div class="svg-cap">Figure 7: Python execution pipeline — <code>.py</code> compiles to bytecode (<code>.pyc</code>), executed by the <strong>PVM</strong> (Book p. 190).</div>
+        </div>
+
+        <p><strong>Testing &amp; IDLE Debugger:</strong> A <strong>bug</strong> is an unexpected problem in a program. Enable via <em>Debug → Debugger</em> (shows <code>[DEBUG ON]</code>). Set a <strong>breakpoint</strong> by right-clicking a line (highlights yellow; remove via <em>Clear Breakpoint</em>). Controls: <strong>Go</strong> (run until breakpoint/input), <strong>Step</strong> (execute internal commands + next line), <strong>Over</strong> (execute line-by-line).</p>
+        <ul>
+          <li><strong>Worked Bug 1 (Fig. 6.30, p. 194):</strong> <code>num1 = input(...)</code>, <code>num2 = input(...)</code>, <code>print("Product ", num1 * num2)</code> raises <code>TypeError</code> because <code>input()</code> returns strings! Fix: wrap with <code>int(input(...))</code>.</li>
+          <li><strong>Worked Bug 2 (Activity 6.20, p. 194):</strong> <code>num1 / num2</code> raises <code>ZeroDivisionError</code> if <code>num2 == 0</code>. Fix: check <code>if num2 != 0:</code> first.</li>
+        </ul>
+
+        <details class="qa">
+          <summary>Unit 6 Review Answers &amp; All 4 Code-Writing Solutions (Book pp. 198–200)</summary>
+          <div class="qa-body">
+            <p><strong>True/False:</strong> 1 T · 2 F (defines scope/blocks!) · 3 T · 4 T · 5 F (must be consistent per block) · 6 T · 7 T · 8 F · 9 T · 10 F (bugs can also be runtime/logic errors, not only syntax).</p>
+            <p><strong>Matching:</strong> 1→G, 2→J, 3→E, 4→H, 5→A, 6→F, 7→C, 8→D, 9→B, 10→I.</p>
+            <p><strong>MCQ:</strong> Q1 <strong>D (comment)</strong> · Q2 <strong>B (0 to 8)</strong> · Q3 <strong>A (<code>a = b</code>)</strong> · Q4 <strong>C</strong> (single-line suite accepted in Python, note textbook Q4 is tricky — A/B/D are all valid indented blocks; verify teacher key) · Q5 <strong>A (<code>.pyc</code> file)</strong>.</p>
+            <span class="code-label">Part IV Code-Writing Solutions (Q1–Q4)</span>
+<pre><code># Q1: Pass / Fail
+mark = float(input("Enter student mark: "))
+if mark &gt;= 50:
+    print("Pass")
+else:
+    print("Fail")
+
+# Q2: Alphabet per line (a) and single line (b)
+letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+for ch in letters:
+    print(ch)             # (a) one per line
+for ch in letters:
+    print(ch, end="")     # (b) single line
+print()
+
+# Q3: Sequence 1..n + type before/after casting
+raw = input("Enter an integer: ")
+print("Before cast:", type(raw))
+n = int(raw)
+print("After cast:", type(n))
+for i in range(1, n + 1):
+    print(i)
+
+# Q4: Menu Arithmetic Calculator
+op = input("Choose (1:+  2:-  3:*  4:/): ")
+a = float(input("First number: "))
+b = float(input("Second number: "))
+if op == "1":
+    print(a + b)
+elif op == "2":
+    print(a - b)
+elif op == "3":
+    print(a * b)
+elif op == "4":
+    print(a / b if b != 0 else "Cannot divide by zero")
+else:
+    print("Invalid input")</code></pre>
+          </div>
+        </details>
+      </section>
+    </div>
+  </article>
+
+</main>
+
+<button class="top-btn" id="topBtn" type="button" aria-label="Scroll to top">&#8593;</button>
+
+<footer class="site-footer">
+  Source: Ethiopian MoE <em>Grade 12 Information Technology Student Textbook</em> (Aug 2023, pp. 1–200). Grades 9–11 IT textbooks are not present in Drive. Works 100% offline.
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var THEMES = [
+    { id: "charcoal", label: "Charcoal" },
+    { id: "oled", label: "OLED" },
+    { id: "paper", label: "Paper" },
+    { id: "sepia", label: "Sepia" }
+  ];
+  var STORAGE_THEME = "it_notes_theme_v1";
+  var STORAGE_READ = "it_notes_read_v1";
+  var STORAGE_BM = "it_notes_bm_v1";
+
+  var htmlEl = document.documentElement;
+  var themeBtn = document.getElementById("themeBtn");
+  var themeLabel = document.getElementById("themeLabel");
+  var readCountEl = document.getElementById("readCount");
+  var bmCountEl = document.getElementById("bmCount");
+  var progressFill = document.getElementById("progressFill");
+  var searchInput = document.getElementById("searchInput");
+  var searchClear = document.getElementById("searchClear");
+  var searchMeta = document.getElementById("searchMeta");
+  var filterStatus = document.getElementById("filterStatus");
+  var topBtn = document.getElementById("topBtn");
+
+  var units = Array.prototype.slice.call(document.querySelectorAll("article.unit"));
+  var pills = Array.prototype.slice.call(document.querySelectorAll(".pill-strip .pill"));
+  var filterBtns = Array.prototype.slice.call(document.querySelectorAll(".filter-btn"));
+
+  function safeGet(key, fallback) {
+    try {
+      var raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  }
+  function safeSet(key, val) {
+    try {
+      localStorage.setItem(key, JSON.stringify(val));
+    } catch (e) {}
+  }
+
+  /* ---- Theme ---- */
+  function applyTheme(id) {
+    var found = THEMES[0];
+    for (var i = 0; i < THEMES.length; i++) {
+      if (THEMES[i].id === id) { found = THEMES[i]; break; }
+    }
+    htmlEl.setAttribute("data-theme", found.id);
+    themeLabel.textContent = found.label;
+    safeSet(STORAGE_THEME, found.id);
+  }
+  applyTheme(safeGet(STORAGE_THEME, "charcoal"));
+  themeBtn.addEventListener("click", function () {
+    var cur = htmlEl.getAttribute("data-theme") || "charcoal";
+    var idx = 0;
+    for (var i = 0; i < THEMES.length; i++) {
+      if (THEMES[i].id === cur) { idx = i; break; }
+    }
+    applyTheme(THEMES[(idx + 1) % THEMES.length].id);
+  });
+
+  /* ---- Read Progress & Bookmarks ---- */
+  var readMap = safeGet(STORAGE_READ, {});
+  var bmMap = safeGet(STORAGE_BM, {});
+  var activeFilter = "all";
+
+  function syncStateUI() {
+    var rCount = 0;
+    var bCount = 0;
+    units.forEach(function (u) {
+      var id = u.getAttribute("data-unit");
+      var isRead = !!readMap[id];
+      var isBm = !!bmMap[id];
+      if (isRead) rCount++;
+      if (isBm) bCount++;
+      var rb = u.querySelector(".read-btn");
+      var bb = u.querySelector(".bm-btn");
+      if (rb) {
+        rb.classList.toggle("on", isRead);
+        rb.textContent = isRead ? "Read \u2713" : "Mark Read";
+      }
+      if (bb) {
+        bb.classList.toggle("on", isBm);
+        bb.textContent = isBm ? "Saved \u2605" : "Bookmark";
+      }
+    });
+    readCountEl.textContent = rCount + " / " + units.length;
+    bmCountEl.textContent = String(bCount);
+    progressFill.style.width = ((rCount / units.length) * 100).toFixed(1) + "%";
+    applyFilters();
+  }
+
+  document.addEventListener("click", function (ev) {
+    var rb = ev.target.closest(".read-btn");
+    if (rb) {
+      var rid = rb.getAttribute("data-target");
+      readMap[rid] = !readMap[rid];
+      safeSet(STORAGE_READ, readMap);
+      syncStateUI();
+      return;
+    }
+    var bb = ev.target.closest(".bm-btn");
+    if (bb) {
+      var bid = bb.getAttribute("data-target");
+      bmMap[bid] = !bmMap[bid];
+      safeSet(STORAGE_BM, bmMap);
+      syncStateUI();
+    }
+  });
+
+  /* ---- Search & Filters ---- */
+  function clearHighlights(root) {
+    var marks = root.querySelectorAll("mark.hl");
+    for (var i = 0; i < marks.length; i++) {
+      var m = marks[i];
+      var parent = m.parentNode;
+      if (parent) {
+        parent.replaceChild(document.createTextNode(m.textContent), m);
+        parent.normalize();
+      }
+    }
+  }
+
+  function applyFilters() {
+    var q = (searchInput.value || "").trim().toLowerCase();
+    searchClear.classList.toggle("visible", q.length > 0);
+    var visibleUnits = 0;
+    var matchedSubsecs = 0;
+
+    units.forEach(function (u) {
+      var id = u.getAttribute("data-unit");
+      var passFilter = (activeFilter === "all") ||
+        (activeFilter === "bookmarked" && !!bmMap[id]) ||
+        (activeFilter === "unread" && !readMap[id]);
+
+      clearHighlights(u);
+      var subsecs = Array.prototype.slice.call(u.querySelectorAll(".subsec"));
+      var anySubMatch = false;
+
+      if (!q) {
+        subsecs.forEach(function (s) { s.classList.remove("hidden-by-search"); });
+        anySubMatch = true;
+      } else {
+        var unitHeadText = (u.querySelector(".unit-head").textContent || "").toLowerCase();
+        subsecs.forEach(function (s) {
+          var txt = (s.textContent || "").toLowerCase();
+          var hit = txt.indexOf(q) !== -1 || unitHeadText.indexOf(q) !== -1;
+          s.classList.toggle("hidden-by-search", !hit);
+          if (hit) {
+            anySubMatch = true;
+            matchedSubsecs++;
+          }
+        });
+      }
+
+      var show = passFilter && anySubMatch;
+      u.classList.toggle("hidden-by-filter", !show);
+      if (show) visibleUnits++;
+    });
+
+    if (q) {
+      searchMeta.textContent = matchedSubsecs + " match" + (matchedSubsecs === 1 ? "" : "es");
+      filterStatus.textContent = "Filtered by \"" + searchInput.value.trim() + "\" (" + visibleUnits + " unit" + (visibleUnits === 1 ? "" : "s") + ")";
+    } else {
+      searchMeta.textContent = visibleUnits + " unit" + (visibleUnits === 1 ? "" : "s");
+      filterStatus.textContent = (activeFilter === "all" ? "Showing all units" : "Filter: " + activeFilter) + " · Progress saved locally";
+    }
+  }
+
+  searchInput.addEventListener("input", applyFilters);
+  searchClear.addEventListener("click", function () {
+    searchInput.value = "";
+    applyFilters();
+    searchInput.focus();
+  });
+
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      activeFilter = btn.getAttribute("data-filter");
+      filterBtns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+      applyFilters();
+    });
+  });
+
+  /* ---- Active Pill on Click & Scroll ---- */
+  pills.forEach(function (p) {
+    p.addEventListener("click", function () {
+      pills.forEach(function (x) { x.classList.remove("active"); });
+      p.classList.add("active");
+    });
+  });
+
+  window.addEventListener("scroll", function () {
+    topBtn.classList.toggle("show", window.scrollY > 360);
+  }, { passive: true });
+  topBtn.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  syncStateUI();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1932 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="charcoal">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>English Deep Short Notes — ESSLCE &amp; Grades 9–12</title>
+<style>
+  /* 4 Reading Themes — Emerald #10b981 accent, zero blue AI gradients */
+  :root,
+  html[data-theme="charcoal"] {
+    --bg: #141716;
+    --surface: #1c201e;
+    --surface-2: #242a27;
+    --surface-3: #2e3531;
+    --ink: #ecf0ee;
+    --ink-muted: #b0bab5;
+    --ink-soft: #87948d;
+    --border: #2f3833;
+    --border-strong: #414d46;
+    --accent: #10b981;
+    --accent-soft: #102a21;
+    --accent-border: #1e5c45;
+    --accent-ink: #071b14;
+    --trap-bg: #2a1d19;
+    --trap-border: #7a4232;
+    --trap-ink: #f6b9a6;
+    --rule-bg: #162620;
+    --rule-border: #24634b;
+    --rule-ink: #8ce9c7;
+    --bm-active: #eab308;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    --radius: 14px;
+    --radius-sm: 10px;
+  }
+  html[data-theme="oled"] {
+    --bg: #000000;
+    --surface: #0b0d0c;
+    --surface-2: #141716;
+    --surface-3: #1e2321;
+    --ink: #f4f7f5;
+    --ink-muted: #b8c2bd;
+    --ink-soft: #86918b;
+    --border: #222925;
+    --border-strong: #343e38;
+    --accent: #10b981;
+    --accent-soft: #092119;
+    --accent-border: #1b5942;
+    --accent-ink: #04120d;
+    --trap-bg: #20120e;
+    --trap-border: #6e3526;
+    --trap-ink: #f7bda9;
+    --rule-bg: #0c1f18;
+    --rule-border: #1f5c45;
+    --rule-ink: #86e6c3;
+    --shadow: none;
+  }
+  html[data-theme="paper"] {
+    --bg: #faf8f4;
+    --surface: #ffffff;
+    --surface-2: #f2efe9;
+    --surface-3: #e7e2d9;
+    --ink: #1a1f1c;
+    --ink-muted: #4b5550;
+    --ink-soft: #6c7771;
+    --border: #ddd6ca;
+    --border-strong: #c6beb0;
+    --accent: #059669;
+    --accent-soft: #e6f7f1;
+    --accent-border: #9ee0c8;
+    --accent-ink: #ffffff;
+    --trap-bg: #fdf2ef;
+    --trap-border: #e6b4a6;
+    --trap-ink: #922c13;
+    --rule-bg: #edf8f4;
+    --rule-border: #8ed9be;
+    --rule-ink: #065f46;
+    --shadow: 0 2px 10px rgba(26, 31, 28, 0.06);
+  }
+  html[data-theme="sepia"] {
+    --bg: #f4ecd8;
+    --surface: #fbf5e6;
+    --surface-2: #eee4cc;
+    --surface-3: #e2d5b8;
+    --ink: #2c2419;
+    --ink-muted: #5c4e3c;
+    --ink-soft: #7a6a55;
+    --border: #d8c8a8;
+    --border-strong: #c1ae89;
+    --accent: #0f766e;
+    --accent-soft: #dfeeeb;
+    --accent-border: #8ec1bc;
+    --accent-ink: #ffffff;
+    --trap-bg: #f4e2d5;
+    --trap-border: #cda086;
+    --trap-ink: #7c2d12;
+    --rule-bg: #e3efe9;
+    --rule-border: #8ebcb1;
+    --rule-ink: #0f544e;
+    --shadow: 0 2px 10px rgba(44, 36, 25, 0.07);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.62;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Baseline-locked sup / sub */
+  sup, sub {
+    font-size: 0.72em;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+  sup { top: -0.45em; }
+  sub { bottom: -0.22em; }
+
+  /* Clean 3-part header */
+  .top-header {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .header-bar {
+    max-width: 960px;
+    margin: 0 auto;
+    height: 54px;
+    padding: 0 12px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 10px;
+  }
+  .hub-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 7px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .hub-link:hover, .hub-link:focus-visible {
+    border-color: var(--accent);
+    color: var(--accent);
+    outline: none;
+  }
+  .header-title {
+    margin: 0;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .theme-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .theme-btn:hover, .theme-btn:focus-visible {
+    border-color: var(--accent);
+    outline: none;
+  }
+  .progress-track {
+    height: 3px;
+    width: 100%;
+    background: var(--surface-3);
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    transition: width 0.25s ease;
+  }
+
+  /* Hero + Controls */
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px 12px 64px;
+    min-width: 0;
+  }
+  .hero-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .eyebrow {
+    margin: 0 0 6px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .hero-card h1 {
+    margin: 0 0 8px;
+    font-size: clamp(22px, 5vw, 30px);
+    line-height: 1.18;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .hero-desc {
+    margin: 0 0 12px;
+    font-size: 14px;
+    color: var(--ink-muted);
+  }
+  .stat-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .stat-chip {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--ink-muted);
+  }
+  .stat-chip strong { color: var(--ink); }
+  .hero-practice {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Practice pill */
+  .practice-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .practice-pill:hover, .practice-pill:focus-visible {
+    background: var(--accent);
+    color: var(--accent-ink);
+    outline: none;
+  }
+
+  /* Sticky Search + Quick-Jump Pill Strip */
+  .controls-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+    margin-bottom: 16px;
+  }
+  .search-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .search-input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 14px;
+  }
+  .search-input:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  .filter-toggle {
+    padding: 9px 11px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .filter-toggle.active {
+    border-color: var(--bm-active);
+    color: var(--bm-active);
+  }
+  .search-meta {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin: -4px 0 8px;
+    min-height: 16px;
+  }
+  .pill-strip {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+  }
+  .nav-pill {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--ink-muted);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .nav-pill .pill-num {
+    color: var(--accent);
+    font-weight: 800;
+  }
+  .nav-pill:hover, .nav-pill.active {
+    border-color: var(--accent);
+    color: var(--ink);
+    background: var(--accent-soft);
+  }
+  .nav-pill.is-done::after {
+    content: " ✓";
+    color: var(--accent);
+    font-weight: 800;
+  }
+
+  /* Module Cards */
+  .module-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 16px;
+    margin-bottom: 16px;
+    scroll-margin-top: 66px;
+    min-width: 0;
+  }
+  .module-card.is-hidden { display: none; }
+  .module-card.is-done {
+    border-color: var(--accent-border);
+  }
+  .module-head {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+  }
+  .module-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .badge-num {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .badge-steps, .badge-weight {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--ink-muted);
+  }
+  .module-title {
+    margin: 0 0 10px;
+    font-size: clamp(18px, 4.2vw, 23px);
+    line-height: 1.25;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+  }
+  .module-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .act-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .act-btn.btn-done.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .act-btn.btn-bm.active {
+    border-color: var(--bm-active);
+    color: var(--bm-active);
+  }
+
+  /* Typography inside modules */
+  .module-body .lead {
+    font-size: 15px;
+    color: var(--ink-muted);
+    margin: 0 0 14px;
+  }
+  .module-body h3 {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--accent);
+    margin: 18px 0 8px;
+    line-height: 1.3;
+  }
+  .module-body p {
+    margin: 0 0 10px;
+    font-size: 14.8px;
+  }
+  .module-body ul, .module-body ol {
+    margin: 0 0 12px;
+    padding-left: 20px;
+    font-size: 14.6px;
+  }
+  .module-body li {
+    margin-bottom: 6px;
+  }
+  .module-body code {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 1px 5px;
+    border-radius: 5px;
+    font-size: 0.92em;
+  }
+
+  /* Rule & Examiner Trap Callouts */
+  .rule-box, .trap-box {
+    border-radius: var(--radius-sm);
+    padding: 12px 13px;
+    margin: 14px 0;
+    font-size: 14px;
+  }
+  .rule-box {
+    background: var(--rule-bg);
+    border: 1px solid var(--rule-border);
+  }
+  .rule-title {
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--rule-ink);
+    margin-bottom: 5px;
+  }
+  .trap-box {
+    background: var(--trap-bg);
+    border: 1px solid var(--trap-border);
+  }
+  .trap-title {
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--trap-ink);
+    margin-bottom: 5px;
+  }
+  .rule-box p:last-child, .trap-box p:last-child { margin-bottom: 0; }
+
+  /* Responsive Tables — ALWAYS .cell-val CSS grid on narrow screens, NEVER bare td { display: flex } */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 12px 0 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+  }
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    line-height: 1.48;
+  }
+  .data-table thead th {
+    text-align: left;
+    background: var(--surface-2);
+    color: var(--ink);
+    font-weight: 800;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border-strong);
+  }
+  .data-table tbody td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .data-table tbody tr:last-child td { border-bottom: none; }
+  .cell-val { min-width: 0; overflow-wrap: anywhere; }
+
+  @media (max-width: 680px) {
+    .table-wrap {
+      border: none;
+      overflow-x: visible;
+    }
+    .data-table,
+    .data-table thead,
+    .data-table tbody,
+    .data-table tr,
+    .data-table td {
+      display: block;
+      width: 100%;
+    }
+    .data-table thead { display: none; }
+    .data-table tbody tr {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      margin-bottom: 9px;
+    }
+    .data-table tbody td {
+      display: grid;
+      grid-template-columns: minmax(96px, 34%) 1fr;
+      gap: 8px;
+      padding: 5px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .data-table tbody td:last-child { border-bottom: none; }
+    .data-table tbody td::before {
+      content: attr(data-label);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      line-height: 1.35;
+      padding-top: 2px;
+    }
+  }
+
+  .site-footer {
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    padding: 18px 8px 0;
+  }
+  .empty-state {
+    display: none;
+    text-align: center;
+    padding: 28px 16px;
+    background: var(--surface);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius);
+    color: var(--ink-muted);
+    font-size: 14px;
+  }
+  .empty-state.show { display: block; }
+</style>
+</head>
+<body>
+
+<header class="top-header">
+  <div class="header-bar">
+    <a class="hub-link" href="../index.html">‹ Hub</a>
+    <h1 class="header-title">English Notes</h1>
+    <button type="button" class="theme-btn" id="themeBtn" aria-label="Switch reading theme">Charcoal</button>
+  </div>
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero-card">
+    <p class="eyebrow">ESSLCE · Ethiopian Grade 9–12 New Curriculum · 30-Part Study Alignment</p>
+    <h1>Big, Detailed English Short Notes</h1>
+    <p class="hero-desc">Deep mechanism-first explanations, contrast pairs, exception rules, and verified ESSLCE examiner traps — aligned to all 30 study steps (<strong>E01–E30</strong>) across Stage 1 (W1: E01–E15), Stage 2 (W2: E16–E26), and Stage 3 (W3: E27–E30). Weekly rhythm: Mon · Wed · Fri · Sun.</p>
+    <div class="stat-row">
+      <span class="stat-chip"><strong>16</strong> Deep Modules</span>
+      <span class="stat-chip"><strong>30 / 30</strong> E-Steps Covered</span>
+      <span class="stat-chip"><strong>2,177</strong> ESSLCE Qs Cross-Referenced</span>
+      <span class="stat-chip"><strong id="progressText">0 / 16</strong> Read</span>
+    </div>
+    <div class="hero-practice">
+      <a class="practice-pill" href="../exams/english/english-grammar-and-vocabulary.html">Practice Grammar &amp; Vocab (1,022 Qs) →</a>
+      <a class="practice-pill" href="../exams/english/english-reading-dialogue-and-writing.html">Practice Reading, Dialogue &amp; Writing (1,155 Qs) →</a>
+    </div>
+  </section>
+
+  <section class="controls-bar" aria-label="Search and jump navigation">
+    <div class="search-row">
+      <input type="search" class="search-input" id="searchInput" placeholder="Search any rule, verb, trap, phrasal verb, E-step..." aria-label="Search English notes">
+      <button type="button" class="filter-toggle" id="bmFilterBtn" aria-pressed="false">★ Saved</button>
+    </div>
+    <div class="search-meta" id="searchMeta"></div>
+    <nav class="pill-strip" id="pillStrip" aria-label="Quick jump to modules">
+      <a class="nav-pill" href="#m1" data-target="m1"><span class="pill-num">01</span> Foundations</a><a class="nav-pill" href="#m2" data-target="m2"><span class="pill-num">02</span> Tenses</a><a class="nav-pill" href="#m3" data-target="m3"><span class="pill-num">03</span> Conditionals</a><a class="nav-pill" href="#m4" data-target="m4"><span class="pill-num">04</span> Passive</a><a class="nav-pill" href="#m5" data-target="m5"><span class="pill-num">05</span> Reported Speech</a><a class="nav-pill" href="#m6" data-target="m6"><span class="pill-num">06</span> Modals</a><a class="nav-pill" href="#m7" data-target="m7"><span class="pill-num">07</span> Clauses</a><a class="nav-pill" href="#m8" data-target="m8"><span class="pill-num">08</span> SVA & Tags</a><a class="nav-pill" href="#m9" data-target="m9"><span class="pill-num">09</span> Verbals</a><a class="nav-pill" href="#m10" data-target="m10"><span class="pill-num">10</span> Phrasal Verbs</a><a class="nav-pill" href="#m11" data-target="m11"><span class="pill-num">11</span> Articles & Quantifiers</a><a class="nav-pill" href="#m12" data-target="m12"><span class="pill-num">12</span> Syntax & Order</a><a class="nav-pill" href="#m13" data-target="m13"><span class="pill-num">13</span> Vocabulary</a><a class="nav-pill" href="#m14" data-target="m14"><span class="pill-num">14</span> Reading</a><a class="nav-pill" href="#m15" data-target="m15"><span class="pill-num">15</span> Dialogue</a><a class="nav-pill" href="#m16" data-target="m16"><span class="pill-num">16</span> Writing & IPA</a>
+    </nav>
+  </section>
+
+  <div class="empty-state" id="emptyState">No modules match your current filter. Clear the search box or disable ★ Saved.</div>
+
+  <section id="modulesList">
+    
+<article class="module-card" id="m1" data-num="01" data-title="Pronouns, Auxiliaries, Transitivity & Uncountable Nouns">
+  <header class="module-head">
+    <div class="module-meta">
+      <span class="badge-num">Module 01</span>
+      <span class="badge-steps">E01–E04 · Stage 1</span>
+      <span class="badge-weight">24 ESSLCE Qs across E01–E04</span>
+    </div>
+    <h2 class="module-title">Pronouns, Auxiliaries, Transitivity & Uncountable Nouns</h2>
+    <div class="module-actions">
+      <button type="button" class="act-btn btn-done" data-done="m1" aria-pressed="false">
+        <span class="ic">○</span> Mark Read
+      </button>
+      <button type="button" class="act-btn btn-bm" data-bm="m1" aria-pressed="false">
+        <span class="ic">☆</span> Bookmark
+      </button>
+      <a class="practice-pill" href="../exams/english/english-grammar-and-vocabulary.html">Practice Grammar & Vocab →</a>
+    </div>
+  </header>
+  <div class="module-body">
+<p class="lead">Every advanced grammar rule—passive voice, subject-verb agreement, question tags, and reported speech—collapses if these four foundational mechanics are shaky. ESSLCE traps here rarely test obscure vocabulary; they exploit small structural blind spots where spoken English diverges from formal written syntax.</p>
+
+<h3>1.1 Pronoun Case, Possessives, Reflexives &amp; Vague Reference (E01)</h3>
+<p>Pronouns change form depending on their <strong>syntactic slot</strong> inside a clause. When a pronoun acts as the doer (subject or subject complement after <em>be</em>), use the <strong>subject case</strong>. When it receives the action or follows a preposition, use the <strong>object case</strong>. The classic examiner trick is hiding a pronoun inside a compound phrase like <em>between Dawit and ___</em>: mentally delete the other noun (<em>Dawit and</em>) and your ear immediately reveals <em>between me</em>—never <em>between I</em>.</p>
+
+<div class="table-wrap">
+<table class="data-table">
+<thead><tr><th>Category</th><th>Forms</th><th>Core Mechanism &amp; Exam Contrast</th></tr></thead>
+<tbody>
+<tr><td data-label="Category"><div class="cell-val">Subject vs. Object</div></td><td data-label="Forms"><div class="cell-val">I/he/she/we/they vs. me/him/her/us/them</div></td><td data-label="Core Mechanism &amp; Exam Contrast"><div class="cell-val">After prepositions (<em>between, for, with, except</em>), always use object case: <em>between you and me</em>. After <em>than/as</em>, complete the hidden verb: <em>She runs faster than I (do)</em> (formal) vs. <em>than me</em> (informal).</div></td></tr>
+<tr><td data-label="Category"><div class="cell-val">Possessive vs. Contraction</div></td><td data-label="Forms"><div class="cell-val">its / your / their / whose vs. it's / you're / they're / who's</div></td><td data-label="Core Mechanism &amp; Exam Contrast"><div class="cell-val"><strong>Zero possessive pronouns take apostrophes.</strong> Test by expanding the contraction: <em>The dog wagged <strong>its</strong> tail</em> (expanding <em>it is</em> fails). <em><strong>Whose</strong> bag is missing?</em> vs. <em><strong>Who's</strong> (= who is/has) coming?</em></div></td></tr>
+<tr><td data-label="Category"><div class="cell-val">Reflexive vs. Object</div></td><td data-label="Forms"><div class="cell-val">myself, yourself, himself, herself, itself, ourselves, themselves</div></td><td data-label="Core Mechanism &amp; Exam Contrast"><div class="cell-val">Use reflexives only when the subject and object refer to the <strong>same entity</strong> (<em>He blamed himself</em>) or for emphasis (<em>The principal herself called</em>). Never use <em>myself</em> as a polite substitute for <em>me</em> (<em>Send it to Sara and me</em>, not <em>myself</em>).</div></td></tr>
+<tr><td data-label="Category"><div class="cell-val">Reciprocal vs. Reflexive</div></td><td data-label="Forms"><div class="cell-val">each other / one another vs. themselves</div></td><td data-label="Core Mechanism &amp; Exam Contrast"><div class="cell-val"><em>They blamed <strong>themselves</strong></em> = A blamed A, B blamed B. <em>They blamed <strong>each other</strong></em> = A blamed B, and B blamed A. Reciprocal shows mutual action between separate participants.</div></td></tr>
+<tr><td data-label="Category"><div class="cell-val">Vague Reference (Omega U46)</div></td><td data-label="Forms"><div class="cell-val">it, this, that, which, they</div></td><td data-label="Core Mechanism &amp; Exam Contrast"><div class="cell-val">A pronoun must point to a <strong>single, specific noun antecedent</strong>. Weak: <em>The exam was hard and the room was hot, which upset him.</em> Better: <em>...conditions that upset him.</em> Avoid orphan <em>they</em> meaning vague authorities.</div></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>1.2 Primary Auxiliaries &amp; The Single-DO Rule (E02)</h3>
+<p>English has three primary auxiliaries—<strong>BE</strong> (continuous aspect &amp; passive voice), <strong>DO</strong> (questions, negatives, emphasis when no other auxiliary exists), and <strong>HAVE</strong> (perfect aspect). All three can also act as full lexical verbs, which is where ESSLCE builds question-tag and negation traps.</p>
+<div class="rule-box">
+  <div class="rule-title">The Single-DO Rule (Zero Double Tense Marking)</div>
+  <p>Once <strong>do / does / did</strong> enters a clause, it steals <strong>all</strong> tense and person markings. The main verb snaps back to bare infinitive (<strong>V<sub>1</sub></strong>). Correct: <em>Does she <strong>have</strong> a license?</em> · <em>Did he <strong>tell</strong> you?</em> · Wrong: <em>Does she has...?</em> · <em>Did he told...?</em></p>
+  <p><strong>Negative question word order:</strong> Uncontracted → <em>Why did he <strong>not</strong> attend?</em> (<em>not</em> after subject). Contracted → <em>Why <strong>didn't</strong> he attend?</em> (<em>n't</em> fused to auxiliary before subject). Never write <em>Why did not he attend?</em></p>
+</div>
+<p><strong>Lexical HAVE vs. Auxiliary HAVE:</strong> When <em>have</em> means "possess / eat / experience", it behaves like an ordinary verb in modern English: <em>He doesn't have a car</em> / <em>Do you have time?</em> (Tag: <em>don't you?</em>). When <em>have</em> builds a perfect tense (<em>have/has/had + V<sub>3</sub></em>), it is an auxiliary and inverts directly: <em>She hasn't finished, has she?</em> Also note the classic agreement trap: <em><strong>You were</strong> late</em>—never <em>you was</em>, even when addressing one person.</p>
+<p><strong>Existential <em>There</em> Agreement:</strong> In <em>there is / are / was / were / has been / have been</em>, <strong>there</strong> is a dummy slot-filler, not the subject. The verb agrees with the <strong>real noun phrase after the verb</strong>: <em>There <strong>has been</strong> a sharp drop in rainfall</em> vs. <em>There <strong>have been</strong> three delays since Monday.</em></p>
+
+<h3>1.3 Transitivity, No-Passive Verbs &amp; Ditransitive Patterns (E03)</h3>
+<p>A <strong>transitive verb</strong> transfers action onto a direct object (<em>She raised her hand</em>). An <strong>intransitive verb</strong> has no direct object—the action stays inside the subject (<em>The sun rose</em>). Because forming a passive requires promoting a direct object to subject position, <strong>intransitive verbs can never be passive</strong>.</p>
+<div class="table-wrap">
+<table class="data-table">
+<thead><tr><th>Verb Group</th><th>Key Verbs</th><th>The Rule &amp; Examiner Trap</th></tr></thead>
+<tbody>
+<tr><td data-label="Verb Group"><div class="cell-val">No-Passive Intransitives</div></td><td data-label="Key Verbs"><div class="cell-val">arrive, happen, occur, exist, die, sleep, ache, collapse, rise, appear, consist, remain</div></td><td data-label="The Rule &amp; Examiner Trap"><div class="cell-val">NEVER write <em>was happened</em>, <em>was occurred</em>, <em>was arrived</em>, or <em>is existed</em>. Say: <em>The accident <strong>occurred</strong> at noon</em> (active only).</div></td></tr>
+<tr><td data-label="Verb Group"><div class="cell-val">Raise vs. Rise</div></td><td data-label="Key Verbs"><div class="cell-val">raise–raised–raised (tr.) vs. rise–rose–risen (intr.)</div></td><td data-label="The Rule &amp; Examiner Trap"><div class="cell-val"><strong>Raise</strong> needs an object (<em>They raised tuition</em>) and can be passive (<em>Tuition was raised</em>). <strong>Rise</strong> has no object (<em>Prices rose sharply</em>) and acts as a noun too (<em>a sharp rise in prices</em>).</div></td></tr>
+<tr><td data-label="Verb Group"><div class="cell-val">No-Preposition Transitives</div></td><td data-label="Key Verbs"><div class="cell-val">discuss, enter, resemble, emphasize, marry, reach, attend, comprise, approach, regret</div></td><td data-label="The Rule &amp; Examiner Trap"><div class="cell-val">Students add ghost prepositions from translation. WRONG: <em>discuss about, enter into (a room), resemble to/with, emphasize on, marry with, reach to, comprise of</em>. Correct: <em>discuss the issue, enter the hall, resemble her mother, marry him, comprise five units</em>.</div></td></tr>
+<tr><td data-label="Verb Group"><div class="cell-val">Ditransitive (IO + DO)</div></td><td data-label="Key Verbs"><div class="cell-val">give, send, buy, offer, lend, show, teach, tell</div></td><td data-label="The Rule &amp; Examiner Trap"><div class="cell-val">Two legal orders: <strong>S + V + IO + DO</strong> (no <em>to/for</em>: <em>She gave me a book</em>) OR <strong>S + V + DO + to/for + IO</strong> (<em>She gave a book <strong>to</strong> me</em>). Use <em>to</em> for transfer of possession; <em>for</em> for benefit/creation (<em>bought a gift for him</em>).</div></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>1.4 Plural Formation &amp; The 12 Core Uncountable Nouns (E04)</h3>
+<ul>
+  <li><strong>-f / -fe nouns:</strong> Most shift to <strong>-ves</strong> (<em>leaf → leaves, knife → knives, wolf → wolves, half → halves, shelf → shelves</em>). Watch the <strong>-s exceptions</strong> frequently tested: <em>beliefs, chiefs, roofs, proofs, cliffs, safes, handkerchiefs</em>.</li>
+  <li><strong>Irregular plurals:</strong> <em>child → children, ox → oxen, tooth → teeth, foot → feet, mouse → mice, goose → geese, person → people, criterion → criteria, phenomenon → phenomena, datum → data</em>.</li>
+  <li><strong>Zero-change plurals:</strong> Same spelling for singular and plural—check the determiner/verb! <em>sheep, deer, fish, species, series, aircraft, spacecraft</em> (<em>one species is</em> vs. <em>many species are</em>).</li>
+  <li><strong>Compound plurals:</strong> Pluralize the <strong>head noun</strong>, not the modifier: <em>commanders-in-chief, mothers-in-law, passers-by, editors-in-chief, runners-up</em>.</li>
+  <li><strong>Uncountable Nouns (NEVER take <em>a/an</em> or <em>-s</em>; ALWAYS take singular verbs):</strong> <em>information, advice, furniture, equipment, luggage, baggage, news, homework, evidence, money, progress, machinery, jewellery, traffic, knowledge, research, weather</em>. Count them using <strong>partitives</strong>: <em>a piece of advice/information/furniture/evidence</em>, <em>an item of luggage/equipment</em>, <em>a bit of news</em>.</li>
+</ul>
+
+<div class="trap-box">
+  <div class="trap-title">ESSLCE Examiner Trap · Foundations</div>
+  <p>Watch for <strong>furniture + yet</strong>: <em>None of the furniture <strong>has arrived</strong> yet</em> (not <em>have arrived</em>, not <em>furnitures</em>). Watch for <strong>news / -ics</strong>: <em>The news <strong>is</strong> encouraging</em>. And watch for <strong>explain / suggest</strong>—unlike <em>give</em>, they are NOT ditransitive: say <em>explain the rule <strong>to</strong> me</em>, never <em>explain me the rule</em>.</p>
+</div>
+  </div>
+</article>
+
+<article class="module-card" id="m2" data-num="02" data-title="Verb Tenses, Aspect System, Stative Verbs & Habit Contrasts">
+  <header class="module-head">
+    <div class="module-meta">
+      <span class="badge-num">Module 02</span>
+      <span class="badge-steps">E06–E09 · Stage 1</span>
+      <span class="badge-weight">126 ESSLCE Qs across E06–E09 (12% of G&amp;V!)</span>
+    </div>
+    <h2 class="module-title">Verb Tenses, Aspect System, Stative Verbs & Habit Contrasts</h2>
+    <div class="module-actions">
+      <button type="button" class="act-btn btn-done" data-done="m2" aria-pressed="false">
+        <span class="ic">○</span> Mark Read
+      </button>
+      <button type="button" class="act-btn btn-bm" data-bm="m2" aria-pressed="false">
+        <span class="ic">☆</span> Bookmark
+      </button>
+      <a class="practice-pill" href="../exams/english/english-grammar-and-vocabulary.html">Practice Grammar & Vocab →</a>
+    </div>
+  </header>
+  <div class="module-body">
+<p class="lead">Tenses in English do not just mark <em>when</em> an event happens (past, present, future)—they combine <strong>time</strong> with <strong>aspect</strong> (simple = whole/fact, continuous = in progress, perfect = completed before a reference point, perfect continuous = duration up to a reference point). Once you lock onto the <strong>reference anchor</strong> in the sentence, the correct tense becomes predictable logic instead of guesswork.</p>
+
+<h3>2.1 Complete 12-Tense Matrix with Signal Markers</h3>
+<div class="table-wrap">
+<table class="data-table">
+<thead><tr><th>Tense</th><th>Form</th><th>Core Mechanism / Meaning</th><th>Exam Time-Marker Signals</th></tr></thead>
+<tbody>
+<tr><td data-label="Tense"><div class="cell-val">Simple Present</div></td><td data-label="Form"><div class="cell-val">V<sub>1</sub> / V<sub>1</sub>+s</div></td><td data-label="Core Mechanism / Meaning"><div class="cell-val">Habits, universal facts, permanent states, <strong>official timetables</strong> (<em>The flight departs at 6 AM</em>).</div></td><td data-label="Exam Time-Marker Signals"><div class="cell-val">always, usually, often, seldom, every day, on Mondays</div></td></tr>
+<tr><td data-label="Tense"><div class="cell-val">Present Continuous</div></td><td data-label="Form"><div class="cell-val">am/is/are + V-ing</div></td><td data-label="Core Mechanism / Meaning"><div class="cell-val">Happening now, temporary situations, <strong>personal future arrangements</strong> (<em>We are meeting tomorrow</em>).</div></td><td data-label="Exam Time-Marker Signals"><div class="cell-val">now, at the moment, Look!, Listen!, currently, these days</div></td></tr>
+<tr><td data-label="Tense"><div class="cell-val">Present Perfect</div></td><td data-label="Form"><div class="cell-val">have/has + V<sub>3</sub></div></td><td data-label="Core Mechanism / Meaning"><div class="cell-val">Past event linked to <strong>now</strong>; unspecified time; count/result; life experience.</div></td><td data-label="Exam Time-Marker Signals"><div class="cell-val">since, for, already, yet, just, ever, never, so far, recently</div></td></tr>
+<tr><td data-label="Tense"><div class="cell-val">Present Perfect Cont.</div></td><td data-label="Form"><div class="cell-val">have/has been + V-ing</div></td><td data-label="Core Mechanism / Meaning"><div class="cell-val">Unfinished activity emphasizing <strong>duration</strong> or <strong>present visible evidence</strong> (<em>She's out of breath; she's been running</em>).</div></td><td data-label="Exam Time-Marker Signals"><div class="cell-val">for two hours, since morning, all day, how long</div></td></tr>
+<tr><td data-label="Tense"><div class="cell-val">Simple Past</div></td><td data-label="Form"><div class="cell-val">V<sub>2</sub></div></td><td data-label="Core Mechanism / Meaning"><div class="cell-val">Completed action at a <strong>definite, finished past time</strong>—broken link to present.</div></td><td data-label="Exam Time-Marker Signals"><div class="cell-val">yesterday, ago, last week, in 2010, when I was a child</div></td></tr>
+<tr><td data-label="Tense"><div class="cell-val">Past Continuous</div></td><td data-label="Form"><div class="cell-val">was/were + V-ing</div></td><td data-label="Core Mechanism / Meaning"><div class="cell-val">Background action <strong>in progress</strong> when a shorter V<sub>2</sub> action interrupted it.</div></td><td data-label="Exam Time-Marker Signals"><div class="cell-val">while, as, at 8 PM last night, all evening yesterday</div></td></tr>
+<tr><td data-label="Tense"><div class="cell-val">Past Perfect</div></td><td data-label="Form"><div class="cell-val">had + V<sub>3</sub></div></td><td data-label="Core Mechanism / Meaning"><div class="cell-val"><strong>"Past before the past"</strong>—NEVER used alone without a second past reference (V<sub>2</sub> or past time point).</div></td><td data-label="Exam Time-Marker Signals"><div class="cell-val">by the time (+V<sub>2</sub>), before, after, already...when</div></td></tr>
+<tr><td data-label="Tense"><div class="cell-val">Past Perfect Cont.</div></td><td data-label="Form"><div class="cell-val">had been + V-ing</div></td><td data-label="Core Mechanism / Meaning"><div class="cell-val">Duration of an earlier action continuing up to a second past event.</div></td><td data-label="Exam Time-Marker Signals"><div class="cell-val">for 3 years before he moved, since 2015 when...</div></td></tr>
+<tr><td data-label="Tense"><div class="cell-val">Simple Future</div></td><td data-label="Form"><div class="cell-val">will + V<sub>1</sub></div></td><td data-label="Core Mechanism / Meaning"><div class="cell-val">Instant decisions, promises, offers, opinions/predictions without visible evidence.</div></td><td data-label="Exam Time-Marker Signals"><div class="cell-val">I think, probably, tomorrow, I promise, next year</div></td></tr>
+<tr><td data-label="Tense"><div class="cell-val">Be going to</div></td><td data-label="Form"><div class="cell-val">am/is/are going to + V<sub>1</sub></div></td><td data-label="Core Mechanism / Meaning"><div class="cell-val">Pre-decided plans/intentions OR predictions backed by <strong>present visible evidence</strong> (<em>Look at those dark clouds—it's going to rain</em>).</div></td><td data-label="Exam Time-Marker Signals"><div class="cell-val">intend to, already decided, Look at...</div></td></tr>
+<tr><td data-label="Tense"><div class="cell-val">Future Continuous</div></td><td data-label="Form"><div class="cell-val">will be + V-ing</div></td><td data-label="Core Mechanism / Meaning"><div class="cell-val">Action in progress at a specific moment in the future.</div></td><td data-label="Exam Time-Marker Signals"><div class="cell-val">this time tomorrow, at 9 AM next Monday</div></td></tr>
+<tr><td data-label="Tense"><div class="cell-val">Future Perfect</div></td><td data-label="Form"><div class="cell-val">will have + V<sub>3</sub></div></td><td data-label="Core Mechanism / Meaning"><div class="cell-val">Action <strong>already completed before</strong> a future deadline.</div></td><td data-label="Exam Time-Marker Signals"><div class="cell-val">by 2030, by the end of the week, by the time (+V<sub>1</sub>)</div></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>2.2 Stative Verbs &amp; The 7 Dual-Meaning Verbs (E06)</h3>
+<p><strong>Stative verbs</strong> describe unchanging mental, emotional, or possessive states—not physical activities you can start and stop—so they reject <strong>-ing</strong> forms. Core list: <em>know, understand, believe, doubt, own, belong, consist, seem, resemble, want, need, prefer, love, hate, contain</em>. Wrong: <em>I am knowing the answer</em> → Right: <em>I <strong>know</strong> the answer.</em></p>
+<p>Seven verbs flip between <strong>stative (simple)</strong> and <strong>dynamic (continuous)</strong> depending on meaning:</p>
+<ul>
+  <li><strong>think:</strong> <em>I think it's fair</em> (opinion) vs. <em>I'm thinking about the exam</em> (mental activity).</li>
+  <li><strong>have:</strong> <em>She has two sisters</em> (possession) vs. <em>She's having lunch / a shower</em> (experience).</li>
+  <li><strong>see:</strong> <em>I see your point</em> (understand) vs. <em>I'm seeing the doctor at noon</em> (meeting).</li>
+  <li><strong>taste / smell:</strong> <em>The soup tastes salty</em> (quality) vs. <em>The chef is tasting the soup</em> (action).</li>
+  <li><strong>look:</strong> <em>He looks tired</em> (appearance) vs. <em>He is looking at the chart</em> (directing eyes).</li>
+  <li><strong>weigh:</strong> <em>The box weighs 10 kg</em> (mass) vs. <em>He is weighing the coffee beans</em> (measuring).</li>
+</ul>
+
+<h3>2.3 The Definite-Past Rule &amp; Perfect Traps (E07)</h3>
+<div class="rule-box">
+  <div class="rule-title">Golden Rule: Definite-Past Time = V<sub>2</sub> ONLY</div>
+  <p>If a sentence names a <strong>closed, definite past time</strong> (<em>yesterday, ago, last night, in 2010, on Friday</em>) OR refers to a <strong>person who is no longer alive</strong> (<em>Shakespeare wrote..., My late grandfather built...</em>), <strong>Present Perfect is strictly illegal</strong>. Use <strong>Simple Past (V<sub>2</sub>)</strong> only.</p>
+  <p><strong>Since vs. For:</strong> <em>since</em> + starting <strong>point</strong> (<em>since 2018, since Monday, since he left</em> — note V<sub>2</sub> after <em>since</em>-clause!). <em>for</em> + <strong>duration/length</strong> (<em>for five years, for a long time</em>).</p>
+</div>
+<p><strong>While / As vs. When &amp; Instantaneous Arrival:</strong> Long background action takes <em>while/as + was/were + V-ing</em>; interrupting short event takes <em>when + V<sub>2</sub></em>. Instantaneous verbs like <em>arrive, reach, break, drop</em> rarely take <em>was arriving</em> when signaling a single moment of arrival—say <em>when he <strong>arrived</strong></em>.</p>
+<p><strong>Present Perfect Simple vs. Continuous:</strong> Use <strong>Simple</strong> for <em>how many</em> / completed counts (<em>She has read <strong>three</strong> chapters</em>) and stative verbs (<em>I have known him for years</em>). Use <strong>Continuous</strong> for <em>how long</em> / ongoing duration (<em>She has been reading for two hours</em>).</p>
+
+<h3>2.4 Three-Way Habit &amp; Function Contrast (E08)</h3>
+<div class="table-wrap">
+<table class="data-table">
+<thead><tr><th>Structure</th><th>Meaning</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td data-label="Structure"><div class="cell-val">used to + V<sub>1</sub></div></td><td data-label="Meaning"><div class="cell-val">Discontinued past habit or state (negative: <em>didn't use to</em>; question: <em>Did you use to...?</em>).</div></td><td data-label="Example"><div class="cell-val">He <strong>used to walk</strong> five kilometers to school, but now he takes the bus.</div></td></tr>
+<tr><td data-label="Structure"><div class="cell-val">be / get used to + V-ing / noun</div></td><td data-label="Meaning"><div class="cell-val">Be / become accustomed to something. Here <strong>to</strong> is a preposition!</div></td><td data-label="Example"><div class="cell-val">She <strong>is used to waking</strong> up at 5 AM. They soon <strong>got used to the cold</strong>.</div></td></tr>
+<tr><td data-label="Structure"><div class="cell-val">be used to + V<sub>1</sub> / for + V-ing</div></td><td data-label="Meaning"><div class="cell-val">Passive voice of <em>use</em> — describes the <strong>purpose/tool function</strong> of an object.</div></td><td data-label="Example"><div class="cell-val">A microscope <strong>is used to view</strong> / <strong>for viewing</strong> tiny cells.</div></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>2.5 Future Time Clauses &amp; The Two Forms of <em>By the time</em> (E09)</h3>
+<p><strong>No <em>will / would</em> inside time clauses:</strong> After <em>when, before, after, until, till, as soon as, once, by the time</em>, English locks the verb to <strong>Present Simple (V<sub>1</sub>)</strong> (or Present Perfect for emphasis) even though the meaning is future: <em>I will call you as soon as I <strong>arrive</strong></em> (NEVER <em>as soon as I will arrive</em>).</p>
+<ul>
+  <li><strong>By the time (Past anchor):</strong> <em>By the time + V<sub>2</sub></em> → main clause uses <strong>had + V<sub>3</sub></strong> (<em>By the time we reached the hall, the exam <strong>had already started</strong></em>).</li>
+  <li><strong>By the time (Future anchor):</strong> <em>By the time + V<sub>1</sub></em> → main clause uses <strong>will have + V<sub>3</sub></strong> (<em>By the time she graduates, she <strong>will have completed</strong> six internships</em>).</li>
+</ul>
+
+<div class="trap-box">
+  <div class="trap-title">ESSLCE Examiner Trap · Tenses</div>
+  <p>The #1 trap is <em>has + V<sub>3</sub></em> paired with <em>ago</em> or <em>in 2012</em>—eliminate immediately! #2 is <em>had + V<sub>3</sub></em> in a single-event past sentence with no second past anchor. #3 is placing <em>will</em> right after <em>before / until / as soon as / by the time</em>. #4 is confusing <em>used to work</em> (past habit) with <em>is used to working</em> (accustomed).</p>
+</div>
+  </div>
+</article>
+
+<article class="module-card" id="m3" data-num="03" data-title="Conditionals, Inversions & Five Wish / Unreal Past Rules">
+  <header class="module-head">
+    <div class="module-meta">
+      <span class="badge-num">Module 03</span>
+      <span class="badge-steps">E12–E13 · Stage 1</span>
+      <span class="badge-weight">66 ESSLCE Qs across E12–E13</span>
+    </div>
+    <h2 class="module-title">Conditionals, Inversions & Five Wish / Unreal Past Rules</h2>
+    <div class="module-actions">
+      <button type="button" class="act-btn btn-done" data-done="m3" aria-pressed="false">
+        <span class="ic">○</span> Mark Read
+      </button>
+      <button type="button" class="act-btn btn-bm" data-bm="m3" aria-pressed="false">
+        <span class="ic">☆</span> Bookmark
+      </button>
+      <a class="practice-pill" href="../exams/english/english-grammar-and-vocabulary.html">Practice Grammar & Vocab →</a>
+    </div>
+  </header>
+  <div class="module-body">
+<p class="lead">Conditionals test whether you can match the <strong>reality level</strong> (fact, real future, imaginary present, impossible past) to its exact verb tense pairing. Every conditional shifts one step further back in tense to signal greater distance from reality—what linguists call <em>backshifting for unreality</em>.</p>
+
+<h3>3.1 Complete Conditional Matrix (Types 0, I, II, III &amp; Mixed)</h3>
+<div class="table-wrap">
+<table class="data-table">
+<thead><tr><th>Type</th><th>If-Clause</th><th>Main Clause</th><th>Meaning &amp; Example</th></tr></thead>
+<tbody>
+<tr><td data-label="Type"><div class="cell-val">Zero (0)</div></td><td data-label="If-Clause"><div class="cell-val">Present Simple (V<sub>1</sub>)</div></td><td data-label="Main Clause"><div class="cell-val">Present Simple (V<sub>1</sub>)</div></td><td data-label="Meaning &amp; Example"><div class="cell-val">Scientific facts, general truths: <em>If water <strong>reaches</strong> 100°C, it <strong>boils</strong>.</em></div></td></tr>
+<tr><td data-label="Type"><div class="cell-val">First (I)</div></td><td data-label="If-Clause"><div class="cell-val">Present Simple (V<sub>1</sub>)</div></td><td data-label="Main Clause"><div class="cell-val">will / can / may + V<sub>1</sub></div></td><td data-label="Meaning &amp; Example"><div class="cell-val">Real, likely future possibility: <em>If you <strong>revise</strong> daily, you <strong>will pass</strong> easily.</em></div></td></tr>
+<tr><td data-label="Type"><div class="cell-val">Second (II)</div></td><td data-label="If-Clause"><div class="cell-val">Past Simple (V<sub>2</sub> / <strong>were</strong>)</div></td><td data-label="Main Clause"><div class="cell-val">would / could / might + V<sub>1</sub></div></td><td data-label="Meaning &amp; Example"><div class="cell-val">Unreal/hypothetical present or future: <em>If I <strong>were</strong> you, I <strong>would apply</strong> early.</em> (<em>were</em> for all subjects in formal ESSLCE.)</div></td></tr>
+<tr><td data-label="Type"><div class="cell-val">Third (III)</div></td><td data-label="If-Clause"><div class="cell-val">Past Perfect (had + V<sub>3</sub>)</div></td><td data-label="Main Clause"><div class="cell-val">would/could/might have + V<sub>3</sub></div></td><td data-label="Meaning &amp; Example"><div class="cell-val">Impossible past regret: <em>If she <strong>had left</strong> earlier, she <strong>would have caught</strong> the bus.</em></div></td></tr>
+<tr><td data-label="Type"><div class="cell-val">Mixed III → II</div></td><td data-label="If-Clause"><div class="cell-val">had + V<sub>3</sub> (past cause)</div></td><td data-label="Main Clause"><div class="cell-val">would + V<sub>1</sub> (present result)</div></td><td data-label="Meaning &amp; Example"><div class="cell-val">Past decision affecting <strong>now</strong>: <em>If I <strong>had studied</strong> medicine, I <strong>would be</strong> a doctor now.</em></div></td></tr>
+<tr><td data-label="Type"><div class="cell-val">Mixed II → III</div></td><td data-label="If-Clause"><div class="cell-val">V<sub>2</sub> / were (general trait)</div></td><td data-label="Main Clause"><div class="cell-val">would have + V<sub>3</sub> (past result)</div></td><td data-label="Meaning &amp; Example"><div class="cell-val">Timeless trait affecting past event: <em>If he <strong>weren't</strong> so careless, he <strong>wouldn't have lost</strong> the key yesterday.</em></div></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>3.2 Conditional Inversions &amp; Alternate Conditional Connectors</h3>
+<p>Formal English can delete <strong>if</strong> by inverting the first auxiliary to the front of the clause:</p>
+<ul>
+  <li><strong>Type I inversion — <em>Should</em>:</strong> <em>Should you need help, call me</em> (= If you should need help...).</li>
+  <li><strong>Type II inversion — <em>Were</em>:</strong> <em>Were I the director, I would expand the library</em> (= If I were...). For action verbs: <em>Were she to leave...</em></li>
+  <li><strong>Type III inversion — <em>Had</em>:</strong> <em>Had he known the deadline, he would have submitted it</em> (= If he had known...).</li>
+  <li><strong>Negative inversion trap:</strong> NEVER contract <em>had not</em> at the front! WRONG: <em>Hadn't I studied...</em> → RIGHT: <em><strong>Had I not</strong> studied, I would have failed.</em></li>
+</ul>
+<p><strong>Conditional Connectors &amp; Traps:</strong></p>
+<ul>
+  <li><strong>unless</strong> = <em>if ... not</em>. Never pair <em>unless</em> with a negative verb in the same clause when the meaning is simple exclusion: <em>Unless you hurry, you'll miss the train</em> (= If you don't hurry).</li>
+  <li><strong>provided (that) / providing (that) / as long as / so long as / on condition that:</strong> Strong "only if" conditions, all followed by V<sub>1</sub> for future meaning (never <em>will</em>).</li>
+  <li><strong>in case vs. if:</strong> <em>if</em> = wait until X happens, then do Y. <em>in case</em> = do Y <strong>now as a precaution</strong> because X might happen (<em>Take an umbrella <strong>in case</strong> it rains</em>).</li>
+  <li><strong>but for / without + noun phrase:</strong> Replaces a negative <em>if</em>-clause (<em><strong>But for</strong> your advice, I would have quit</em> = If it hadn't been for your advice).</li>
+  <li><strong>otherwise / or else:</strong> Introduces the negative consequence of failing to do the first clause (<em>Save your work; <strong>otherwise</strong>, you will lose it</em>).</li>
+</ul>
+
+<h3>3.3 Five Wish &amp; Unreal Past Rules (E13)</h3>
+<div class="table-wrap">
+<table class="data-table">
+<thead><tr><th>Rule</th><th>Formula</th><th>Meaning &amp; Example</th></tr></thead>
+<tbody>
+<tr><td data-label="Rule"><div class="cell-val">1. Present Wish</div></td><td data-label="Formula"><div class="cell-val">wish / if only + S + V<sub>2</sub> / were / could V<sub>1</sub></div></td><td data-label="Meaning &amp; Example"><div class="cell-val">Dissatisfaction with present reality: <em>I wish I <strong>knew</strong> her address</em> (I don't know it now). <em>I wish I <strong>were</strong> taller.</em></div></td></tr>
+<tr><td data-label="Rule"><div class="cell-val">2. Past Regret</div></td><td data-label="Formula"><div class="cell-val">wish / if only + S + had + V<sub>3</sub></div></td><td data-label="Meaning &amp; Example"><div class="cell-val">Regret about a finished past action: <em>She wishes she <strong>had not argued</strong> with him yesterday.</em></div></td></tr>
+<tr><td data-label="Rule"><div class="cell-val">3. Future Annoyance</div></td><td data-label="Formula"><div class="cell-val">S<sub>1</sub> + wish + S<sub>2</sub> + would + V<sub>1</sub></div></td><td data-label="Meaning &amp; Example"><div class="cell-val">Complaint about someone else's habit: <em>I wish <strong>it would stop</strong> raining.</em> <strong>BANNED:</strong> <em>I wish I would...</em> (same subject cannot use <em>would</em>—use <em>could</em> instead!).</div></td></tr>
+<tr><td data-label="Rule"><div class="cell-val">4. Would rather / sooner</div></td><td data-label="Formula"><div class="cell-val">Same S: V<sub>1</sub> / have V<sub>3</sub><br>Diff. S: V<sub>2</sub> / had V<sub>3</sub></div></td><td data-label="Meaning &amp; Example"><div class="cell-val">Same subject: <em>I'd rather <strong>stay</strong> home.</em> Different subject (present/future): <em>I'd rather <strong>you left</strong> now.</em> Different subject (past): <em>I'd rather <strong>you had told</strong> me.</em></div></td></tr>
+<tr><td data-label="Rule"><div class="cell-val">5. It's (high/about) time &amp; As if / As though</div></td><td data-label="Formula"><div class="cell-val">It's high time + S + V<sub>2</sub><br>As if + V<sub>2</sub> / had V<sub>3</sub> (unreal) vs. Present (real)</div></td><td data-label="Meaning &amp; Example"><div class="cell-val"><em>It's high time we <strong>repaired</strong> the roof</em> (overdue now). <em>He talks as if he <strong>owned</strong> the company</em> (he doesn't). <em>It looks as if it <strong>is</strong> going to rain</em> (real likelihood).</div></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="trap-box">
+  <div class="trap-title">ESSLCE Examiner Trap · Conditionals &amp; Wishes</div>
+  <p>Never put <strong>would</strong> inside the <em>if</em>-clause (except polite requests: <em>If you would kindly sign here</em>). Always watch for <strong>time clue mismatch</strong> in Mixed Conditionals: if the <em>if</em>-clause says <em>last year</em> (had + V<sub>3</sub>) and the main clause says <em>now / today</em>, choose <strong>would + V<sub>1</sub></strong>, NOT <em>would have + V<sub>3</sub></em>. And ban <em>I wish I would</em> on sight.</p>
+</div>
+  </div>
+</article>
+
+<article class="module-card" id="m4" data-num="04" data-title="Passive Voice, Complete 8-Form Matrix, Lie/Lay & Causatives">
+  <header class="module-head">
+    <div class="module-meta">
+      <span class="badge-num">Module 04</span>
+      <span class="badge-steps">E10 &amp; E20a · Stage 1–2</span>
+      <span class="badge-weight">29 ESSLCE Qs across E10 &amp; E20</span>
+    </div>
+    <h2 class="module-title">Passive Voice, Complete 8-Form Matrix, Lie/Lay & Causatives</h2>
+    <div class="module-actions">
+      <button type="button" class="act-btn btn-done" data-done="m4" aria-pressed="false">
+        <span class="ic">○</span> Mark Read
+      </button>
+      <button type="button" class="act-btn btn-bm" data-bm="m4" aria-pressed="false">
+        <span class="ic">☆</span> Bookmark
+      </button>
+      <a class="practice-pill" href="../exams/english/english-grammar-and-vocabulary.html">Practice Grammar & Vocab →</a>
+    </div>
+  </header>
+  <div class="module-body">
+<p class="lead">The passive voice shifts the spotlight from the <strong>doer (agent)</strong> to the <strong>receiver (patient)</strong> or the process itself. Mechanically, every passive verb is built with one unchanging engine: <strong>BE (conjugated in the active tense) + V<sub>3</sub> (past participle)</strong>. If you know the tense of the active verb, drop that exact tense onto <em>BE</em> and attach <em>V<sub>3</sub></em>.</p>
+
+<h3>4.1 The Complete 8-Form Passive Matrix (E10)</h3>
+<div class="table-wrap">
+<table class="data-table">
+<thead><tr><th>Active Tense</th><th>Active Structure</th><th>Passive Structure (BE + V<sub>3</sub>)</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td data-label="Active Tense"><div class="cell-val">Simple Present</div></td><td data-label="Active Structure"><div class="cell-val">V<sub>1</sub> / V<sub>1</sub>+s</div></td><td data-label="Passive Structure (BE + V3)"><div class="cell-val">am / is / are + V<sub>3</sub></div></td><td data-label="Example"><div class="cell-val">Coffee beans <strong>are roasted</strong> at 220°C.</div></td></tr>
+<tr><td data-label="Active Tense"><div class="cell-val">Present Continuous</div></td><td data-label="Active Structure"><div class="cell-val">am/is/are + V-ing</div></td><td data-label="Passive Structure (BE + V3)"><div class="cell-val">am/is/are <strong>being</strong> + V<sub>3</sub></div></td><td data-label="Example"><div class="cell-val">The bridge <strong>is being repaired</strong> now.</div></td></tr>
+<tr><td data-label="Active Tense"><div class="cell-val">Simple Past</div></td><td data-label="Active Structure"><div class="cell-val">V<sub>2</sub></div></td><td data-label="Passive Structure (BE + V3)"><div class="cell-val">was / were + V<sub>3</sub></div></td><td data-label="Example"><div class="cell-val">The law <strong>was passed</strong> in 2021.</div></td></tr>
+<tr><td data-label="Active Tense"><div class="cell-val">Past Continuous</div></td><td data-label="Active Structure"><div class="cell-val">was/were + V-ing</div></td><td data-label="Passive Structure (BE + V3)"><div class="cell-val">was/were <strong>being</strong> + V<sub>3</sub></div></td><td data-label="Example"><div class="cell-val">Samples <strong>were being tested</strong> when power failed.</div></td></tr>
+<tr><td data-label="Active Tense"><div class="cell-val">Present Perfect</div></td><td data-label="Active Structure"><div class="cell-val">have/has + V<sub>3</sub></div></td><td data-label="Passive Structure (BE + V3)"><div class="cell-val">have/has <strong>been</strong> + V<sub>3</sub></div></td><td data-label="Example"><div class="cell-val">Three hospitals <strong>have been built</strong>.</div></td></tr>
+<tr><td data-label="Active Tense"><div class="cell-val">Past Perfect</div></td><td data-label="Active Structure"><div class="cell-val">had + V<sub>3</sub></div></td><td data-label="Passive Structure (BE + V3)"><div class="cell-val">had <strong>been</strong> + V<sub>3</sub></div></td><td data-label="Example"><div class="cell-val">The data <strong>had been deleted</strong> before backup.</div></td></tr>
+<tr><td data-label="Active Tense"><div class="cell-val">Simple Future / Modals</div></td><td data-label="Active Structure"><div class="cell-val">will / modal + V<sub>1</sub></div></td><td data-label="Passive Structure (BE + V3)"><div class="cell-val">will / modal <strong>be</strong> + V<sub>3</sub></div></td><td data-label="Example"><div class="cell-val">Results <strong>will be released</strong> tomorrow.</div></td></tr>
+<tr><td data-label="Active Tense"><div class="cell-val">Future / Modal Perfect</div></td><td data-label="Active Structure"><div class="cell-val">will/modal have + V<sub>3</sub></div></td><td data-label="Passive Structure (BE + V3)"><div class="cell-val">will/modal have <strong>been</strong> + V<sub>3</sub></div></td><td data-label="Example"><div class="cell-val">The road <strong>will have been paved</strong> by June.</div></td></tr>
+</tbody>
+</table>
+</div>
+<p><em>Note:</em> Perfect continuous passives (<em>has been being done</em>) and Future Continuous passives (<em>will be being done</em>) are avoided in standard written English. <strong>Scientific Process Passive:</strong> In Grade 10–12 textbook process descriptions (e.g., honey processing, coffee roasting), Simple Present passive (<em>is harvested, is filtered, is bottled</em>) dominates because the procedure itself matters, not the unnamed worker.</p>
+
+<h3>4.2 By vs. With, Ditransitive &amp; Impersonal Reporting Passives</h3>
+<ul>
+  <li><strong>by (agent) vs. with (instrument/material):</strong> The window was broken <strong>by</strong> the thief (doer) <strong>with</strong> a rock (tool). The floor was covered <strong>with</strong> dust.</li>
+  <li><strong>Ditransitive passives:</strong> Verbs with two objects give two valid passives. Active: <em>They offered Sara a scholarship.</em> → (1) <em><strong>Sara</strong> was offered a scholarship.</em> (2) <em><strong>A scholarship</strong> was offered <strong>to</strong> Sara.</em></li>
+  <li><strong>Impersonal Reporting Passives:</strong> Used with verbs like <em>say, think, believe, know, report, expect, allege</em>:
+    <br>• <em>It + be + V<sub>3</sub> + that-clause:</em> <em>It is believed that the castle dates back 400 years.</em>
+    <br>• <em>Subject + be + V<sub>3</sub> + <strong>to V<sub>1</sub></strong></em> (same time / general fact): <em>Regular sleep <strong>is known to help</strong> memory.</em>
+    <br>• <em>Subject + be + V<sub>3</sub> + <strong>to have V<sub>3</sub> / to have been V<sub>3</sub></strong></em> (earlier past action): <em>The obelisk <strong>is believed to have been built</strong> over 1,600 years ago.</em></li>
+</ul>
+
+<h3>4.3 The Classic Trio: <em>Lie / Lay / Lie</em></h3>
+<div class="table-wrap">
+<table class="data-table">
+<thead><tr><th>Verb (V<sub>1</sub>)</th><th>V<sub>2</sub> (Past)</th><th>V<sub>3</sub> (Past Part.)</th><th>V-ing</th><th>Meaning &amp; Transitivity</th></tr></thead>
+<tbody>
+<tr><td data-label="Verb (V1)"><div class="cell-val"><strong>lie</strong></div></td><td data-label="V2 (Past)"><div class="cell-val"><strong>lay</strong></div></td><td data-label="V3 (Past Part.)"><div class="cell-val"><strong>lain</strong></div></td><td data-label="V-ing"><div class="cell-val">lying</div></td><td data-label="Meaning &amp; Transitivity"><div class="cell-val">Recline / rest / be situated (<strong>intransitive — NO object, NO passive</strong>): <em>Yesterday he <strong>lay</strong> on the sofa.</em></div></td></tr>
+<tr><td data-label="Verb (V1)"><div class="cell-val"><strong>lay</strong></div></td><td data-label="V2 (Past)"><div class="cell-val"><strong>laid</strong></div></td><td data-label="V3 (Past Part.)"><div class="cell-val"><strong>laid</strong></div></td><td data-label="V-ing"><div class="cell-val">laying</div></td><td data-label="Meaning &amp; Transitivity"><div class="cell-val">Put / place down / produce eggs (<strong>transitive — NEEDS object</strong>): <em>She <strong>laid</strong> the folder on the desk.</em></div></td></tr>
+<tr><td data-label="Verb (V1)"><div class="cell-val"><strong>lie</strong></div></td><td data-label="V2 (Past)"><div class="cell-val"><strong>lied</strong></div></td><td data-label="V3 (Past Part.)"><div class="cell-val"><strong>lied</strong></div></td><td data-label="V-ing"><div class="cell-val">lying</div></td><td data-label="Meaning &amp; Transitivity"><div class="cell-val">Tell an untruth (regular, intransitive): <em>He <strong>lied</strong> about the missing key.</em></div></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>4.4 Causative Structures (E20a)</h3>
+<p>Causatives express that a subject <strong>makes, allows, persuades, or pays</strong> someone else to do an action.</p>
+<div class="table-wrap">
+<table class="data-table">
+<thead><tr><th>Type</th><th>Formula</th><th>Example &amp; Key Constraint</th></tr></thead>
+<tbody>
+<tr><td data-label="Type"><div class="cell-val">Active (bare V<sub>1</sub>)</div></td><td data-label="Formula"><div class="cell-val"><strong>make / let / have</strong> + person + <strong>V<sub>1</sub></strong></div></td><td data-label="Example &amp; Key Constraint"><div class="cell-val"><em>The teacher <strong>made us rewrite</strong> the essay.</em> · <em>She <strong>had the driver wait</strong>.</em> (NO <em>to</em>!)</div></td></tr>
+<tr><td data-label="Type"><div class="cell-val">Active (to V<sub>1</sub>)</div></td><td data-label="Formula"><div class="cell-val"><strong>get</strong> + person + <strong>to V<sub>1</sub></strong></div></td><td data-label="Example &amp; Key Constraint"><div class="cell-val"><em>I finally <strong>got him to sign</strong> the form.</em> (<em>get</em> means persuade, and REQUIRES <em>to</em>!)</div></td></tr>
+<tr><td data-label="Type"><div class="cell-val">Passive Causative</div></td><td data-label="Formula"><div class="cell-val">be made <strong>to V<sub>1</sub></strong> / be allowed <strong>to V<sub>1</sub></strong></div></td><td data-label="Example &amp; Key Constraint"><div class="cell-val"><strong>To returns in passive!</strong> <em>We <strong>were made to rewrite</strong> the essay.</em> (<em>let</em> has no passive—use <em>be allowed to</em>.)</div></td></tr>
+<tr><td data-label="Type"><div class="cell-val">Service Causative</div></td><td data-label="Formula"><div class="cell-val"><strong>have / get</strong> + object/thing + <strong>V<sub>3</sub></strong></div></td><td data-label="Example &amp; Key Constraint"><div class="cell-val"><em>She <strong>had her phone repaired</strong></em> (by a technician). Also used for unfortunate events: <em>He <strong>had his wallet stolen</strong>.</em></div></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="trap-box">
+  <div class="trap-title">ESSLCE Examiner Trap · Passive &amp; Causatives</div>
+  <p>Three instant eliminations: (1) <em>was made rewrite</em> is WRONG—passive <em>make</em> must take <strong>to</strong> (<em>was made <strong>to</strong> rewrite</em>). (2) <em>had the mechanic to fix</em> is WRONG—active <em>have</em> takes bare <strong>V<sub>1</sub></strong> (<em>fix</em>). (3) <em>laid on the bed</em> with no object is WRONG—past of <em>lie</em> (recline) is <strong>lay</strong>.</p>
+</div>
+  </div>
+</article>
+
+<article class="module-card" id="m5" data-num="05" data-title="Reported / Indirect Speech, Embedded Questions & Commands">
+  <header class="module-head">
+    <div class="module-meta">
+      <span class="badge-num">Module 05</span>
+      <span class="badge-steps">E20b · Stage 2</span>
+      <span class="badge-weight">Grade 10 U7 · Grade 12 U7–U9 · E20</span>
+    </div>
+    <h2 class="module-title">Reported / Indirect Speech, Embedded Questions & Commands</h2>
+    <div class="module-actions">
+      <button type="button" class="act-btn btn-done" data-done="m5" aria-pressed="false">
+        <span class="ic">○</span> Mark Read
+      </button>
+      <button type="button" class="act-btn btn-bm" data-bm="m5" aria-pressed="false">
+        <span class="ic">☆</span> Bookmark
+      </button>
+      <a class="practice-pill" href="../exams/english/english-grammar-and-vocabulary.html">Practice Grammar & Vocab →</a>
+    </div>
+  </header>
+  <div class="module-body">
+<p class="lead">Reported (indirect) speech transfers someone's words from their original time, place, and speaker perspective into <strong>your</strong> present narrative perspective. Four dials rotate together: <strong>(1) pronouns, (2) verb tense (backshift), (3) time/place adverbs, and (4) word order (for questions)</strong>. If you rotate the tense but forget the pronoun or leave question inversion in place, the sentence breaks.</p>
+
+<h3>5.1 Standard Tense Backshift Table (Past Reporting Verb)</h3>
+<p>When the reporting verb is in the past (<em>said, told, asked, explained</em>), shift every direct tense one notch deeper into the past:</p>
+<div class="table-wrap">
+<table class="data-table">
+<thead><tr><th>Direct Speech</th><th>Indirect (Reported) Speech</th><th>Example Transformation</th></tr></thead>
+<tbody>
+<tr><td data-label="Direct Speech"><div class="cell-val">Simple Present (V<sub>1</sub>)</div></td><td data-label="Indirect (Reported) Speech"><div class="cell-val">Simple Past (V<sub>2</sub>)</div></td><td data-label="Example Transformation"><div class="cell-val">"I <em>work</em> here." → He said he <strong>worked</strong> there.</div></td></tr>
+<tr><td data-label="Direct Speech"><div class="cell-val">Present Continuous</div></td><td data-label="Indirect (Reported) Speech"><div class="cell-val">Past Continuous</div></td><td data-label="Example Transformation"><div class="cell-val">"She <em>is reading</em>." → He said she <strong>was reading</strong>.</div></td></tr>
+<tr><td data-label="Direct Speech"><div class="cell-val">Present Perfect</div></td><td data-label="Indirect (Reported) Speech"><div class="cell-val">Past Perfect (had + V<sub>3</sub>)</div></td><td data-label="Example Transformation"><div class="cell-val">"We <em>have finished</em>." → They said they <strong>had finished</strong>.</div></td></tr>
+<tr><td data-label="Direct Speech"><div class="cell-val">Simple Past (V<sub>2</sub>)</div></td><td data-label="Indirect (Reported) Speech"><div class="cell-val">Past Perfect (had + V<sub>3</sub>)</div></td><td data-label="Example Transformation"><div class="cell-val">"I <em>saw</em> him." → She said she <strong>had seen</strong> him.</div></td></tr>
+<tr><td data-label="Direct Speech"><div class="cell-val">Past Continuous</div></td><td data-label="Indirect (Reported) Speech"><div class="cell-val">Past Perfect Continuous</div></td><td data-label="Example Transformation"><div class="cell-val">"I <em>was driving</em>." → He said he <strong>had been driving</strong>.</div></td></tr>
+<tr><td data-label="Direct Speech"><div class="cell-val">will / can / may</div></td><td data-label="Indirect (Reported) Speech"><div class="cell-val">would / could / might</div></td><td data-label="Example Transformation"><div class="cell-val">"I <em>will</em> call." → She said she <strong>would</strong> call.</div></td></tr>
+<tr><td data-label="Direct Speech"><div class="cell-val">must (obligation)</div></td><td data-label="Indirect (Reported) Speech"><div class="cell-val">had to (or must for law)</div></td><td data-label="Example Transformation"><div class="cell-val">"You <em>must</em> leave." → He said I <strong>had to</strong> leave.</div></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>5.2 Time &amp; Place Expression Shifts</h3>
+<p><em>now → then</em> · <em>today → that day</em> · <em>tonight → that night</em> · <em>yesterday → the day before / the previous day</em> · <em>tomorrow → the next day / the following day</em> · <em>last week → the week before / the previous week</em> · <em>next month → the following month</em> · <em>ago → before</em> · <em>this/these → that/those</em> · <em>here → there</em>.</p>
+
+<h3>5.3 The Nine No-Backshift Rules (When Tense Stays Unchanged)</h3>
+<ol>
+  <li><strong>Present or future reporting verb:</strong> <em>She <strong>says</strong> she <strong>is</strong> ready.</em> (Never backshift after <em>says / has said / will say</em>.)</li>
+  <li><strong>Universal truths &amp; scientific facts:</strong> <em>The teacher said that water <strong>freezes</strong> at 0°C.</em></li>
+  <li><strong>Still-true current situations:</strong> <em>He told me he <strong>lives</strong> in Hawassa</em> (he still lives there now).</li>
+  <li><strong>Immediate reporting:</strong> Reporting something literally seconds after it was spoken.</li>
+  <li><strong>Modals with no past form:</strong> <em>would, could, should, might, ought to, had better</em> remain unchanged.</li>
+  <li><strong>Type II &amp; Type III conditionals:</strong> Already backshifted—never double-shift <em>had V<sub>3</sub></em>!</li>
+  <li><strong>Unreal past structures:</strong> Clauses after <em>I wish, It's high time, would rather (diff. subject)</em> stay unchanged.</li>
+  <li><strong>Past Perfect in direct speech:</strong> Already the deepest past tense—cannot shift further back.</li>
+  <li><strong>Historical dates / definite past context:</strong> <em>He said Ethiopia <strong>won</strong> the Battle of Adwa in 1896.</em></li>
+</ol>
+
+<h3>5.4 Embedded Questions &amp; Reported Commands</h3>
+<div class="rule-box">
+  <div class="rule-title">Statement Word Order Lock in Embedded &amp; Reported Questions</div>
+  <p>The #1 reported-speech exam trap is keeping question inversion (<em>aux + subject</em>) inside an indirect question. Always restore <strong>Subject + Verb</strong> order and drop <em>do / does / did</em> and the question mark!</p>
+  <p>• <strong>Wh- questions:</strong> Direct: <em>"Where <strong>does she live</strong>?"</em> → Indirect: <em>He asked where <strong>she lived</strong>.</em> (NOT <em>where did she live</em>.)</p>
+  <p>• <strong>Yes/No questions:</strong> Insert <strong>if / whether</strong>: Direct: <em>"Are you coming?"</em> → Indirect: <em>She asked <strong>if/whether I was coming</strong>.</em></p>
+  <p>• <strong>Embedded questions:</strong> <em>Could you tell me <strong>how much time we are given</strong>?</em> (NOT <em>how much time are we given</em>.)</p>
+</div>
+<p><strong>Reported Commands, Requests &amp; Reporting Verbs:</strong></p>
+<ul>
+  <li><strong>tell / order / ask / warn / advise / remind + Object + (not) to V<sub>1</sub>:</strong> <em>"Don't touch the wire!" → He warned us <strong>not to touch</strong> the wire.</em></li>
+  <li><strong>say vs. tell:</strong> <em>said</em> takes NO indirect object (<em>She said that...</em> or <em>She said to me...</em>). <em>told</em> <strong>REQUIRES</strong> an object (<em>She told <strong>me</strong> that...</em>). Never write <em>She said me</em> or <em>She told that</em>!</li>
+</ul>
+
+<div class="trap-box">
+  <div class="trap-title">ESSLCE Examiner Trap · Reported Speech</div>
+  <p>Watch for <strong>said + person</strong> (illegal without <em>to</em>), <strong>asked + if + did/was + S</strong> (illegal question inversion), and <strong>backshifting still-true scientific facts</strong> or sentences introduced by <strong>says / has told us</strong>.</p>
+</div>
+  </div>
+</article>
+
+<article class="module-card" id="m6" data-num="06" data-title="Modal Verbs, Semi-Modals, Probability Scale & Modal Perfects">
+  <header class="module-head">
+    <div class="module-meta">
+      <span class="badge-num">Module 06</span>
+      <span class="badge-steps">E11 · Stage 1</span>
+      <span class="badge-weight">37 ESSLCE Qs in E11</span>
+    </div>
+    <h2 class="module-title">Modal Verbs, Semi-Modals, Probability Scale & Modal Perfects</h2>
+    <div class="module-actions">
+      <button type="button" class="act-btn btn-done" data-done="m6" aria-pressed="false">
+        <span class="ic">○</span> Mark Read
+      </button>
+      <button type="button" class="act-btn btn-bm" data-bm="m6" aria-pressed="false">
+        <span class="ic">☆</span> Bookmark
+      </button>
+      <a class="practice-pill" href="../exams/english/english-grammar-and-vocabulary.html">Practice Grammar & Vocab →</a>
+    </div>
+  </header>
+  <div class="module-body">
+<p class="lead">Modal auxiliaries (<em>can, could, may, might, must, shall, should, will, would</em>) never take <em>-s</em>, never use <em>do</em> for questions/negatives, and are always followed by a <strong>bare infinitive (V<sub>1</sub>)</strong>. Their power lies in expressing the speaker's <strong>judgment</strong>—certainty, duty, permission, or hindsight regret about the past.</p>
+
+<h3>6.1 Obligation, Prohibition, Absence of Necessity &amp; Advice</h3>
+<div class="table-wrap">
+<table class="data-table">
+<thead><tr><th>Function</th><th>Modal / Semi-Modal</th><th>Mechanism &amp; Contrast Pair</th></tr></thead>
+<tbody>
+<tr><td data-label="Function"><div class="cell-val">Obligation</div></td><td data-label="Modal / Semi-Modal"><div class="cell-val">must vs. have to</div></td><td data-label="Mechanism &amp; Contrast Pair"><div class="cell-val"><em>must</em> = internal/speaker's authority (<em>I must study tonight</em>). <em>have to</em> = external rule/law (<em>You have to wear a seatbelt</em>). Past of BOTH is <strong>had to</strong>.</div></td></tr>
+<tr><td data-label="Function"><div class="cell-val">Prohibition vs. No Necessity</div></td><td data-label="Modal / Semi-Modal"><div class="cell-val">mustn't vs. don't have to / needn't</div></td><td data-label="Mechanism &amp; Contrast Pair"><div class="cell-val"><strong>mustn't</strong> = FORBIDDEN / illegal (<em>You mustn't cheat</em>). <strong>don't have to / needn't</strong> = optional, not required (<em>You don't have to come tomorrow</em>). Mixing these changes meaning completely!</div></td></tr>
+<tr><td data-label="Function"><div class="cell-val">Advice</div></td><td data-label="Modal / Semi-Modal"><div class="cell-val">should, ought to, had better (not) + V<sub>1</sub></div></td><td data-label="Mechanism &amp; Contrast Pair"><div class="cell-val"><em>should / ought to</em> = general advice. <strong>had better (not) + V<sub>1</sub></strong> = urgent warning with negative consequence (<em>You'd better not miss the bus</em>). Never write <em>had better to go</em>! Also: <em>advise + object + <strong>to V<sub>1</sub></strong></em>.</div></td></tr>
+<tr><td data-label="Function"><div class="cell-val">Permission</div></td><td data-label="Modal / Semi-Modal"><div class="cell-val">may / can / could</div></td><td data-label="Mechanism &amp; Contrast Pair"><div class="cell-val"><em>May I...?</em> (formal), <em>Could I...?</em> (polite), <em>Can I...?</em> (informal). <strong>Granting permission:</strong> answer <em>Yes, you <strong>can/may</strong></em>—NOT <em>Yes, you could</em>! <strong>BANNED contraction:</strong> never use <em>mayn't</em>; use <em>may not</em>.</div></td></tr>
+<tr><td data-label="Function"><div class="cell-val">Past Ability</div></td><td data-label="Modal / Semi-Modal"><div class="cell-val">could vs. was/were able to</div></td><td data-label="Mechanism &amp; Contrast Pair"><div class="cell-val"><em>could</em> = general past ability (<em>He could swim at age six</em>). <strong>was/were able to / managed to</strong> = succeeding on <strong>one specific difficult occasion</strong> (<em>The fire spread, but everyone <strong>was able to</strong> escape</em>).</div></td></tr>
+<tr><td data-label="Function"><div class="cell-val">Subjunctive Suggest</div></td><td data-label="Modal / Semi-Modal"><div class="cell-val">suggest + V-ing / that S (should) V<sub>1</sub></div></td><td data-label="Mechanism &amp; Contrast Pair"><div class="cell-val"><em>I suggest <strong>going</strong> early</em> OR <em>I suggest that he <strong>(should) go</strong> early.</em> NEVER write <em>suggest him to go</em>!</div></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>6.2 Probability / Deduction Scale</h3>
+<ul>
+  <li><strong>100% certain positive:</strong> <em>will</em> (future certainty) / <em>must</em> (present logical deduction: <em>The lights are on—she <strong>must</strong> be home</em>).</li>
+  <li><strong>~90% expectation:</strong> <em>should / ought to</em> (<em>He left an hour ago, so he <strong>should</strong> arrive soon</em>).</li>
+  <li><strong>≤50% possibility:</strong> <em>may / might / could</em> (<em>It <strong>might</strong> rain later</em>).</li>
+  <li><strong>0% certain negative:</strong> <em>won't</em> (future) / <strong>can't / couldn't</strong> (present logical impossibility: <em>That <strong>can't</strong> be Abebe—he's in Bahir Dar!</em> Never use <em>mustn't</em> for negative deduction!).</li>
+</ul>
+
+<h3>6.3 The Five Modal Perfects (Past Deduction &amp; Regret: Modal + have + V<sub>3</sub>)</h3>
+<div class="table-wrap">
+<table class="data-table">
+<thead><tr><th>Structure</th><th>Meaning</th><th>Exam Example</th></tr></thead>
+<tbody>
+<tr><td data-label="Structure"><div class="cell-val">must have + V<sub>3</sub></div></td><td data-label="Meaning"><div class="cell-val">Near-certain positive deduction about the past.</div></td><td data-label="Exam Example"><div class="cell-val">The ground is wet; it <strong>must have rained</strong> overnight.</div></td></tr>
+<tr><td data-label="Structure"><div class="cell-val">can't / couldn't have + V<sub>3</sub></div></td><td data-label="Meaning"><div class="cell-val">Near-certain negative impossibility in the past.</div></td><td data-label="Exam Example"><div class="cell-val">He <strong>can't have stolen</strong> it—he was with me all day.</div></td></tr>
+<tr><td data-label="Structure"><div class="cell-val">may / might / could have + V<sub>3</sub></div></td><td data-label="Meaning"><div class="cell-val">Past possibility (uncertain). (<em>could have</em> also = unfulfilled past ability.)</div></td><td data-label="Exam Example"><div class="cell-val">She <strong>might have missed</strong> the train.</div></td></tr>
+<tr><td data-label="Structure"><div class="cell-val">should(n't) / ought to have + V<sub>3</sub></div></td><td data-label="Meaning"><div class="cell-val">Past criticism or regret (did the wrong thing / failed to do the right thing).</div></td><td data-label="Exam Example"><div class="cell-val">I <strong>should have revised</strong> earlier (I didn't, and I regret it).</div></td></tr>
+<tr><td data-label="Structure"><div class="cell-val">needn't have V<sub>3</sub> vs. didn't need to V<sub>1</sub></div></td><td data-label="Meaning"><div class="cell-val"><strong>needn't have V<sub>3</sub></strong> = DID it, and it turned out unnecessary. <strong>didn't need to V<sub>1</sub></strong> = it wasn't necessary (usually didn't do it).</div></td><td data-label="Exam Example"><div class="cell-val">You <strong>needn't have bought</strong> milk—we already had two liters!</div></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="trap-box">
+  <div class="trap-title">ESSLCE Examiner Trap · Modals</div>
+  <p>Watch for <strong>negative deduction</strong>: students pick <em>mustn't be</em> or <em>mustn't have</em> instead of <strong>can't be / can't have</strong>. Watch for <strong>negative question responses</strong>: in English, <em>"Didn't you submit?"</em> → <em>"No, I didn't"</em> (agrees with negative fact) or <em>"Yes, I did"</em> (contradicts negative assumption).</p>
+</div>
+  </div>
+</article>
+
+<article class="module-card" id="m7" data-num="07" data-title="Relative Clauses, Adverbial Clauses, Cohesion & Reduction">
+  <header class="module-head">
+    <div class="module-meta">
+      <span class="badge-num">Module 07</span>
+      <span class="badge-steps">E14–E15 · Stage 1</span>
+      <span class="badge-weight">78 ESSLCE Qs across E14–E15</span>
+    </div>
+    <h2 class="module-title">Relative Clauses, Adverbial Clauses, Cohesion & Reduction</h2>
+    <div class="module-actions">
+      <button type="button" class="act-btn btn-done" data-done="m7" aria-pressed="false">
+        <span class="ic">○</span> Mark Read
+      </button>
+      <button type="button" class="act-btn btn-bm" data-bm="m7" aria-pressed="false">
+        <span class="ic">☆</span> Bookmark
+      </button>
+      <a class="practice-pill" href="../exams/english/english-grammar-and-vocabulary.html">Practice Grammar & Vocab →</a>
+    </div>
+  </header>
+  <div class="module-body">
+<p class="lead">Clauses let you compress two or three choppy sentences into one tight academic sentence. ESSLCE tests two exact questions here: <strong>punctuation/pronoun legality</strong> in relative clauses, and <strong>clause vs. noun-phrase grammar</strong> in adverbial connectors.</p>
+
+<h3>7.1 Relative Clauses: Defining vs. Non-Defining (E14)</h3>
+<div class="table-wrap">
+<table class="data-table">
+<thead><tr><th>Feature</th><th>Defining (Restrictive)</th><th>Non-Defining (Non-Restrictive)</th></tr></thead>
+<tbody>
+<tr><td data-label="Feature"><div class="cell-val">Purpose</div></td><td data-label="Purpose"><div class="cell-val">Identifies <em>which specific</em> noun you mean; removing it changes/breaks the meaning.</div></td><td data-label="Purpose"><div class="cell-val">Adds <em>extra bonus info</em> about an already identified noun; removing it leaves the sentence clear.</div></td></tr>
+<tr><td data-label="Feature"><div class="cell-val">Commas</div></td><td data-label="Commas"><div class="cell-val"><strong>NO commas.</strong></div></td><td data-label="Commas"><div class="cell-val"><strong>Commas REQUIRED</strong> around the clause.</div></td></tr>
+<tr><td data-label="Feature"><div class="cell-val">Use of <em>that</em></div></td><td data-label="Use of that"><div class="cell-val"><strong>Allowed</strong> (replaces <em>who/which</em>).</div></td><td data-label="Use of that"><div class="cell-val"><strong>STRICTLY BANNED</strong> after a comma (use <em>who/which</em>).</div></td></tr>
+<tr><td data-label="Feature"><div class="cell-val">Omission</div></td><td data-label="Omission"><div class="cell-val">Object pronoun can be omitted: <em>The book (that) I read...</em></div></td><td data-label="Omission"><div class="cell-val"><strong>Never omitted</strong>, even as object.</div></td></tr>
+<tr><td data-label="Feature"><div class="cell-val">Example</div></td><td data-label="Example"><div class="cell-val">The student <strong>who won</strong> is my cousin.</div></td><td data-label="Example"><div class="cell-val">My brother, <strong>who lives in Gondar</strong>, is a surgeon.</div></td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Specialized Relative Structures:</strong></p>
+<ul>
+  <li><strong>Who / Whom / Whose:</strong> <em>who</em> = subject; <em>whom</em> = object (mandatory immediately after a preposition: <em>the teacher <strong>to whom</strong> I spoke</em>); <em>whose</em> = possession (for people AND things: <em>a house whose roof leaked</em>).</li>
+  <li><strong>Whole-sentence <em>which</em>:</strong> Always takes a comma and refers to the entire previous clause: <em>She arrived on time, <strong>which</strong> surprised everyone.</em></li>
+  <li><strong>Quantifier relatives:</strong> <em>most of whom, neither of whom, many of which, all of which</em> (people → <em>whom</em>; things → <em>which</em>; never <em>who/that</em> after <em>of</em>!).</li>
+  <li><strong>Where vs. Which:</strong> <em>where</em> = <strong>in/at which</strong> (needs a complete clause inside: <em>the city <strong>where</strong> I was born</em>). If the verb needs a <strong>direct object</strong>, use <strong>which/that</strong>: <em>the city <strong>which</strong> we visited</em> (NOT <em>where we visited</em>!).</li>
+</ul>
+
+<h3>7.2 Adverbial Clauses: Result, Too/Enough, Purpose, Concession &amp; Reason (E15)</h3>
+<div class="table-wrap">
+<table class="data-table">
+<thead><tr><th>Relation</th><th>Full Clause (S + V)</th><th>Noun / V-ing Phrase</th><th>Core Structure / Trap</th></tr></thead>
+<tbody>
+<tr><td data-label="Relation"><div class="cell-val">Result</div></td><td data-label="Full Clause (S + V)"><div class="cell-val"><strong>so</strong> + adj/adv + that<br><strong>such</strong> (a/an) + adj + N + that</div></td><td data-label="Noun / V-ing Phrase"><div class="cell-val">—</div></td><td data-label="Core Structure / Trap"><div class="cell-val">Exception with quantifiers: <em>so <strong>many/few/much/little</strong> + N + that</em> (<em>so much noise that...</em>).</div></td></tr>
+<tr><td data-label="Relation"><div class="cell-val">Degree</div></td><td data-label="Full Clause (S + V)"><div class="cell-val">—</div></td><td data-label="Noun / V-ing Phrase"><div class="cell-val">too + adj/adv + to V<sub>1</sub><br>adj + enough + to V<sub>1</sub><br>enough + noun</div></td><td data-label="Core Structure / Trap"><div class="cell-val"><em>too</em> = excessively negative (<em>too hot to drink</em>). <strong>enough</strong> comes <strong>after</strong> adjectives (<em>tall enough</em>) and <strong>before</strong> nouns (<em>enough time</em>).</div></td></tr>
+<tr><td data-label="Relation"><div class="cell-val">Purpose</div></td><td data-label="Full Clause (S + V)"><div class="cell-val">so that / in order that + S + can/could/may/might + V<sub>1</sub><br><strong>lest</strong> + S + (should) + V<sub>1</sub></div></td><td data-label="Noun / V-ing Phrase"><div class="cell-val">to / in order (not) to / so as (not) to + V<sub>1</sub></div></td><td data-label="Core Structure / Trap"><div class="cell-val"><strong>lest</strong> already means "for fear that / so that not"—NEVER add <em>not</em> after <em>lest</em>! (<em>Write it down lest you forget.</em>)</div></td></tr>
+<tr><td data-label="Relation"><div class="cell-val">Concession / Contrast</div></td><td data-label="Full Clause (S + V)"><div class="cell-val">although, even though, though, whereas, while, adj + as/though, no matter how</div></td><td data-label="Noun / V-ing Phrase"><div class="cell-val"><strong>despite</strong>, <strong>in spite of</strong>, unlike</div></td><td data-label="Core Structure / Trap"><div class="cell-val"><strong>BANNED:</strong> <em>despite <strong>of</strong></em> (never!) and <em>although ... <strong>but</strong></em> (double conjunction—pick one!).</div></td></tr>
+<tr><td data-label="Relation"><div class="cell-val">Reason / Cause</div></td><td data-label="Full Clause (S + V)"><div class="cell-val">because, since, as, seeing that</div></td><td data-label="Noun / V-ing Phrase"><div class="cell-val">because of, due to, owing to, on account of</div></td><td data-label="Core Structure / Trap"><div class="cell-val">Check what follows the blank: if there is a <strong>subject + verb</strong>, pick <em>because/since</em>. If only a <strong>noun/V-ing</strong>, pick <em>because of/due to</em>.</div></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>7.3 Omega U1 Cohesion Markers (Logical Flow)</h3>
+<ul>
+  <li><strong>Enumeration / Sequence:</strong> <em>firstly, secondly, furthermore, moreover, in addition, finally</em>.</li>
+  <li><strong>Inference / Consequence:</strong> <em>in that case, otherwise, consequently, therefore, thus, hence</em>.</li>
+  <li><strong>Reformulation / Clarification:</strong> <em>in other words, namely, that is to say, i.e., to put it simply</em>.</li>
+  <li><strong>Replacement / Contrast:</strong> <em>instead</em> (adverb, end/start of clause), <em>instead of + noun/V-ing</em>, <em>rather than + V<sub>1</sub>/V-ing/noun</em>.</li>
+  <li><strong>Transition / Topic Shift:</strong> <em>as for, regarding, concerning, with respect to, turning to</em>.</li>
+</ul>
+
+<div class="trap-box">
+  <div class="trap-title">ESSLCE Examiner Trap · Clauses &amp; Connectors</div>
+  <p>Count the <strong>finite verbs</strong> right after the blank. One second test catches 80% of traps: <em>despite of</em> (always wrong), <em>although...but</em> (always wrong), <em>, that</em> (non-defining comma + <em>that</em>, always wrong), and <em>where we visited</em> (needs <em>which</em> because <em>visit</em> requires an object).</p>
+</div>
+  </div>
+</article>
+
+<article class="module-card" id="m8" data-num="08" data-title="Eight Subject-Verb Agreement Rules, Parallelism & Ten Question Tags">
+  <header class="module-head">
+    <div class="module-meta">
+      <span class="badge-num">Module 08</span>
+      <span class="badge-steps">E16–E17 · Stage 2</span>
+      <span class="badge-weight">35 ESSLCE Qs across E16–E17</span>
+    </div>
+    <h2 class="module-title">Eight Subject-Verb Agreement Rules, Parallelism & Ten Question Tags</h2>
+    <div class="module-actions">
+      <button type="button" class="act-btn btn-done" data-done="m8" aria-pressed="false">
+        <span class="ic">○</span> Mark Read
+      </button>
+      <button type="button" class="act-btn btn-bm" data-bm="m8" aria-pressed="false">
+        <span class="ic">☆</span> Bookmark
+      </button>
+      <a class="practice-pill" href="../exams/english/english-grammar-and-vocabulary.html">Practice Grammar & Vocab →</a>
+    </div>
+  </header>
+  <div class="module-body">
+<p class="lead">ESSLCE SVA questions deliberately separate the true subject from its verb with prepositional phrases, appositives, or distractors—hoping your eye locks onto the closest plural noun instead of the actual grammatical head.</p>
+
+<h3>8.1 The Eight Subject-Verb Agreement Rules (E16)</h3>
+<div class="table-wrap">
+<table class="data-table">
+<thead><tr><th>#</th><th>Rule / Pattern</th><th>Verb</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td data-label="#"><div class="cell-val">1</div></td><td data-label="Rule / Pattern"><div class="cell-val">Intervening phrases: <em>as well as, along with, together with, besides, accompanied by</em></div></td><td data-label="Verb"><div class="cell-val">Matches <strong>1st subject</strong></div></td><td data-label="Example"><div class="cell-val">The coach, along with the players, <strong>is</strong> traveling.</div></td></tr>
+<tr><td data-label="#"><div class="cell-val">2</div></td><td data-label="Rule / Pattern"><div class="cell-val">Correlatives: <em>neither...nor, either...or, not only...but also</em> vs. <em>both...and</em></div></td><td data-label="Verb"><div class="cell-val"><strong>Nearest</strong> subject (<em>both...and</em> = plural)</div></td><td data-label="Example"><div class="cell-val">Neither the teacher nor the <strong>students were</strong> late. · Both Ali and Sara <strong>are</strong> ready.</div></td></tr>
+<tr><td data-label="#"><div class="cell-val">3</div></td><td data-label="Rule / Pattern"><div class="cell-val"><em>One / Each / Every / Either / Neither of</em> + plural noun</div></td><td data-label="Verb"><div class="cell-val"><strong>Singular</strong></div></td><td data-label="Example"><div class="cell-val">Each of the proposals <strong>has</strong> merit. · Either of the answers <strong>is</strong> acceptable.</div></td></tr>
+<tr><td data-label="#"><div class="cell-val">4</div></td><td data-label="Rule / Pattern"><div class="cell-val"><em>The number of</em> vs. <em>A number of</em></div></td><td data-label="Verb"><div class="cell-val"><strong>The</strong> = singular<br><strong>A</strong> = plural</div></td><td data-label="Example"><div class="cell-val"><strong>The number</strong> of applicants <strong>is</strong> rising. · <strong>A number</strong> of students <strong>are</strong> absent.</div></td></tr>
+<tr><td data-label="#"><div class="cell-val">5</div></td><td data-label="Rule / Pattern"><div class="cell-val">Indefinite pronouns: <em>everyone, everybody, someone, anyone, nobody, nothing, everything</em></div></td><td data-label="Verb"><div class="cell-val"><strong>Singular</strong></div></td><td data-label="Example"><div class="cell-val">Everyone <strong>knows</strong> the rule. · Nobody <strong>was</strong> injured.</div></td></tr>
+<tr><td data-label="#"><div class="cell-val">6</div></td><td data-label="Rule / Pattern"><div class="cell-val">Fractions, percentages, <em>some / all / most / none of</em></div></td><td data-label="Verb"><div class="cell-val">Matches noun <strong>after <em>of</em></strong></div></td><td data-label="Example"><div class="cell-val">Half of the <strong>water is</strong> gone. · Half of the <strong>books are</strong> missing.</div></td></tr>
+<tr><td data-label="#"><div class="cell-val">7</div></td><td data-label="Rule / Pattern"><div class="cell-val">Gerund / infinitive / noun-clause subjects &amp; combined money/distance/time</div></td><td data-label="Verb"><div class="cell-val"><strong>Singular</strong></div></td><td data-label="Example"><div class="cell-val"><em>Reading essays <strong>builds</strong> skill.</em> · <em>Ten thousand birr <strong>is</strong> enough.</em> · <em>Five hours <strong>feels</strong> long.</em></div></td></tr>
+<tr><td data-label="#"><div class="cell-val">8</div></td><td data-label="Rule / Pattern"><div class="cell-val">Plural-looking singulars (<em>-ics, news, measles</em>) vs. Singular-looking plurals (<em>police, cattle, people, the poor</em>)</div></td><td data-label="Verb"><div class="cell-val">-ics/news = <strong>sg</strong><br>police/cattle = <strong>pl</strong></div></td><td data-label="Example"><div class="cell-val"><em>Physics <strong>is</strong> challenging.</em> · <em>The police <strong>are</strong> investigating.</em> · <em>The poor <strong>need</strong> support.</em></div></td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Parallel Structure (Grade 12 U6):</strong> Items linked by <em>and, or, but</em> or correlatives (<em>not only [X] but also [X]</em>, <em>both [X] and [X]</em>, <em>either [X] or [X]</em>) must share the <strong>exact same grammatical form</strong> (noun with noun, gerund with gerund, clause with clause). Wrong: <em>She likes reading, swimming, and <strong>to paint</strong>.</em> → Right: <em>She likes <strong>reading, swimming, and painting</strong>.</em></p>
+
+<h3>8.2 Ten Question Tag Differences &amp; So / Neither Responses (E17)</h3>
+<p>Core formula: <strong>Positive statement → negative tag</strong>; <strong>negative statement → positive tag</strong>, using the same auxiliary and a matching pronoun.</p>
+<ol>
+  <li><strong>I am</strong> → <em><strong>aren't I?</strong></em> (never <em>amn't I?</em>).</li>
+  <li><strong>Hidden negatives</strong> (<em>hardly, barely, scarcely, seldom, rarely, few, little, nobody, nothing, never</em>) → statement counts as negative, so use a <strong>positive tag</strong>! (<em>He seldom smiles, <strong>does he?</strong></em> · <em>Few students passed, <strong>did they?</strong></em>).</li>
+  <li><strong>Everyone / everybody / someone / nobody / anyone</strong> → pronoun is <em><strong>they</strong></em> (<em>Everyone arrived, <strong>didn't they?</strong></em>).</li>
+  <li><strong>Nothing / something / everything / this / that</strong> → pronoun is <em><strong>it</strong></em> (<em>Nothing went wrong, <strong>did it?</strong></em>).</li>
+  <li><strong>Let's</strong> (suggestion) → <em><strong>shall we?</strong></em> (<em>Let's review Unit 3, <strong>shall we?</strong></em>).</li>
+  <li><strong>Imperatives</strong> (commands/requests) → <em><strong>will you?</strong></em> (even negative ones: <em>Don't forget, <strong>will you?</strong></em>).</li>
+  <li><strong>There is / are</strong> → keep <em><strong>there</strong></em> (<em>There isn't enough time, <strong>is there?</strong></em>).</li>
+  <li><strong>Lexical have / has / had</strong> (possession/action, no V<sub>3</sub>) → use <em><strong>don't / doesn't / didn't</strong></em> (<em>She has a car, <strong>doesn't she?</strong></em>).</li>
+  <li><strong>I think / I believe + clause</strong> → the tag attaches to the <strong>second clause</strong>, not <em>I think</em>! (<em>I think she won, <strong>didn't she?</strong></em>).</li>
+  <li><strong>Negative Q answers &amp; So / Neither agreement:</strong> Agreeing positively → <strong>So + aux + S</strong> (<em>"I passed." → "<strong>So did I</strong>."</em>). Agreeing negatively → <strong>Neither / Nor + positive aux + S</strong> (<em>"I didn't see it." → "<strong>Neither did I</strong>."</em>). Never combine <em>neither</em> with <em>didn't</em>!</li>
+</ol>
+
+<div class="trap-box">
+  <div class="trap-title">ESSLCE Examiner Trap · SVA &amp; Tags</div>
+  <p>Watch for <strong>few vs. a few</strong> in tags: <em><strong>Few</strong> attended, <strong>did</strong> they?</em> (negative → positive tag!) vs. <em><strong>A few</strong> attended, <strong>didn't</strong> they?</em> (positive → negative tag!). Also watch for <em>I think he is right, <strong>isn't he?</strong></em> (never <em>don't I?</em>).</p>
+</div>
+  </div>
+</article>
+
+<article class="module-card" id="m9" data-num="09" data-title="Gerunds, Infinitives, Reduced Participles & Preferences">
+  <header class="module-head">
+    <div class="module-meta">
+      <span class="badge-num">Module 09</span>
+      <span class="badge-steps">E19 · Stage 2</span>
+      <span class="badge-weight">34 ESSLCE Qs in E19</span>
+    </div>
+    <h2 class="module-title">Gerunds, Infinitives, Reduced Participles & Preferences</h2>
+    <div class="module-actions">
+      <button type="button" class="act-btn btn-done" data-done="m9" aria-pressed="false">
+        <span class="ic">○</span> Mark Read
+      </button>
+      <button type="button" class="act-btn btn-bm" data-bm="m9" aria-pressed="false">
+        <span class="ic">☆</span> Bookmark
+      </button>
+      <a class="practice-pill" href="../exams/english/english-grammar-and-vocabulary.html">Practice Grammar & Vocab →</a>
+    </div>
+  </header>
+  <div class="module-body">
+<p class="lead">Verbals are verbs disguised as nouns, adjectives, or adverbs. English gives you four tools—<strong>Gerund (V-ing)</strong>, <strong>Infinitive (to V<sub>1</sub> / bare V<sub>1</sub>)</strong>, <strong>Present Participle (-ing, active)</strong>, and <strong>Past Participle (-ed/V<sub>3</sub>, passive)</strong>. Choosing the wrong one either creates a grammar error or flips the sentence's meaning completely.</p>
+
+<h3>9.1 Gerund (Four Functions) vs. Infinitive (E19)</h3>
+<ul>
+  <li><strong>Four functions of a Gerund (V-ing acting as a noun):</strong> (1) Subject (<em><strong>Swimming</strong> builds stamina</em>); (2) Object of a verb (<em>She enjoys <strong>reading</strong></em>); (3) Object of a preposition (<em>He left without <strong>saying</strong> goodbye</em>); (4) Subject complement (<em>His hobby is <strong>painting</strong></em>).</li>
+  <li><strong>Gerund-ONLY verbs (memorize!):</strong> <em>admit, avoid, consider, delay, deny, dislike, enjoy, escape, finish, imagine, keep, mention, mind, miss, postpone, practice, quit, recall, recommend, risk, suggest, tolerate, appreciate</em>. Plus expressions: <em>It's no use, It's no good, can't help, can't stand, be worth, have difficulty (in)</em>.</li>
+  <li><strong>Infinitive-ONLY verbs (to + V<sub>1</sub>):</strong> <em>afford, agree, appear, arrange, choose, decide, demand, deserve, expect, fail, hope, learn, manage, offer, plan, prepare, pretend, promise, refuse, seem, threaten, want, wish</em>.</li>
+  <li><strong>Prepositional <em>to</em> + V-ing (HUGE ESSLCE trap!):</strong> When <em>to</em> is a preposition (not part of an infinitive), it MUST be followed by a noun or <strong>V-ing</strong>: <em>look forward to, be/get used to, be accustomed to, object to, contribute to, in addition to, committed to, devoted to, admit to, confess to</em>. Right: <em>I look forward to <strong>hearing</strong> from you.</em></li>
+</ul>
+
+<h3>9.2 Five Meaning-Changing Verbs &amp; <em>Need + V-ing</em></h3>
+<div class="table-wrap">
+<table class="data-table">
+<thead><tr><th>Verb</th><th>+ Gerund (V-ing) — Past / Action Itself</th><th>+ Infinitive (to V<sub>1</sub>) — Duty / Future / Purpose</th></tr></thead>
+<tbody>
+<tr><td data-label="Verb"><div class="cell-val"><strong>remember</strong></div></td><td data-label="+ Gerund (V-ing)"><div class="cell-val">Recall a past memory: <em>I remember <strong>locking</strong> the door.</em></div></td><td data-label="+ Infinitive (to V1)"><div class="cell-val">Don't forget to do a duty: <em>Remember <strong>to lock</strong> the door.</em></div></td></tr>
+<tr><td data-label="Verb"><div class="cell-val"><strong>forget</strong></div></td><td data-label="+ Gerund (V-ing)"><div class="cell-val">Lose memory of a past event: <em>I'll never forget <strong>meeting</strong> her.</em></div></td><td data-label="+ Infinitive (to V1)"><div class="cell-val">Fail to perform a duty: <em>He forgot <strong>to bring</strong> his ID.</em></div></td></tr>
+<tr><td data-label="Verb"><div class="cell-val"><strong>regret</strong></div></td><td data-label="+ Gerund (V-ing)"><div class="cell-val">Feel sorry about a past action: <em>I regret <strong>telling</strong> him the secret.</em></div></td><td data-label="+ Infinitive (to V1)"><div class="cell-val">Formal bad news announcement: <em>We regret <strong>to inform</strong> you...</em></div></td></tr>
+<tr><td data-label="Verb"><div class="cell-val"><strong>stop</strong></div></td><td data-label="+ Gerund (V-ing)"><div class="cell-val">Quit the activity itself: <em>She stopped <strong>smoking</strong>.</em></div></td><td data-label="+ Infinitive (to V1)"><div class="cell-val">Pause in order to do something else: <em>He stopped <strong>to buy</strong> water.</em></div></td></tr>
+<tr><td data-label="Verb"><div class="cell-val"><strong>try</strong></div></td><td data-label="+ Gerund (V-ing)"><div class="cell-val">Experiment to see if it works: <em>Try <strong>restarting</strong> the router.</em></div></td><td data-label="+ Infinitive (to V1)"><div class="cell-val">Make an effort / struggle: <em>She tried <strong>to lift</strong> the heavy box.</em></div></td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Passive <em>Need</em>:</strong> <em>Thing + <strong>needs + V-ing</strong></em> (= <em>needs to be V<sub>3</sub></em>): <em>The car needs <strong>washing</strong></em> (= needs to be washed). Also <strong>Perception Verbs</strong> (<em>see, hear, watch, notice, feel</em>): <strong>+ bare V<sub>1</sub></strong> = complete action (<em>I saw him <strong>cross</strong> the street</em>); <strong>+ V-ing</strong> = action in progress (<em>I saw him <strong>crossing</strong> the street</em>).</p>
+
+<h3>9.3 Participles &amp; Reduced Participle Clauses</h3>
+<ul>
+  <li><strong>-ing (active / cause) vs. -ed (passive / feeling):</strong> <em>The lecture was <strong>boring</strong></em> (it caused boredom); <em>the students were <strong>bored</strong></em> (they felt bored).</li>
+  <li><strong>Reduced Active Clauses:</strong> Same-time → <strong>V-ing</strong> (<em><strong>Walking</strong> home, she met Ali</em>). Earlier completed action → <strong>Having + V<sub>3</sub></strong> (<em><strong>Having finished</strong> her work, she left</em>).</li>
+  <li><strong>Reduced Passive Clauses:</strong> State/simple passive → <strong>V<sub>3</sub></strong> (<em><strong>Built</strong> in 1905, the station still stands</em>). Earlier passive action → <strong>Having been + V<sub>3</sub></strong> (<em><strong>Having been warned</strong>, they canceled the trip</em>).</li>
+</ul>
+
+<h3>9.4 Preference Structures</h3>
+<ul>
+  <li><strong>General preference:</strong> <em>prefer + <strong>V-ing / noun</strong> + <strong>to</strong> + V-ing / noun</em> (<em>I prefer <strong>reading</strong> to <strong>watching</strong> TV</em>).</li>
+  <li><strong>Specific preference (to-infinitive):</strong> <em><strong>would prefer</strong> + <strong>to V<sub>1</sub></strong> (+ <strong>rather than</strong> + bare V<sub>1</sub>)</em> (<em>I'd prefer <strong>to stay</strong> rather than go out</em>).</li>
+  <li><strong>Direct choice (bare infinitive):</strong> <em><strong>would rather</strong> + <strong>bare V<sub>1</sub></strong> (+ <strong>than</strong> + bare V<sub>1</sub>)</em> (<em>I'd rather <strong>walk</strong> than take a taxi</em>).</li>
+</ul>
+
+<div class="trap-box">
+  <div class="trap-title">ESSLCE Examiner Trap · Verbals</div>
+  <p>The #1 trap is <em>look forward to <strong>meet</strong></em> (wrong—needs <strong>meeting</strong>!). #2 is <em>prefer tea <strong>than</strong> coffee</em> (wrong—<em>prefer</em> pairs with <strong>to</strong>, NOT <em>than</em>!). #3 is confusing <em>exciting</em> (causes excitement) with <em>excited</em> (feels excitement).</p>
+</div>
+  </div>
+</article>
+
+<article class="module-card" id="m10" data-num="10" data-title="Prepositions, 65+ Phrasal Verbs & Four Structural Types">
+  <header class="module-head">
+    <div class="module-meta">
+      <span class="badge-num">Module 10</span>
+      <span class="badge-steps">E22b &amp; E23 · Stage 2</span>
+      <span class="badge-weight">78 ESSLCE Qs in E23 + fixed preps in E22</span>
+    </div>
+    <h2 class="module-title">Prepositions, 65+ Phrasal Verbs & Four Structural Types</h2>
+    <div class="module-actions">
+      <button type="button" class="act-btn btn-done" data-done="m10" aria-pressed="false">
+        <span class="ic">○</span> Mark Read
+      </button>
+      <button type="button" class="act-btn btn-bm" data-bm="m10" aria-pressed="false">
+        <span class="ic">☆</span> Bookmark
+      </button>
+      <a class="practice-pill" href="../exams/english/english-grammar-and-vocabulary.html">Practice Grammar & Vocab →</a>
+    </div>
+  </header>
+  <div class="module-body">
+<p class="lead">Phrasal verbs combine a simple verb with a particle (adverb or preposition) to create an idiomatic meaning you often cannot guess from the base verb alone. ESSLCE tests both their <strong>exact meaning</strong> and their <strong>pronoun placement rules</strong> (Omega U43).</p>
+
+<h3>10.1 The Four Structural Types of Phrasal Verbs (Omega U43)</h3>
+<div class="table-wrap">
+<table class="data-table">
+<thead><tr><th>Type</th><th>Object?</th><th>Pronoun Position Rule</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td data-label="Type"><div class="cell-val">1. Intransitive</div></td><td data-label="Object?"><div class="cell-val">No object</div></td><td data-label="Pronoun Position Rule"><div class="cell-val">Cannot take an object; never separated.</div></td><td data-label="Example"><div class="cell-val"><em>The car <strong>broke down</strong>.</em> · <em>The plane <strong>took off</strong>.</em></td></tr>
+<tr><td data-label="Type"><div class="cell-val">2. Transitive Separable</div></td><td data-label="Object?"><div class="cell-val">Yes</div></td><td data-label="Pronoun Position Rule"><div class="cell-val">Noun can go middle OR after. <strong>PRONOUN (it/them/him) MUST GO IN THE MIDDLE!</strong></div></td><td data-label="Example"><div class="cell-val"><em>Write the notes down</em> / <em>Write down the notes</em> → <strong>Write them down</strong> (NEVER <em>write down them</em>!).</div></td></tr>
+<tr><td data-label="Type"><div class="cell-val">3. Transitive Inseparable</div></td><td data-label="Object?"><div class="cell-val">Yes</div></td><td data-label="Pronoun Position Rule"><div class="cell-val">Object (noun OR pronoun) MUST stay <strong>after</strong> the particle.</div></td><td data-label="Example"><div class="cell-val"><em><strong>Look after</strong> him</em> (NOT <em>look him after</em>). · <em><strong>Run into</strong> an old friend.</em></div></td></tr>
+<tr><td data-label="Type"><div class="cell-val">4. Three-Word Inseparable</div></td><td data-label="Object?"><div class="cell-val">Yes</div></td><td data-label="Pronoun Position Rule"><div class="cell-val">Two particles locked together; object always <strong>after both</strong>.</div></td><td data-label="Example"><div class="cell-val"><em><strong>Put up with</strong> it</em> · <em><strong>Look forward to</strong> it</em> · <em><strong>Run out of</strong> time.</em></div></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>10.2 High-Frequency ESSLCE Phrasal Verbs Bank (Lists I–IV)</h3>
+<ul>
+  <li><strong>List I — Daily Action &amp; Problem Solving:</strong> <em>call off</em> (cancel), <em>put off</em> (postpone), <em>give up</em> (quit/surrender), <em>figure out</em> (solve/understand), <em>find out</em> (discover), <em>turn down</em> (reject/lower volume), <em>turn up</em> (arrive/increase), <em>bring up</em> (raise a child / mention a topic), <em>carry out</em> (conduct/execute), <em>set up</em> (establish), <em>take over</em> (assume control), <em>pick up</em> (collect/learn casually/answer phone), <em>fill in / fill out</em> (complete a form), <em>hand in</em> (submit), <em>hand out</em> (distribute).</li>
+  <li><strong>List II — Relationships, Tolerance &amp; Emotion:</strong> <em>get along (with)</em> (have a good relationship), <em>get over</em> (recover from illness/shock), <em>look after</em> (take care of), <em>look up to</em> (admire), <em>look down on</em> (despise), <em>put up with</em> (tolerate), <em>break up</em> (end a relationship / become inaudible), <em>make up</em> (reconcile / invent a story), <em>let down</em> (disappoint), <em>count on / rely on</em> (depend on), <em>run into / bump into</em> (meet unexpectedly), <em>fall out (with)</em> (quarrel), <em>calm down</em> (become quiet), <em>stand by</em> (support).</li>
+  <li><strong>List III — Work, Progress, Resources &amp; Time:</strong> <em>run out of</em> (have none left), <em>cut down on</em> (reduce consumption), <em>keep up with</em> (stay at same pace), <em>catch up with</em> (reach same level after lagging), <em>come across</em> (find by chance), <em>come up with</em> (invent an idea/plan), <em>go on / carry on</em> (continue), <em>go through</em> (experience / examine carefully), <em>put out</em> (extinguish a fire), <em>set off / set out</em> (begin a journey), <em>take off</em> (leave the ground / become successful / remove clothes), <em>wear off</em> (gradually fade away), <em>work out</em> (succeed / exercise / calculate), <em>wrap up</em> (finish), <em>tied up</em> (very busy/occupied).</li>
+  <li><strong>List IV — Telephone Phrasal Verbs (Grade 11 U2) &amp; Core <em>Get</em> Verbs (Grade 10 U4):</strong> <em>cut off</em> (interrupt a phone call), <em>hang up</em> (end a call), <em>get through</em> (succeed in connecting), <em>call back</em> (return a call), <em>speak up</em> (speak louder), <em>hang on / hold on</em> (wait briefly), <em>put through</em> (connect someone), <em>break up</em> (poor signal). Also: <em>get away with</em> (escape punishment), <em>get back at</em> (take revenge), <em>get rid of</em> (discard/remove), <em>get used to</em> (become accustomed), <em>get on/off</em> (board/exit a bus, plane, train).</li>
+</ul>
+
+<h3>10.3 Ten High-Frequency Dependent / Fixed Prepositions (E22b)</h3>
+<div class="table-wrap">
+<table class="data-table">
+<thead><tr><th>Verb / Adjective</th><th>Fixed Preposition</th><th>Contrast / Example</th></tr></thead>
+<tbody>
+<tr><td data-label="Verb / Adjective"><div class="cell-val">consist / accuse / approve / capable / proud / aware</div></td><td data-label="Fixed Preposition"><div class="cell-val"><strong>of</strong></div></td><td data-label="Contrast / Example"><div class="cell-val"><em>consist <strong>of</strong> five units</em> (note: <em>comprise</em> takes NO prep!) · <em>accused <strong>of</strong> theft</em>.</div></td></tr>
+<tr><td data-label="Verb / Adjective"><div class="cell-val">charge / familiar / satisfied / pleased / cope</div></td><td data-label="Fixed Preposition"><div class="cell-val"><strong>with</strong></div></td><td data-label="Contrast / Example"><div class="cell-val"><em>charged <strong>with</strong> fraud</em> (contrast: <em>accused <strong>of</strong></em>!) · <em>cope <strong>with</strong> stress</em>.</div></td></tr>
+<tr><td data-label="Verb / Adjective"><div class="cell-val">congratulate / depend / rely / insist / concentrate</div></td><td data-label="Fixed Preposition"><div class="cell-val"><strong>on</strong></div></td><td data-label="Contrast / Example"><div class="cell-val"><em>congratulate her <strong>on</strong> passing</em> · <em>depend <strong>on</strong> solar power</em>.</div></td></tr>
+<tr><td data-label="Verb / Adjective"><div class="cell-val">prevent / protect / suffer / recover / prohibit</div></td><td data-label="Fixed Preposition"><div class="cell-val"><strong>from</strong></div></td><td data-label="Contrast / Example"><div class="cell-val"><em>prevent him <strong>from</strong> entering</em> · <em>suffer <strong>from</strong> malaria</em>.</div></td></tr>
+<tr><td data-label="Verb / Adjective"><div class="cell-val">married / similar / superior / allergic / addicted</div></td><td data-label="Fixed Preposition"><div class="cell-val"><strong>to</strong></div></td><td data-label="Contrast / Example"><div class="cell-val"><em>married <strong>to</strong> a doctor</em> (never <em>married with</em>!).</div></td></tr>
+<tr><td data-label="Verb / Adjective"><div class="cell-val">good / bad / clever / surprised / laugh</div></td><td data-label="Fixed Preposition"><div class="cell-val"><strong>at</strong> (skill) vs. <strong>for</strong> (benefit)</div></td><td data-label="Contrast / Example"><div class="cell-val"><em>good <strong>at</strong> physics</em> (ability) vs. <em>exercise is good <strong>for</strong> you</em> (health benefit).</div></td></tr>
+<tr><td data-label="Verb / Adjective"><div class="cell-val">interested / succeed / believe / participate</div></td><td data-label="Fixed Preposition"><div class="cell-val"><strong>in</strong></div></td><td data-label="Contrast / Example"><div class="cell-val"><em>succeed <strong>in</strong> solving</em> (contrast: <em>manage <strong>to</strong> solve</em>!).</div></td></tr>
+<tr><td data-label="Verb / Adjective"><div class="cell-val">angry / annoyed / disappointed</div></td><td data-label="Fixed Preposition"><div class="cell-val"><strong>with</strong> (person) / <strong>at</strong> (thing)</div></td><td data-label="Contrast / Example"><div class="cell-val"><em>angry <strong>with</strong> me</em> vs. <em>angry <strong>at</strong> the delay</em>.</div></td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Prepositions of Time &amp; Place Quick Lock:</strong> <strong>at</strong> = exact clock time / pinpoint (<em>at 6:30, at noon, at night, at the bus stop</em>); <strong>on</strong> = days / dates / surfaces (<em>on Monday, on May 5, on the wall</em>); <strong>in</strong> = months / years / centuries / enclosed spaces (<em>in 2026, in June, in Addis Ababa, in the room</em>). Remember: <em>arrive <strong>at</strong></em> (building/station) vs. <em>arrive <strong>in</strong></em> (city/country); NO preposition before <em>home</em> (<em>go home</em>).</p>
+
+<div class="trap-box">
+  <div class="trap-title">ESSLCE Examiner Trap · Phrasal Verbs</div>
+  <p>Pronoun-splitting trap: <em>She threw <strong>away it</strong></em> is ALWAYS wrong → <em>She threw <strong>it away</strong></em>. Also watch <em>turn <strong>down</strong></em> (reject an offer) vs. <em>call <strong>off</strong></em> (cancel an event) vs. <em>put <strong>off</strong></em> (postpone to a later date).</p>
+</div>
+  </div>
+</article>
+
+<article class="module-card" id="m11" data-num="11" data-title="Articles, Determiners, Pronouns & Quantifiers">
+  <header class="module-head">
+    <div class="module-meta">
+      <span class="badge-num">Module 11</span>
+      <span class="badge-steps">E05 · Stage 1</span>
+      <span class="badge-weight">25 ESSLCE Qs in E05</span>
+    </div>
+    <h2 class="module-title">Articles, Determiners, Pronouns & Quantifiers</h2>
+    <div class="module-actions">
+      <button type="button" class="act-btn btn-done" data-done="m11" aria-pressed="false">
+        <span class="ic">○</span> Mark Read
+      </button>
+      <button type="button" class="act-btn btn-bm" data-bm="m11" aria-pressed="false">
+        <span class="ic">☆</span> Bookmark
+      </button>
+      <a class="practice-pill" href="../exams/english/english-grammar-and-vocabulary.html">Practice Grammar & Vocab →</a>
+    </div>
+  </header>
+  <div class="module-body">
+<p class="lead">Articles and quantifiers operate on two hidden switches: <strong>(1) Pronunciation sound</strong> (not spelling letter!) for <em>a/an</em>, and <strong>(2) Countability + Positive/Negative Polarity</strong> for quantifiers like <em>few/a few</em> and <em>little/a little</em>.</p>
+
+<h3>11.1 Sound-Based <em>a / an</em> &amp; Definite <em>the</em> vs. Zero Article (Ø)</h3>
+<ul>
+  <li><strong>Sound rule (NEVER trust the first letter!):</strong>
+    <br>• Consonant sound → <strong>a</strong>: <em>a <strong>u</strong>niversity</em> (/juː/), <em>a <strong>Eu</strong>ropean country</em> (/juː/), <em>a <strong>one</strong>-way street</em> (/wʌn/), <em>a <strong>u</strong>seful tool</em>.
+    <br>• Vowel sound → <strong>an</strong>: <em>an <strong>h</strong>our</em> (silent h), <em>an <strong>h</strong>onest student</em>, <em>an <strong>h</strong>eir</em>, <em>an <strong>NGO</strong></em> (/en/), <em>an <strong>M.A.</strong></em> (/em/), <em>an <strong>FBI</strong> agent</em> (/ef/).</li>
+  <li><strong>Institutional <em>the</em> vs. Ø:</strong> Use <strong>Ø</strong> when talking about the institution's <strong>primary purpose</strong> (<em>He is in <strong>hospital</strong></em> = he's a patient; <em>go to <strong>school/church/prison/bed</strong></em>). Use <strong>the</strong> when referring to the <strong>physical building</strong> (<em>She visited him in <strong>the hospital</strong></em>).</li>
+  <li><strong>Geographical <em>the</em> vs. Ø:</strong> Use <strong>the</strong> for rivers (<em>the Nile, the Awash</em>), oceans/seas (<em>the Red Sea</em>), mountain <strong>ranges</strong> (<em>the Simien Mountains</em>), plural/kingdom/republic country names (<em>the USA, the UK, the Netherlands</em>). Use <strong>Ø</strong> for single mountains (<em>Mount Ras Dashen</em>), lakes (<em>Lake Tana</em>), continents (<em>Africa</em>), cities (<em>Hawassa</em>), most countries (<em>Ethiopia, Kenya</em>), meals, languages, and general uncountable/plural nouns.</li>
+</ul>
+
+<h3>11.2 Quantifiers, Polarity &amp; <em>Other / Another</em></h3>
+<div class="table-wrap">
+<table class="data-table">
+<thead><tr><th>Quantifier Pair</th><th>Countability</th><th>Meaning &amp; Polarity Effect</th></tr></thead>
+<tbody>
+<tr><td data-label="Quantifier Pair"><div class="cell-val"><strong>a few</strong> vs. <strong>few</strong></div></td><td data-label="Countability"><div class="cell-val">Plural countable</div></td><td data-label="Meaning &amp; Polarity Effect"><div class="cell-val"><strong>a few</strong> = positive ("some, enough"): <em>A few students passed, didn't they?</em> <strong>few</strong> = negative ("almost none, not enough"): <em>Few students passed, <strong>did they?</strong></em> (triggers <em>ever</em> &amp; positive tags!).</div></td></tr>
+<tr><td data-label="Quantifier Pair"><div class="cell-val"><strong>a little</strong> vs. <strong>little</strong></div></td><td data-label="Countability"><div class="cell-val">Uncountable</div></td><td data-label="Meaning &amp; Polarity Effect"><div class="cell-val"><strong>a little</strong> = positive ("some"): <em>We have a little time left.</em> <strong>little</strong> = negative ("almost none"): <em>We have little hope, <strong>do we?</strong></em></div></td></tr>
+<tr><td data-label="Quantifier Pair"><div class="cell-val"><strong>many / several</strong> vs. <strong>much</strong></div></td><td data-label="Countability"><div class="cell-val">Countable vs. Uncountable</div></td><td data-label="Meaning &amp; Polarity Effect"><div class="cell-val"><em>many</em> = plural countable; <em>much</em> = uncountable (mostly in negatives/questions). In affirmative sentences prefer <em>a lot of / plenty of</em>.</div></td></tr>
+<tr><td data-label="Quantifier Pair"><div class="cell-val"><strong>some</strong> vs. <strong>any</strong></div></td><td data-label="Countability"><div class="cell-val">Both</div></td><td data-label="Meaning &amp; Polarity Effect"><div class="cell-val"><em>some</em> = affirmative sentences + polite offers/requests (<em>Would you like <strong>some</strong> tea?</em>). <em>any</em> = negatives, open questions, and "whichever one" (<em>Come any day</em>).</div></td></tr>
+<tr><td data-label="Quantifier Pair"><div class="cell-val"><strong>both / either / neither</strong> vs. <strong>all / any / none / every</strong></div></td><td data-label="Countability"><div class="cell-val">Exact Count: <strong>2</strong> vs. <strong>3+</strong></div></td><td data-label="Meaning &amp; Polarity Effect"><div class="cell-val">Two items (<em>the printer and copier</em>) → <strong>both</strong> (both +), <strong>either</strong> (one of 2), <strong>neither</strong> (0 of 2). Three or more → <em>all, any, none, every</em>. <em>Each of</em> = singular verb, works for 2+.</div></td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Other / Another / The Other / Others / The Others:</strong></p>
+<ul>
+  <li><strong>another</strong> + singular countable noun = "one more / a different one" (<em>Give me <strong>another</strong> pen</em>).</li>
+  <li><strong>other</strong> + plural/uncountable noun = general unspecified others (<em>other students, other information</em>).</li>
+  <li><strong>the other</strong> + singular/plural noun = the specific remaining one(s) from a known group (<em>I have two brothers: one is a pilot, <strong>the other</strong> is an engineer</em>).</li>
+  <li><strong>others</strong> = plural pronoun (no noun after it, general). <strong>the others</strong> = plural pronoun (the specific remaining ones).</li>
+</ul>
+
+<div class="trap-box">
+  <div class="trap-title">ESSLCE Examiner Trap · Articles &amp; Quantifiers</div>
+  <p>Never put <em>another</em> before a plural noun (<em>another books</em> ✗ → <em>other books</em> ✓). Never pick <em>all</em> when exactly <strong>two</strong> nouns are named (<em>the printer and copier</em> → <strong>both</strong>). Watch for <strong>an uniform</strong> (✗ — sounds like /j/ → <em>a uniform</em>) and <strong>a honest</strong> (✗ — silent <em>h</em> → <em>an honest</em>).</p>
+</div>
+  </div>
+</article>
+
+<article class="module-card" id="m12" data-num="12" data-title="Modifiers, OSASCOMP, Comparisons, Clefts, Inversion & Word Order">
+  <header class="module-head">
+    <div class="module-meta">
+      <span class="badge-num">Module 12</span>
+      <span class="badge-steps">E18 &amp; E21 · Stage 2</span>
+      <span class="badge-weight">161 ESSLCE Qs across E18 &amp; E21 (16% of G&amp;V!)</span>
+    </div>
+    <h2 class="module-title">Modifiers, OSASCOMP, Comparisons, Clefts, Inversion & Word Order</h2>
+    <div class="module-actions">
+      <button type="button" class="act-btn btn-done" data-done="m12" aria-pressed="false">
+        <span class="ic">○</span> Mark Read
+      </button>
+      <button type="button" class="act-btn btn-bm" data-bm="m12" aria-pressed="false">
+        <span class="ic">☆</span> Bookmark
+      </button>
+      <a class="practice-pill" href="../exams/english/english-grammar-and-vocabulary.html">Practice Grammar & Vocab →</a>
+    </div>
+  </header>
+  <div class="module-body">
+<p class="lead">Together, E18 and E21 represent nearly <strong>one-sixth</strong> of all Grammar &amp; Vocabulary questions on ESSLCE. They test how English stacks adjectives, builds fair comparisons, eliminates dangling modifiers, and bends normal word order for emphasis.</p>
+
+<h3>12.1 OSASCOMP Adjective Order &amp; Adjective vs. Adverb Traps (E18)</h3>
+<div class="rule-box">
+  <div class="rule-title">OSASCOMP Sequence (Before a Noun)</div>
+  <p><strong>Determiner → Opinion → Size → Age → Shape → Colour → Origin → Material → Purpose + NOUN</strong></p>
+  <p>Example: <em>a (Det) <strong>lovely</strong> (O) <strong>small</strong> (S) <strong>old</strong> (A) <strong>round</strong> (Sh) <strong>brown</strong> (C) <strong>Ethiopian</strong> (Or) <strong>wooden</strong> (M) <strong>coffee</strong> (P) table</em>.</p>
+</div>
+<ul>
+  <li><strong>Linking verbs + ADJECTIVE (never adverb!):</strong> After <em>be, seem, look, sound, smell, taste, feel, become, appear, remain</em>, describe the subject with an adjective: <em>The food smells <strong>good</strong></em> (NOT <em>well</em>), <em>She looked <strong>angry</strong></em> (NOT <em>angrily</em>).</li>
+  <li><strong>-ly adjectives (NOT adverbs!):</strong> <em>friendly, lovely, lonely, silly, cowardly, lively, elderly</em>. To modify a verb, say <em>in a friendly manner/way</em>.</li>
+  <li><strong>Flat adverbs (identical form):</strong> <em>fast, hard, late, early</em>. NEVER write <em>fastly</em>!</li>
+  <li><strong>Meaning pairs:</strong> <em>hard</em> (with effort) vs. <em><strong>hardly</strong></em> (almost not/barely). <em>late</em> (after expected time) vs. <em><strong>lately</strong></em> (recently).</li>
+  <li><strong>Adverb placement ban:</strong> <strong>NEVER</strong> place an adverb between a verb and its direct object! Wrong: <em>She speaks <strong>fluently English</strong></em> → Right: <em>She speaks English <strong>fluently</strong></em>.</li>
+</ul>
+
+<h3>12.2 The Five Comparison Rules (E18)</h3>
+<ol>
+  <li><strong>No double comparatives / superlatives:</strong> NEVER write <em>more taller</em> or <em>most easiest</em>.</li>
+  <li><strong>Parallel proportional comparative:</strong> <strong>The + comparative..., the + comparative...</strong> (<em><strong>The harder</strong> you practice, <strong>the faster</strong> you improve</em>).</li>
+  <li><strong>Latin-based comparatives take <em>to</em> (NOT <em>than</em>):</strong> <em>prefer, superior, inferior, senior, junior, prior</em> + <strong>to</strong> (<em>This model is superior <strong>to</strong> the old one</em>).</li>
+  <li><strong>Absolute (non-gradable) adjectives:</strong> Words like <em>unique, dead, perfect, impossible, fatal, unanimous</em> cannot take <em>more/most/very</em> in strict formal usage.</li>
+  <li><strong><em>As</em> vs. <em>Like</em>:</strong> <strong>as</strong> + noun = actual role/function (<em>She works <strong>as</strong> a nurse</em> — she IS a nurse); <strong>as</strong> + clause (S + V). <strong>like</strong> + noun = similarity/comparison (<em>She runs <strong>like</strong> the wind</em>). Also check equal comparison: <em>as + base adjective/adverb + as</em> (<em>not as/so tall as</em>).</li>
+</ol>
+
+<h3>12.3 Dangling Modifiers, Cleft Sentences &amp; Negative Inversion (E21)</h3>
+<ul>
+  <li><strong>Dangling / Misplaced Modifiers (Grade 12 U4):</strong> An introductory participial phrase (<em>Walking into the lab,...</em>) MUST immediately precede the <strong>person/thing doing that action</strong>. Wrong: <em>Walking into the lab, the smell hit me.</em> (The smell wasn't walking!) Right: <em>Walking into the lab, <strong>I</strong> noticed the smell.</em></li>
+  <li><strong>Cleft Sentences (for focus/emphasis):</strong>
+    <br>• <strong>It-cleft:</strong> <em><strong>It was</strong> Kebede <strong>who/that</strong> solved the riddle.</em>
+    <br>• <strong>Wh-cleft (pseudo-cleft):</strong> <em><strong>What</strong> we need most <strong>is</strong> clean water.</em></li>
+  <li><strong>Negative Inversion (Aux + S + V):</strong> When a negative or restrictive adverb moves to the <strong>very start of a sentence</strong> for dramatic emphasis, invert the subject and auxiliary immediately after it (just like a question!):
+    <br>• Triggers: <em>Never, Seldom, Rarely, Little, Not only, Not a word, Only once, Only after (+ clause), Under no circumstances, Hardly...when, Scarcely...when, No sooner...<strong>than</strong></em>.
+    <br>• Examples: <em><strong>Never have I seen</strong> such teamwork.</em> · <em><strong>No sooner had she arrived than</strong> the bell rang.</em> (<em>No sooner</em> pairs with <strong>than</strong>; <em>Hardly/Scarcely</em> pair with <strong>when</strong>!) · <em><strong>Only after</strong> the storm ended <strong>did we leave</strong>.</em> (Notice inversion goes in the <strong>main</strong> clause!)</li>
+</ul>
+
+<h3>12.4 Full English Word Order &amp; Four Sentence Types (Omega U27.1)</h3>
+<p><strong>Standard Sentence Order:</strong> <strong>S + Aux + Freq. Adverb + V + IO + DO + Manner + Place + Time + Purpose</strong> (<em>She <strong>often</strong> gives him advice <strong>calmly</strong> <strong>at school</strong> <strong>before exams</strong> <strong>to build confidence</strong></em>). Notice Place before Time (M–P–T)! <strong>Banned phrase:</strong> NEVER say <em>today morning / today night</em> → say <em><strong>this morning / tonight</strong></em>.</p>
+<p><strong>Four Structural Sentence Types:</strong> <em>Simple</em> (1 independent clause) · <em>Compound</em> (2+ independent clauses joined by FANBOYS or <code>;</code>) · <em>Complex</em> (1 independent + 1+ dependent clause) · <em>Compound-Complex</em> (2+ independent + 1+ dependent). <strong>Four Functional Types:</strong> <em>Declarative</em> (statement), <em>Interrogative</em> (question), <em>Imperative</em> (command), <em>Exclamatory</em> (strong feeling).</p>
+<p><strong>Editing Wordiness:</strong> Cut redundant doubles: <em>repeat again → repeat</em> · <em>return back → return</em> · <em>advance forward → advance</em> · <em>in order to → to</em> · <em>due to the fact that → because</em>.</p>
+
+<div class="trap-box">
+  <div class="trap-title">ESSLCE Examiner Trap · Syntax &amp; Word Order</div>
+  <p>In ESSLCE jumbled word-order items, build the <strong>Subject + Linking/Action Verb</strong> spine first, then slot <strong>Manner → Place → Time</strong>. In negative inversion, ALWAYS check that the auxiliary sits <em>before</em> the subject (<em>Hardly <strong>had he</strong> spoken when...</em>) and pair <strong>No sooner...than</strong> vs. <strong>Hardly...when</strong>.</p>
+</div>
+  </div>
+</article>
+
+<article class="module-card" id="m13" data-num="13" data-title="Word Formation, 14 Confusables, Collocations, Analogies & Academic Lexicon">
+  <header class="module-head">
+    <div class="module-meta">
+      <span class="badge-num">Module 13</span>
+      <span class="badge-steps">E22a &amp; E24 · Stage 2</span>
+      <span class="badge-weight">329 ESSLCE Qs across E22 &amp; E24 (32% of G&amp;V!)</span>
+    </div>
+    <h2 class="module-title">Word Formation, 14 Confusables, Collocations, Analogies & Academic Lexicon</h2>
+    <div class="module-actions">
+      <button type="button" class="act-btn btn-done" data-done="m13" aria-pressed="false">
+        <span class="ic">○</span> Mark Read
+      </button>
+      <button type="button" class="act-btn btn-bm" data-bm="m13" aria-pressed="false">
+        <span class="ic">☆</span> Bookmark
+      </button>
+      <a class="practice-pill" href="../exams/english/english-grammar-and-vocabulary.html">Practice Grammar & Vocab →</a>
+    </div>
+  </header>
+  <div class="module-body">
+<p class="lead">Vocabulary, confusables, collocations, and verbal analogies form the single largest block in the Grammar &amp; Vocabulary exam paper. Memorizing random word lists wastes time—instead, master the <strong>structural engines</strong> (affixes, formation processes, bridge sentences for analogies, and high-frequency confusable pairs) so you can decode unfamiliar words under exam pressure.</p>
+
+<h3>13.1 Six Word Formation Processes (E22a)</h3>
+<ol>
+  <li><strong>Prefixation:</strong> Adds meaning at the front without changing part of speech (<em>un-, in-/im-/ir-/il-, dis-, mis-, re-, anti-, pre-, sub-, inter-, over-, under-</em>): <em>legal → illegal</em>, <em>agree → disagree</em>.</li>
+  <li><strong>Suffixation:</strong> Usually <strong>changes the part of speech</strong>!
+    <br>• Nouns: <em>-tion/-sion, -ment, -ness, -ity, -ance/-ence, -er/-or, -ism, -hood, -ship</em>.
+    <br>• Verbs: <em>-ize/-ise, -ify, -ate, -en</em>.
+    <br>• Adjectives: <em>-ful, -less, -ous, -al, -ic, -ive, -able/-ible, -y</em>.
+    <br>• Adverbs: <em>-ly</em> (most), <em>-ward(s)</em>.</li>
+  <li><strong>Compounding:</strong> Joins two full words (<em>greenhouse, laptop, mother-in-law, smartphone</em>).</li>
+  <li><strong>Backformation:</strong> Strips an apparent suffix to invent a shorter base verb (<em>editor → edit, television → televise, donation → donate</em>).</li>
+  <li><strong>Clipping:</strong> Shortens a longer word without changing meaning (<em>examination → exam, laboratory → lab, advertisement → ad, influenza → flu, telephone → phone</em>).</li>
+  <li><strong>Blending:</strong> Fuses the front of one word with the back of another (<em>breakfast + lunch → brunch, smoke + fog → smog, motor + hotel → motel, web + log → blog</em>).</li>
+</ol>
+
+<h3>13.2 Make vs. Do &amp; Core Collocations</h3>
+<p><strong>MAKE</strong> = create, produce, build, or cause something new: <em>make a decision, make a mistake, make progress, make an effort, make a promise, make money, make friends, make a speech, make noise, make up one's mind</em>.<br>
+<strong>DO</strong> = perform a task, duty, routine, or activity: <em>do homework, do research, do a favor, do business, do your best, do the dishes, do exercise, do damage/harm</em>.<br>
+<strong>Weather Rule:</strong> Weather adjectives describe state → <em>It is <strong>rainy / sunny / windy / foggy / cloudy</strong></em> (not <em>It has rain</em>).</p>
+
+<h3>13.3 The Fourteen High-Frequency Confusable Words (ESSLCE Favorites)</h3>
+<div class="table-wrap">
+<table class="data-table">
+<thead><tr><th>Pair / Trio</th><th>Exact Distinction &amp; Memory Hook</th></tr></thead>
+<tbody>
+<tr><td data-label="Pair / Trio"><div class="cell-val"><strong>affect</strong> vs. <strong>effect</strong></div></td><td data-label="Exact Distinction &amp; Memory Hook"><div class="cell-val"><em>affect</em> = verb ("to influence": <em>Stress affects sleep</em>). <em>effect</em> = noun ("the result": <em>the effect of stress</em>). (Rare verb <em>effect</em> = "bring about change".)</div></td></tr>
+<tr><td data-label="Pair / Trio"><div class="cell-val"><strong>accept</strong> vs. <strong>except</strong></div></td><td data-label="Exact Distinction &amp; Memory Hook"><div class="cell-val"><em>accept</em> = receive/agree willingly. <em>except</em> = exclude ("apart from").</div></td></tr>
+<tr><td data-label="Pair / Trio"><div class="cell-val"><strong>adapt</strong> vs. <strong>adopt</strong></div></td><td data-label="Exact Distinction &amp; Memory Hook"><div class="cell-val"><em>ad<strong>a</strong>pt</em> = <strong>a</strong>djust to fit. <em>ad<strong>o</strong>pt</em> = take as your <strong>o</strong>wn (a child, a policy).</div></td></tr>
+<tr><td data-label="Pair / Trio"><div class="cell-val"><strong>advice</strong> vs. <strong>advise</strong></div></td><td data-label="Exact Distinction &amp; Memory Hook"><div class="cell-val"><em>advi<strong>c</strong>e</em> = uncountable noun (/s/). <em>advi<strong>s</strong>e</em> = verb (/z/). Same pattern: <em>practice/practise, licence/license</em>.</div></td></tr>
+<tr><td data-label="Pair / Trio"><div class="cell-val"><strong>desert</strong> vs. <strong>dessert</strong></div></td><td data-label="Exact Distinction &amp; Memory Hook"><div class="cell-val"><em>desert</em> = dry land / abandon. <em>de<strong>ss</strong>ert</em> = sweet dish (<strong>S</strong>tress <strong>S</strong>weet — double <em>s</em>!).</div></td></tr>
+<tr><td data-label="Pair / Trio"><div class="cell-val"><strong>ensure / insure / assure</strong></div></td><td data-label="Exact Distinction &amp; Memory Hook"><div class="cell-val"><em>ensure</em> = make certain (<em>ensure safety</em>). <em>insure</em> = financial protection policy. <em>assure</em> = reassure a <strong>person</strong> (<em>assure me</em>).</div></td></tr>
+<tr><td data-label="Pair / Trio"><div class="cell-val"><strong>farther</strong> vs. <strong>further</strong></div></td><td data-label="Exact Distinction &amp; Memory Hook"><div class="cell-val"><em>farther</em> = physical distance. <em>further</em> = figurative/additional (<em>further information</em>).</div></td></tr>
+<tr><td data-label="Pair / Trio"><div class="cell-val"><strong>borrow</strong> vs. <strong>lend</strong></div></td><td data-label="Exact Distinction &amp; Memory Hook"><div class="cell-val"><em>borrow</em> = take temporarily <strong>from</strong> someone. <em>lend</em> = give temporarily <strong>to</strong> someone.</div></td></tr>
+<tr><td data-label="Pair / Trio"><div class="cell-val"><strong>historic</strong> vs. <strong>historical</strong></div></td><td data-label="Exact Distinction &amp; Memory Hook"><div class="cell-val"><em>historic</em> = famous/important in history (<em>the historic Battle of Adwa</em>). <em>historical</em> = related to/about history (<em>a historical novel</em>).</div></td></tr>
+<tr><td data-label="Pair / Trio"><div class="cell-val"><strong>economic</strong> vs. <strong>economical</strong></div></td><td data-label="Exact Distinction &amp; Memory Hook"><div class="cell-val"><em>economic</em> = relating to the economy (<em>economic growth</em>). <em>economical</em> = thrifty, not wasteful (<em>an economical car</em>).</div></td></tr>
+<tr><td data-label="Pair / Trio"><div class="cell-val"><strong>beside</strong> vs. <strong>besides</strong></div></td><td data-label="Exact Distinction &amp; Memory Hook"><div class="cell-val"><em>beside</em> = next to (position). <em>besides</em> = in addition to / moreover.</div></td></tr>
+<tr><td data-label="Pair / Trio"><div class="cell-val"><strong>confident</strong> vs. <strong>confidential</strong></div></td><td data-label="Exact Distinction &amp; Memory Hook"><div class="cell-val"><em>confident</em> = self-assured. <em>confidential</em> = secret/private.</div></td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Denotation vs. Connotation:</strong> <em>Denotation</em> = literal dictionary definition. <em>Connotation</em> = emotional tone (positive, neutral, or negative). Example: <em>slender</em> (positive), <em>thin</em> (neutral), <em>skinny</em> (negative). <strong>Homophones</strong> (same sound, different spelling: <em>their/there, peace/piece, principal/principle</em>) vs. <strong>Homographs</strong> (same spelling, different meaning/sound: <em>lead</em> metal vs. <em>lead</em> guide; <em>tear</em> cry vs. <em>tear</em> rip).</p>
+
+<h3>13.4 Verbal Analogies: 3-Step Bridge + Direction Lock (E24)</h3>
+<div class="rule-box">
+  <div class="rule-title">3-Step Analogy Algorithm</div>
+  <p>1. <strong>Build a tight bridge sentence</strong> linking Word A and Word B (e.g., <em>"A thermometer is a tool used to measure temperature"</em>).<br>
+  2. <strong>Lock the direction</strong> (Tool → Function ≠ Function → Tool!).<br>
+  3. <strong>Test every option</strong> with the exact same sentence; if two fit, make the bridge more specific.</p>
+</div>
+<p><strong>Ten Core Analogy Relationships:</strong> (1) <em>Synonym</em> (<em>candid : frank</em>), (2) <em>Antonym</em> (<em>departure : arrival</em>), (3) <em>Tool : Function</em> (<em>scalpel : incise</em>), (4) <em>Part : Whole</em> (<em>petal : flower</em>), (5) <em>Cause : Effect</em> (<em>drought : famine</em>), (6) <em>Characteristic : Object</em> (<em>fragile : glass</em>), (7) <em>Grammatical</em> (<em>go : went :: write : wrote</em>), (8) <em>Degree / Intensity</em> (<em>warm : scorching</em>), (9) <em>Worker : Tool/Place</em> (<em>surgeon : hospital</em>), (10) <em>Symbol : Abstract Concept</em> (<em>dove : peace</em>).</p>
+
+<h3>13.5 Grade 12 Academic Lexicon Snapshot (Units 1–10)</h3>
+<p><em>Sustainable development, mitigation, renewable, biodiversity, afforestation</em> (U1, U4, U6) · <em>procrastinate, prioritize, deadline, productivity</em> (U2) · <em>fatality, negligence, pedestrian, collision</em> (U3) · <em>mechanization, irrigation, yield, fertilizer</em> (U5) · <em>sovereignty, heritage, resilience, solidarity</em> (U7) · <em>telemedicine, diagnosis, consultation, remote</em> (U8) · <em>mediation, arbitration, consensus, compromise</em> (U9) · <em>automation, algorithm, sensor, artificial intelligence</em> (U10).</p>
+
+<div class="trap-box">
+  <div class="trap-title">ESSLCE Examiner Trap · Vocabulary &amp; Analogies</div>
+  <p>In analogies, <strong>reversed direction</strong> is the #1 distractor (<em>A : B :: D : C</em>). In substitution questions, verify <strong>both meaning AND part of speech</strong>—don't replace an adjective with a noun or flip an antonym with a synonym under time pressure.</p>
+</div>
+  </div>
+</article>
+
+<article class="module-card" id="m14" data-num="14" data-title="Reading Comprehension Mastery & Four-Step Pronoun Tracking">
+  <header class="module-head">
+    <div class="module-meta">
+      <span class="badge-num">Module 14</span>
+      <span class="badge-steps">E25 · Stage 2</span>
+      <span class="badge-weight">301 ESSLCE Qs in E25 (26% of Paper 2!)</span>
+    </div>
+    <h2 class="module-title">Reading Comprehension Mastery & Four-Step Pronoun Tracking</h2>
+    <div class="module-actions">
+      <button type="button" class="act-btn btn-done" data-done="m14" aria-pressed="false">
+        <span class="ic">○</span> Mark Read
+      </button>
+      <button type="button" class="act-btn btn-bm" data-bm="m14" aria-pressed="false">
+        <span class="ic">☆</span> Bookmark
+      </button>
+      <a class="practice-pill" href="../exams/english/english-reading-dialogue-and-writing.html">Practice Reading, Dialogue & Writing →</a>
+    </div>
+  </header>
+  <div class="module-body">
+<p class="lead">Reading comprehension rewards <strong>evidence discipline</strong>, not fast guessing. Every correct answer has a verifiable anchor inside the passage—and almost every wrong choice falls into one of four predictable distractor traps.</p>
+
+<h3>14.1 Strategic Reading Modes</h3>
+<ul>
+  <li><strong>Previewing:</strong> Glance at title, opening sentence, headings, and final sentence to map the topic before reading.</li>
+  <li><strong>Skimming (for gist / Main Idea / Title):</strong> Move eyes rapidly over first and last sentences of each paragraph to grasp the <strong>central argument</strong> (not a minor example!).</li>
+  <li><strong>Scanning (for specific details):</strong> Hunt directly for a target anchor—names, dates, percentages, capitalized terms, or keywords—without re-reading every line.</li>
+</ul>
+
+<h3>14.2 Five Types of Context Clues (Decoding Unknown Words)</h3>
+<ol>
+  <li><strong>Definition / Restatement:</strong> Signals like <em>is, means, that is, in other words</em>, or commas/dashes directly explain the word.</li>
+  <li><strong>Example:</strong> Signals like <em>such as, for instance, including</em> reveal the category.</li>
+  <li><strong>Contrast / Antonym:</strong> Signals like <em>however, although, unlike, whereas, on the contrary</em> show the opposite meaning!</li>
+  <li><strong>Cause &amp; Effect:</strong> Signals like <em>therefore, consequently, because, thus</em> link action to outcome. <strong>Direction lock:</strong> <em>A <strong>results in</strong> B</em> (A = cause, B = effect) vs. <em>A <strong>results from</strong> B</em> (A = effect, B = cause)!</li>
+  <li><strong>Word Parts &amp; General Tone:</strong> Use prefix/root/suffix + positive/negative flow of surrounding sentences.</li>
+</ol>
+
+<h3>14.3 Question Types &amp; Eliminating Wrong Choices</h3>
+<div class="table-wrap">
+<table class="data-table">
+<thead><tr><th>Question Type</th><th>How to Solve</th><th>Classic Trap Choice to Eliminate</th></tr></thead>
+<tbody>
+<tr><td data-label="Question Type"><div class="cell-val">Main Idea / Best Title</div></td><td data-label="How to Solve"><div class="cell-val">Combine the recurring topic across <em>all</em> paragraphs.</div></td><td data-label="Classic Trap Choice to Eliminate"><div class="cell-val">Too <strong>narrow</strong> (only 1 paragraph) or too <strong>broad</strong> (beyond the text).</div></td></tr>
+<tr><td data-label="Question Type"><div class="cell-val">True / False / Not Given</div></td><td data-label="How to Solve"><div class="cell-val"><em>True</em> = restated accurately. <em>False</em> = directly contradicted. <em>Not Given</em> = text never confirms or denies it.</div></td><td data-label="Classic Trap Choice to Eliminate"><div class="cell-val">Picking <em>True</em> using outside knowledge the passage never states!</div></td></tr>
+<tr><td data-label="Question Type"><div class="cell-val">Inference / Implied Meaning</div></td><td data-label="How to Solve"><div class="cell-val">Choose the smallest logical step forced by the text's evidence.</div></td><td data-label="Classic Trap Choice to Eliminate"><div class="cell-val"><strong>Extreme language</strong> (<em>always, never, all, completely, only</em>) or unsupported leaps.</div></td></tr>
+<tr><td data-label="Question Type"><div class="cell-val">Author Tone / Attitude</div></td><td data-label="How to Solve"><div class="cell-val">Look at evaluative adjectives &amp; verbs (e.g., <em>alarming, promising, flawed</em> → concerned, optimistic, critical).</div></td><td data-label="Classic Trap Choice to Eliminate"><div class="cell-val">Overly emotional words (<em>furious, ecstatic</em>) for balanced academic prose.</div></td></tr>
+<tr><td data-label="Question Type"><div class="cell-val">Fact vs. Opinion vs. Principle</div></td><td data-label="How to Solve"><div class="cell-val">Fact = verifiable data/event. Opinion = belief/judgment (<em>should, best</em>). Principle = general rule/law.</div></td><td data-label="Classic Trap Choice to Eliminate"><div class="cell-val">Treating a quoted speaker's opinion as the author's proven fact.</div></td></tr>
+<tr><td data-label="Question Type"><div class="cell-val">One-Third Summary</div></td><td data-label="How to Solve"><div class="cell-val">Compress only core ideas in ~⅓ length, neutral tone, own words.</div></td><td data-label="Classic Trap Choice to Eliminate"><div class="cell-val">Adding personal opinion, new examples, or minor statistics.</div></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>14.4 Four-Step Pronoun Reference Tracking</h3>
+<p>Applies to <em>it, they, them, their, this, these, there, so, one/ones</em>:</p>
+<ol>
+  <li><strong>Match number &amp; category:</strong> Singular (<em>it, this, one</em>) vs. plural (<em>they, these, ones</em>); place (<em>there</em>); clause/idea (<em>this/so</em>).</li>
+  <li><strong>Scan backward first:</strong> The antecedent almost always sits in the <strong>same sentence or the immediately preceding sentence</strong>.</li>
+  <li><strong>Plug it back in:</strong> Literally substitute your candidate noun in place of the pronoun and check if the sentence makes exact grammatical and logical sense.</li>
+  <li><strong>Check competing nouns:</strong> If two plural nouns exist, verify which one performs the verb's action in context.</li>
+</ol>
+  </div>
+</article>
+
+<article class="module-card" id="m15" data-num="15" data-title="Dialogue & Communicative Expressions (10 Categories + 4 Omega Scenarios)">
+  <header class="module-head">
+    <div class="module-meta">
+      <span class="badge-num">Module 15</span>
+      <span class="badge-steps">E29 · Stage 3</span>
+      <span class="badge-weight">471 ESSLCE Qs in E29 (41% of Paper 2!)</span>
+    </div>
+    <h2 class="module-title">Dialogue & Communicative Expressions (10 Categories + 4 Omega Scenarios)</h2>
+    <div class="module-actions">
+      <button type="button" class="act-btn btn-done" data-done="m15" aria-pressed="false">
+        <span class="ic">○</span> Mark Read
+      </button>
+      <button type="button" class="act-btn btn-bm" data-bm="m15" aria-pressed="false">
+        <span class="ic">☆</span> Bookmark
+      </button>
+      <a class="practice-pill" href="../exams/english/english-reading-dialogue-and-writing.html">Practice Reading, Dialogue & Writing →</a>
+    </div>
+  </header>
+  <div class="module-body">
+<p class="lead">Communicative Activities (Dialogues) is the <strong>single highest-count topic in the entire ESSLCE English exam</strong>. Success depends on matching <strong>social function + politeness register + exact conversational trigger</strong>—especially where literal word meaning contradicts polite English usage.</p>
+
+<h3>15.1 Ten Core Communicative Dialogue Categories</h3>
+<div class="table-wrap">
+<table class="data-table">
+<thead><tr><th>Function</th><th>Natural / High-Scoring Responses</th><th>Trap / Register Note</th></tr></thead>
+<tbody>
+<tr><td data-label="Function"><div class="cell-val">1. Strong Agreement</div></td><td data-label="Natural / High-Scoring Responses"><div class="cell-val"><em>I couldn't agree more.</em> · <em>Absolutely!</em> · <em>That's my point exactly.</em></td><td data-label="Trap / Register Note"><div class="cell-val"><em>"I couldn't agree more"</em> sounds negative because of <em>couldn't</em>, but it means <strong>100% total agreement</strong>!</div></td></tr>
+<tr><td data-label="Function"><div class="cell-val">2. Partial Agreement</div></td><td data-label="Natural / High-Scoring Responses"><div class="cell-val"><em>I see your point, but...</em> · <em>That's true to some extent, however...</em></td><td data-label="Trap / Register Note"><div class="cell-val">Always followed by a contrast marker (<em>but / however</em>) introducing a limit.</div></td></tr>
+<tr><td data-label="Function"><div class="cell-val">3. Polite Disagreement</div></td><td data-label="Natural / High-Scoring Responses"><div class="cell-val"><em>I'm afraid I have to disagree.</em> · <em>I don't quite share that view.</em></td><td data-label="Trap / Register Note"><div class="cell-val">Eliminate blunt/rude answers like <em>"You are wrong!"</em> or <em>"Nonsense!"</em> in polite/formal contexts.</div></td></tr>
+<tr><td data-label="Function"><div class="cell-val">4. Permission (<em>Would you mind?</em>)</div></td><td data-label="Natural / High-Scoring Responses"><div class="cell-val">Allowing: <em><strong>No, not at all.</strong></em> · <em>No, go right ahead.</em><br>Refusing: <em>Yes, I'm afraid I do.</em></td><td data-label="Trap / Register Note"><div class="cell-val"><strong>Biggest ESSLCE trap!</strong> <em>"No"</em> means <em>"I don't mind — YES, you may do it!"</em></div></td></tr>
+<tr><td data-label="Function"><div class="cell-val">5. Polite Refusal &amp; Invitations</div></td><td data-label="Natural / High-Scoring Responses"><div class="cell-val"><em>I'd love to, <strong>but</strong> I have another engagement / I'm not feeling well.</em></td><td data-label="Trap / Register Note"><div class="cell-val">Look for positive willingness BEFORE the contrast marker <em>but</em> + brief excuse!</div></td></tr>
+<tr><td data-label="Function"><div class="cell-val">6. Advice &amp; Suggestions</div></td><td data-label="Natural / High-Scoring Responses"><div class="cell-val"><em>Why don't you...?</em> · <em>If I were you, I'd...</em> · <em>You ought to...</em> · <em>How about + V-ing?</em></td><td data-label="Trap / Register Note"><div class="cell-val">Check grammar: <em>How about <strong>going</strong>?</em> vs. <em>Let's <strong>go</strong>.</em> vs. <em>You had better <strong>go</strong>.</em></div></td></tr>
+<tr><td data-label="Function"><div class="cell-val">7. Apologies &amp; Accepting</div></td><td data-label="Natural / High-Scoring Responses"><div class="cell-val"><em>I'm terribly sorry for...</em> → <em>Don't worry about it. / Never mind. / That's all right.</em></td><td data-label="Trap / Register Note"><div class="cell-val">After <em>for</em>, use a gerund/noun (<em>sorry for <strong>being</strong> late</em>).</div></td></tr>
+<tr><td data-label="Function"><div class="cell-val">8. Sympathy &amp; News</div></td><td data-label="Natural / High-Scoring Responses"><div class="cell-val">Good news: <em>Congratulations! You deserve it!</em><br>Bad news: <em>I'm so sorry to hear that. / My condolences.</em></td><td data-label="Trap / Register Note"><div class="cell-val">Match emotional polarity immediately—never say <em>"What a pity!"</em> to success.</div></td></tr>
+<tr><td data-label="Function"><div class="cell-val">9. Greetings &amp; Parting</div></td><td data-label="Natural / High-Scoring Responses"><div class="cell-val"><em>How do you do?</em> → <em><strong>How do you do?</strong></em><br><em>Good night</em> → <strong>parting only</strong> (late evening farewell).</td><td data-label="Trap / Register Note"><div class="cell-val"><em>"How do you do?"</em> is a formal first-time greeting, NOT a health question! Use <em>Good evening</em> when arriving.</div></td></tr>
+<tr><td data-label="Function"><div class="cell-val">10. Directions, Clarification &amp; 3 "Like" Questions</div></td><td data-label="Natural / High-Scoring Responses"><div class="cell-val">Clarify: <em>Could you rephrase that? / What do you mean by...?</em><br><em>This meal is <strong>on me</strong></em> = I'll pay. <em>It's <strong>on you</strong></em> = you pay.</td><td data-label="Trap / Register Note"><div class="cell-val"><strong>Three-way question trap:</strong><br>• <em>What is she <strong>like</strong>?</em> → personality/character.<br>• <em>What does she <strong>look like</strong>?</em> → physical appearance.<br>• <em>What does she <strong>do</strong>?</em> → job/occupation.</div></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>15.2 Four Omega Dialogue Scenarios</h3>
+<ul>
+  <li><strong>Telephone Conversations:</strong> Identifying yourself → <em>"<strong>Speaking</strong>."</em> / <em>"This is Abebe speaking."</em> Asking to wait → <em>"<strong>Hold the line</strong>, please."</em> / <em>"Just a moment, I'll put you through."</em> Bad line → <em>"You're breaking up; could you speak up?"</em></li>
+  <li><strong>Giving &amp; Receiving Compliments:</strong> Compliment: <em>"That's a lovely jacket."</em> Graceful response: <em>"<strong>Thank you—that's very kind of you to say.</strong>"</em> (Accept politely; don't argue harshly!)</li>
+  <li><strong>Formal Meetings:</strong> Chairing/intervening: <em>"May I have the floor?"</em> · <em>"I'd like to second that motion."</em> · <em>"Let's move on to the next item on the agenda."</em> · <em>"Could we stick to the point?"</em></li>
+  <li><strong>Job Interviews:</strong> Professional, concise, evidence-based register: <em>"My background in X prepared me well for this role."</em> · <em>"Could you tell me more about the team's priorities?"</em></li>
+</ul>
+  </div>
+</article>
+
+<article class="module-card" id="m16" data-num="16" data-title="Paragraph Coherence, Mechanics, Punctuation, Spelling/IPA & Writing Genres">
+  <header class="module-head">
+    <div class="module-meta">
+      <span class="badge-num">Module 16</span>
+      <span class="badge-steps">E26–E28 &amp; E30 · Stage 2–3</span>
+      <span class="badge-weight">383 ESSLCE Qs across E26, E27, E28 &amp; E30</span>
+    </div>
+    <h2 class="module-title">Paragraph Coherence, Mechanics, Punctuation, Spelling/IPA & Writing Genres</h2>
+    <div class="module-actions">
+      <button type="button" class="act-btn btn-done" data-done="m16" aria-pressed="false">
+        <span class="ic">○</span> Mark Read
+      </button>
+      <button type="button" class="act-btn btn-bm" data-bm="m16" aria-pressed="false">
+        <span class="ic">☆</span> Bookmark
+      </button>
+      <a class="practice-pill" href="../exams/english/english-reading-dialogue-and-writing.html">Practice Reading, Dialogue & Writing →</a>
+    </div>
+  </header>
+  <div class="module-body">
+<p class="lead">This final module locks down the remaining high-yield sections of Paper 2: ordering jumbled paragraphs, spotting punctuation traps, pronouncing <em>-(e)d / -(e)s</em> &amp; IPA symbols, and distinguishing every formal writing genre tested on ESSLCE.</p>
+
+<h3>16.1 Paragraph Architecture &amp; 4-Step Sentence Ordering (E26)</h3>
+<p>A strong paragraph has three parts: <strong>Topic Sentence</strong> (states the single main idea—never starts with <em>Also, However, This</em>), <strong>Supporting Sentences</strong> (facts, reasons, examples, explanations), and <strong>Concluding Sentence</strong> (summarizes/restates the main idea—<strong>NEVER introduces a brand-new idea!</strong>).</p>
+<p><strong>Six Paragraph Organization Patterns (Omega U54.2):</strong> <em>Chronological/Time</em> · <em>Spatial</em> (location) · <em>Cause &amp; Effect</em> · <em>Comparison &amp; Contrast</em> · <em>Problem &amp; Solution</em> · <em>Order of Importance / General-to-Specific</em>.</p>
+<div class="rule-box">
+  <div class="rule-title">4-Step Sentence Ordering Algorithm (Jumbled Paragraphs)</div>
+  <p>1. <strong>Find the anchor opener:</strong> Introduces the full noun/topic (no dangling <em>he, it, this, such, however, finally</em>).<br>
+  2. <strong>Lock pronoun &amp; article chains:</strong> <em>a plan</em> (first mention) → <em>the plan / this plan / it</em> (later mention).<br>
+  3. <strong>Follow discourse markers:</strong> Sequence (<em>first → next → finally</em>), contrast (<em>however</em>), addition (<em>moreover</em>), conclusion (<em>therefore, thus, in short</em>).<br>
+  4. <strong>Verify smooth pair transitions</strong> from opener straight through to the closer before picking your letter.</p>
+</div>
+
+<h3>16.2 Mechanics, Punctuation &amp; Capitalization (E27)</h3>
+<p><strong>Sentence Errors:</strong> A <strong>fragment</strong> is missing a subject, finite verb, or independent clause (<em>Because it rained heavily.</em>). A <strong>run-on (fused) sentence</strong> slams two independent clauses together with zero punctuation. A <strong>comma splice</strong> joins two independent clauses with <em>only</em> a comma (illegal!).</p>
+<p><strong>Four Legal Fixes for Run-Ons &amp; Comma Splices:</strong> (A) <strong>Full stop (.)</strong> + capital letter. (B) <strong>Semicolon (;)</strong> + lowercase (closely linked ideas). (C) <strong>Comma (,) + FANBOYS</strong> (<em>for, and, nor, but, or, yet, so</em>). (D) <strong>Semicolon (;) + conjunctive adverb + comma</strong> (<em>; however,</em> / <em>; therefore,</em>).</p>
+<ul>
+  <li><strong>Colon (:):</strong> Use <strong>after a complete sentence</strong> to introduce a list, quote, or explanation (also in clock time <em>7:30</em> and ratios). Never put a colon directly after a verb or preposition like <em>"We bought: apples..."</em></li>
+  <li><strong>Super-Comma (;):</strong> Separates list items that already contain internal commas (<em>Addis Ababa, Ethiopia; Nairobi, Kenya; and Kigali, Rwanda</em>).</li>
+  <li><strong>Possessive Apostrophe:</strong> Singular → <em>boy's</em>; regular plural → <em>parents'</em>; irregular plural → <em>children's</em>; <strong>joint ownership</strong> → apostrophe on last name only (<em>Dawit and Ayele's shop</em>).</li>
+  <li><strong>Split Direct Quotations:</strong> <em>"If you leave now,"</em> she said, <em>"you will arrive early."</em> (Comma inside closing quote before tag; lowercase continuation when splitting one sentence.)</li>
+  <li><strong>Capitalization:</strong> Proper nouns &amp; official titles (<em>Great Renaissance Dam, The O.A.U., Ethiopian Airlines, Monday, June</em>). <strong>Seasons are LOWERCASE:</strong> <em>spring, summer, autumn, winter</em>.</li>
+</ul>
+
+<h3>16.3 Spelling &amp; Phonetics / IPA (E28)</h3>
+<p><strong>i-before-e rule:</strong> <em>"<strong>i</strong> before <strong>e</strong> except after <strong>c</strong>, or when sounded like /eɪ/ as in neighbor and weigh."</em> Classic exceptions to drill: <em><strong>weird, seize, protein, caffeine, leisure, height, either, neither</strong></em>.</p>
+<p><strong>High-Frequency Exam Spelling Words:</strong> <em>conscience, species, weird, seize, privilege, occurrence, accommodation, committee, maintenance, noticeable, arguable, questionnaire, plumber, necessary, embarrass, rhythm, separate, definitely, bureaucracy, environment</em>.</p>
+<div class="table-wrap">
+<table class="data-table">
+<thead><tr><th>Sound Pattern</th><th>Rule</th><th>Examples</th></tr></thead>
+<tbody>
+<tr><td data-label="Sound Pattern"><div class="cell-val"><strong>-(e)d</strong> ending</div></td><td data-label="Rule"><div class="cell-val"><strong>/t/</strong> after voiceless (p, k, f, s, ʃ, tʃ)<br><strong>/d/</strong> after voiced sounds &amp; vowels<br><strong>/ɪd/</strong> after /t/ or /d/</div></td><td data-label="Examples"><div class="cell-val"><em>watched, kissed, fixed</em> (/t/) · <em>played, called</em> (/d/) · <em>wanted, needed</em> (/ɪd/)</div></td></tr>
+<tr><td data-label="Sound Pattern"><div class="cell-val"><strong>-(e)s</strong> ending</div></td><td data-label="Rule"><div class="cell-val"><strong>/s/</strong> after voiceless<br><strong>/z/</strong> after voiced &amp; vowels<br><strong>/ɪz/</strong> after sibilants (s, z, ʃ, ʒ, tʃ, dʒ)</div></td><td data-label="Examples"><div class="cell-val"><em>cats, stops</em> (/s/) · <em>jobs, plans, trees</em> (/z/) · <em>buses, watches, boxes</em> (/ɪz/)</div></td></tr>
+<tr><td data-label="Sound Pattern"><div class="cell-val"><strong>Intonation</strong></div></td><td data-label="Rule"><div class="cell-val"><strong>Falling (↘):</strong> Statements, Wh- questions, confirming tags.<br><strong>Rising (↗):</strong> Yes/No questions, genuine-doubt tags.</div></td><td data-label="Examples"><div class="cell-val"><em>Where do you live? (↘)</em> vs. <em>Are you ready? (↗)</em></div></td></tr>
+<tr><td data-label="Sound Pattern"><div class="cell-val"><strong>Stress, CH, TH, Diphthongs &amp; Articulation (Omega U28)</strong></div></td><td data-label="Rule"><div class="cell-val">Endings <em>-eer/-ese/-ee</em> stress final syllable (<em>volunt<strong>EER</strong></em>). <em>CH</em> = /tʃ/ (<em>chair</em>), /k/ (<em>chemistry</em>), /ʃ/ (<em>machine</em>). <em>TH</em> = /θ/ voiceless (<em>think</em>) vs. /ð/ voiced (<em>this</em>).</td><td data-label="Examples"><div class="cell-val">Watch [p] vs. [f] minimal pairs; diphthongs (/aɪ, eɪ, ɔɪ, aʊ, əʊ/) &amp; triphthongs (/aɪə, aʊə/). Know place (bilabial, alveolar, velar) &amp; manner (plosive, fricative, nasal).</div></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>16.4 Writing Genres, Letters, Memos, CV &amp; Research Reports (E30)</h3>
+<ul>
+  <li><strong>Five Text Types:</strong> <em>Narrative</em> (tells a chronological story/event), <em>Descriptive</em> (paints sensory imagery), <em>Expository</em> (explains, informs, classifies, compares—no emotional bias), <em>Argumentative / Persuasive</em> (defends a thesis with reasons &amp; counterarguments), <em>Procedural</em> (step-by-step instructions).</li>
+  <li><strong>Five Process Writing Stages:</strong> <strong>Prewriting → Drafting → Revising</strong> (ideas/organization) <strong>→ Editing</strong> (grammar/spelling/punctuation) <strong>→ Publishing</strong>. Thesis statement = single arguable claim guiding the entire essay.</li>
+  <li><strong>Formal Letter (8 Parts):</strong> (1) Sender's address, (2) Date, (3) Recipient's inside address, (4) Salutation, (5) Subject line (optional/common), (6) Body paragraphs, (7) Complimentary close, (8) Signature &amp; name. <strong>Salutation-to-Close Lock:</strong> <em>Dear Sir/Madam → <strong>Yours faithfully</strong></em>. <em>Dear Mr./Ms. X → <strong>Yours sincerely</strong></em>. Formats: <em>Full Block</em> (all left), <em>Modified Block</em>, <em>Semi-Block</em>. <strong>Informal Letter:</strong> NO recipient's address!</li>
+  <li><strong>Official Memo:</strong> Header = <strong>TO / FROM / DATE / SUBJECT / CC</strong>. <strong>NO greeting ("Dear...")</strong> and no formal sign-off!</li>
+  <li><strong>Other Tested Genres:</strong> <em>CV / Resume</em> (reverse-chronological education/experience), <em>Proposal</em> (goals, timeline, budget), <em>Leaflet / Brochure</em> (persuasive short layout, bullets), <em>Radio Broadcast</em> (conversational, spoken-ear sentences).</li>
+  <li><strong>Research Report Order &amp; Survey Stats:</strong> <strong>Abstract → Literature Review → Methodology → Findings → Limitations → Conclusion → Recommendations</strong>. Know basic chart/data terms (Grade 12 U1 &amp; U6): <em>Mean</em> (average), <em>Median</em> (middle value), <em>Mode</em> (most frequent), <em>Range</em> (max − min).</li>
+</ul>
+
+<div class="trap-box">
+  <div class="trap-title">ESSLCE Examiner Trap · Writing &amp; Mechanics</div>
+  <p>Watch for <strong>Dear Sir/Madam paired with Yours sincerely</strong> (wrong—must be <em>faithfully</em>!), <strong>memo with a "Dear..." greeting</strong> (wrong!), <strong>colon right after a verb</strong> (<em>The fruits are: ...</em> ✗), and <strong>identifying a text type</strong>: sensory details = <em>descriptive</em>; dates/plot = <em>narrative</em>; pros/cons + opinion = <em>argumentative</em>; neutral explanation = <em>expository</em>.</p>
+</div>
+  </div>
+</article>
+
+  </section>
+
+  <footer class="site-footer">
+    Offline-ready mobile short notes · Progress &amp; bookmarks saved locally in your browser · Emerald reading system.
+  </footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  const THEMES = [
+    { id: "charcoal", label: "Charcoal" },
+    { id: "oled", label: "OLED" },
+    { id: "paper", label: "Paper" },
+    { id: "sepia", label: "Sepia" }
+  ];
+  const K_THEME = "eng_notes_theme_v1";
+  const K_DONE = "eng_notes_done_v1";
+  const K_BM = "eng_notes_bm_v1";
+
+  const root = document.documentElement;
+  const themeBtn = document.getElementById("themeBtn");
+  const searchInput = document.getElementById("searchInput");
+  const bmFilterBtn = document.getElementById("bmFilterBtn");
+  const searchMeta = document.getElementById("searchMeta");
+  const progressFill = document.getElementById("progressFill");
+  const progressText = document.getElementById("progressText");
+  const emptyState = document.getElementById("emptyState");
+  const cards = Array.from(document.querySelectorAll(".module-card"));
+  const pills = Array.from(document.querySelectorAll(".nav-pill"));
+
+  function loadSet(key) {
+    try {
+      const raw = localStorage.getItem(key);
+      const arr = raw ? JSON.parse(raw) : [];
+      return new Set(Array.isArray(arr) ? arr : []);
+    } catch (e) {
+      return new Set();
+    }
+  }
+  function saveSet(key, set) {
+    try {
+      localStorage.setItem(key, JSON.stringify(Array.from(set)));
+    } catch (e) {}
+  }
+
+  const doneSet = loadSet(K_DONE);
+  const bmSet = loadSet(K_BM);
+  let showOnlyBm = false;
+
+  function applyTheme(id) {
+    const found = THEMES.find(function (t) { return t.id === id; }) || THEMES[0];
+    root.setAttribute("data-theme", found.id);
+    themeBtn.textContent = found.label;
+    try { localStorage.setItem(K_THEME, found.id); } catch (e) {}
+  }
+
+  let savedTheme = "charcoal";
+  try { savedTheme = localStorage.getItem(K_THEME) || "charcoal"; } catch (e) {}
+  applyTheme(savedTheme);
+
+  themeBtn.addEventListener("click", function () {
+    const cur = root.getAttribute("data-theme") || "charcoal";
+    const idx = THEMES.findIndex(function (t) { return t.id === cur; });
+    applyTheme(THEMES[(idx + 1) % THEMES.length].id);
+  });
+
+  function syncUI() {
+    const total = cards.length;
+    const doneCount = cards.filter(function (c) { return doneSet.has(c.id); }).length;
+    const pct = total ? Math.round((doneCount / total) * 100) : 0;
+    progressFill.style.width = pct + "%";
+    progressText.textContent = doneCount + " / " + total;
+
+    cards.forEach(function (card) {
+      const isDone = doneSet.has(card.id);
+      const isBm = bmSet.has(card.id);
+      card.classList.toggle("is-done", isDone);
+      const dBtn = card.querySelector(".btn-done");
+      if (dBtn) {
+        dBtn.classList.toggle("active", isDone);
+        dBtn.setAttribute("aria-pressed", isDone ? "true" : "false");
+        dBtn.innerHTML = (isDone ? '<span class="ic">✓</span> Read' : '<span class="ic">○</span> Mark Read');
+      }
+      const bBtn = card.querySelector(".btn-bm");
+      if (bBtn) {
+        bBtn.classList.toggle("active", isBm);
+        bBtn.setAttribute("aria-pressed", isBm ? "true" : "false");
+        bBtn.innerHTML = (isBm ? '<span class="ic">★</span> Saved' : '<span class="ic">☆</span> Bookmark');
+      }
+    });
+
+    pills.forEach(function (pill) {
+      const target = pill.getAttribute("data-target");
+      pill.classList.toggle("is-done", doneSet.has(target));
+    });
+  }
+
+  function applyFilter() {
+    const q = (searchInput.value || "").trim().toLowerCase();
+    let visible = 0;
+    cards.forEach(function (card) {
+      const matchesBm = !showOnlyBm || bmSet.has(card.id);
+      const matchesText = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+      const show = matchesBm && matchesText;
+      card.classList.toggle("is-hidden", !show);
+      if (show) visible += 1;
+    });
+    emptyState.classList.toggle("show", visible === 0);
+    if (q || showOnlyBm) {
+      searchMeta.textContent = "Showing " + visible + " of " + cards.length + " modules" + (q ? ' for "' + q + '"' : "") + (showOnlyBm ? " (bookmarked)" : "");
+    } else {
+      searchMeta.textContent = "";
+    }
+  }
+
+  document.addEventListener("click", function (ev) {
+    const dBtn = ev.target.closest(".btn-done");
+    if (dBtn) {
+      const id = dBtn.getAttribute("data-done");
+      if (doneSet.has(id)) doneSet.delete(id); else doneSet.add(id);
+      saveSet(K_DONE, doneSet);
+      syncUI();
+      return;
+    }
+    const bBtn = ev.target.closest(".btn-bm");
+    if (bBtn) {
+      const id = bBtn.getAttribute("data-bm");
+      if (bmSet.has(id)) bmSet.delete(id); else bmSet.add(id);
+      saveSet(K_BM, bmSet);
+      syncUI();
+      if (showOnlyBm) applyFilter();
+      return;
+    }
+  });
+
+  searchInput.addEventListener("input", applyFilter);
+  bmFilterBtn.addEventListener("click", function () {
+    showOnlyBm = !showOnlyBm;
+    bmFilterBtn.classList.toggle("active", showOnlyBm);
+    bmFilterBtn.setAttribute("aria-pressed", showOnlyBm ? "true" : "false");
+    applyFilter();
+  });
+
+  // Highlight active pill on click
+  pills.forEach(function (pill) {
+    pill.addEventListener("click", function () {
+      pills.forEach(function (p) { p.classList.remove("active"); });
+      pill.classList.add("active");
+    });
+  });
+
+  syncUI();
+  applyFilter();
+})();
+</script>
+</body>
+</html>

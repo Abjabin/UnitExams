@@ -1,0 +1,2094 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="charcoal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biology Deep Short Notes — Grades 9–12</title>
+  <style>
+:root, [data-theme="charcoal"] {
+  --bg: #141619;
+  --surface: #1c1f24;
+  --elev: #242830;
+  --text: #e6e9ef;
+  --muted: #9ca3af;
+  --border: #2e333c;
+  --accent: #10b981;
+  --accent-strong: #059669;
+  --accent-soft: rgba(16, 185, 129, 0.14);
+  --warn: #f59e0b;
+  --warn-soft: rgba(245, 158, 11, 0.14);
+  --trap-bg: rgba(239, 68, 68, 0.09);
+  --trap-border: rgba(239, 68, 68, 0.45);
+  --trap-text: #fca5a5;
+  --shadow: 0 2px 10px rgba(0,0,0,0.28);
+}
+[data-theme="oled"] {
+  --bg: #000000;
+  --surface: #0b0c0e;
+  --elev: #15171a;
+  --text: #f3f4f6;
+  --muted: #9ca3af;
+  --border: #23262b;
+  --accent: #10b981;
+  --accent-strong: #059669;
+  --accent-soft: rgba(16, 185, 129, 0.16);
+  --warn: #f59e0b;
+  --warn-soft: rgba(245, 158, 11, 0.15);
+  --trap-bg: rgba(239, 68, 68, 0.1);
+  --trap-border: rgba(239, 68, 68, 0.5);
+  --trap-text: #fca5a5;
+  --shadow: none;
+}
+[data-theme="paper"] {
+  --bg: #f7f5f0;
+  --surface: #ffffff;
+  --elev: #f0ede5;
+  --text: #1c1f24;
+  --muted: #5b626e;
+  --border: #dfd9cc;
+  --accent: #059669;
+  --accent-strong: #047857;
+  --accent-soft: rgba(5, 150, 105, 0.11);
+  --warn: #b45309;
+  --warn-soft: rgba(180, 83, 9, 0.1);
+  --trap-bg: rgba(220, 38, 38, 0.06);
+  --trap-border: rgba(220, 38, 38, 0.38);
+  --trap-text: #991b1b;
+  --shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+[data-theme="sepia"] {
+  --bg: #f2ead7;
+  --surface: #fbf5e7;
+  --elev: #e8dcc2;
+  --text: #33291a;
+  --muted: #6b5b43;
+  --border: #d5c6a9;
+  --accent: #047857;
+  --accent-strong: #065f46;
+  --accent-soft: rgba(4, 120, 87, 0.12);
+  --warn: #a16207;
+  --warn-soft: rgba(161, 98, 7, 0.12);
+  --trap-bg: rgba(185, 28, 28, 0.07);
+  --trap-border: rgba(185, 28, 28, 0.4);
+  --trap-text: #7f1d1d;
+  --shadow: 0 2px 8px rgba(51,41,26,0.08);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.62;
+  font-size: 15px;
+  padding-bottom: 64px;
+}
+
+/* Baseline-locked sup/sub */
+sup, sub {
+  font-size: 0.72em;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+sup { top: -0.45em; }
+sub { bottom: -0.22em; }
+
+/* Sticky 3-part Header */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.hdr-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--elev);
+  border: 1px solid var(--border);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.hdr-back:hover { border-color: var(--accent); color: var(--accent); }
+.hdr-title {
+  text-align: center;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hdr-title span { color: var(--accent); }
+.theme-btn {
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--elev);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+.wrap { max-width: 860px; margin: 0 auto; padding: 14px 12px 0; }
+
+/* Hero / Stats / Search */
+.hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+}
+.hero h1 { margin: 0 0 4px; font-size: 20px; line-height: 1.25; }
+.hero p { margin: 0 0 10px; color: var(--muted); font-size: 13.5px; }
+.progress-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.progress-track {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--elev);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  transition: width 0.25s ease;
+}
+.search-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.search-input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--elev);
+  color: var(--text);
+  font-size: 14px;
+}
+.search-input:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+.search-clear {
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--elev);
+  color: var(--muted);
+  font-size: 13px;
+  cursor: pointer;
+}
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  font-size: 12px;
+}
+.flt-btn {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--elev);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.flt-btn.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.search-status { margin-left: auto; color: var(--muted); font-size: 12px; }
+
+/* One-row-per-grade Quick Jump Pill Strips */
+.jump-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin-bottom: 16px;
+}
+.jump-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 4px 0;
+  scrollbar-width: thin;
+}
+.jump-row + .jump-row { border-top: 1px solid var(--border); }
+.jump-grade {
+  flex: 0 0 38px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--accent);
+}
+.jump-pill {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--elev);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.jump-pill:hover { border-color: var(--accent); color: var(--accent); }
+.jump-pill.is-done { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.jump-pill .qcnt { color: var(--muted); font-size: 10.5px; font-weight: 500; }
+
+/* Grade Banners */
+.grade-section { margin-top: 22px; }
+.grade-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  border-left: 4px solid var(--accent);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  border-radius: 10px;
+}
+.grade-banner h2 { margin: 0; font-size: 17px; }
+.grade-banner .g-meta { font-size: 12px; color: var(--muted); }
+.practice-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.practice-link:hover { background: var(--accent-strong); }
+
+/* Unit Cards */
+.unit-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  margin-bottom: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  scroll-margin-top: 64px;
+}
+.unit-card.hidden { display: none; }
+.unit-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px;
+  background: var(--elev);
+  border-bottom: 1px solid var(--border);
+}
+.unit-title-wrap { min-width: 0; flex: 1 1 200px; }
+.unit-kicker {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+.unit-title { margin: 2px 0 0; font-size: 16px; line-height: 1.3; }
+.unit-actions { display: flex; align-items: center; gap: 6px; }
+.u-btn {
+  padding: 5px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.u-btn.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.unit-body { padding: 13px 14px; }
+.unit-body h4 {
+  margin: 14px 0 6px;
+  font-size: 13.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--accent);
+}
+.unit-body h4:first-child { margin-top: 0; }
+.unit-body p { margin: 0 0 8px; font-size: 14.3px; }
+.unit-body ul, .unit-body ol { margin: 0 0 9px; padding-left: 20px; font-size: 14px; }
+.unit-body li { margin-bottom: 4px; }
+
+.intuition-box {
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  padding: 9px 11px;
+  margin-bottom: 10px;
+  font-size: 13.8px;
+}
+.formula-box {
+  background: var(--elev);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 11px;
+  margin: 8px 0 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.8px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+.trap-box {
+  background: var(--trap-bg);
+  border: 1px solid var(--trap-border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-top: 12px;
+}
+.trap-box strong.trap-head {
+  display: block;
+  color: var(--trap-text);
+  font-size: 12.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 4px;
+}
+.trap-box ul { margin: 0; padding-left: 18px; font-size: 13.3px; }
+.trap-box li { margin-bottom: 3px; }
+
+.unit-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Inline SVG figures */
+.bio-fig {
+  margin: 12px 0;
+  padding: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.bio-fig svg { display: block; width: 100%; height: auto; }
+.bio-fig figcaption {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Responsive Tables using CSS Grid inside .cell-val */
+.tbl-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 10px 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+table.bio-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+table.bio-tbl thead th {
+  text-align: left;
+  padding: 8px 10px;
+  background: var(--elev);
+  color: var(--accent);
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 700;
+}
+table.bio-tbl tbody td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+table.bio-tbl tbody tr:last-child td { border-bottom: none; }
+.cell-val {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2px;
+  min-width: 0;
+  word-break: break-word;
+}
+@media (max-width: 600px) {
+  table.bio-tbl thead { display: none; }
+  table.bio-tbl, table.bio-tbl tbody, table.bio-tbl tr, table.bio-tbl td {
+    display: block;
+    width: 100%;
+  }
+  table.bio-tbl tbody tr {
+    padding: 6px 0;
+    border-bottom: 2px solid var(--border);
+  }
+  table.bio-tbl tbody tr:last-child { border-bottom: none; }
+  table.bio-tbl tbody td {
+    border-bottom: 1px dashed var(--border);
+    padding: 5px 10px;
+  }
+  table.bio-tbl tbody td:last-child { border-bottom: none; }
+  .cell-val {
+    grid-template-columns: minmax(96px, 34%) 1fr;
+    gap: 8px;
+    align-items: start;
+  }
+  .cell-val::before {
+    content: attr(data-label);
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 11.5px;
+  }
+}
+
+.back-top {
+  position: fixed;
+  right: 12px;
+  bottom: 14px;
+  z-index: 30;
+  padding: 8px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background: var(--surface);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--shadow);
+}
+</style>
+</head>
+<body id="top">
+  <header class="app-header">
+    <a class="hdr-back" href="../index.html">‹ Hub</a>
+    <div class="hdr-title"><span>Biology</span> Notes</div>
+    <button type="button" class="theme-btn" id="themeBtn" aria-label="Cycle reading theme">Charcoal</button>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Comprehensive Biology Short Notes (Grades 9–12)</h1>
+      <p>All 24 MoE New Curriculum units synthesized from 1,005 textbook pages (30 PDFs) and cross-referenced with 900 verified ESSLCE Biology questions and 3,600 examiner-trap analyses.</p>
+      <div class="progress-row">
+        <span id="progressText">0 / 24 units read</span>
+        <span>Progress saved locally</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="search-row">
+        <input id="searchInput" class="search-input" type="search" placeholder="Search concepts, enzymes, hormones, traps…" aria-label="Search biology notes" />
+        <button id="searchClear" class="search-clear" type="button">Clear</button>
+      </div>
+      <div class="filter-row">
+        <button class="flt-btn active" type="button" data-filter="all">All</button>
+        <button class="flt-btn" type="button" data-filter="bookmarked">★ Saved</button>
+        <button class="flt-btn" type="button" data-filter="unread">Unread</button>
+        <span class="search-status" id="searchStatus">24 units • 900 ESSLCE Qs</span>
+      </div>
+    </section>
+
+    <nav class="jump-panel" aria-label="Quick jump by grade and unit">
+      <div class="jump-row" aria-label="Grade 9 units"><span class="jump-grade">G9</span><a class="jump-pill" data-uid="g9-u1" href="#g9-u1">U1 Intro to Bio <span class="qcnt">(32)</span></a><a class="jump-pill" data-uid="g9-u2" href="#g9-u2">U2 Classification <span class="qcnt">(9)</span></a><a class="jump-pill" data-uid="g9-u3" href="#g9-u3">U3 Cells <span class="qcnt">(68)</span></a><a class="jump-pill" data-uid="g9-u4" href="#g9-u4">U4 Reproduction <span class="qcnt">(1)</span></a><a class="jump-pill" data-uid="g9-u5" href="#g9-u5">U5 Nutrition & Disease <span class="qcnt">(29)</span></a><a class="jump-pill" data-uid="g9-u6" href="#g9-u6">U6 Ecology <span class="qcnt">(8)</span></a></div><div class="jump-row" aria-label="Grade 10 units"><span class="jump-grade">G10</span><a class="jump-pill" data-uid="g10-u1" href="#g10-u1">U1 Sub-fields <span class="qcnt">(3)</span></a><a class="jump-pill" data-uid="g10-u2" href="#g10-u2">U2 Plants <span class="qcnt">(25)</span></a><a class="jump-pill" data-uid="g10-u3" href="#g10-u3">U3 Biomolecules <span class="qcnt">(55)</span></a><a class="jump-pill" data-uid="g10-u4" href="#g10-u4">U4 Cell Repro. <span class="qcnt">(16)</span></a><a class="jump-pill" data-uid="g10-u5" href="#g10-u5">U5 Human Biology <span class="qcnt">(47)</span></a><a class="jump-pill" data-uid="g10-u6" href="#g10-u6">U6 Eco. Interactions <span class="qcnt">(52)</span></a></div><div class="jump-row" aria-label="Grade 11 units"><span class="jump-grade">G11</span><a class="jump-pill" data-uid="g11-u1" href="#g11-u1">U1 Bio & Tech <span class="qcnt">(4)</span></a><a class="jump-pill" data-uid="g11-u2" href="#g11-u2">U2 Animals <span class="qcnt">(47)</span></a><a class="jump-pill" data-uid="g11-u3" href="#g11-u3">U3 Enzymes <span class="qcnt">(70)</span></a><a class="jump-pill" data-uid="g11-u4" href="#g11-u4">U4 Genetics <span class="qcnt">(64)</span></a><a class="jump-pill" data-uid="g11-u5" href="#g11-u5">U5 Body Systems <span class="qcnt">(12)</span></a><a class="jump-pill" data-uid="g11-u6" href="#g11-u6">U6 Pop. & Resources <span class="qcnt">(43)</span></a></div><div class="jump-row" aria-label="Grade 12 units"><span class="jump-grade">G12</span><a class="jump-pill" data-uid="g12-u1" href="#g12-u1">U1 Applications <span class="qcnt">(29)</span></a><a class="jump-pill" data-uid="g12-u2" href="#g12-u2">U2 Microbes <span class="qcnt">(73)</span></a><a class="jump-pill" data-uid="g12-u3" href="#g12-u3">U3 Energy Trans. <span class="qcnt">(84)</span></a><a class="jump-pill" data-uid="g12-u4" href="#g12-u4">U4 Evolution <span class="qcnt">(64)</span></a><a class="jump-pill" data-uid="g12-u5" href="#g12-u5">U5 Human Body <span class="qcnt">(50)</span></a><a class="jump-pill" data-uid="g12-u6" href="#g12-u6">U6 Climate Change <span class="qcnt">(15)</span></a></div>
+    </nav>
+
+    <section class="grade-section" id="grade-9">
+      <div class="grade-banner">
+        <div>
+          <h2>Grade 9 Biology</h2>
+          <div class="g-meta">6 Units · 171 textbook pages · 147 ESSLCE questions</div>
+        </div>
+        <a class="practice-link" href="../exams/biology/grade-9-biology.html">Practice Grade 9 Biology →</a>
+      </div>
+      
+<article class="unit-card" id="g9-u1" data-uid="g9-u1" data-grade="9" data-unit="1">
+  <div class="unit-head">
+    <div class="unit-title-wrap">
+      <div class="unit-kicker">Grade 9 · Unit 1 · 32 ESSLCE Qs</div>
+      <h3 class="unit-title">Introduction to Biology</h3>
+    </div>
+    <div class="unit-actions">
+      <button type="button" class="u-btn bm-toggle" aria-pressed="false">☆ Save</button>
+      <button type="button" class="u-btn done-toggle" aria-pressed="false">Mark Read</button>
+    </div>
+  </div>
+  <div class="unit-body">
+    
+<div class="intuition-box"><strong>Core intuition:</strong> Biology is the systematic, evidence-based study of living things—from molecules to the biosphere. Every biological conclusion rests on controlled experiments where only the <strong>independent variable</strong> changes while everything else stays constant so cause and effect cannot be confused.</div>
+<h4>The Scientific Method (Exact Order)</h4>
+<ol>
+  <li><strong>Observation</strong> — noticing a biological phenomenon (e.g., milk curdling after 3 days).</li>
+  <li><strong>Question</strong> — asking a specific, testable question about that observation.</li>
+  <li><strong>Hypothesis</strong> — a testable, falsifiable educated guess (never a proven fact!).</li>
+  <li><strong>Prediction</strong> — logical "if… then…" outcome expected if the hypothesis holds.</li>
+  <li><strong>Experimentation</strong> — testing with an <em>experimental group</em> (receives treatment/IV) and a <em>control group</em> (identical setup, no treatment, baseline for comparison).</li>
+  <li><strong>Data analysis &amp; Conclusion</strong> — accept or reject the hypothesis; repeat to verify.</li>
+  <li><strong>Reporting / Sharing results</strong> — publishing so other scientists can replicate.</li>
+</ol>
+<h4>Key Laboratory &amp; Field Tools</h4>
+<div class="tbl-wrap"><table class="bio-tbl"><thead><tr><th>Tool</th><th>Primary Function</th><th>Common Trap</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Tool">Centrifuge</div></td><td><div class="cell-val" data-label="Primary Function">Spins tubes at high speed to separate mixtures by <strong>density/mass</strong> (heaviest pellet settles at bottom; lightest supernatant on top)</div></td><td><div class="cell-val" data-label="Common Trap">Not for collecting insects</div></td></tr><tr><td><div class="cell-val" data-label="Tool">Burette</div></td><td><div class="cell-val" data-label="Primary Function">Graduated glass tube for dispensing <strong>exact liquid volumes</strong> during titration</div></td><td><div class="cell-val" data-label="Common Trap">Not for measuring mass (that is a balance)</div></td></tr><tr><td><div class="cell-val" data-label="Tool">Petri dish</div></td><td><div class="cell-val" data-label="Primary Function">Shallow lidded dish used to <strong>culture microorganisms</strong> on solid agar</div></td><td><div class="cell-val" data-label="Common Trap">Not for volumetric titration</div></td></tr><tr><td><div class="cell-val" data-label="Tool">Autoclave</div></td><td><div class="cell-val" data-label="Primary Function">High-pressure steam vessel (121 °C) to <strong>sterilize</strong> glassware and culture media</div></td><td><div class="cell-val" data-label="Common Trap">Not a dry-heat oven or incubator</div></td></tr><tr><td><div class="cell-val" data-label="Tool">Theodolite</div></td><td><div class="cell-val" data-label="Primary Function">Field surveying tool measuring <strong>horizontal and vertical angles</strong></div></td><td><div class="cell-val" data-label="Common Trap">Not for measuring water flow rate</div></td></tr><tr><td><div class="cell-val" data-label="Tool">Sweep net / Pooter / Pitfall trap</div></td><td><div class="cell-val" data-label="Primary Function"><strong>Field tools</strong> for collecting flying insects, tiny leaf insects, and ground-crawling invertebrates respectively</div></td><td><div class="cell-val" data-label="Common Trap">Not lab separation tools</div></td></tr><tr><td><div class="cell-val" data-label="Tool">Quadrat / Transect</div></td><td><div class="cell-val" data-label="Primary Function">Sampling sessile plants or slow-moving organisms across an area or gradient</div></td><td><div class="cell-val" data-label="Common Trap">Mark-recapture is for mobile animals</div></td></tr><tr><td><div class="cell-val" data-label="Tool">Potometer / Secchi disc</div></td><td><div class="cell-val" data-label="Primary Function">Potometer measures transpiration (water uptake rate); Secchi disc measures water transparency/turbidity</div></td><td><div class="cell-val" data-label="Common Trap">Do not swap with flow meters</div></td></tr></tbody></table></div>
+<h4>Light Microscope Formula &amp; Handling</h4>
+<div class="formula-box">Total Magnification = Eyepiece (Ocular) mag × Objective mag
+Resolution (Resolving power) = ability to distinguish two closely spaced dots as separate (NOT mere enlargement)
+Magnification = Image size / Actual size  (convert to same units: 1 mm = 1000 µm)</div>
+<ul>
+  <li>Carry with <strong>both hands</strong>: one holding the <strong>arm</strong>, one supporting the <strong>base</strong>.</li>
+  <li>Start focusing on the <strong>lowest-power objective</strong> using the <strong>coarse adjustment knob</strong>; switch to high power and use <strong>only the fine adjustment knob</strong> to avoid cracking the slide.</li>
+  <li><strong>Stage clips</strong> hold the slide; <strong>iris diaphragm</strong> controls light intensity; <strong>revolving nosepiece</strong> switches objectives.</li>
+</ul>
+<div class="trap-box">
+  <strong class="trap-head">ESSLCE Examiner Traps</strong>
+  <ul>
+    <li><strong>Tool–function swaps:</strong> burette ≠ mass, centrifuge ≠ insect trap, theodolite ≠ water flow rate, Petri dish = culturing microbes.</li>
+    <li><strong>Centrifugation order:</strong> densest/heaviest organelle (nucleus) pellets at the <em>bottom</em>; lightest stays in the supernatant at the <em>top</em>.</li>
+    <li><strong>Hypothesis vs theory:</strong> a hypothesis is tested first; a scientific theory is already supported by massive repeated evidence.</li>
+    <li><strong>Resolution vs magnification:</strong> two dots appearing as one big blur means poor <em>resolution</em>, even at high magnification.</li>
+  </ul>
+</div>
+
+    <div class="unit-foot">
+      <span>MoE New Curriculum · Grade 9 Biology</span>
+      <a class="practice-link" href="../exams/biology/grade-9-biology.html">Practice Grade 9 Biology →</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="unit-card" id="g9-u2" data-uid="g9-u2" data-grade="9" data-unit="2">
+  <div class="unit-head">
+    <div class="unit-title-wrap">
+      <div class="unit-kicker">Grade 9 · Unit 2 · 9 ESSLCE Qs</div>
+      <h3 class="unit-title">Characteristics and Classification of Organisms</h3>
+    </div>
+    <div class="unit-actions">
+      <button type="button" class="u-btn bm-toggle" aria-pressed="false">☆ Save</button>
+      <button type="button" class="u-btn done-toggle" aria-pressed="false">Mark Read</button>
+    </div>
+  </div>
+  <div class="unit-body">
+    
+<div class="intuition-box"><strong>Core intuition:</strong> Taxonomy organizes biodiversity into nested evolutionary groups so biologists can identify, communicate about, and study organisms efficiently without confusion from local common names. Moving <em>down</em> the hierarchy narrows diversity and increases shared similarity.</div>
+<h4>Characteristics of Living Things</h4>
+<p>Cells (organization), <strong>metabolism</strong> (anabolism + catabolism), <strong>homeostasis</strong> (stable internal environment), <strong>growth &amp; development</strong>, <strong>reproduction</strong>, <strong>irritability/response</strong> to stimuli, <strong>excretion</strong>, <strong>respiration</strong>, <strong>nutrition</strong>, and <strong>adaptation/evolution</strong>.</p>
+<h4>Taxonomic Hierarchy (Broadest → Narrowest)</h4>
+<div class="formula-box">Domain → Kingdom → Phylum (Plants: Division) → Class → Order → Family → Genus → Species
+Human example: Animalia → Chordata → Mammalia → Primata → Hominidae → Homo → Homo sapiens
+Mnemonic: "Dear King Philip Came Over For Good Soup"</div>
+<h4>Linnaean Binomial Nomenclature Rules</h4>
+<ul>
+  <li>Always two Latinized words: <strong><em>Genus</em></strong> (capitalized) + <strong><em>species epithet</em></strong> (lowercase).</li>
+  <li><strong>Italicized</strong> in print (e.g., <em>Homo sapiens</em>, <em>Canis familiaris</em>, <em>Musca domestica</em>); <strong>underlined separately</strong> when handwritten.</li>
+</ul>
+<h4>The Five-Kingdom System (Whittaker)</h4>
+<div class="tbl-wrap"><table class="bio-tbl"><thead><tr><th>Kingdom</th><th>Cell Type</th><th>Organization &amp; Wall</th><th>Nutrition</th><th>Examples</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Kingdom">Monera</div></td><td><div class="cell-val" data-label="Cell Type">Prokaryotic (no nucleus)</div></td><td><div class="cell-val" data-label="Organization &amp; Wall">Unicellular; peptidoglycan wall</div></td><td><div class="cell-val" data-label="Nutrition">Autotrophic or heterotrophic</div></td><td><div class="cell-val" data-label="Examples">Bacteria, Cyanobacteria</div></td></tr><tr><td><div class="cell-val" data-label="Kingdom">Protista</div></td><td><div class="cell-val" data-label="Cell Type">Eukaryotic</div></td><td><div class="cell-val" data-label="Organization &amp; Wall">Mostly unicellular (some colonial/multicellular algae); variable wall</div></td><td><div class="cell-val" data-label="Nutrition">Autotrophic (algae) or heterotrophic (protozoa)</div></td><td><div class="cell-val" data-label="Examples"><em>Amoeba</em>, <em>Paramecium</em>, <em>Plasmodium</em>, <em>Euglena</em></div></td></tr><tr><td><div class="cell-val" data-label="Kingdom">Fungi</div></td><td><div class="cell-val" data-label="Cell Type">Eukaryotic</div></td><td><div class="cell-val" data-label="Organization &amp; Wall">Mostly multicellular hyphae (yeast unicellular); <strong>chitin</strong> wall</div></td><td><div class="cell-val" data-label="Nutrition">Heterotrophic <strong>absorptive</strong> (saprophytic/parasitic)</div></td><td><div class="cell-val" data-label="Examples">Mushrooms, molds, yeast</div></td></tr><tr><td><div class="cell-val" data-label="Kingdom">Plantae</div></td><td><div class="cell-val" data-label="Cell Type">Eukaryotic</div></td><td><div class="cell-val" data-label="Organization &amp; Wall">Multicellular; <strong>cellulose</strong> wall; plastids</div></td><td><div class="cell-val" data-label="Nutrition">Autotrophic (photosynthetic)</div></td><td><div class="cell-val" data-label="Examples">Mosses, ferns, conifers, flowering plants</div></td></tr><tr><td><div class="cell-val" data-label="Kingdom">Animalia</div></td><td><div class="cell-val" data-label="Cell Type">Eukaryotic</div></td><td><div class="cell-val" data-label="Organization &amp; Wall">Multicellular; <strong>no cell wall</strong></div></td><td><div class="cell-val" data-label="Nutrition">Heterotrophic <strong>ingestive</strong></div></td><td><div class="cell-val" data-label="Examples">Sponges, insects, fish, birds, mammals</div></td></tr></tbody></table></div>
+<p><strong>Ethiopian biodiversity &amp; taxonomists:</strong> Endemic fauna include Walia ibex, Gelada baboon, Ethiopian wolf, Mountain nyala, and Swayne's hartebeest; staples/endemic flora include teff (<em>Eragrostis tef</em>), enset, Hagenia abyssinica (kosso), and coffee (<em>Coffea arabica</em>). Renowned Ethiopian taxonomists (e.g., Prof. Sebsebe Demissew and Prof. Tewolde Berhan Gebre Egziabher) documented Ethiopian flora and championed biodiversity conservation.</p>
+<div class="trap-box">
+  <strong class="trap-head">ESSLCE Examiner Traps</strong>
+  <ul>
+    <li><strong>Rank-order scramble:</strong> Phylum ALWAYS precedes Class, which precedes Order, then Family, Genus, Species.</li>
+    <li><strong>Binomial capitalization trap:</strong> capitalizing the second word (species epithet) or failing to underline separately breaks Linnaean rules.</li>
+    <li><strong>Kingdom wall mismatch:</strong> fungi have <strong>chitin</strong> walls (NOT cellulose); animals have <strong>NO cell wall</strong>; Monera are the only <strong>prokaryotes</strong>.</li>
+  </ul>
+</div>
+
+    <div class="unit-foot">
+      <span>MoE New Curriculum · Grade 9 Biology</span>
+      <a class="practice-link" href="../exams/biology/grade-9-biology.html">Practice Grade 9 Biology →</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="unit-card" id="g9-u3" data-uid="g9-u3" data-grade="9" data-unit="3">
+  <div class="unit-head">
+    <div class="unit-title-wrap">
+      <div class="unit-kicker">Grade 9 · Unit 3 · 68 ESSLCE Qs</div>
+      <h3 class="unit-title">Cells</h3>
+    </div>
+    <div class="unit-actions">
+      <button type="button" class="u-btn bm-toggle" aria-pressed="false">☆ Save</button>
+      <button type="button" class="u-btn done-toggle" aria-pressed="false">Mark Read</button>
+    </div>
+  </div>
+  <div class="unit-body">
+    
+<div class="intuition-box"><strong>Core intuition:</strong> The cell is the smallest unit capable of performing all functions of life. Membranes act as selective borders that keep internal chemistry optimal while allowing water, gases, and nutrients to move in and out by diffusion, osmosis, or ATP-powered active transport.</div>
+<h4>Cell Theory &amp; Pioneers</h4>
+<ul>
+  <li><strong>Robert Hooke</strong> (1665): coined "cell" observing dead cork. <strong>Antonie van Leeuwenhoek</strong>: first saw living cells ("animalcules").</li>
+  <li><strong>Schleiden</strong> (plants) &amp; <strong>Schwann</strong> (animals) proposed all organisms are made of cells; <strong>Rudolf Virchow</strong> added: all cells arise from pre-existing cells (<em>omnis cellula e cellula</em>).</li>
+</ul>
+
+<figure class="bio-fig">
+  <svg viewBox="0 0 600 200" role="img" aria-label="Plant versus animal eukaryotic cell comparison">
+    <!-- Animal -->
+    <rect x="10" y="10" width="275" height="180" rx="14" fill="var(--elev)" stroke="var(--border)" stroke-width="1.5"/>
+    <text x="147" y="30" text-anchor="middle" fill="var(--accent)" font-size="13" font-weight="700">ANIMAL CELL</text>
+    <ellipse cx="147" cy="108" rx="95" ry="62" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.2"/>
+    <circle cx="147" cy="106" r="24" fill="var(--surface)" stroke="var(--text)" stroke-width="1.8"/>
+    <circle cx="147" cy="106" r="9" fill="var(--accent)" opacity="0.7"/>
+    <text x="147" y="110" text-anchor="middle" fill="var(--text)" font-size="8.5" font-weight="700">Nucleus</text>
+    <ellipse cx="90" cy="96" rx="16" ry="8" fill="var(--surface)" stroke="var(--warn)" stroke-width="1.6"/>
+    <text x="90" y="118" text-anchor="middle" fill="var(--muted)" font-size="8">Mitochondrion</text>
+    <circle cx="196" cy="84" r="10" fill="var(--surface)" stroke="var(--warn)" stroke-width="1.5"/>
+    <text x="200" y="106" text-anchor="middle" fill="var(--muted)" font-size="8">Lysosome</text>
+    <rect x="180" y="118" width="14" height="6" fill="var(--text)" opacity="0.75"/>
+    <rect x="186" y="112" width="6" height="14" fill="var(--text)" opacity="0.75"/>
+    <text x="192" y="140" text-anchor="middle" fill="var(--muted)" font-size="8">Centrioles</text>
+    <text x="147" y="182" text-anchor="middle" fill="var(--muted)" font-size="9.5">Flexible membrane • Glycogen • Small vacuoles</text>
+    <!-- Plant -->
+    <rect x="315" y="10" width="275" height="180" rx="14" fill="var(--elev)" stroke="var(--border)" stroke-width="1.5"/>
+    <text x="452" y="30" text-anchor="middle" fill="var(--accent)" font-size="13" font-weight="700">PLANT CELL</text>
+    <rect x="348" y="42" width="208" height="122" rx="14" fill="none" stroke="var(--text)" stroke-width="3.2"/>
+    <rect x="355" y="49" width="194" height="108" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6"/>
+    <rect x="415" y="64" width="96" height="74" rx="18" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4,2"/>
+    <text x="463" y="105" text-anchor="middle" fill="var(--text)" font-size="9.5" font-weight="600">Central Vacuole</text>
+    <circle cx="385" cy="96" r="18" fill="var(--surface)" stroke="var(--text)" stroke-width="1.6"/>
+    <text x="385" y="99" text-anchor="middle" fill="var(--text)" font-size="7.5" font-weight="700">Nucleus</text>
+    <ellipse cx="388" cy="136" rx="17" ry="9" fill="var(--accent)" opacity="0.85"/>
+    <text x="424" y="150" text-anchor="middle" fill="var(--text)" font-size="8">Chloroplast</text>
+    <ellipse cx="526" cy="70" rx="13" ry="7" fill="var(--surface)" stroke="var(--warn)" stroke-width="1.5"/>
+    <text x="524" y="150" text-anchor="middle" fill="var(--muted)" font-size="8">Cell Wall</text>
+    <text x="452" y="182" text-anchor="middle" fill="var(--muted)" font-size="9.5">Cellulose wall • Plastids • Starch • Plasmodesmata</text>
+  </svg>
+  <figcaption>Both share nucleus, mitochondria, ER, Golgi, ribosomes, and plasma membrane; plants add cell wall, chloroplasts, and a large central vacuole.</figcaption>
+</figure>
+
+<h4>Prokaryotes vs Eukaryotes</h4>
+<div class="tbl-wrap"><table class="bio-tbl"><thead><tr><th>Feature</th><th>Prokaryote (Bacteria/Archaea)</th><th>Eukaryote (Protists/Fungi/Plants/Animals)</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Feature">Nucleus</div></td><td><div class="cell-val" data-label="Prokaryote (Bacteria/Archaea)">No nuclear membrane (nucleoid region)</div></td><td><div class="cell-val" data-label="Eukaryote (Protists/Fungi/Plants/Animals)">True membrane-bound nucleus</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Organelles</div></td><td><div class="cell-val" data-label="Prokaryote (Bacteria/Archaea)">No membrane-bound organelles</div></td><td><div class="cell-val" data-label="Eukaryote (Protists/Fungi/Plants/Animals)">Mitochondria, ER, Golgi, lysosomes, plastids</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Ribosomes</div></td><td><div class="cell-val" data-label="Prokaryote (Bacteria/Archaea)">Smaller <strong>70S</strong> ribosomes</div></td><td><div class="cell-val" data-label="Eukaryote (Protists/Fungi/Plants/Animals)">Larger <strong>80S</strong> cytoplasmic (70S inside mito/chloro)</div></td></tr><tr><td><div class="cell-val" data-label="Feature">DNA shape</div></td><td><div class="cell-val" data-label="Prokaryote (Bacteria/Archaea)">Single circular chromosome (+ plasmids)</div></td><td><div class="cell-val" data-label="Eukaryote (Protists/Fungi/Plants/Animals)">Multiple linear chromosomes with histones</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Cell size</div></td><td><div class="cell-val" data-label="Prokaryote (Bacteria/Archaea)">Typically 1–10 µm</div></td><td><div class="cell-val" data-label="Eukaryote (Protists/Fungi/Plants/Animals)">Typically 10–100 µm</div></td></tr></tbody></table></div>
+<h4>Key Organelle Functions (High-Yield)</h4>
+<ul>
+  <li><strong>Nucleus:</strong> stores DNA, coordinates gene expression; <strong>nucleolus</strong> makes ribosomal subunits.</li>
+  <li><strong>Mitochondria:</strong> aerobic respiration &amp; ATP synthesis (double membrane, cristae, own circular DNA).</li>
+  <li><strong>Chloroplasts:</strong> photosynthesis (thylakoids for light reactions, stroma for Calvin cycle; own DNA).</li>
+  <li><strong>Rough ER / Smooth ER:</strong> Rough ER (with ribosomes) synthesizes secreted/membrane proteins; Smooth ER makes lipids/steroids and detoxifies drugs.</li>
+  <li><strong>Golgi apparatus:</strong> modifies, packages, and ships proteins in vesicles; forms lysosomes.</li>
+  <li><strong>Ribosomes:</strong> protein synthesis (non-membrane-bound—present in <em>all</em> cells!).</li>
+  <li><strong>Lysosomes:</strong> hydrolytic enzymes for intracellular digestion and breaking down worn organelles (mainly animal cells).</li>
+</ul>
+<h4>Cell Transport Across the Fluid Mosaic Membrane</h4>
+<p>The plasma membrane is a <strong>phospholipid bilayer</strong> (hydrophilic heads out, hydrophobic fatty-acid tails in) studded with transport proteins, glycoproteins, and cholesterol (fluidity buffer).</p>
+<ul>
+  <li><strong>Passive transport (NO ATP, down gradient):</strong> <em>Simple diffusion</em> (O<sub>2</sub>, CO<sub>2</sub>, small nonpolar solutes); <em>Facilitated diffusion</em> (polar/charged ions via channel or carrier proteins); <em>Osmosis</em> (net water movement from higher water potential / lower solute concentration to lower water potential / higher solute concentration).</li>
+  <li><strong>Active transport (REQUIRES ATP, against gradient):</strong> e.g., Na<sup>+</sup>/K<sup>+</sup> pump, mineral uptake by root hair cells, endocytosis (phagocytosis/pinocytosis), and exocytosis.</li>
+</ul>
+
+<figure class="bio-fig">
+  <svg viewBox="0 0 600 185" role="img" aria-label="Osmosis in hypotonic, isotonic, and hypertonic solutions">
+    <rect x="8" y="8" width="184" height="169" rx="12" fill="var(--elev)" stroke="var(--border)" stroke-width="1.5"/>
+    <rect x="208" y="8" width="184" height="169" rx="12" fill="var(--elev)" stroke="var(--border)" stroke-width="1.5"/>
+    <rect x="408" y="8" width="184" height="169" rx="12" fill="var(--elev)" stroke="var(--border)" stroke-width="1.5"/>
+    <!-- Hypotonic -->
+    <text x="100" y="30" text-anchor="middle" fill="var(--accent)" font-size="13" font-weight="700">HYPOTONIC</text>
+    <text x="100" y="45" text-anchor="middle" fill="var(--muted)" font-size="10">High water outside → H₂O IN</text>
+    <circle cx="62" cy="96" r="28" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+    <circle cx="62" cy="96" r="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="3,2"/>
+    <path d="M24 96 L40 96 M35 91 L41 96 L35 101" stroke="var(--accent)" stroke-width="1.8" fill="none"/>
+    <text x="62" y="138" text-anchor="middle" fill="var(--text)" font-size="10" font-weight="600">Animal: Lyses</text>
+    <rect x="112" y="68" width="58" height="56" rx="8" fill="none" stroke="var(--text)" stroke-width="2.5"/>
+    <rect x="117" y="73" width="48" height="46" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/>
+    <text x="141" y="138" text-anchor="middle" fill="var(--text)" font-size="10" font-weight="600">Plant: Turgid</text>
+    <text x="100" y="160" text-anchor="middle" fill="var(--muted)" font-size="9.5">Ψw out &gt; Ψw in</text>
+    <!-- Isotonic -->
+    <text x="300" y="30" text-anchor="middle" fill="var(--accent)" font-size="13" font-weight="700">ISOTONIC</text>
+    <text x="300" y="45" text-anchor="middle" fill="var(--muted)" font-size="10">Equal Ψw → Net flow = 0</text>
+    <circle cx="262" cy="96" r="24" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+    <path d="M232 91 L243 91 M243 101 L232 101" stroke="var(--muted)" stroke-width="1.5"/>
+    <text x="262" y="138" text-anchor="middle" fill="var(--text)" font-size="10" font-weight="600">Animal: Normal</text>
+    <rect x="312" y="68" width="58" height="56" rx="8" fill="none" stroke="var(--text)" stroke-width="2.5"/>
+    <rect x="320" y="77" width="42" height="38" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+    <text x="341" y="138" text-anchor="middle" fill="var(--text)" font-size="10" font-weight="600">Plant: Flaccid</text>
+    <text x="300" y="160" text-anchor="middle" fill="var(--muted)" font-size="9.5">Dynamic equilibrium</text>
+    <!-- Hypertonic -->
+    <text x="500" y="30" text-anchor="middle" fill="var(--warn)" font-size="13" font-weight="700">HYPERTONIC</text>
+    <text x="500" y="45" text-anchor="middle" fill="var(--muted)" font-size="10">High solute outside → H₂O OUT</text>
+    <path d="M462 76 L468 85 L478 82 L473 94 L481 103 L470 107 L465 117 L456 109 L445 112 L450 100 L443 91 L453 87 Z" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1.8"/>
+    <text x="462" y="138" text-anchor="middle" fill="var(--text)" font-size="10" font-weight="600">Animal: Crenates</text>
+    <rect x="512" y="68" width="58" height="56" rx="8" fill="none" stroke="var(--text)" stroke-width="2.5"/>
+    <rect x="526" y="83" width="30" height="26" rx="6" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1.8"/>
+    <path d="M557 96 L568 96 M564 92 L569 96 L564 100" stroke="var(--warn)" stroke-width="1.5" fill="none"/>
+    <text x="541" y="138" text-anchor="middle" fill="var(--text)" font-size="10" font-weight="600">Plant: Plasmolyzed</text>
+    <text x="500" y="160" text-anchor="middle" fill="var(--muted)" font-size="9.5">Ψw out &lt; Ψw in</text>
+  </svg>
+  <figcaption>Osmotic response depends on water potential (Ψ<sub>w</sub>) and whether a rigid cellulose cell wall resists lysis.</figcaption>
+</figure>
+
+<h4>Levels of Biological Organization</h4>
+<div class="formula-box">Atom → Molecule → Organelle → Cell → Tissue → Organ → Organ System → Organism → Population → Community → Ecosystem → Biome → Biosphere</div>
+<div class="trap-box">
+  <strong class="trap-head">ESSLCE Examiner Traps</strong>
+  <ul>
+    <li><strong>Plant-only vs shared structures:</strong> chloroplasts, plastids, cellulose cell wall, and large central vacuole are <em>plant-only</em>; mitochondria, ribosomes, ER, Golgi, and plasma membrane are in <em>both</em>.</li>
+    <li><strong>Tonicity reversal:</strong> in a <strong>hypertonic</strong> solution water leaves the cell (potato slice shrinks, plant <em>plasmolyzes</em>, RBC <em>crenates</em>); in a <strong>hypotonic</strong> solution water enters (plant becomes <em>turgid</em>, RBC <em>lyses</em>).</li>
+    <li><strong>Active vs passive:</strong> facilitated diffusion uses a protein <em>without ATP</em>; active transport uses a protein <em>with ATP</em> against the gradient.</li>
+  </ul>
+</div>
+
+    <div class="unit-foot">
+      <span>MoE New Curriculum · Grade 9 Biology</span>
+      <a class="practice-link" href="../exams/biology/grade-9-biology.html">Practice Grade 9 Biology →</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="unit-card" id="g9-u4" data-uid="g9-u4" data-grade="9" data-unit="4">
+  <div class="unit-head">
+    <div class="unit-title-wrap">
+      <div class="unit-kicker">Grade 9 · Unit 4 · 1 ESSLCE Qs</div>
+      <h3 class="unit-title">Reproduction</h3>
+    </div>
+    <div class="unit-actions">
+      <button type="button" class="u-btn bm-toggle" aria-pressed="false">☆ Save</button>
+      <button type="button" class="u-btn done-toggle" aria-pressed="false">Mark Read</button>
+    </div>
+  </div>
+  <div class="unit-body">
+    
+<div class="intuition-box"><strong>Core intuition:</strong> Reproduction preserves genetic continuity across generations. <strong>Asexual</strong> reproduction is fast and efficient in stable environments (clones, zero mate search), whereas <strong>sexual</strong> reproduction invests energy in gametes and meiosis to generate variation that survives changing environments.</div>
+<h4>Asexual Reproduction Modes</h4>
+<ul>
+  <li><strong>Binary fission:</strong> single cell splits into two equal clones (bacteria, <em>Amoeba</em>, <em>Paramecium</em>).</li>
+  <li><strong>Budding:</strong> new organism grows out as a bud on parent (yeast, <em>Hydra</em>).</li>
+  <li><strong>Fragmentation:</strong> body breaks into pieces that regenerate (<em>Spirogyra</em>, planaria, starfish).</li>
+  <li><strong>Vegetative propagation:</strong> new plants from roots, stems, or leaves — tubers (potato), bulbs (onion), rhizomes (ginger), runners/stolons (strawberry), cuttings/grafting.</li>
+  <li><strong>Parthenogenesis:</strong> unfertilized egg develops into offspring (some bees/drones, aphids, komodo dragons).</li>
+</ul>
+<h4>Human Reproductive Systems &amp; Menstrual Cycle (28 Days)</h4>
+<ul>
+  <li><strong>Male path of sperm:</strong> Seminiferous tubules (spermatogenesis) → Epididymis (maturation/storage) → Vas deferens → Ejaculatory duct (+ seminal vesicles, prostate, bulbourethral gland fluids) → Urethra.</li>
+  <li><strong>Female path:</strong> Ovary (oogenesis/ovulation) → Fallopian tube / Oviduct (<strong>site of fertilization</strong>) → Uterus (<strong>site of implantation &amp; fetal growth</strong>) → Cervix → Vagina.</li>
+  <li><strong>Menstrual cycle hormones:</strong> Day 1–5 menstruation (low estrogen/progesterone); <strong>FSH</strong> grows follicle → follicle secretes <strong>estrogen</strong> (rebuilds endometrium); <strong>LH surge</strong> (~Day 14) triggers <strong>ovulation</strong>; empty follicle becomes <strong>corpus luteum</strong> secreting <strong>progesterone</strong> (maintains thick lining). If no fertilization, corpus luteum degenerates → progesterone drops → lining sheds.</li>
+</ul>
+<h4>Contraception &amp; STIs</h4>
+<p><strong>Birth control:</strong> Natural (calendar/rhythm, withdrawal, abstinence), Barrier (male/female condom — <em>only method protecting against STIs!</em>), Hormonal (pills, injectables, implants — block ovulation), IUDs, Surgical (vasectomy in males, tubal ligation in females).</p>
+<p><strong>Key STIs:</strong> HIV/AIDS (retrovirus destroying CD4<sup>+</sup> T-helper cells), Syphilis (<em>Treponema pallidum</em>), Gonorrhea (<em>Neisseria gonorrhoeae</em>), Chlamydia, Genital herpes (HSV), Hepatitis B.</p>
+<div class="trap-box">
+  <strong class="trap-head">ESSLCE Examiner Traps</strong>
+  <ul>
+    <li><strong>Spontaneous generation myth:</strong> living organisms (like tadpoles in rainwater pools) NEVER materialize from mud, rainwater, or decaying matter—they come from pre-existing eggs/organisms.</li>
+    <li><strong>Fertilization vs implantation site:</strong> fertilization occurs in the <strong>oviduct (fallopian tube)</strong>, whereas implantation happens in the <strong>uterus</strong>.</li>
+  </ul>
+</div>
+
+    <div class="unit-foot">
+      <span>MoE New Curriculum · Grade 9 Biology</span>
+      <a class="practice-link" href="../exams/biology/grade-9-biology.html">Practice Grade 9 Biology →</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="unit-card" id="g9-u5" data-uid="g9-u5" data-grade="9" data-unit="5">
+  <div class="unit-head">
+    <div class="unit-title-wrap">
+      <div class="unit-kicker">Grade 9 · Unit 5 · 29 ESSLCE Qs</div>
+      <h3 class="unit-title">Human Health, Nutrition, and Disease</h3>
+    </div>
+    <div class="unit-actions">
+      <button type="button" class="u-btn bm-toggle" aria-pressed="false">☆ Save</button>
+      <button type="button" class="u-btn done-toggle" aria-pressed="false">Mark Read</button>
+    </div>
+  </div>
+  <div class="unit-body">
+    
+<div class="intuition-box"><strong>Core intuition:</strong> Food supplies both raw materials for growth/repair and chemical energy for metabolism. Malnutrition occurs whenever intake fails to match biological demand—either too little (undernutrition/deficiency) or too much (overnutrition/obesity).</div>
+<h4>Essential Nutrients, Deficiencies &amp; Food Sources</h4>
+<div class="tbl-wrap"><table class="bio-tbl"><thead><tr><th>Nutrient / Vitamin / Mineral</th><th>Primary Role</th><th>Deficiency Disease</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Nutrient / Vitamin / Mineral">Proteins (e.g., meat, beans, eggs)</div></td><td><div class="cell-val" data-label="Primary Role">Growth, tissue repair, enzymes, antibodies</div></td><td><div class="cell-val" data-label="Deficiency Disease"><strong>Kwashiorkor</strong> (swollen belly/edema, normal-ish kcal, low protein)</div></td></tr><tr><td><div class="cell-val" data-label="Nutrient / Vitamin / Mineral">Total calories (Carbs + Protein + Fat)</div></td><td><div class="cell-val" data-label="Primary Role">ATP energy &amp; structural growth</div></td><td><div class="cell-val" data-label="Deficiency Disease"><strong>Marasmus</strong> (severe wasting, low calories + low protein)</div></td></tr><tr><td><div class="cell-val" data-label="Nutrient / Vitamin / Mineral">Vitamin A (carrots, leafy greens, liver)</div></td><td><div class="cell-val" data-label="Primary Role">Visual pigment (rhodopsin) &amp; epithelial health</div></td><td><div class="cell-val" data-label="Deficiency Disease">Night blindness, dry cornea (xerophthalmia)</div></td></tr><tr><td><div class="cell-val" data-label="Nutrient / Vitamin / Mineral">Vitamin B<sub>1</sub> (thiamine)</div></td><td><div class="cell-val" data-label="Primary Role">Carbohydrate metabolism / nerve function</div></td><td><div class="cell-val" data-label="Deficiency Disease">Beriberi</div></td></tr><tr><td><div class="cell-val" data-label="Nutrient / Vitamin / Mineral">Vitamin B<sub>3</sub> (niacin)</div></td><td><div class="cell-val" data-label="Primary Role">NAD<sup>+</sup>/NADP<sup>+</sup> coenzymes</div></td><td><div class="cell-val" data-label="Deficiency Disease">Pellagra (3 Ds: dermatitis, diarrhea, dementia)</div></td></tr><tr><td><div class="cell-val" data-label="Nutrient / Vitamin / Mineral">Vitamin C (citrus, peppers)</div></td><td><div class="cell-val" data-label="Primary Role">Collagen synthesis &amp; immunity</div></td><td><div class="cell-val" data-label="Deficiency Disease">Scurvy (bleeding gums)</div></td></tr><tr><td><div class="cell-val" data-label="Nutrient / Vitamin / Mineral">Vitamin D (sunlight, fish oil)</div></td><td><div class="cell-val" data-label="Primary Role">Ca<sup>2+</sup> &amp; P absorption for bone mineralization</div></td><td><div class="cell-val" data-label="Deficiency Disease">Rickets (children), osteomalacia (adults)</div></td></tr><tr><td><div class="cell-val" data-label="Nutrient / Vitamin / Mineral">Iron (Fe)</div></td><td><div class="cell-val" data-label="Primary Role">Hemoglobin O<sub>2</sub> transport</div></td><td><div class="cell-val" data-label="Deficiency Disease">Anemia (fatigue, pallor)</div></td></tr><tr><td><div class="cell-val" data-label="Nutrient / Vitamin / Mineral">Iodine (I)</div></td><td><div class="cell-val" data-label="Primary Role">Thyroxine (T<sub>4</sub>/T<sub>3</sub>) hormone synthesis</div></td><td><div class="cell-val" data-label="Deficiency Disease">Goiter (enlarged thyroid)</div></td></tr><tr><td><div class="cell-val" data-label="Nutrient / Vitamin / Mineral">Calcium (Ca) / Phosphorus (P)</div></td><td><div class="cell-val" data-label="Primary Role">Bone/tooth rigidity, muscle contraction, clotting</div></td><td><div class="cell-val" data-label="Deficiency Disease">Weak bones, osteoporosis, rickets</div></td></tr></tbody></table></div>
+<h4>Substance Abuse &amp; Primary Target Organs</h4>
+<ul>
+  <li><strong>Alcohol:</strong> primarily damages the <strong>liver</strong> (fatty liver → hepatitis → cirrhosis) and <strong>brain</strong> (impaired judgment, slowed reaction, poor decision-making increasing STI risk).</li>
+  <li><strong>Tobacco/nicotine:</strong> tar causes lung cancer &amp; emphysema; CO reduces O<sub>2</sub>-carrying capacity of hemoglobin; nicotine raises blood pressure &amp; addiction.</li>
+  <li><strong>Khat (<em>Catha edulis</em>) &amp; other drugs:</strong> cathinone stimulates CNS causing insomnia, anxiety, tooth decay, GI upset, and cardiovascular strain.</li>
+</ul>
+<h4>Infectious vs Non-Infectious Diseases</h4>
+<ul>
+  <li><strong>Infectious (communicable — caused by pathogens):</strong> Malaria (<em>Plasmodium</em> via female <em>Anopheles</em> mosquito), TB (<em>Mycobacterium tuberculosis</em>, airborne), Cholera (<em>Vibrio cholerae</em>, contaminated water), Typhoid (<em>Salmonella typhi</em>), Measles/Polio/HIV (viruses), Ringworm/Candidiasis (fungi), Schistosomiasis/Bilharzia (flatworm, freshwater snail host).</li>
+  <li><strong>Non-infectious (non-communicable):</strong> Diabetes, hypertension, heart disease, asthma, cancer, sickle-cell anemia, scurvy/goiter.</li>
+</ul>
+<div class="trap-box">
+  <strong class="trap-head">ESSLCE Examiner Traps</strong>
+  <ul>
+    <li><strong>Chronic alcohol organ pair:</strong> classic ESSLCE pair is <strong>liver and brain</strong> (not kidneys/large intestine).</li>
+    <li><strong>Kwashiorkor vs Marasmus:</strong> Kwashiorkor = severe <em>protein</em> lack (edema); Marasmus = severe <em>overall calorie + protein</em> starvation (extreme wasting).</li>
+    <li><strong>Mineral–disease swaps:</strong> Iodine → goiter; Iron → anemia; Vitamin D → rickets; Vitamin C → scurvy; Vitamin A → night blindness.</li>
+  </ul>
+</div>
+
+    <div class="unit-foot">
+      <span>MoE New Curriculum · Grade 9 Biology</span>
+      <a class="practice-link" href="../exams/biology/grade-9-biology.html">Practice Grade 9 Biology →</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="unit-card" id="g9-u6" data-uid="g9-u6" data-grade="9" data-unit="6">
+  <div class="unit-head">
+    <div class="unit-title-wrap">
+      <div class="unit-kicker">Grade 9 · Unit 6 · 8 ESSLCE Qs</div>
+      <h3 class="unit-title">Ecology</h3>
+    </div>
+    <div class="unit-actions">
+      <button type="button" class="u-btn bm-toggle" aria-pressed="false">☆ Save</button>
+      <button type="button" class="u-btn done-toggle" aria-pressed="false">Mark Read</button>
+    </div>
+  </div>
+  <div class="unit-body">
+    
+<div class="intuition-box"><strong>Core intuition:</strong> Ecology tracks how organisms interact with each other (<strong>biotic</strong> factors) and with their physical environment (<strong>abiotic</strong> factors). Scale always moves cleanly upward from individual to biosphere—each level contains every level below it.</div>
+<h4>Ecological Hierarchy &amp; Factors</h4>
+<div class="formula-box">Individual (Organism) → Population (same species) → Community (all interacting species) → Ecosystem (community + abiotic) → Biome (regional climate zone) → Biosphere (ALL Earth's ecosystems)</div>
+<ul>
+  <li><strong>Biotic factors:</strong> living components — producers, consumers, decomposers, predators, prey, parasites, competitors.</li>
+  <li><strong>Abiotic factors:</strong> non-living physical/chemical factors — sunlight, temperature, water, soil pH, wind, dissolved O<sub>2</sub>, salinity.</li>
+</ul>
+<h4>Major Terrestrial Biomes (Equator → Poles)</h4>
+<div class="tbl-wrap"><table class="bio-tbl"><thead><tr><th>Biome</th><th>Climate / Precipitation</th><th>Signature Flora &amp; Adaptations</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Biome">Tropical Rainforest</div></td><td><div class="cell-val" data-label="Climate / Precipitation">Hot, very high rainfall year-round</div></td><td><div class="cell-val" data-label="Signature Flora &amp; Adaptations">Tall canopy, abundant <strong>epiphytes</strong>, highest biodiversity</div></td></tr><tr><td><div class="cell-val" data-label="Biome">Savanna / Grassland</div></td><td><div class="cell-val" data-label="Climate / Precipitation">Warm, seasonal rain &amp; dry season</div></td><td><div class="cell-val" data-label="Signature Flora &amp; Adaptations">Scattered acacia trees, deep-rooted grasses, large grazers</div></td></tr><tr><td><div class="cell-val" data-label="Biome">Desert</div></td><td><div class="cell-val" data-label="Climate / Precipitation">Extreme heat/cold swings, very low rain</div></td><td><div class="cell-val" data-label="Signature Flora &amp; Adaptations">Succulents (cacti), waxy cuticle, deep roots, nocturnal animals</div></td></tr><tr><td><div class="cell-val" data-label="Biome">Temperate Deciduous Forest</div></td><td><div class="cell-val" data-label="Climate / Precipitation">Moderate rainfall, 4 distinct seasons</div></td><td><div class="cell-val" data-label="Signature Flora &amp; Adaptations">Broad-leaved trees shedding leaves in winter</div></td></tr><tr><td><div class="cell-val" data-label="Biome">Taiga (Boreal Forest)</div></td><td><div class="cell-val" data-label="Climate / Precipitation">Low–moderate precip., long cold winters</div></td><td><div class="cell-val" data-label="Signature Flora &amp; Adaptations">Coniferous evergreens (spruce, pine, fir) with needle leaves</div></td></tr><tr><td><div class="cell-val" data-label="Biome">Tundra</div></td><td><div class="cell-val" data-label="Climate / Precipitation">Very cold, low precipitation, permafrost</div></td><td><div class="cell-val" data-label="Signature Flora &amp; Adaptations">Treeless; mosses, lichens, dwarf shrubs</div></td></tr></tbody></table></div>
+<h4>Aquatic Biomes &amp; Ecological Succession</h4>
+<ul>
+  <li><strong>Wetlands</strong> (marshes, swamps, bogs) filter pollutants and reduce flooding; <strong>estuaries</strong> (river-meets-sea) have variable salinity and high productivity; <strong>lakes</strong> show thermal/light zonation; <strong>invasive water hyacinth (Emboch)</strong> clogs Lake Tana.</li>
+  <li><strong>Primary succession:</strong> begins on bare rock / lifeless volcanic island with <strong>zero soil</strong>; pioneer species (lichens, mosses) break rock into soil over long time.</li>
+  <li><strong>Secondary succession:</strong> occurs after disturbance (fire, abandoned farm) where <strong>soil already remains</strong>—much faster recovery toward a climax community.</li>
+</ul>
+<div class="trap-box">
+  <strong class="trap-head">ESSLCE Examiner Traps</strong>
+  <ul>
+    <li><strong>Biosphere scale trap:</strong> <em>Biosphere</em> contains all biomes, ecosystems, communities, and populations—never pick community or ecosystem as the broadest level.</li>
+    <li><strong>Prey availability category:</strong> prey are <em>biotic</em> factors (NOT abiotic or catastrophic factors).</li>
+    <li><strong>Latitude sequence:</strong> Arctic Circle → Equator runs <strong>Tundra → Taiga → Temperate Forest → Desert/Savanna → Tropical Rainforest</strong> (reverse for Equator → Poles).</li>
+  </ul>
+</div>
+
+    <div class="unit-foot">
+      <span>MoE New Curriculum · Grade 9 Biology</span>
+      <a class="practice-link" href="../exams/biology/grade-9-biology.html">Practice Grade 9 Biology →</a>
+    </div>
+  </div>
+</article>
+
+    </section>
+
+    <section class="grade-section" id="grade-10">
+      <div class="grade-banner">
+        <div>
+          <h2>Grade 10 Biology</h2>
+          <div class="g-meta">6 Units · 182 textbook pages · 198 ESSLCE questions</div>
+        </div>
+        <a class="practice-link" href="../exams/biology/grade-10-biology.html">Practice Grade 10 Biology →</a>
+      </div>
+      
+<article class="unit-card" id="g10-u1" data-uid="g10-u1" data-grade="10" data-unit="1">
+  <div class="unit-head">
+    <div class="unit-title-wrap">
+      <div class="unit-kicker">Grade 10 · Unit 1 · 3 ESSLCE Qs</div>
+      <h3 class="unit-title">Sub-fields of Biology</h3>
+    </div>
+    <div class="unit-actions">
+      <button type="button" class="u-btn bm-toggle" aria-pressed="false">☆ Save</button>
+      <button type="button" class="u-btn done-toggle" aria-pressed="false">Mark Read</button>
+    </div>
+  </div>
+  <div class="unit-body">
+    
+<div class="intuition-box"><strong>Core intuition:</strong> <strong>Pure</strong> biology discovers fundamental principles of life for understanding; <strong>applied</strong> biology puts those principles to work in medicine, farming, industry, and conservation.</div>
+<h4>Pure vs Applied Sub-fields</h4>
+<div class="tbl-wrap"><table class="bio-tbl"><thead><tr><th>Pure Sub-field (Theory)</th><th>What It Studies</th><th>Linked Applied Sub-field</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Pure Sub-field (Theory)">Botany</div></td><td><div class="cell-val" data-label="What It Studies">Plants (structure, physiology, taxonomy)</div></td><td><div class="cell-val" data-label="Linked Applied Sub-field">Horticulture, Forestry, Agronomy, Plant breeding</div></td></tr><tr><td><div class="cell-val" data-label="Pure Sub-field (Theory)">Zoology</div></td><td><div class="cell-val" data-label="What It Studies">Animals</div></td><td><div class="cell-val" data-label="Linked Applied Sub-field">Animal husbandry, Fisheries, Poultry, Apiculture</div></td></tr><tr><td><div class="cell-val" data-label="Pure Sub-field (Theory)">Microbiology</div></td><td><div class="cell-val" data-label="What It Studies">Microorganisms (bacteria, fungi, viruses)</div></td><td><div class="cell-val" data-label="Linked Applied Sub-field">Biotechnology, Food fermentation, Pharmacology</div></td></tr><tr><td><div class="cell-val" data-label="Pure Sub-field (Theory)">Genetics</div></td><td><div class="cell-val" data-label="What It Studies">Heredity &amp; variation</div></td><td><div class="cell-val" data-label="Linked Applied Sub-field">Genetic engineering, Selective breeding, Gene therapy</div></td></tr><tr><td><div class="cell-val" data-label="Pure Sub-field (Theory)">Ecology</div></td><td><div class="cell-val" data-label="What It Studies">Organism–environment interactions</div></td><td><div class="cell-val" data-label="Linked Applied Sub-field">Wildlife conservation, Environmental management</div></td></tr><tr><td><div class="cell-val" data-label="Pure Sub-field (Theory)">Anatomy / Physiology</div></td><td><div class="cell-val" data-label="What It Studies">Body structure / function</div></td><td><div class="cell-val" data-label="Linked Applied Sub-field">Medicine, Surgery, Physiotherapy</div></td></tr></tbody></table></div>
+<h4>Landmark Ethiopian Biologists &amp; Research Institutes</h4>
+<ul>
+  <li><strong>Dr. Aklilu Lemma:</strong> discovered that <em>Phytolacca dodecandra</em> (<strong>Endod</strong> / soapberry) is an affordable, locally grown molluscicide that kills freshwater snails transmitting <strong>schistosomiasis (Bilharzia)</strong>.</li>
+  <li><strong>Prof. Gebissa Ejeta:</strong> developed drought- and <em>Striga</em>-resistant hybrid <strong>sorghum</strong> varieties (World Food Prize laureate).</li>
+  <li><strong>Armauer Hansen Research Institute (AHRI):</strong> specializes in infectious disease research (especially leprosy, tuberculosis, leishmaniasis, malaria, HIV).</li>
+  <li><strong>Ethiopian Biodiversity Institute (EBI):</strong> houses Africa's major plant <strong>gene bank</strong> / seed conservation center.</li>
+  <li><strong>Aklilu Lemma Institute of Pathobiology (ALIPB):</strong> focuses on tropical diseases and pathobiology (including schistosomiasis/endod).</li>
+</ul>
+<div class="trap-box">
+  <strong class="trap-head">ESSLCE Examiner Traps</strong>
+  <ul>
+    <li><strong>Pure–applied pairing trap:</strong> <em>Botany – plant breeding</em> matches correctly; <em>Microbiology – horticulture</em> or <em>Zoology – forestry</em> mismatches the organism group!</li>
+    <li><strong>Institute swap:</strong> gene bank = <strong>Ethiopian Biodiversity Institute (EBI)</strong>; leprosy/infectious disease research = <strong>AHRI</strong>; pathobiology/Endod = <strong>ALIPB</strong>.</li>
+  </ul>
+</div>
+
+    <div class="unit-foot">
+      <span>MoE New Curriculum · Grade 10 Biology</span>
+      <a class="practice-link" href="../exams/biology/grade-10-biology.html">Practice Grade 10 Biology →</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="unit-card" id="g10-u2" data-uid="g10-u2" data-grade="10" data-unit="2">
+  <div class="unit-head">
+    <div class="unit-title-wrap">
+      <div class="unit-kicker">Grade 10 · Unit 2 · 25 ESSLCE Qs</div>
+      <h3 class="unit-title">Plants</h3>
+    </div>
+    <div class="unit-actions">
+      <button type="button" class="u-btn bm-toggle" aria-pressed="false">☆ Save</button>
+      <button type="button" class="u-btn done-toggle" aria-pressed="false">Mark Read</button>
+    </div>
+  </div>
+  <div class="unit-body">
+    
+<div class="intuition-box"><strong>Core intuition:</strong> Plants solve three engineering problems without muscles or nerves: harvesting light and CO<sub>2</sub> (leaves), moving water up against gravity and sugars down to sinks (xylem &amp; phloem), and steering growth toward light, water, or gravity using chemical messengers (plant hormones).</div>
+<h4>Flowering (Angiosperms) vs Non-Flowering Plants</h4>
+<ul>
+  <li><strong>Angiosperms (flowering):</strong> seeds enclosed inside a <strong>fruit</strong>; reproduce via flowers; double fertilization; true xylem vessels.</li>
+  <li><strong>Gymnosperms (e.g., pine, juniper):</strong> "naked seeds" on cones, no true flowers or fruits. <strong>Ferns</strong> &amp; <strong>mosses</strong> reproduce by spores (no seeds).</li>
+</ul>
+<h4>Xylem vs Phloem &amp; Internal Anatomy</h4>
+<div class="tbl-wrap"><table class="bio-tbl"><thead><tr><th>Feature</th><th>Xylem</th><th>Phloem</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Feature">Substances moved</div></td><td><div class="cell-val" data-label="Xylem">Water &amp; dissolved mineral ions</div></td><td><div class="cell-val" data-label="Phloem">Sucrose &amp; organic assimilates (sap)</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Direction</div></td><td><div class="cell-val" data-label="Xylem"><strong>Unidirectional</strong> (roots → leaves)</div></td><td><div class="cell-val" data-label="Phloem"><strong>Bidirectional</strong> (source → sink)</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Cells</div></td><td><div class="cell-val" data-label="Xylem">Dead hollow vessels &amp; tracheids (lignified walls)</div></td><td><div class="cell-val" data-label="Phloem">Living sieve-tube elements + companion cells</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Driving mechanism</div></td><td><div class="cell-val" data-label="Xylem">Transpiration pull (cohesion–tension) + root pressure</div></td><td><div class="cell-val" data-label="Phloem">Pressure-flow hypothesis (active loading at source)</div></td></tr></tbody></table></div>
+<p><strong>Leaf cross-section:</strong> Waxy cuticle → upper epidermis → <strong>palisade mesophyll</strong> (packed with chloroplasts, main site of photosynthesis) → spongy mesophyll (air spaces for gas exchange) → lower epidermis with <strong>stomata</strong> flanked by <strong>guard cells</strong>. Guard cells open stomata when turgid (K<sup>+</sup> enters → H<sub>2</sub>O follows) and close when flaccid.</p>
+<p><strong>Flower parts &amp; seeds:</strong> Sepal (protection) → Petal (pollinator attraction) → <strong>Stamen</strong> (male: anther produces pollen, filament) → <strong>Pistil/Carpel</strong> (female: stigma receives pollen, style, ovary containing ovules → seeds; ovary wall → fruit). <strong>Cotyledon / endosperm</strong> nourishes the embryo until first leaves photosynthesize. Germination requires <strong>water, oxygen, and suitable temperature</strong> (most seeds do <em>not</em> need light to germinate).</p>
+<h4>Plant Hormones &amp; Tropisms</h4>
+<div class="tbl-wrap"><table class="bio-tbl"><thead><tr><th>Hormone</th><th>Main Role / Mechanism</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Hormone">Auxin (IAA)</div></td><td><div class="cell-val" data-label="Main Role / Mechanism">Cell elongation on shaded side (<strong>phototropism</strong>), apical dominance, root initiation</div></td></tr><tr><td><div class="cell-val" data-label="Hormone">Gibberellin</div></td><td><div class="cell-val" data-label="Main Role / Mechanism">Stem elongation (bolting), breaks seed dormancy, promotes fruit growth</div></td></tr><tr><td><div class="cell-val" data-label="Hormone">Cytokinin</div></td><td><div class="cell-val" data-label="Main Role / Mechanism">Stimulates cell division (cytokinesis), delays leaf senescence</div></td></tr><tr><td><div class="cell-val" data-label="Hormone">Abscisic Acid (ABA)</div></td><td><div class="cell-val" data-label="Main Role / Mechanism">Stress hormone: closes stomata during drought, induces seed dormancy</div></td></tr><tr><td><div class="cell-val" data-label="Hormone">Ethylene</div></td><td><div class="cell-val" data-label="Main Role / Mechanism">Gaseous hormone: triggers <strong>fruit ripening</strong> and leaf abscission</div></td></tr></tbody></table></div>
+<div class="trap-box">
+  <strong class="trap-head">ESSLCE Examiner Traps</strong>
+  <ul>
+    <li><strong>Transpiration rate reversal:</strong> removing broad leaves <strong>decreases</strong> transpiration (fewer stomata); higher wind, temperature, and light <strong>increase</strong> it; high humidity <strong>decreases</strong> it.</li>
+    <li><strong>Shoot vs root auxin effect:</strong> high auxin promotes elongation in <em>shoots</em> (bends toward light = +phototropism), but inhibits elongation on the lower side of <em>roots</em> (bends down = +geotropism).</li>
+    <li><strong>Germination requirement trap:</strong> light is NOT required for most seeds—<strong>water, O<sub>2</sub>, and warmth</strong> are essential.</li>
+  </ul>
+</div>
+
+    <div class="unit-foot">
+      <span>MoE New Curriculum · Grade 10 Biology</span>
+      <a class="practice-link" href="../exams/biology/grade-10-biology.html">Practice Grade 10 Biology →</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="unit-card" id="g10-u3" data-uid="g10-u3" data-grade="10" data-unit="3">
+  <div class="unit-head">
+    <div class="unit-title-wrap">
+      <div class="unit-kicker">Grade 10 · Unit 3 · 55 ESSLCE Qs</div>
+      <h3 class="unit-title">Biochemical Molecules</h3>
+    </div>
+    <div class="unit-actions">
+      <button type="button" class="u-btn bm-toggle" aria-pressed="false">☆ Save</button>
+      <button type="button" class="u-btn done-toggle" aria-pressed="false">Mark Read</button>
+    </div>
+  </div>
+  <div class="unit-body">
+    
+<div class="intuition-box"><strong>Core intuition:</strong> Biological molecules are carbon-based polymers assembled by removing water (<strong>condensation / dehydration</strong>) and broken down by adding water (<strong>hydrolysis</strong>). Water's polarity and hydrogen bonding make life's chemistry possible inside cells.</div>
+<h4>Organic vs Inorganic Molecules</h4>
+<p><strong>Organic molecules</strong> contain carbon–hydrogen (C–H) frameworks: carbohydrates, lipids, proteins, nucleic acids. <strong>Inorganic molecules</strong> lack C–H chains: H<sub>2</sub>O, NaCl, H<sub>2</sub>S, CO<sub>2</sub> (carbon oxide—inorganic!), O<sub>2</sub>, mineral ions (Fe<sup>2+</sup>, Ca<sup>2+</sup>, Mg<sup>2+</sup>, NO<sub>3</sub><sup>−</sup>).</p>
+<h4>Why Water Is Essential for Life</h4>
+<ul>
+  <li><strong>High surface tension &amp; cohesion:</strong> hydrogen bonds let water striders walk on water and pull water up xylem in a continuous column.</li>
+  <li><strong>High specific heat capacity:</strong> absorbs/releases lots of heat with minimal temperature shift → stabilizes aquatic habitats and body temp.</li>
+  <li><strong>High latent heat of vaporization:</strong> sweating and transpiration cool organisms effectively.</li>
+  <li><strong>Universal polar solvent</strong> &amp; <strong>ice floats</strong> (less dense than liquid water, insulating life beneath frozen lakes).</li>
+</ul>
+<h4>The Four Biological Macromolecules &amp; Food Tests</h4>
+<div class="tbl-wrap"><table class="bio-tbl"><thead><tr><th>Class</th><th>Monomer &amp; Bond</th><th>Primary Function</th><th>Diagnostic Reagent Test</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Class">Carbohydrates</div></td><td><div class="cell-val" data-label="Monomer &amp; Bond">Monosaccharides (glucose, fructose) · <strong>Glycosidic</strong> bond</div></td><td><div class="cell-val" data-label="Primary Function">Quick energy (glucose), storage (starch in plants, glycogen in animals), structure (cellulose, chitin)</div></td><td><div class="cell-val" data-label="Diagnostic Reagent Test">Reducing sugar: <strong>Benedict's</strong> (+ heat) → brick-red. Starch: <strong>Iodine</strong> → blue-black</div></td></tr><tr><td><div class="cell-val" data-label="Class">Lipids</div></td><td><div class="cell-val" data-label="Monomer &amp; Bond">Glycerol + 3 fatty acids (triglyceride) · <strong>Ester</strong> bond</div></td><td><div class="cell-val" data-label="Primary Function">Long-term energy (2× carbs), <strong>thermal insulation</strong>, membrane <strong>phospholipid bilayer</strong> (hydrophilic head, hydrophobic tail)</div></td><td><div class="cell-val" data-label="Diagnostic Reagent Test"><strong>Emulsion test</strong> (ethanol + water → milky) or Sudan III (red ring)</div></td></tr><tr><td><div class="cell-val" data-label="Class">Proteins</div></td><td><div class="cell-val" data-label="Monomer &amp; Bond">Amino acids (20 types) · <strong>Peptide</strong> bond</div></td><td><div class="cell-val" data-label="Primary Function">Enzymes, antibodies, hormones, hemoglobin, structural support (keratin, collagen)</div></td><td><div class="cell-val" data-label="Diagnostic Reagent Test"><strong>Biuret test</strong> (CuSO<sub>4</sub> + NaOH) → purple / violet</div></td></tr><tr><td><div class="cell-val" data-label="Class">Nucleic Acids</div></td><td><div class="cell-val" data-label="Monomer &amp; Bond">Nucleotides (base + pentose + PO<sub>4</sub><sup>3−</sup>) · <strong>Phosphodiester</strong> bond</div></td><td><div class="cell-val" data-label="Primary Function">Store, transmit, and express genetic code (DNA &amp; RNA)</div></td><td><div class="cell-val" data-label="Diagnostic Reagent Test">DNA/RNA absorbance (UV 260 nm)</div></td></tr></tbody></table></div>
+<div class="trap-box">
+  <strong class="trap-head">ESSLCE Examiner Traps</strong>
+  <ul>
+    <li><strong>Inorganic intruder trap:</strong> H<sub>2</sub>O, NaCl, H<sub>2</sub>S, and CO<sub>2</sub> are <em>inorganic</em> (even though CO<sub>2</sub> has carbon!).</li>
+    <li><strong>Reagent swaps:</strong> Benedict's tests <em>reducing sugars</em> (NOT starch); Iodine tests <em>starch</em>; Biuret tests <em>proteins</em> (NOT lipids).</li>
+    <li><strong>Macromolecule role swap:</strong> cold-sensitivity/insulation points to <strong>lipids</strong> (fat); rapid energy = carbs; enzymes/body building = proteins; genetic info = nucleic acids.</li>
+    <li><strong>Phospholipid polarity:</strong> phosphate head is <em>hydrophilic</em> (faces water outside/inside); fatty-acid tails are <em>hydrophobic</em> (face inward).</li>
+  </ul>
+</div>
+
+    <div class="unit-foot">
+      <span>MoE New Curriculum · Grade 10 Biology</span>
+      <a class="practice-link" href="../exams/biology/grade-10-biology.html">Practice Grade 10 Biology →</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="unit-card" id="g10-u4" data-uid="g10-u4" data-grade="10" data-unit="4">
+  <div class="unit-head">
+    <div class="unit-title-wrap">
+      <div class="unit-kicker">Grade 10 · Unit 4 · 16 ESSLCE Qs</div>
+      <h3 class="unit-title">Cell Reproduction</h3>
+    </div>
+    <div class="unit-actions">
+      <button type="button" class="u-btn bm-toggle" aria-pressed="false">☆ Save</button>
+      <button type="button" class="u-btn done-toggle" aria-pressed="false">Mark Read</button>
+    </div>
+  </div>
+  <div class="unit-body">
+    
+<div class="intuition-box"><strong>Core intuition:</strong> Before a cell divides, it must duplicate its DNA exactly once (S phase). <strong>Mitosis</strong> preserves chromosome number (2n → 2n) for growth and repair; <strong>meiosis</strong> halves it (2n → n) and shuffles alleles so fertilization restores 2n without doubling chromosomes every generation.</div>
+<h4>The Cell Cycle</h4>
+<p><strong>Interphase (~90% of cycle):</strong> <strong>G<sub>1</sub></strong> (growth, organelles copy) → <strong>S phase</strong> (<strong>DNA replication</strong>; chromosomes become two sister chromatids) → <strong>G<sub>2</sub></strong> (final prep for division). <strong>M phase</strong> = mitosis + cytokinesis. Uncontrolled cell cycle regulation (failure of checkpoints) causes <strong>cancer</strong>.</p>
+
+<figure class="bio-fig">
+  <svg viewBox="0 0 600 185" role="img" aria-label="Mitosis versus meiosis division overview">
+    <!-- Mitosis -->
+    <rect x="8" y="8" width="284" height="169" rx="12" fill="var(--elev)" stroke="var(--border)" stroke-width="1.5"/>
+    <text x="150" y="29" text-anchor="middle" fill="var(--accent)" font-size="13" font-weight="700">MITOSIS (1 Division)</text>
+    <circle cx="58" cy="92" r="26" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+    <text x="58" y="89" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">2n</text>
+    <text x="58" y="103" text-anchor="middle" fill="var(--muted)" font-size="8.5">Somatic</text>
+    <line x1="88" y1="92" x2="178" y2="66" stroke="var(--accent)" stroke-width="1.8"/>
+    <line x1="88" y1="92" x2="178" y2="118" stroke="var(--accent)" stroke-width="1.8"/>
+    <text x="132" y="64" text-anchor="middle" fill="var(--muted)" font-size="9">No synapsis</text>
+    <circle cx="212" cy="64" r="22" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+    <text x="212" y="68" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">2n</text>
+    <circle cx="212" cy="120" r="22" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+    <text x="212" y="124" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">2n</text>
+    <text x="150" y="160" text-anchor="middle" fill="var(--muted)" font-size="10">2 genetically identical diploid cells</text>
+    <!-- Meiosis -->
+    <rect x="308" y="8" width="284" height="169" rx="12" fill="var(--elev)" stroke="var(--border)" stroke-width="1.5"/>
+    <text x="450" y="29" text-anchor="middle" fill="var(--warn)" font-size="13" font-weight="700">MEIOSIS (2 Divisions)</text>
+    <circle cx="352" cy="92" r="24" fill="var(--surface)" stroke="var(--warn)" stroke-width="2"/>
+    <text x="352" y="89" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">2n</text>
+    <text x="352" y="102" text-anchor="middle" fill="var(--muted)" font-size="8">Germ</text>
+    <line x1="378" y1="92" x2="432" y2="66" stroke="var(--warn)" stroke-width="1.6"/>
+    <line x1="378" y1="92" x2="432" y2="118" stroke="var(--warn)" stroke-width="1.6"/>
+    <text x="405" y="53" text-anchor="middle" fill="var(--muted)" font-size="8.5">Meiosis I</text>
+    <circle cx="450" cy="64" r="18" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1.6"/>
+    <text x="450" y="68" text-anchor="middle" fill="var(--text)" font-size="10" font-weight="700">n</text>
+    <circle cx="450" cy="120" r="18" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1.6"/>
+    <text x="450" y="124" text-anchor="middle" fill="var(--text)" font-size="10" font-weight="700">n</text>
+    <line x1="468" y1="64" x2="520" y2="48" stroke="var(--accent)" stroke-width="1.4"/>
+    <line x1="468" y1="64" x2="520" y2="79" stroke="var(--accent)" stroke-width="1.4"/>
+    <line x1="468" y1="120" x2="520" y2="105" stroke="var(--accent)" stroke-width="1.4"/>
+    <line x1="468" y1="120" x2="520" y2="136" stroke="var(--accent)" stroke-width="1.4"/>
+    <text x="498" y="42" text-anchor="middle" fill="var(--muted)" font-size="8.5">Meiosis II</text>
+    <circle cx="536" cy="48" r="13" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+    <circle cx="536" cy="79" r="13" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+    <circle cx="536" cy="105" r="13" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+    <circle cx="536" cy="136" r="13" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+    <text x="536" y="51" text-anchor="middle" fill="var(--text)" font-size="9" font-weight="700">n</text>
+    <text x="536" y="82" text-anchor="middle" fill="var(--text)" font-size="9" font-weight="700">n</text>
+    <text x="536" y="108" text-anchor="middle" fill="var(--text)" font-size="9" font-weight="700">n</text>
+    <text x="536" y="139" text-anchor="middle" fill="var(--text)" font-size="9" font-weight="700">n</text>
+    <text x="450" y="164" text-anchor="middle" fill="var(--muted)" font-size="9.5">Crossing-over in Prophase I → 4 unique haploid gametes</text>
+  </svg>
+  <figcaption>Meiosis I separates homologous chromosomes (reduction division); Meiosis II separates sister chromatids like mitosis.</figcaption>
+</figure>
+
+<h4>Mitosis vs Meiosis (ESSLCE Classic Table)</h4>
+<div class="tbl-wrap"><table class="bio-tbl"><thead><tr><th>Feature</th><th>Mitosis</th><th>Meiosis</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Feature">Location / Purpose</div></td><td><div class="cell-val" data-label="Mitosis">Somatic cells · growth, repair, asexual repro.</div></td><td><div class="cell-val" data-label="Meiosis">Germ cells (testes/ovaries) · gametes for sexual repro.</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Number of divisions</div></td><td><div class="cell-val" data-label="Mitosis">1 division</div></td><td><div class="cell-val" data-label="Meiosis">2 divisions (Meiosis I &amp; II)</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Daughter cells</div></td><td><div class="cell-val" data-label="Mitosis"><strong>2 identical diploid (2n)</strong> cells</div></td><td><div class="cell-val" data-label="Meiosis"><strong>4 unique haploid (n)</strong> cells</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Synapsis &amp; crossing-over</div></td><td><div class="cell-val" data-label="Mitosis">Absent</div></td><td><div class="cell-val" data-label="Meiosis"><strong>Prophase I</strong> (homologous pairs exchange segments)</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Metaphase alignment</div></td><td><div class="cell-val" data-label="Mitosis">Single chromosomes line up on equator</div></td><td><div class="cell-val" data-label="Meiosis">M-I: homologous <strong>pairs</strong> · M-II: single chromosomes</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Anaphase separation</div></td><td><div class="cell-val" data-label="Mitosis">Sister chromatids separate</div></td><td><div class="cell-val" data-label="Meiosis">A-I: homologous chromosomes · A-II: sister chromatids</div></td></tr></tbody></table></div>
+<p><strong>Ethiopian geneticist note:</strong> Dr. Tewolde Berhan Gebre Egziabher and modern Ethiopian agricultural geneticists championed genetic resource conservation and indigenous crop diversity.</p>
+<div class="trap-box">
+  <strong class="trap-head">ESSLCE Examiner Traps</strong>
+  <ul>
+    <li><strong>Telophase I vs Telophase II:</strong> Telophase I yields <em>2 haploid cells whose chromosomes still have 2 sister chromatids</em>; Telophase II yields <em>4 haploid cells with separated single chromatids</em>.</li>
+    <li><strong>DNA replication timing:</strong> DNA copies during <strong>S phase of Interphase</strong>—NEVER during Prophase or Metaphase.</li>
+    <li><strong>Both mitosis &amp; meiosis share:</strong> prior DNA replication, spindle fiber formation, cytokinesis, and nuclear division.</li>
+  </ul>
+</div>
+
+    <div class="unit-foot">
+      <span>MoE New Curriculum · Grade 10 Biology</span>
+      <a class="practice-link" href="../exams/biology/grade-10-biology.html">Practice Grade 10 Biology →</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="unit-card" id="g10-u5" data-uid="g10-u5" data-grade="10" data-unit="5">
+  <div class="unit-head">
+    <div class="unit-title-wrap">
+      <div class="unit-kicker">Grade 10 · Unit 5 · 47 ESSLCE Qs</div>
+      <h3 class="unit-title">Human Biology</h3>
+    </div>
+    <div class="unit-actions">
+      <button type="button" class="u-btn bm-toggle" aria-pressed="false">☆ Save</button>
+      <button type="button" class="u-btn done-toggle" aria-pressed="false">Mark Read</button>
+    </div>
+  </div>
+  <div class="unit-body">
+    
+<div class="intuition-box"><strong>Core intuition:</strong> Human organs cooperate as an integrated supply-and-clearance network: digestion extracts small monomers, circulation delivers them with O<sub>2</sub> to every cell, breathing swaps CO<sub>2</sub> for O<sub>2</sub> across ultra-thin alveoli, kidneys filter nitrogenous waste while balancing water, and the immune system defends self against non-self.</div>
+<h4>Digestive System &amp; Key Enzymes</h4>
+<div class="tbl-wrap"><table class="bio-tbl"><thead><tr><th>Site</th><th>Secretion / Enzyme</th><th>Substrate → Product</th><th>pH</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Site">Mouth</div></td><td><div class="cell-val" data-label="Secretion / Enzyme">Salivary amylase (ptyalin)</div></td><td><div class="cell-val" data-label="Substrate → Product">Starch → Maltose</div></td><td><div class="cell-val" data-label="pH">Neutral (~7)</div></td></tr><tr><td><div class="cell-val" data-label="Site">Stomach</div></td><td><div class="cell-val" data-label="Secretion / Enzyme">Pepsin (from pepsinogen) + HCl</div></td><td><div class="cell-val" data-label="Substrate → Product">Proteins → Peptides (HCl kills microbes)</div></td><td><div class="cell-val" data-label="pH">Acidic (~2)</div></td></tr><tr><td><div class="cell-val" data-label="Site">Duodenum (pancreas)</div></td><td><div class="cell-val" data-label="Secretion / Enzyme">Amylase, Trypsin, Lipase (+ bile emulsifies fat)</div></td><td><div class="cell-val" data-label="Substrate → Product">Starch→maltose; protein→peptides; lipid→fatty acids + glycerol</div></td><td><div class="cell-val" data-label="pH">Alkaline (~8)</div></td></tr><tr><td><div class="cell-val" data-label="Site">Small intestine (ileum)</div></td><td><div class="cell-val" data-label="Secretion / Enzyme">Maltase, Sucrase, Lactase, Peptidases</div></td><td><div class="cell-val" data-label="Substrate → Product">Disaccharides→glucose; peptides→amino acids</div></td><td><div class="cell-val" data-label="pH">Alkaline (~8)</div></td></tr></tbody></table></div>
+<p><strong>Absorption in villi:</strong> Glucose and amino acids enter <strong>blood capillaries</strong> (→ hepatic portal vein → liver). Fatty acids, glycerol, and fat-soluble vitamins (A, D, E, K) recombine as chylomicrons and enter <strong>lacteals (lymphatic capillaries)</strong>.</p>
+<h4>Circulatory System, Vessels &amp; ABO/Rh Blood Compatibility</h4>
+<ul>
+  <li><strong>Double circulation:</strong> <em>Pulmonary</em> (Right ventricle → <strong>pulmonary artery [deoxygenated!]</strong> → lungs → <strong>pulmonary vein [oxygenated!]</strong> → Left atrium). <em>Systemic</em> (Left ventricle [thickest wall] → aorta → body → vena cava → Right atrium).</li>
+  <li><strong>Vessels:</strong> <em>Arteries</em> (thick elastic/muscular wall, narrow lumen, high pressure, no valves except semilunar); <em>Veins</em> (thin wall, wide lumen, low pressure, <strong>valves</strong> prevent backflow — faulty valves cause <strong>varicose veins</strong>); <em>Capillaries</em> (1-cell-thick endothelium for exchange).</li>
+  <li><strong>ABO &amp; Rh:</strong> Group <strong>O</strong> has no A/B antigens (universal RBC donor); Group <strong>AB</strong> has no anti-A/B antibodies (universal recipient). <strong>Rh incompatibility</strong> (erythroblastosis fetalis): Rh<sup>−</sup> mother carrying second Rh<sup>+</sup> fetus produces anti-Rh antibodies that cross the placenta unless prevented by RhoGAM.</li>
+</ul>
+<h4>Breathing, Urinary System &amp; Immunity</h4>
+<ul>
+  <li><strong>Inhalation (active):</strong> diaphragm contracts/flattens + external intercostals raise ribs → chest volume ↑ → pressure ↓ → air flows IN. <strong>Exhalation:</strong> opposite (passive at rest). Alveoli maximize gas exchange via large surface area, thin wall, moist lining, rich capillary network.</li>
+  <li><strong>Nephron (kidney unit):</strong> <em>Ultrafiltration</em> (glomerulus → Bowman's capsule; small solutes enter, blood cells/proteins stay out) → <em>Selective reabsorption</em> (all glucose, amino acids, most water/ions back to blood in PCT/loop of Henle) → <em>Secretion</em> → collecting duct (urine).</li>
+  <li><strong>Immunity:</strong> <em>Non-specific</em> (skin, mucus, lysozyme, inflammation, phagocytes); <em>Specific</em> (<strong>B-lymphocytes</strong> produce antibodies — humoral; <strong>T-lymphocytes</strong> kill infected cells / help B cells — cell-mediated). Vaccines trigger <em>active artificial immunity</em> (memory cells).</li>
+</ul>
+<div class="trap-box">
+  <strong class="trap-head">ESSLCE Examiner Traps</strong>
+  <ul>
+    <li><strong>Pulmonary vessel reversal:</strong> pulmonary <strong>artery</strong> carries <em>deoxygenated</em> blood; pulmonary <strong>vein</strong> carries <em>oxygenated</em> blood (direction from heart defines artery vs vein, NOT oxygen!).</li>
+    <li><strong>Lacteal vs capillary absorption:</strong> <em>lipids</em> enter <strong>lacteals</strong>; <em>glucose, amino acids, and water-soluble vitamins</em> enter <strong>blood capillaries</strong>.</li>
+    <li><strong>Bile is NOT an enzyme:</strong> bile (made by liver, stored in gallbladder) only <em>emulsifies</em> fat droplets to increase surface area for lipase.</li>
+  </ul>
+</div>
+
+    <div class="unit-foot">
+      <span>MoE New Curriculum · Grade 10 Biology</span>
+      <a class="practice-link" href="../exams/biology/grade-10-biology.html">Practice Grade 10 Biology →</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="unit-card" id="g10-u6" data-uid="g10-u6" data-grade="10" data-unit="6">
+  <div class="unit-head">
+    <div class="unit-title-wrap">
+      <div class="unit-kicker">Grade 10 · Unit 6 · 52 ESSLCE Qs</div>
+      <h3 class="unit-title">Ecological Interactions</h3>
+    </div>
+    <div class="unit-actions">
+      <button type="button" class="u-btn bm-toggle" aria-pressed="false">☆ Save</button>
+      <button type="button" class="u-btn done-toggle" aria-pressed="false">Mark Read</button>
+    </div>
+  </div>
+  <div class="unit-body">
+    
+<div class="intuition-box"><strong>Core intuition:</strong> <strong>Energy flows ONE WAY</strong> through ecosystems (Sun → producers → consumers → heat lost at every step — roughly only <strong>10% transfers</strong> per level), whereas <strong>matter cycles continuously</strong> between living organisms and the abiotic world through biogeochemical cycles.</div>
+<h4>Food Chains, Webs &amp; Ecological Pyramids</h4>
+<div class="formula-box">Sun → Producer (T1) → Primary consumer / Herbivore (T2) → Secondary consumer (T3) → Tertiary / Apex (T4)
+10% Rule example: 10,000 kJ producers → 1,000 kJ herbivores → 100 kJ secondary → 10 kJ tertiary</div>
+<ul>
+  <li>Removing a predator (e.g., leopards) causes its prey (rodents) to surge, which drops the next lower level (grasshoppers) and alters producers.</li>
+  <li><strong>Pyramid of energy:</strong> ALWAYS upright (energy is lost as heat at every transfer). <strong>Pyramid of biomass/numbers</strong> can be inverted (e.g., aquatic phytoplankton vs zooplankton; one huge tree supporting thousands of insects).</li>
+</ul>
+<h4>Biogeochemical Cycles (Water, Carbon, Nitrogen)</h4>
+<div class="tbl-wrap"><table class="bio-tbl"><thead><tr><th>Cycle</th><th>Key Processes</th><th>Key Organisms / Traps</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Cycle">Water</div></td><td><div class="cell-val" data-label="Key Processes">Evaporation, <strong>transpiration</strong>, condensation, precipitation, infiltration, runoff</div></td><td><div class="cell-val" data-label="Key Organisms / Traps">Not driven by bacterial fixation</div></td></tr><tr><td><div class="cell-val" data-label="Cycle">Carbon</div></td><td><div class="cell-val" data-label="Key Processes">Photosynthesis (removes CO<sub>2</sub>), Respiration &amp; Decomposition (adds CO<sub>2</sub>), Combustion (adds CO<sub>2</sub>)</div></td><td><div class="cell-val" data-label="Key Organisms / Traps">Photosynthesis is the major biological CO<sub>2</sub> sink</div></td></tr><tr><td><div class="cell-val" data-label="Cycle">Nitrogen</div></td><td><div class="cell-val" data-label="Key Processes"><strong>N-fixation</strong> (N<sub>2</sub> → NH<sub>3</sub>/NH<sub>4</sub><sup>+</sup>), <strong>Nitrification</strong> (NH<sub>4</sub><sup>+</sup> → NO<sub>2</sub><sup>−</sup> → NO<sub>3</sub><sup>−</sup>), Assimilation, Ammonification, <strong>Denitrification</strong> (NO<sub>3</sub><sup>−</sup> → N<sub>2</sub>)</div></td><td><div class="cell-val" data-label="Key Organisms / Traps"><em>Rhizobium</em> (root nodules, fix), <em>Nitrosomonas/Nitrobacter</em> (nitrify), <em>Pseudomonas</em> (denitrify)</div></td></tr></tbody></table></div>
+<div class="trap-box">
+  <strong class="trap-head">ESSLCE Examiner Traps</strong>
+  <ul>
+    <li><strong>Flow direction reversal:</strong> energy ALWAYS starts at the <strong>Sun</strong> and flows one way toward decomposers/heat—it NEVER cycles back to the Sun.</li>
+    <li><strong>Nitrogen-bacteria swap:</strong> <em>Rhizobium</em> = N<sub>2</sub> fixation (adds usable N); <em>Nitrosomonas</em> = NH<sub>4</sub><sup>+</sup> → NO<sub>2</sub><sup>−</sup>; <em>Nitrobacter</em> = NO<sub>2</sub><sup>−</sup> → NO<sub>3</sub><sup>−</sup>; <em>Pseudomonas</em> = denitrification (returns N<sub>2</sub> gas to air, <em>reduces</em> soil fertility).</li>
+    <li><strong>Cycle contamination:</strong> combustion adds CO<sub>2</sub> to the <em>carbon</em> cycle, NOT the water or phosphorus cycle.</li>
+  </ul>
+</div>
+
+    <div class="unit-foot">
+      <span>MoE New Curriculum · Grade 10 Biology</span>
+      <a class="practice-link" href="../exams/biology/grade-10-biology.html">Practice Grade 10 Biology →</a>
+    </div>
+  </div>
+</article>
+
+    </section>
+
+    <section class="grade-section" id="grade-11">
+      <div class="grade-banner">
+        <div>
+          <h2>Grade 11 Biology</h2>
+          <div class="g-meta">6 Units · 294 textbook pages · 240 ESSLCE questions</div>
+        </div>
+        <a class="practice-link" href="../exams/biology/grade-11-biology.html">Practice Grade 11 Biology →</a>
+      </div>
+      
+<article class="unit-card" id="g11-u1" data-uid="g11-u1" data-grade="11" data-unit="1">
+  <div class="unit-head">
+    <div class="unit-title-wrap">
+      <div class="unit-kicker">Grade 11 · Unit 1 · 4 ESSLCE Qs</div>
+      <h3 class="unit-title">Biology and Technology</h3>
+    </div>
+    <div class="unit-actions">
+      <button type="button" class="u-btn bm-toggle" aria-pressed="false">☆ Save</button>
+      <button type="button" class="u-btn done-toggle" aria-pressed="false">Mark Read</button>
+    </div>
+  </div>
+  <div class="unit-body">
+    
+<div class="intuition-box"><strong>Core intuition:</strong> Evolution solved engineering problems over billions of years. <strong>Biomimicry</strong> copies biological structures and mechanisms to build smarter, greener human technology—while technology (microscopes, PCR, MRI, bioinformatics) expands what biology can observe and cure.</div>
+<h4>Biomimicry Examples &amp; Bio-Tech Synergy</h4>
+<ul>
+  <li><strong>Examples from nature:</strong> Velcro (burdock burrs hooking fur), Shinkansen bullet-train nose (kingfisher beak reducing noise/drag), termite-mound passive cooling (energy-saving buildings), lotus-leaf self-cleaning paint, spider silk inspiration for high-tensile fibers, shark-skin antimicrobial/low-drag surfaces.</li>
+  <li><strong>Technology serving biology:</strong> electron microscopes, spectrophotometers, centrifuges, thermocyclers (PCR), automated DNA sequencers, GPS wildlife tracking, CT/MRI/ultrasound imaging.</li>
+</ul>
+<h4>Ethical Issues in Biology</h4>
+<p>Bioethics governs research on humans, animals, and plants via <strong>informed consent</strong>, minimizing suffering, and the <strong>3 Rs</strong> for animal research: <strong>Replacement</strong> (use non-animal models when possible), <strong>Reduction</strong> (use fewest animals needed), and <strong>Refinement</strong> (minimize pain/distress). Also covers GMOs, cloning, stem cells, and privacy of genetic data.</p>
+<div class="trap-box">
+  <strong class="trap-head">ESSLCE Examiner Traps</strong>
+  <ul>
+    <li><strong>Causality reversal:</strong> technology imitates <em>nature/biology</em> (which evolved first)—NEVER claim biological structures were designed by imitating human tools.</li>
+    <li><strong>Scope trap:</strong> oil/mineral extraction and pure macroeconomic growth belong to geology/economics, not core biological sciences.</li>
+  </ul>
+</div>
+
+    <div class="unit-foot">
+      <span>MoE New Curriculum · Grade 11 Biology</span>
+      <a class="practice-link" href="../exams/biology/grade-11-biology.html">Practice Grade 11 Biology →</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="unit-card" id="g11-u2" data-uid="g11-u2" data-grade="11" data-unit="2">
+  <div class="unit-head">
+    <div class="unit-title-wrap">
+      <div class="unit-kicker">Grade 11 · Unit 2 · 47 ESSLCE Qs</div>
+      <h3 class="unit-title">Animals</h3>
+    </div>
+    <div class="unit-actions">
+      <button type="button" class="u-btn bm-toggle" aria-pressed="false">☆ Save</button>
+      <button type="button" class="u-btn done-toggle" aria-pressed="false">Mark Read</button>
+    </div>
+  </div>
+  <div class="unit-body">
+    
+<div class="intuition-box"><strong>Core intuition:</strong> Animals are multicellular, eukaryotic, wall-less <strong>ingestive heterotrophs</strong>. From insects to mammals, survival balances reproductive strategy (metamorphosis, internal vs external fertilization), behavior (innate vs learned), and <strong>homeostasis</strong> (negative feedback keeping temperature, water, and blood glucose steady).</div>
+<h4>Vertebrates vs Invertebrates &amp; Reproduction</h4>
+<div class="tbl-wrap"><table class="bio-tbl"><thead><tr><th>Group</th><th>Fertilization &amp; Development</th><th>Key Diagnostic Traits</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Group">Insects (arthropods)</div></td><td><div class="cell-val" data-label="Fertilization &amp; Development">Internal; <strong>complete</strong> (egg→larva→pupa→adult, e.g., butterfly, housefly, mosquito) vs <strong>incomplete</strong> metamorphosis (egg→nymph→adult, e.g., grasshopper, locust, cockroach)</div></td><td><div class="cell-val" data-label="Key Diagnostic Traits">Chitin exoskeleton, 3 body parts, 6 legs; pollinators (bees), silk, vs vectors (mosquito, tsetse) &amp; crop pests</div></td></tr><tr><td><div class="cell-val" data-label="Group">Frogs (amphibians)</div></td><td><div class="cell-val" data-label="Fertilization &amp; Development"><strong>External</strong> fertilization in water; aquatic tadpole → metamorphosis</div></td><td><div class="cell-val" data-label="Key Diagnostic Traits">Moist skin + lungs; 3-chambered heart; ectothermic</div></td></tr><tr><td><div class="cell-val" data-label="Group">Crocodiles (reptiles)</div></td><td><div class="cell-val" data-label="Fertilization &amp; Development"><strong>Internal</strong> fertilization; amniotic leathery-shell eggs on land</div></td><td><div class="cell-val" data-label="Key Diagnostic Traits">Dry scaly skin; ectothermic; temperature-dependent sex determination</div></td></tr><tr><td><div class="cell-val" data-label="Group">Birds (aves)</div></td><td><div class="cell-val" data-label="Fertilization &amp; Development"><strong>Internal</strong> fertilization; hard-shell calcified amniotic eggs</div></td><td><div class="cell-val" data-label="Key Diagnostic Traits">Feathers, hollow bones, 4-chambered heart, <strong>endothermic</strong></div></td></tr><tr><td><div class="cell-val" data-label="Group">Rats / Mammals</div></td><td><div class="cell-val" data-label="Fertilization &amp; Development"><strong>Internal</strong> fertilization; placenta &amp; viviparous live birth</div></td><td><div class="cell-val" data-label="Key Diagnostic Traits">Hair/fur, mammary glands, 4-chambered heart, <strong>endothermic</strong></div></td></tr></tbody></table></div>
+<h4>Animal Behavior: Innate vs Acquired (Learned)</h4>
+<div class="tbl-wrap"><table class="bio-tbl"><thead><tr><th>Innate (Genetically Programmed)</th><th>Acquired / Learned (Experience-Based)</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Innate (Genetically Programmed)">Fixed action patterns (web weaving, chick begging, goose egg-rolling)</div></td><td><div class="cell-val" data-label="Acquired / Learned (Experience-Based)"><strong>Habituation</strong>: ignoring repeated harmless stimulus</div></td></tr><tr><td><div class="cell-val" data-label="Innate (Genetically Programmed)">Taxes (directed movement toward/away: phototaxis) &amp; kinesis (random speed shift)</div></td><td><div class="cell-val" data-label="Acquired / Learned (Experience-Based)"><strong>Classical conditioning</strong>: associating neutral stimulus with reflex (Pavlov's dog)</div></td></tr><tr><td><div class="cell-val" data-label="Innate (Genetically Programmed)">Reflex arcs &amp; honeybee <strong>waggle dance</strong></div></td><td><div class="cell-val" data-label="Acquired / Learned (Experience-Based)"><strong>Operant conditioning</strong>: trial-and-error with reward/punishment (Skinner box)</div></td></tr><tr><td><div class="cell-val" data-label="Innate (Genetically Programmed)">Circadian rhythms &amp; seasonal migration triggers</div></td><td><div class="cell-val" data-label="Acquired / Learned (Experience-Based)"><strong>Insight learning</strong>: sudden problem solving by reasoning (chimps, humans) &amp; <strong>Sensitization</strong> (amplified response to repeated strong/painful stimulus)</div></td></tr></tbody></table></div>
+<h4>Homeostasis: Negative Feedback Loops</h4>
+<ul>
+  <li><strong>Thermoregulation:</strong> <em>Hot</em> → hypothalamus triggers sweating (evaporative cooling) + vasodilation (heat loss). <em>Cold</em> → shivering + vasoconstriction + raised hairs. <strong>Endotherms</strong> (birds, mammals) regulate internally; <strong>ectotherms</strong> (fish, amphibians, reptiles) rely on external heat/behavior.</li>
+  <li><strong>Osmoregulation:</strong> low blood water (high osmolarity) → hypothalamus/posterior pituitary releases <strong>ADH</strong> → kidney collecting ducts reabsorb more water → small volume of concentrated urine.</li>
+  <li><strong>Blood glucose:</strong> <em>High</em> → pancreas β-cells release <strong>insulin</strong> (glucose → glycogen in liver/muscle). <em>Low</em> → α-cells release <strong>glucagon</strong> (glycogen → glucose).</li>
+</ul>
+<div class="trap-box">
+  <strong class="trap-head">ESSLCE Examiner Traps</strong>
+  <ul>
+    <li><strong>Both-innate / both-learned pair trap:</strong> spider web weaving AND honeybee waggle dance are <em>both innate</em>; insight learning AND sensitization are <em>both learned</em>!</li>
+    <li><strong>Nutrition-type trap:</strong> animals are <strong>ingestive heterotrophs</strong>, NEVER chemoautotrophs or wall-bearing prokaryotes.</li>
+    <li><strong>Metamorphosis swap:</strong> grasshoppers/cockroaches/locusts have <em>NO pupa</em> (incomplete); butterflies/mosquitoes/beetles/bees have a <em>pupa</em> (complete).</li>
+  </ul>
+</div>
+
+    <div class="unit-foot">
+      <span>MoE New Curriculum · Grade 11 Biology</span>
+      <a class="practice-link" href="../exams/biology/grade-11-biology.html">Practice Grade 11 Biology →</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="unit-card" id="g11-u3" data-uid="g11-u3" data-grade="11" data-unit="3">
+  <div class="unit-head">
+    <div class="unit-title-wrap">
+      <div class="unit-kicker">Grade 11 · Unit 3 · 70 ESSLCE Qs</div>
+      <h3 class="unit-title">Enzymes</h3>
+    </div>
+    <div class="unit-actions">
+      <button type="button" class="u-btn bm-toggle" aria-pressed="false">☆ Save</button>
+      <button type="button" class="u-btn done-toggle" aria-pressed="false">Mark Read</button>
+    </div>
+  </div>
+  <div class="unit-body">
+    
+<div class="intuition-box"><strong>Core intuition:</strong> Enzymes are biological catalysts (almost all globular proteins) that speed up reactions by <strong>lowering activation energy (E<sub>a</sub>)</strong> without being consumed or changing the reaction's equilibrium (ΔG). Shape = function: if heat or extreme pH unfolds the 3D active site, catalysis collapses (<strong>denaturation</strong>).</div>
+<h4>Protein Structure Levels</h4>
+<ul>
+  <li><strong>Primary:</strong> linear amino acid sequence joined by <strong>peptide bonds</strong>.</li>
+  <li><strong>Secondary:</strong> local folding into <strong>α-helix</strong> or <strong>β-pleated sheet</strong> stabilized by hydrogen bonds along the backbone.</li>
+  <li><strong>Tertiary:</strong> 3D globular folding driven by <strong>R-group (side-chain)</strong> interactions (disulfide bridges, ionic bonds, hydrophobic interactions, H-bonds).</li>
+  <li><strong>Quaternary:</strong> two or more polypeptide subunits assembled together (e.g., <strong>hemoglobin</strong> with 4 chains).</li>
+</ul>
+<h4>Binding Models &amp; Regulation</h4>
+<ul>
+  <li><strong>Lock-and-Key:</strong> rigid active site exactly fits substrate. <strong>Induced Fit (modern model):</strong> active site flexes slightly to hug substrate snugly, stressing bonds to reach the transition state.</li>
+  <li><strong>Holoenzyme</strong> = <strong>apoenzyme</strong> (protein part) + <strong>cofactor</strong> (inorganic metal ion like Mg<sup>2+</sup>, Zn<sup>2+</sup>, Fe<sup>2+</sup>) or <strong>coenzyme</strong> (organic vitamin derivative like NAD<sup>+</sup>, FAD).</li>
+  <li><strong>6 EC Enzyme Classes:</strong> Oxidoreductases (redox), Transferases (move groups), Hydrolases (break with H<sub>2</sub>O), Lyases (add/remove double bonds), Isomerases (rearrange atoms), Ligases (join with ATP).</li>
+</ul>
+
+<figure class="bio-fig">
+  <svg viewBox="0 0 600 185" role="img" aria-label="Enzyme kinetics curve with competitive and non-competitive inhibition">
+    <rect x="8" y="8" width="584" height="169" rx="12" fill="var(--elev)" stroke="var(--border)" stroke-width="1.5"/>
+    <!-- Axes -->
+    <line x1="65" y1="145" x2="545" y2="145" stroke="var(--text)" stroke-width="1.6"/>
+    <line x1="65" y1="145" x2="65" y2="28" stroke="var(--text)" stroke-width="1.6"/>
+    <text x="305" y="166" text-anchor="middle" fill="var(--muted)" font-size="11">Substrate Concentration [S]</text>
+    <text x="26" y="86" text-anchor="middle" fill="var(--muted)" font-size="11" transform="rotate(-90 26 86)">Reaction Rate (v)</text>
+    <!-- Vmax line -->
+    <line x1="65" y1="42" x2="535" y2="42" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4,4"/>
+    <text x="56" y="46" text-anchor="end" fill="var(--muted)" font-size="9.5">Vmax</text>
+    <!-- Normal curve -->
+    <path d="M65 145 Q115 44 260 44 L530 43" fill="none" stroke="var(--accent)" stroke-width="2.6"/>
+    <text x="415" y="36" fill="var(--accent)" font-size="10.5" font-weight="700">No inhibitor (normal Vmax)</text>
+    <!-- Competitive inhibitor -->
+    <path d="M65 145 Q185 68 380 49 L530 46" fill="none" stroke="var(--warn)" stroke-width="2.2" stroke-dasharray="6,3"/>
+    <text x="370" y="71" fill="var(--warn)" font-size="10" font-weight="600">Competitive (↑Km, same Vmax)</text>
+    <!-- Non-competitive inhibitor -->
+    <path d="M65 145 Q130 92 270 92 L530 92" fill="none" stroke="#e11d48" stroke-width="2.2"/>
+    <text x="368" y="108" fill="#e11d48" font-size="10" font-weight="600">Non-competitive (same Km, ↓Vmax)</text>
+  </svg>
+  <figcaption>Competitive inhibitors mimic the substrate at the active site and can be overcome by excess [S]; non-competitive inhibitors bind an allosteric site and permanently lower V<sub>max</sub>.</figcaption>
+</figure>
+
+<h4>Factors Affecting Rate &amp; Ethiopian Malting Tradition</h4>
+<ul>
+  <li><strong>Temperature:</strong> rises until optimum (~37 °C human); above optimum H-bonds break → <strong>irreversible denaturation</strong>. Cold slows collisions but does <em>not</em> denature.</li>
+  <li><strong>pH:</strong> sharp bell curve around optimum (pepsin ~2, salivary amylase ~7, trypsin ~8).</li>
+  <li><strong>Substrate concentration [S]:</strong> rate rises sharply then <strong>plateaus at V<sub>max</sub></strong> because <em>all active sites are saturated</em> (NOT because the enzyme denatured!).</li>
+  <li><strong>Malting (Ethiopian <em>Tella</em> / barley):</strong> (1) <strong>Steeping</strong> (soaking grain 24–48 h to activate enzymes), (2) <strong>Germination</strong> (4–6 days; produces <strong>α-amylase &amp; β-amylase</strong> converting starch → maltose/glucose), (3) <strong>Kilning</strong> (heating/drying to stop sprouting and lock flavor before yeast fermentation).</li>
+</ul>
+<div class="trap-box">
+  <strong class="trap-head">ESSLCE Examiner Traps</strong>
+  <ul>
+    <li><strong>Saturation plateau trap:</strong> rate leveling off at high [S] is caused by <strong>active-site saturation (V<sub>max</sub> reached)</strong>, NOT denaturation!</li>
+    <li><strong>Catalyst-rule violation:</strong> enzymes are <strong>NOT consumed</strong>, do NOT add extra reactants, and do NOT alter final equilibrium—they only lower E<sub>a</sub>.</li>
+    <li><strong>Competitive vs non-competitive:</strong> competitive mimics substrate at the <em>active site</em> (overcome by high [S], same V<sub>max</sub>, ↑K<sub>m</sub>); non-competitive binds an <em>allosteric site</em> (lowers V<sub>max</sub>, cannot be overcome by high [S]).</li>
+  </ul>
+</div>
+
+    <div class="unit-foot">
+      <span>MoE New Curriculum · Grade 11 Biology</span>
+      <a class="practice-link" href="../exams/biology/grade-11-biology.html">Practice Grade 11 Biology →</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="unit-card" id="g11-u4" data-uid="g11-u4" data-grade="11" data-unit="4">
+  <div class="unit-head">
+    <div class="unit-title-wrap">
+      <div class="unit-kicker">Grade 11 · Unit 4 · 64 ESSLCE Qs</div>
+      <h3 class="unit-title">Genetics</h3>
+    </div>
+    <div class="unit-actions">
+      <button type="button" class="u-btn bm-toggle" aria-pressed="false">☆ Save</button>
+      <button type="button" class="u-btn done-toggle" aria-pressed="false">Mark Read</button>
+    </div>
+  </div>
+  <div class="unit-body">
+    
+<div class="intuition-box"><strong>Core intuition:</strong> DNA stores digital instructions in base triplets (<strong>codons</strong>). During S phase, DNA copies semi-conservatively; during protein synthesis, RNA copies one gene and translates codons into amino acids. Mendelian ratios arise directly from how homologous chromosomes segregate and assort independently during meiosis.</div>
+<h4>DNA vs RNA &amp; Central Dogma</h4>
+<div class="tbl-wrap"><table class="bio-tbl"><thead><tr><th>Feature</th><th>DNA</th><th>RNA</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Feature">Strands &amp; Sugar</div></td><td><div class="cell-val" data-label="DNA">Double-stranded helix · <strong>deoxyribose</strong></div></td><td><div class="cell-val" data-label="RNA">Single-stranded · <strong>ribose</strong></div></td></tr><tr><td><div class="cell-val" data-label="Feature">Bases</div></td><td><div class="cell-val" data-label="DNA">A, T, G, C (<strong>Thymine</strong>)</div></td><td><div class="cell-val" data-label="RNA">A, U, G, C (<strong>Uracil</strong> replaces T)</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Role / Types</div></td><td><div class="cell-val" data-label="DNA">Long-term genetic storage in nucleus</div></td><td><div class="cell-val" data-label="RNA"><strong>mRNA</strong> (carries codons), <strong>tRNA</strong> (delivers amino acids via anticodon), <strong>rRNA</strong> (ribosome structure)</div></td></tr></tbody></table></div>
+<p><strong>DNA replication (semi-conservative):</strong> <em>Helicase</em> unwinds helix → <em>Primase</em> lays RNA primer → <em>DNA Polymerase III</em> adds complementary nucleotides 5′→3′ (continuous <strong>leading strand</strong>, discontinuous <strong>Okazaki fragments</strong> on lagging strand) → <em>DNA Ligase</em> seals nicks.</p>
+
+<figure class="bio-fig">
+  <svg viewBox="0 0 600 130" role="img" aria-label="Central dogma of molecular biology: DNA to mRNA to Protein">
+    <rect x="8" y="8" width="584" height="114" rx="12" fill="var(--elev)" stroke="var(--border)" stroke-width="1.5"/>
+    <rect x="28" y="34" width="128" height="62" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+    <text x="92" y="61" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="800">DNA</text>
+    <text x="92" y="79" text-anchor="middle" fill="var(--muted)" font-size="9.5">Double helix • A-T, G-C</text>
+    <!-- Arrow 1 -->
+    <line x1="160" y1="65" x2="226" y2="65" stroke="var(--accent)" stroke-width="2.4"/>
+    <polygon points="226,59 238,65 226,71" fill="var(--accent)"/>
+    <text x="196" y="48" text-anchor="middle" fill="var(--accent)" font-size="9.5" font-weight="700">Transcription</text>
+    <text x="196" y="84" text-anchor="middle" fill="var(--muted)" font-size="8.5">Nucleus (RNA Pol)</text>
+    <!-- mRNA -->
+    <rect x="242" y="34" width="128" height="62" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+    <text x="306" y="61" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="800">mRNA</text>
+    <text x="306" y="79" text-anchor="middle" fill="var(--muted)" font-size="9.5">Single strand • A-U, G-C</text>
+    <!-- Arrow 2 -->
+    <line x1="374" y1="65" x2="438" y2="65" stroke="var(--warn)" stroke-width="2.4"/>
+    <polygon points="438,59 450,65 438,71" fill="var(--warn)"/>
+    <text x="408" y="48" text-anchor="middle" fill="var(--warn)" font-size="9.5" font-weight="700">Translation</text>
+    <text x="408" y="84" text-anchor="middle" fill="var(--muted)" font-size="8.5">Ribosome (tRNA)</text>
+    <!-- Protein -->
+    <rect x="454" y="34" width="120" height="62" rx="10" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="2"/>
+    <text x="514" y="61" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="800">Protein</text>
+    <text x="514" y="79" text-anchor="middle" fill="var(--muted)" font-size="9.5">Polypeptide chain</text>
+  </svg>
+  <figcaption>DNA replicates semi-conservatively (helicase, DNA polymerase III, ligase) in S phase; mRNA carries codons (AUG start; UAA/UAG/UGA stop) to ribosomes.</figcaption>
+</figure>
+
+<h4>Mendelian &amp; Non-Mendelian Cross Ratios</h4>
+<div class="formula-box">Monohybrid (Aa × Aa)   → Genotype 1 AA : 2 Aa : 1 aa  | Phenotype 3 : 1
+Dihybrid (AaBb × AaBb) → Phenotype 9 : 3 : 3 : 1
+Test cross (unknown × aa) → ALL dominant = AA | 1 : 1 split = Aa (NEVER cross with AA!)
+Incomplete dominance (RR × WW → RW pink) → F2 1 red : 2 pink : 1 white (1:2:1)
+Codominance / Multiple alleles (ABO blood): IᴬIᴮ = AB; Iᴬi × Iᴮi → A, B, AB, or O (25% each)
+Worked sex-linked (XᴴXʰ × XᴴY): 25% XᴴXᴴ (normal ♀), 25% XᴴXʰ (carrier ♀), 25% XᴴY (normal ♂), 25% XʰY (affected ♂)</div>
+<h4>Genetic Disorders &amp; Chromosomes</h4>
+<ul>
+  <li><strong>Single-gene disorders:</strong> Sickle-cell anemia (autosomal recessive, Glu→Val substitution), Cystic fibrosis (recessive), Huntington's disease (dominant), Hemophilia &amp; Red-green color blindness (<strong>X-linked recessive</strong> — much more common in males).</li>
+  <li><strong>Chromosomal disorders (nondisjunction):</strong> Down syndrome (<strong>Trisomy 21</strong>, 47 chromosomes), Turner syndrome (<strong>XO</strong>, 45), Klinefelter syndrome (<strong>XXY</strong>, 47).</li>
+  <li><strong>Ethiopian breeding &amp; bioinformatics:</strong> Selective breeding combines <strong>inbreeding</strong> (fixes purebred traits but raises recessive disorders) and <strong>crossbreeding</strong> (hybrid vigor between unrelated breeds like Borena cattle × exotic sires). <strong>Bioinformatics</strong> uses computer databases to analyze DNA/protein sequences.</li>
+</ul>
+<div class="trap-box">
+  <strong class="trap-head">ESSLCE Examiner Traps</strong>
+  <ul>
+    <li><strong>RNA-type swap:</strong> <strong>mRNA</strong> carries the message/codons; <strong>tRNA</strong> transports free amino acids; <strong>rRNA/ribosome</strong> catalyzes peptide bond assembly.</li>
+    <li><strong>Test-cross masking trap:</strong> ALWAYS cross the unknown dominant phenotype with a <strong>homozygous recessive (tt/aa)</strong> tester—crossing with TT masks hidden recessive alleles!</li>
+    <li><strong>DNA base-pairing arithmetic:</strong> Chargaff's rule: %A = %T and %G = %C, so if A = 20%, then T = 20% and G = C = 30% each.</li>
+  </ul>
+</div>
+
+    <div class="unit-foot">
+      <span>MoE New Curriculum · Grade 11 Biology</span>
+      <a class="practice-link" href="../exams/biology/grade-11-biology.html">Practice Grade 11 Biology →</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="unit-card" id="g11-u5" data-uid="g11-u5" data-grade="11" data-unit="5">
+  <div class="unit-head">
+    <div class="unit-title-wrap">
+      <div class="unit-kicker">Grade 11 · Unit 5 · 12 ESSLCE Qs</div>
+      <h3 class="unit-title">The Human Body Systems</h3>
+    </div>
+    <div class="unit-actions">
+      <button type="button" class="u-btn bm-toggle" aria-pressed="false">☆ Save</button>
+      <button type="button" class="u-btn done-toggle" aria-pressed="false">Mark Read</button>
+    </div>
+  </div>
+  <div class="unit-body">
+    
+<div class="intuition-box"><strong>Core intuition:</strong> Skeletal muscles generate force only by <strong>pulling (contracting)</strong> via sliding actin and myosin filaments driven by ATP and Ca<sup>2+</sup>. Reproductive systems integrate gametogenesis, hormonal feedback loops, and family-planning mechanisms to balance fertility and maternal health.</div>
+<h4>Musculoskeletal System &amp; Sliding Filament Mechanism</h4>
+<ul>
+  <li><strong>Tendons</strong> attach <em>muscle to bone</em>; <strong>ligaments</strong> attach <em>bone to bone</em>; <strong>cartilage</strong> cushions joints; <strong>antagonistic pairs</strong> (biceps/triceps) move bones in opposite directions.</li>
+  <li><strong>Contraction sequence:</strong> (1) Nerve impulse triggers <strong>Ca<sup>2+</sup> release</strong> from sarcoplasmic reticulum → (2) Ca<sup>2+</sup> binds <strong>troponin</strong>, shifting tropomyosin to expose actin binding sites → (3) Myosin heads bind actin (cross-bridges) → (4) <strong>ATP hydrolysis</strong> powers the power stroke, pulling thin actin filaments inward past thick myosin (<strong>sarcomere shortens</strong>; myosin/actin lengths stay constant!).</li>
+</ul>
+<h4>Gametogenesis, Menstrual Feedback &amp; Contraception</h4>
+<ul>
+  <li><strong>Spermatogenesis order:</strong> Spermatogonium (2n) → Primary spermatocyte (2n) → <em>Meiosis I</em> → Secondary spermatocytes (n) → <em>Meiosis II</em> → Spermatids (n) → Spermiogenesis → 4 functional Sperm (n).</li>
+  <li><strong>Oogenesis:</strong> yields <strong>1 functional ovum (n)</strong> + 2–3 polar bodies.</li>
+  <li><strong>Hormonal feedback:</strong> high estrogen just before ovulation switches to <strong>positive feedback</strong> triggering the LH surge → ovulation. After ovulation, progesterone causes <strong>negative feedback</strong> suppressing FSH/LH.</li>
+  <li><strong>Contraceptive categories:</strong> <em>Permanent</em> (tubal ligation, vasectomy), <em>Long-acting reversible (LARC)</em> (hormonal implants, IUDs), <em>Short-acting hormonal</em> (pills, injectables), <em>Barrier</em> (condoms — prevent STIs too).</li>
+</ul>
+<h4>Harmful Traditional Practices &amp; STIs</h4>
+<p>Covers <strong>FGM</strong> (female genital mutilation), <strong>abduction/kidnapping</strong>, early marriage, sexual harassment/violence, and their severe physical and psychological impacts—plus alcohol, khat, and drug abuse risks.</p>
+<div class="trap-box">
+  <strong class="trap-head">ESSLCE Examiner Traps</strong>
+  <ul>
+    <li><strong>Voluntary vs accidental infertility:</strong> choosing permanent sterilization (tubal ligation) is a <em>deliberate decision</em>—not fibroids or surgical complications.</li>
+    <li><strong>HTP distinction:</strong> unwanted sexual harassment ≠ abduction/kidnapping (forcible taking) ≠ FGM (cutting genital tissue).</li>
+    <li><strong>Tendon vs ligament swap:</strong> <strong>T</strong>endon = muscle to bone; <strong>L</strong>igament = bone to bone.</li>
+  </ul>
+</div>
+
+    <div class="unit-foot">
+      <span>MoE New Curriculum · Grade 11 Biology</span>
+      <a class="practice-link" href="../exams/biology/grade-11-biology.html">Practice Grade 11 Biology →</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="unit-card" id="g11-u6" data-uid="g11-u6" data-grade="11" data-unit="6">
+  <div class="unit-head">
+    <div class="unit-title-wrap">
+      <div class="unit-kicker">Grade 11 · Unit 6 · 43 ESSLCE Qs</div>
+      <h3 class="unit-title">Population and Natural Resources</h3>
+    </div>
+    <div class="unit-actions">
+      <button type="button" class="u-btn bm-toggle" aria-pressed="false">☆ Save</button>
+      <button type="button" class="u-btn done-toggle" aria-pressed="false">Mark Read</button>
+    </div>
+  </div>
+  <div class="unit-body">
+    
+<div class="intuition-box"><strong>Core intuition:</strong> Populations grow <strong>exponentially (J-curve)</strong> only when resources are unlimited. In the real world, limiting factors impose a <strong>carrying capacity (K)</strong>, bending growth into a <strong>logistic S-curve</strong>. Sustainable conservation balances human use against natural renewal rates.</div>
+<h4>Population Estimation Formulas (Worked)</h4>
+<div class="formula-box">Quadrat method (immobile plants):    N = (A / a) × n
+  Example: field A = 50 m², sampled a = 10 m², counted n = 50 → N = (50/10) × 50 = 250 plants
+
+Mark–Recapture (mobile animals):     N = (M × C) / R
+  Example: marked M = 100 birds, recaptured C = 100, found R = 40 marked → N = (100×100)/40 = 250 birds</div>
+<h4>Exponential (J) vs Logistic (S) Growth</h4>
+<div class="tbl-wrap"><table class="bio-tbl"><thead><tr><th>Feature</th><th>Exponential (J-Curve)</th><th>Logistic (S-Curve)</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Feature">Resources</div></td><td><div class="cell-val" data-label="Exponential (J-Curve)">Unlimited (ideal, temporary)</div></td><td><div class="cell-val" data-label="Logistic (S-Curve)">Limited (realistic)</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Carrying capacity (K)</div></td><td><div class="cell-val" data-label="Exponential (J-Curve)">No ceiling</div></td><td><div class="cell-val" data-label="Logistic (S-Curve)">Levels off at <strong>K</strong> (birth rate ≈ death rate)</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Growth rate</div></td><td><div class="cell-val" data-label="Exponential (J-Curve)">Accelerates continuously (dN/dt = rN)</div></td><td><div class="cell-val" data-label="Logistic (S-Curve)">Slows near K (density-dependent limits)</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Typical example</div></td><td><div class="cell-val" data-label="Exponential (J-Curve)">New bacteria in fresh broth</div></td><td><div class="cell-val" data-label="Logistic (S-Curve)">Fish in a fixed-size pond / deer on an island</div></td></tr></tbody></table></div>
+<ul>
+  <li><strong>Density-dependent factors:</strong> competition, predation, disease, parasitism (intensify as N rises). <strong>Density-independent:</strong> floods, fires, drought, frost, traffic accidents.</li>
+  <li><strong>Age pyramids:</strong> wide base = rapid growth (developing nations); uniform column = stable; narrow base = shrinking/aging.</li>
+</ul>
+<h4>Natural Resources &amp; Ethiopian Conservation</h4>
+<ul>
+  <li><strong>Renewable</strong> (replenish naturally if used sustainably): solar, wind, water, forests, soil, wildlife, fish. <strong>Non-renewable</strong> (finite, depleted once used): fossil fuels (coal, oil, gas), metallic minerals.</li>
+  <li><strong>In-situ conservation</strong> (inside natural habitat): National Parks (Simien Mountains, Bale Mountains, Nechisar), wildlife sanctuaries, biosphere reserves. <strong>Ex-situ</strong> (outside natural habitat): seed/gene banks (EBI), botanical gardens, zoos.</li>
+  <li><strong>Indigenous Ethiopian conservation:</strong> sacred church/monastery forests, <em>Geda</em> system norms, community taboos against cutting keystone trees, stone terracing (Konso cultural landscape).</li>
+</ul>
+<div class="trap-box">
+  <strong class="trap-head">ESSLCE Examiner Traps</strong>
+  <ul>
+    <li><strong>J vs S curve swap:</strong> <em>unlimited</em> resources → <strong>J-shaped</strong> (exponential); <em>limited</em> resources → <strong>S-shaped</strong> (logistic, hits carrying capacity K).</li>
+    <li><strong>Native vs exotic/invasive species:</strong> introducing exotic fast-growing species can outcompete endemic flora/fauna—not a conservation tool for preserving native biodiversity.</li>
+    <li><strong>Indigenous vs modern conservation intruder:</strong> taboos/sacred groves = <em>indigenous</em>; DNA gene banks &amp; satellite tracking = <em>modern</em>.</li>
+  </ul>
+</div>
+
+    <div class="unit-foot">
+      <span>MoE New Curriculum · Grade 11 Biology</span>
+      <a class="practice-link" href="../exams/biology/grade-11-biology.html">Practice Grade 11 Biology →</a>
+    </div>
+  </div>
+</article>
+
+    </section>
+
+    <section class="grade-section" id="grade-12">
+      <div class="grade-banner">
+        <div>
+          <h2>Grade 12 Biology</h2>
+          <div class="g-meta">6 Units · 358 textbook pages · 315 ESSLCE questions</div>
+        </div>
+        <a class="practice-link" href="../exams/biology/grade-12-biology.html">Practice Grade 12 Biology →</a>
+      </div>
+      
+<article class="unit-card" id="g12-u1" data-uid="g12-u1" data-grade="12" data-unit="1">
+  <div class="unit-head">
+    <div class="unit-title-wrap">
+      <div class="unit-kicker">Grade 12 · Unit 1 · 29 ESSLCE Qs</div>
+      <h3 class="unit-title">Application of Biology</h3>
+    </div>
+    <div class="unit-actions">
+      <button type="button" class="u-btn bm-toggle" aria-pressed="false">☆ Save</button>
+      <button type="button" class="u-btn done-toggle" aria-pressed="false">Mark Read</button>
+    </div>
+  </div>
+  <div class="unit-body">
+    
+<div class="intuition-box"><strong>Core intuition:</strong> Applied biology turns microbes, enzymes, and recombinant DNA into real-world solutions: higher-yield crops, clean biofuels, life-saving medicines (insulin, vaccines), forensic DNA fingerprinting, and waste-eating <strong>bioremediation</strong>.</div>
+<h4>Food Security, Nutrition &amp; Traditional/Modern Fermentation</h4>
+<ul>
+  <li><strong>Malnutrition indicators:</strong> <strong>Wasting</strong> (too thin for height — acute), <strong>Stunting</strong> (too short for age — chronic), <strong>Overnutrition</strong> (too heavy for height/age).</li>
+  <li><strong>Dairy &amp; food fermentation:</strong> <em>Lactobacillus</em> ferments lactose → lactic acid (yogurt, sour milk/<em>Ergo</em>, cheese); <em>Saccharomyces cerevisiae</em> (yeast) ferments sugars → ethanol + CO<sub>2</sub> (bread, beer, <em>Tella</em>, <em>Tej</em>).</li>
+  <li><strong>Malting purpose:</strong> controlled germination activates <strong>amylases</strong> that convert starch into fermentable sugars <em>before</em> yeast fermentation starts (NOT killing spoilage microbes — that is pasteurization/boiling!).</li>
+</ul>
+<h4>Biotechnology, Genetic Engineering &amp; Bioremediation</h4>
+<div class="tbl-wrap"><table class="bio-tbl"><thead><tr><th>Application</th><th>How It Works</th><th>Key Example</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Application">Recombinant DNA / Transgenics</div></td><td><div class="cell-val" data-label="How It Works">Cut human/desired gene + plasmid with <strong>restriction enzyme</strong> → join with <strong>DNA ligase</strong> → transform bacterium → culture</div></td><td><div class="cell-val" data-label="Key Example">Human <strong>insulin</strong> produced by transgenic <em>E. coli</em>; Bt cotton; Golden Rice (β-carotene)</div></td></tr><tr><td><div class="cell-val" data-label="Application">Tissue Culture (Micropropagation)</div></td><td><div class="cell-val" data-label="How It Works">Small parent-plant explant grown on sterile <strong>agar + nutrients + auxins/cytokinins</strong> → identical plantlets</div></td><td><div class="cell-val" data-label="Key Example">Rapid disease-free clones (banana, coffee, enset)</div></td></tr><tr><td><div class="cell-val" data-label="Application">Forensics / Gel Electrophoresis</div></td><td><div class="cell-val" data-label="How It Works">DNA fragments separated by size (smaller bands move farther toward + electrode) to compare suspect vs crime-scene bands</div></td><td><div class="cell-val" data-label="Key Example">Paternity testing, criminal identification</div></td></tr><tr><td><div class="cell-val" data-label="Application">Bioremediation</div></td><td><div class="cell-val" data-label="How It Works">Using living microbes/plants to <strong>degrade or detoxify pollutants</strong> (oil spills, heavy metals, sewage)</div></td><td><div class="cell-val" data-label="Key Example"><em>Pseudomonas</em> digesting oil; anaerobic biogas digesters</div></td></tr><tr><td><div class="cell-val" data-label="Application">Biofertilizers &amp; Biopesticides</div></td><td><div class="cell-val" data-label="How It Works">Living microbes boosting soil nutrients or killing pests without synthetic chemical persistence</div></td><td><div class="cell-val" data-label="Key Example"><em>Rhizobium</em>, mycorrhizae, <em>Bacillus thuringiensis</em> (Bt)</div></td></tr></tbody></table></div>
+<div class="trap-box">
+  <strong class="trap-head">ESSLCE Examiner Traps</strong>
+  <ul>
+    <li><strong>Malting role swap:</strong> malting generates <em>sugars via amylases</em> prior to adding yeast—it does NOT sterilize wort or remove grain husk fibers.</li>
+    <li><strong>Bioremediation vs biodegradation vs GMO:</strong> bioremediation specifically uses <em>organisms to clean polluted soil/water</em>; transgenic organisms carry <em>foreign genes from another species</em>.</li>
+    <li><strong>Biopesticide vs chemical pesticide:</strong> biological control agents are biodegradable and target-specific rather than broad-spectrum persistent toxins.</li>
+  </ul>
+</div>
+
+    <div class="unit-foot">
+      <span>MoE New Curriculum · Grade 12 Biology</span>
+      <a class="practice-link" href="../exams/biology/grade-12-biology.html">Practice Grade 12 Biology →</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="unit-card" id="g12-u2" data-uid="g12-u2" data-grade="12" data-unit="2">
+  <div class="unit-head">
+    <div class="unit-title-wrap">
+      <div class="unit-kicker">Grade 12 · Unit 2 · 73 ESSLCE Qs</div>
+      <h3 class="unit-title">Microorganisms</h3>
+    </div>
+    <div class="unit-actions">
+      <button type="button" class="u-btn bm-toggle" aria-pressed="false">☆ Save</button>
+      <button type="button" class="u-btn done-toggle" aria-pressed="false">Mark Read</button>
+    </div>
+  </div>
+  <div class="unit-body">
+    
+<div class="intuition-box"><strong>Core intuition:</strong> Microorganisms span three fundamentally different architectures: <strong>Eubacteria</strong> (prokaryotes with peptidoglycan walls), <strong>Archaea</strong> (prokaryote extremophiles without peptidoglycan), <strong>Fungi/Protists</strong> (eukaryotes), and <strong>Viruses</strong> (acellular obligate intracellular parasites with zero metabolism of their own).</div>
+<h4>Gram-Positive vs Gram-Negative Bacteria</h4>
+<div class="tbl-wrap"><table class="bio-tbl"><thead><tr><th>Feature</th><th>Gram-Positive (+)</th><th>Gram-Negative (−)</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Feature">Cell wall peptidoglycan</div></td><td><div class="cell-val" data-label="Gram-Positive (+)"><strong>Thick</strong> multilayer peptidoglycan + teichoic acids</div></td><td><div class="cell-val" data-label="Gram-Negative (−)"><strong>Thin</strong> peptidoglycan + <strong>outer LPS membrane</strong></div></td></tr><tr><td><div class="cell-val" data-label="Feature">Gram stain result</div></td><td><div class="cell-val" data-label="Gram-Positive (+)"><strong>Purple / violet</strong> (retains crystal violet)</div></td><td><div class="cell-val" data-label="Gram-Negative (−)"><strong>Pink / red</strong> (takes up safranin counterstain)</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Antibiotic sensitivity</div></td><td><div class="cell-val" data-label="Gram-Positive (+)">Generally more sensitive to penicillin</div></td><td><div class="cell-val" data-label="Gram-Negative (−)">More resistant (outer LPS blocks many drugs)</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Bacterial shapes</div></td><td><div class="cell-val" data-label="Gram-Positive (+)">Cocci (spheres: diplo/strepto/staphylo), Bacilli (rods), Spirilla/Spirochetes, Vibrios (comma)</div></td><td><div class="cell-val" data-label="Gram-Negative (−)">Same morphological range</div></td></tr></tbody></table></div>
+<p><strong>Binary fission sequence:</strong> (1) Cell elongates &amp; DNA replicates → (2) Septum forms at middle → (3) Cell wall splits → (4) Two identical daughter cells. <strong>Archaea extremophiles:</strong> <em>Halophiles</em> (extreme salt), <em>Methanogens</em> (produce CH<sub>4</sub> anaerobically), <em>Hyperthermophiles/Acidophiles</em> (volcanic vents &amp; hot springs).</p>
+<h4>Fungi, Protozoa &amp; Koch's Postulates</h4>
+<ul>
+  <li><strong>Protozoa locomotion:</strong> <em>Ciliates</em> (cilia — <em>Paramecium</em>, <em>Balantidium</em>), <em>Flagellates</em> (flagella — <em>Trypanosoma</em>, <em>Giardia</em>, <em>Euglena</em>), <em>Amoebae</em> (pseudopodia — <em>Amoeba</em>, <em>Entamoeba histolytica</em>), <em>Sporozoa</em> (non-motile adults — <em>Plasmodium</em>, <em>Toxoplasma</em>).</li>
+  <li><strong>Fungi:</strong> heterotrophic absorptive decomposers/parasites; chitin wall; reproduce via spores (e.g., mushroom basidiospores, bread mold <em>Rhizopus</em>, yeast budding).</li>
+  <li><strong>Koch's 4 Postulates:</strong> (1) Same microbe found in every sick case → (2) Isolate &amp; grow in <strong>pure culture</strong> → (3) Inoculate healthy susceptible host → reproduces disease → (4) Re-isolate identical microbe from experimental host.</li>
+</ul>
+<h4>Viruses &amp; Sterilization Techniques</h4>
+<div class="formula-box">Bacteriophage Lytic Cycle (EXACT Order):
+1. Attachment → 2. Penetration (injects DNA) → 3. Replication / Biosynthesis → 4. Assembly → 5. Release (lysis)</div>
+<ul>
+  <li><strong>Sterilization (kills ALL microbes incl. endospores):</strong> <em>Autoclave</em> (moist heat steam, 121 °C, 15 psi — media/glassware); <em>Hot-air oven / Incineration</em> (dry heat — needles/metal/disposal); <em>Membrane filtration</em> (<strong>heat-sensitive liquids like blood serum &amp; antibiotics!</strong>). <em>Pasteurization</em> &amp; <em>disinfection</em> do <strong>NOT</strong> achieve total sterilization!</li>
+</ul>
+<div class="trap-box">
+  <strong class="trap-head">ESSLCE Examiner Traps</strong>
+  <ul>
+    <li><strong>Phage cycle order:</strong> <em>Attachment</em> MUST precede <em>Penetration</em>, which MUST precede <em>Replication</em> and <em>Assembly</em>.</li>
+    <li><strong>Sterilization method–target swap:</strong> blood serum (heat-labile!) uses <strong>filtration</strong>; liquid culture media uses <strong>autoclave</strong>; disposable needles use <strong>incineration/dry heat</strong>.</li>
+    <li><strong>Gram stain color swap:</strong> Gram-positive = <strong>purple</strong> (thick peptidoglycan); Gram-negative = <strong>pink/red</strong> (thin peptidoglycan + outer LPS).</li>
+  </ul>
+</div>
+
+    <div class="unit-foot">
+      <span>MoE New Curriculum · Grade 12 Biology</span>
+      <a class="practice-link" href="../exams/biology/grade-12-biology.html">Practice Grade 12 Biology →</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="unit-card" id="g12-u3" data-uid="g12-u3" data-grade="12" data-unit="3">
+  <div class="unit-head">
+    <div class="unit-title-wrap">
+      <div class="unit-kicker">Grade 12 · Unit 3 · 84 ESSLCE Qs</div>
+      <h3 class="unit-title">Energy Transformation</h3>
+    </div>
+    <div class="unit-actions">
+      <button type="button" class="u-btn bm-toggle" aria-pressed="false">☆ Save</button>
+      <button type="button" class="u-btn done-toggle" aria-pressed="false">Mark Read</button>
+    </div>
+  </div>
+  <div class="unit-body">
+    
+<div class="intuition-box"><strong>Core intuition:</strong> <strong>Anabolism</strong> builds complex molecules using ATP (endergonic); <strong>catabolism</strong> breaks molecules down to harvest ATP (exergonic). Photosynthesis captures light to turn CO<sub>2</sub> + H<sub>2</sub>O into glucose + O<sub>2</sub>; cellular respiration reverses the flow to extract usable ATP inside mitochondria.</div>
+<h4>ATP &amp; Photosynthesis</h4>
+<div class="formula-box">6 CO₂ + 6 H₂O + light energy  →  C₆H₁₂O₆ + 6 O₂    (Overall photosynthesis)
+ATP (adenine + ribose + 3 PO₄³⁻) ⇌ ADP + Pi + Energy</div>
+<ul>
+  <li><strong>Light-dependent reactions (Thylakoid membrane):</strong> Photosystems II &amp; I absorb red/blue light (chlorophyll a &amp; b; green reflected). Photolysis splits H<sub>2</sub>O → <strong>O<sub>2</sub> + H<sup>+</sup> + e<sup>−</sup></strong>. Outputs: <strong>ATP + NADPH + O<sub>2</sub></strong>.</li>
+  <li><strong>Calvin Cycle / Light-independent (Stroma):</strong> 3 stages — (1) <strong>Carbon fixation</strong> (CO<sub>2</sub> + RuBP via <strong>RuBisCO</strong> → 3-PGA), (2) <strong>Reduction</strong> (3-PGA + ATP + NADPH → G3P sugar), (3) <strong>Regeneration</strong> (G3P + ATP → RuBP).</li>
+</ul>
+<h4>C3 vs C4 vs CAM Plants</h4>
+<div class="tbl-wrap"><table class="bio-tbl"><thead><tr><th>Feature</th><th>C3 Plants</th><th>C4 Plants</th><th>CAM Plants</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Feature">Initial CO₂ acceptor &amp; enzyme</div></td><td><div class="cell-val" data-label="C3 Plants">RuBP · <strong>RuBisCO</strong></div></td><td><div class="cell-val" data-label="C4 Plants">PEP · <strong>PEP carboxylase</strong></div></td><td><div class="cell-val" data-label="CAM Plants">PEP · <strong>PEP carboxylase</strong></div></td></tr><tr><td><div class="cell-val" data-label="Feature">First stable product</div></td><td><div class="cell-val" data-label="C3 Plants">3-PGA (3-carbon)</div></td><td><div class="cell-val" data-label="C4 Plants">Oxaloacetate → Malate (4-carbon)</div></td><td><div class="cell-val" data-label="CAM Plants">Malate stored in vacuole (4-carbon)</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Photorespiration / Separation</div></td><td><div class="cell-val" data-label="C3 Plants">High in hot/dry air (wasteful)</div></td><td><div class="cell-val" data-label="C4 Plants"><strong>Spatial separation</strong> (mesophyll → bundle sheath)</div></td><td><div class="cell-val" data-label="CAM Plants"><strong>Temporal separation</strong> (open stomata at <strong>night</strong>, Calvin by day)</div></td></tr><tr><td><div class="cell-val" data-label="Feature">Examples</div></td><td><div class="cell-val" data-label="C3 Plants">Wheat, rice, teff, barley, soybean</div></td><td><div class="cell-val" data-label="C4 Plants">Maize, sugarcane, sorghum</div></td><td><div class="cell-val" data-label="CAM Plants">Cacti, pineapple, agave (succulents)</div></td></tr></tbody></table></div>
+
+<figure class="bio-fig">
+  <svg viewBox="0 0 600 155" role="img" aria-label="Aerobic cellular respiration four stages and ATP yield">
+    <rect x="8" y="8" width="584" height="139" rx="12" fill="var(--elev)" stroke="var(--border)" stroke-width="1.5"/>
+    <!-- Stage 1 -->
+    <rect x="22" y="28" width="120" height="82" rx="9" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.8"/>
+    <text x="82" y="47" text-anchor="middle" fill="var(--accent)" font-size="11" font-weight="700">1. Glycolysis</text>
+    <text x="82" y="63" text-anchor="middle" fill="var(--muted)" font-size="9">Cytosol (no O₂)</text>
+    <text x="82" y="80" text-anchor="middle" fill="var(--text)" font-size="9.5">Glucose → 2 Pyruvate</text>
+    <text x="82" y="98" text-anchor="middle" fill="var(--accent)" font-size="9.5" font-weight="700">2 ATP + 2 NADH</text>
+    <!-- Arrow -->
+    <path d="M144 69 L161 69" stroke="var(--muted)" stroke-width="2" marker-end="none"/>
+    <polygon points="159,64 166,69 159,74" fill="var(--muted)"/>
+    <!-- Stage 2 -->
+    <rect x="168" y="28" width="112" height="82" rx="9" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.8"/>
+    <text x="224" y="47" text-anchor="middle" fill="var(--accent)" font-size="11" font-weight="700">2. Link Rxn</text>
+    <text x="224" y="63" text-anchor="middle" fill="var(--muted)" font-size="9">Mito. Matrix</text>
+    <text x="224" y="80" text-anchor="middle" fill="var(--text)" font-size="9">2 Acetyl-CoA + 2 CO₂</text>
+    <text x="224" y="98" text-anchor="middle" fill="var(--accent)" font-size="9.5" font-weight="700">0 ATP + 2 NADH</text>
+    <polygon points="285,64 292,69 285,74" fill="var(--muted)"/>
+    <!-- Stage 3 -->
+    <rect x="294" y="28" width="128" height="82" rx="9" fill="var(--surface)" stroke="var(--warn)" stroke-width="1.8"/>
+    <text x="358" y="47" text-anchor="middle" fill="var(--warn)" font-size="11" font-weight="700">3. Krebs Cycle</text>
+    <text x="358" y="63" text-anchor="middle" fill="var(--muted)" font-size="9">Mito. Matrix (×2)</text>
+    <text x="358" y="80" text-anchor="middle" fill="var(--text)" font-size="9">OAA + Acetyl-CoA → CO₂</text>
+    <text x="358" y="98" text-anchor="middle" fill="var(--warn)" font-size="9.5" font-weight="700">2 ATP, 6 NADH, 2 FADH₂</text>
+    <polygon points="427,64 434,69 427,74" fill="var(--muted)"/>
+    <!-- Stage 4 -->
+    <rect x="436" y="28" width="142" height="82" rx="9" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.2"/>
+    <text x="507" y="47" text-anchor="middle" fill="var(--accent)" font-size="11" font-weight="700">4. ETC + Chemi.</text>
+    <text x="507" y="63" text-anchor="middle" fill="var(--muted)" font-size="9">Inner Mito. Membrane</text>
+    <text x="507" y="80" text-anchor="middle" fill="var(--text)" font-size="9">O₂ → H₂O (final e⁻ acc.)</text>
+    <text x="507" y="98" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="800">32–34 ATP</text>
+    <text x="300" y="132" text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="700">Grade 12 Textbook Net Yield: 36 ATP (eukaryote, glycerol-3-P shuttle) • Up to 38 ATP (prokaryote / malate-aspartate)</text>
+  </svg>
+  <figcaption>Substrate-level phosphorylation yields 4 net ATP (2 glycolysis + 2 Krebs); oxidative phosphorylation via ATP synthase produces the vast majority.</figcaption>
+</figure>
+
+<h4>Aerobic vs Anaerobic Respiration (Fermentation)</h4>
+<ul>
+  <li><strong>Krebs cycle key detail:</strong> starts when <strong>Acetyl-CoA (2C)</strong> joins <strong>oxaloacetate (4C)</strong> to form <strong>citrate (6C)</strong> in the mitochondrial matrix; runs <strong>2× per glucose</strong>.</li>
+  <li><strong>Glycolysis-only / Fermentation (no O<sub>2</sub>):</strong> nets only <strong>2 ATP per glucose</strong> (so 2 glucose molecules → <strong>4 net ATP</strong>!). <em>Lactic acid fermentation</em> (human muscles: pyruvate → lactate, regenerates NAD<sup>+</sup>); <em>Alcoholic fermentation</em> (yeast: pyruvate → ethanol + CO<sub>2</sub>).</li>
+</ul>
+<div class="trap-box">
+  <strong class="trap-head">ESSLCE Examiner Traps</strong>
+  <ul>
+    <li><strong>Calvin cycle stage swap:</strong> joining CO<sub>2</sub> + RuBP = <em>carbon fixation</em>; using ATP/NADPH to make G3P = <em>reduction</em>; remaking RuBP = <em>regeneration</em>.</li>
+    <li><strong>Limiting CO<sub>2</sub> effect:</strong> without CO<sub>2</sub>, the Calvin cycle stalls → ADP/NADP<sup>+</sup> stop regenerating → the <em>light-dependent reactions also slow down</em>!</li>
+    <li><strong>ATP per glucose count:</strong> glycolysis alone = <strong>2 net ATP</strong> (4 gross − 2 invested); complete aerobic oxidation (Grade 12 textbook) = <strong>36 net ATP</strong> (or up to 38 in prokaryotes).</li>
+    <li><strong>Final electron acceptor:</strong> aerobic ETC uses <strong>O<sub>2</sub></strong> (forms H<sub>2</sub>O); glycolysis/fermentation has <em>no ETC</em> (pyruvate or acetaldehyde accepts e<sup>−</sup> from NADH).</li>
+  </ul>
+</div>
+
+    <div class="unit-foot">
+      <span>MoE New Curriculum · Grade 12 Biology</span>
+      <a class="practice-link" href="../exams/biology/grade-12-biology.html">Practice Grade 12 Biology →</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="unit-card" id="g12-u4" data-uid="g12-u4" data-grade="12" data-unit="4">
+  <div class="unit-head">
+    <div class="unit-title-wrap">
+      <div class="unit-kicker">Grade 12 · Unit 4 · 64 ESSLCE Qs</div>
+      <h3 class="unit-title">Evolution</h3>
+    </div>
+    <div class="unit-actions">
+      <button type="button" class="u-btn bm-toggle" aria-pressed="false">☆ Save</button>
+      <button type="button" class="u-btn done-toggle" aria-pressed="false">Mark Read</button>
+    </div>
+  </div>
+  <div class="unit-body">
+    
+<div class="intuition-box"><strong>Core intuition:</strong> Evolution is genetic change in a <strong>population</strong> across generations (individuals do not evolve—populations do!). Natural selection acts on existing heritable variation, while genetic drift, mutation, gene flow, and non-random mating shift allele frequencies away from Hardy–Weinberg equilibrium.</div>
+<h4>Origin of Life &amp; Evolutionary Theories</h4>
+<ul>
+  <li><strong>Origin of life theories:</strong> <em>Special creation</em> (supernatural); <em>Spontaneous generation</em> (disproved by <strong>Redi</strong>'s gauze-flask maggot experiment &amp; <strong>Pasteur</strong>'s swan-neck flask); <em>Eternity of life / Cosmozoan (Panspermia)</em> (life came from space); <em>Chemical evolution / Abiogenesis</em> (<strong>Oparin–Haldane</strong> hypothesis tested by <strong>Miller–Urey</strong> spark-discharge experiment yielding amino acids from CH<sub>4</sub>, NH<sub>3</sub>, H<sub>2</sub>, H<sub>2</sub>O).</li>
+  <li><strong>Lamarck vs Darwin:</strong> <em>Lamarck</em> claimed inheritance of acquired traits (giraffe stretching neck — disproved). <em>Darwin</em> proposed <strong>natural selection</strong> (variation + overproduction + struggle + differential survival/reproduction).</li>
+</ul>
+<h4>Evidence for Evolution &amp; Speciation</h4>
+<ul>
+  <li><strong>Comparative anatomy:</strong> <em>Homologous structures</em> (same bone plan, e.g., human/cat/whale/bat forelimb → <strong>divergent evolution</strong>). <em>Analogous structures</em> (different origin, same function, e.g., insect wing vs bird wing → <strong>convergent evolution</strong>). <em>Vestigial</em> (appendix, whale pelvis).</li>
+  <li><strong>Molecular biology:</strong> universal genetic code, DNA/cytochrome-c similarity (chimpanzee ~99% similar to humans!).</li>
+  <li><strong>Fossils &amp; Ethiopian hominids:</strong> <em>Ardipithecus ramidus</em> (<strong>Ardi</strong>, ~4.4 Ma) → <em>Australopithecus afarensis</em> (<strong>Lucy</strong> / Dinknesh, ~3.2 Ma) → <em>Homo habilis</em> → <em>Homo erectus</em> → <em>Homo sapiens</em> (increasing cranial capacity &amp; bipedalism).</li>
+  <li><strong>Speciation:</strong> <em>Allopatric</em> (geographic barrier splits population first) vs <em>Sympatric</em> (reproductive isolation within same area first).</li>
+</ul>
+
+<figure class="bio-fig">
+  <svg viewBox="0 0 600 160" role="img" aria-label="Three modes of natural selection: stabilizing, directional, disruptive">
+    <rect x="8" y="8" width="184" height="144" rx="12" fill="var(--elev)" stroke="var(--border)" stroke-width="1.5"/>
+    <rect x="208" y="8" width="184" height="144" rx="12" fill="var(--elev)" stroke="var(--border)" stroke-width="1.5"/>
+    <rect x="408" y="8" width="184" height="144" rx="12" fill="var(--elev)" stroke="var(--border)" stroke-width="1.5"/>
+    <!-- Stabilizing -->
+    <text x="100" y="29" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="700">STABILIZING</text>
+    <path d="M26 116 Q60 116 74 82 Q100 32 126 82 Q140 116 174 116" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="3,3"/>
+    <path d="M48 116 Q78 116 88 68 Q100 22 112 68 Q122 116 152 116" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.2"/>
+    <text x="100" y="137" text-anchor="middle" fill="var(--muted)" font-size="9.5">Favors intermediate (↓ variance)</text>
+    <!-- Directional -->
+    <text x="300" y="29" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="700">DIRECTIONAL</text>
+    <path d="M226 116 Q256 116 270 82 Q292 38 314 82 Q328 116 356 116" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="3,3"/>
+    <path d="M254 116 Q288 116 306 76 Q328 32 350 76 Q364 116 378 116" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.2"/>
+    <text x="300" y="137" text-anchor="middle" fill="var(--muted)" font-size="9.5">Shifts toward ONE extreme</text>
+    <!-- Disruptive -->
+    <text x="500" y="29" text-anchor="middle" fill="var(--warn)" font-size="12" font-weight="700">DISRUPTIVE</text>
+    <path d="M426 116 Q460 116 474 82 Q500 38 526 82 Q540 116 574 116" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="3,3"/>
+    <path d="M426 116 Q442 110 456 62 Q468 38 480 86 Q500 115 520 86 Q532 38 544 62 Q558 110 574 116" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="2.2"/>
+    <text x="500" y="137" text-anchor="middle" fill="var(--muted)" font-size="9.5">Favors BOTH extremes (bimodal)</text>
+  </svg>
+  <figcaption>Dashed curve = original population; solid curve = after natural selection. Stabilizing is also called normalizing selection.</figcaption>
+</figure>
+
+<h4>Hardy–Weinberg Equilibrium &amp; Radiometric Dating (Worked)</h4>
+<div class="formula-box">Alleles:   p + q = 1         Genotypes:  p² + 2pq + q² = 1
+  p² = AA (homozygous dom.)   2pq = Aa (heterozygote)   q² = aa (homozygous rec.)
+Worked example: If dominant allele p = 0.8 → q = 1 − 0.8 = 0.2
+  Heterozygote frequency (2pq) = 2 × 0.8 × 0.2 = 0.32 (32%)
+
+5 Hardy–Weinberg conditions (NO evolution if ALL hold):
+  1. Large population (no drift)  2. Random mating  3. No mutation  4. No gene flow  5. No natural selection
+
+Carbon-14 half-life = 5,730 years:
+  100% → 50% (1 half-life: 5,730 y) → 25% (11,460 y) → 12.5% (17,190 y) → 6.25% (22,920 y)</div>
+<p><strong>Point mutation types:</strong> <em>Silent</em> (same amino acid), <em>Missense</em> (different amino acid — e.g., sickle cell GAG→GTG), <em>Nonsense</em> (creates premature stop codon), <em>Frameshift</em> (insertion/deletion shifts entire reading frame).</p>
+<div class="trap-box">
+  <strong class="trap-head">ESSLCE Examiner Traps</strong>
+  <ul>
+    <li><strong>Selection mode swap:</strong> <em>Stabilizing (= normalizing)</em> favors the <strong>intermediate</strong>; <em>Directional</em> favors <strong>one extreme</strong>; <em>Disruptive</em> favors <strong>both extremes</strong>.</li>
+    <li><strong>Hominid timeline reversal:</strong> <em>Ardipithecus → Australopithecus → Homo habilis → Homo erectus → Homo sapiens</em>.</li>
+    <li><strong>Homologous vs analogous swap:</strong> shared ancestry/bone plan = <strong>homologous</strong> (divergent); similar function/different origin = <strong>analogous</strong> (convergent).</li>
+    <li><strong>HW trap:</strong> given dominant allele <code>p</code>, find <code>q = 1 − p</code> first—never plug <code>p</code> directly as <code>2p</code> for heterozygotes!</li>
+  </ul>
+</div>
+
+    <div class="unit-foot">
+      <span>MoE New Curriculum · Grade 12 Biology</span>
+      <a class="practice-link" href="../exams/biology/grade-12-biology.html">Practice Grade 12 Biology →</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="unit-card" id="g12-u5" data-uid="g12-u5" data-grade="12" data-unit="5">
+  <div class="unit-head">
+    <div class="unit-title-wrap">
+      <div class="unit-kicker">Grade 12 · Unit 5 · 50 ESSLCE Qs</div>
+      <h3 class="unit-title">Human Body System</h3>
+    </div>
+    <div class="unit-actions">
+      <button type="button" class="u-btn bm-toggle" aria-pressed="false">☆ Save</button>
+      <button type="button" class="u-btn done-toggle" aria-pressed="false">Mark Read</button>
+    </div>
+  </div>
+  <div class="unit-body">
+    
+<div class="intuition-box"><strong>Core intuition:</strong> Two coordinated control systems run the body: the <strong>nervous system</strong> delivers fast, millisecond electrical/synaptic signals, while the <strong>endocrine system</strong> broadcasts slower, longer-lasting chemical hormones through the bloodstream.</div>
+<h4>Nervous System Divisions &amp; Brain</h4>
+<ul>
+  <li><strong>CNS:</strong> <strong>Brain + Spinal cord</strong> (protected by cranium/vertebrae, <strong>meninges</strong> [dura → arachnoid → pia], and <strong>CSF</strong>).</li>
+  <li><strong>PNS:</strong> Cranial &amp; spinal nerves — <em>Somatic</em> (voluntary skeletal muscle) and <em>Autonomic</em> (involuntary): <strong>Sympathetic</strong> ("fight or flight": ↑heart rate, dilates pupils) vs <strong>Parasympathetic</strong> ("rest and digest": ↓heart rate, stimulates digestion).</li>
+  <li><strong>Brain regions:</strong> <em>Cerebrum</em> (conscious thought, memory, senses, voluntary movement), <em>Cerebellum</em> (balance, posture, motor coordination), <em>Medulla oblongata</em> (breathing, heartbeat, blood pressure), <em>Hypothalamus</em> (homeostasis, thirst, temp, links to pituitary), <em>Thalamus</em> (sensory relay).</li>
+  <li><strong>Reflex arc order:</strong> Stimulus → Receptor → Sensory (afferent) neuron → Interneuron (spinal cord) → Motor (efferent) neuron → Effector (muscle/gland).</li>
+</ul>
+
+<figure class="bio-fig">
+  <svg viewBox="0 0 600 185" role="img" aria-label="Neuron action potential membrane voltage curve">
+    <rect x="8" y="8" width="584" height="169" rx="12" fill="var(--elev)" stroke="var(--border)" stroke-width="1.5"/>
+    <!-- Axes -->
+    <line x1="68" y1="145" x2="555" y2="145" stroke="var(--text)" stroke-width="1.5"/>
+    <line x1="68" y1="145" x2="68" y2="25" stroke="var(--text)" stroke-width="1.5"/>
+    <!-- Threshold -->
+    <line x1="68" y1="104" x2="555" y2="104" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4,4"/>
+    <text x="61" y="108" text-anchor="end" fill="var(--muted)" font-size="9.5">-55 mV</text>
+    <text x="61" y="121" text-anchor="end" fill="var(--muted)" font-size="9.5">-70 mV</text>
+    <text x="61" y="42" text-anchor="end" fill="var(--muted)" font-size="9.5">+30 mV</text>
+    <text x="310" y="165" text-anchor="middle" fill="var(--muted)" font-size="11">Time (ms)</text>
+    <text x="22" y="86" text-anchor="middle" fill="var(--muted)" font-size="10.5" transform="rotate(-90 22 86)">Potential (mV)</text>
+    <!-- Curve -->
+    <path d="M68 118 L145 118 L178 104 L215 39 L246 42 L292 128 Q325 142 365 120 L540 118" fill="none" stroke="var(--accent)" stroke-width="2.8"/>
+    <text x="108" y="133" text-anchor="middle" fill="var(--muted)" font-size="9">Resting</text>
+    <text x="165" y="70" text-anchor="end" fill="var(--accent)" font-size="10" font-weight="700">Depolarization</text>
+    <text x="165" y="82" text-anchor="end" fill="var(--muted)" font-size="8.8">(Na⁺ rushes IN)</text>
+    <text x="232" y="30" text-anchor="middle" fill="var(--text)" font-size="10" font-weight="700">Peak (+30 mV)</text>
+    <text x="285" y="70" text-anchor="start" fill="var(--warn)" font-size="10" font-weight="700">Repolarization</text>
+    <text x="285" y="82" text-anchor="start" fill="var(--muted)" font-size="8.8">(K⁺ rushes OUT)</text>
+    <text x="325" y="141" text-anchor="middle" fill="#e11d48" font-size="8.8" font-weight="600">Hyperpolarization</text>
+    <text x="455" y="108" text-anchor="middle" fill="var(--muted)" font-size="9">Na⁺/K⁺ pump restores 3 Na⁺ out / 2 K⁺ in</text>
+  </svg>
+  <figcaption>All-or-nothing impulse: threshold (-55 mV) triggers voltage-gated Na⁺ channels; repolarization opens voltage-gated K⁺ channels. Presynaptic terminal uses Ca²⁺ influx to release neurotransmitters.</figcaption>
+</figure>
+
+<p><strong>Synapse transmission order:</strong> Action potential arrives at axon terminal → voltage-gated <strong>Ca<sup>2+</sup> channels open</strong> (Ca<sup>2+</sup> enters presynaptic cell) → synaptic vesicles release neurotransmitter by exocytosis → binds postsynaptic receptors → <strong>Na<sup>+</sup> rushes IN</strong> (depolarizes postsynaptic cell) → neurotransmitter cleared/broken down.</p>
+<h4>Sensory Organs: Skin, Eye &amp; Ear</h4>
+<ul>
+  <li><strong>Skin layers (outside → inside):</strong> <em>Epidermis</em> (stratum corneum, pigment/melanin) → <em>Dermis</em> (sweat/sebaceous glands, hair follicles, blood vessels, Pacinian/Meissner touch receptors) → <em>Hypodermis</em> (subcutaneous <strong>fat insulation, cushioning, energy storage</strong>).</li>
+  <li><strong>Eye:</strong> <em>Cornea</em> (primary refraction) → <em>Iris/Pupil</em> (light control) → <em>Lens</em> (accommodation) → <em>Retina</em> (<strong>rods</strong> = dim light/B&amp;W; <strong>cones</strong> = bright light/color at fovea) → <em>Optic nerve</em>. <em>Myopia</em> (nearsighted → concave lens); <em>Hyperopia</em> (farsighted → convex lens).</li>
+  <li><strong>Ear:</strong> Outer (pinna, canal, eardrum) → Middle (ossicles: <strong>malleus, incus, stapes</strong> amplify sound; Eustachian tube) → Inner (<strong>cochlea</strong> = hearing; <strong>semicircular canals</strong> = rotational balance / dizziness after spinning!).</li>
+</ul>
+<h4>Endocrine Glands &amp; Key Hormones</h4>
+<div class="tbl-wrap"><table class="bio-tbl"><thead><tr><th>Gland</th><th>Hormone(s)</th><th>Main Effect</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Gland">Anterior Pituitary</div></td><td><div class="cell-val" data-label="Hormone(s)">GH, TSH, ACTH, FSH, LH, Prolactin</div></td><td><div class="cell-val" data-label="Main Effect">Master gland: growth &amp; controls thyroid, adrenal cortex, gonads</div></td></tr><tr><td><div class="cell-val" data-label="Gland">Posterior Pituitary (stores)</div></td><td><div class="cell-val" data-label="Hormone(s)"><strong>ADH</strong> &amp; <strong>Oxytocin</strong></div></td><td><div class="cell-val" data-label="Main Effect">ADH: kidney water reabsorption; Oxytocin: uterine contraction/milk letdown</div></td></tr><tr><td><div class="cell-val" data-label="Gland">Thyroid &amp; Parathyroid</div></td><td><div class="cell-val" data-label="Hormone(s)">Thyroxine (T<sub>3</sub>/T<sub>4</sub>), Calcitonin · <strong>PTH</strong></div></td><td><div class="cell-val" data-label="Main Effect">Thyroxine: metabolic rate. PTH <strong>↑ blood Ca<sup>2+</sup></strong>; Calcitonin ↓ blood Ca<sup>2+</sup></div></td></tr><tr><td><div class="cell-val" data-label="Gland">Pancreas (Islets of Langerhans)</div></td><td><div class="cell-val" data-label="Hormone(s)"><strong>Insulin</strong> (β) &amp; <strong>Glucagon</strong> (α)</div></td><td><div class="cell-val" data-label="Main Effect">Insulin ↓ blood glucose; Glucagon ↑ blood glucose</div></td></tr><tr><td><div class="cell-val" data-label="Gland">Adrenal Glands</div></td><td><div class="cell-val" data-label="Hormone(s)">Adrenaline (medulla) · Cortisol/Aldosterone (cortex)</div></td><td><div class="cell-val" data-label="Main Effect">Fight-or-flight response; stress &amp; Na<sup>+</sup>/water balance</div></td></tr><tr><td><div class="cell-val" data-label="Gland">Gonads</div></td><td><div class="cell-val" data-label="Hormone(s)">Estrogen/Progesterone (ovaries) · Testosterone (testes)</div></td><td><div class="cell-val" data-label="Main Effect">Menstrual cycle, pregnancy, secondary sex traits, spermatogenesis</div></td></tr></tbody></table></div>
+<div class="trap-box">
+  <strong class="trap-head">ESSLCE Examiner Traps</strong>
+  <ul>
+    <li><strong>CNS vs PNS error:</strong> the <strong>spinal cord</strong> is <em>CNS</em>; sympathetic &amp; parasympathetic nerves are <em>PNS</em>!</li>
+    <li><strong>Synapse ion order:</strong> <strong>Ca<sup>2+</sup></strong> enters the <em>presynaptic</em> terminal first; <strong>Na<sup>+</sup></strong> enters the <em>postsynaptic</em> cell to depolarize it (NOT K<sup>+</sup>!).</li>
+    <li><strong>Skin-layer swap:</strong> fat insulation/energy storage = <strong>hypodermis</strong>; sweat glands/receptors/follicles = <strong>dermis</strong>; dead keratinized protection = <strong>epidermis</strong>.</li>
+    <li><strong>Ear balance vs hearing:</strong> <strong>semicircular canals</strong> = dynamic balance/spinning sensation; <strong>cochlea</strong> = hearing.</li>
+  </ul>
+</div>
+
+    <div class="unit-foot">
+      <span>MoE New Curriculum · Grade 12 Biology</span>
+      <a class="practice-link" href="../exams/biology/grade-12-biology.html">Practice Grade 12 Biology →</a>
+    </div>
+  </div>
+</article>
+
+
+<article class="unit-card" id="g12-u6" data-uid="g12-u6" data-grade="12" data-unit="6">
+  <div class="unit-head">
+    <div class="unit-title-wrap">
+      <div class="unit-kicker">Grade 12 · Unit 6 · 15 ESSLCE Qs</div>
+      <h3 class="unit-title">Climate Change</h3>
+    </div>
+    <div class="unit-actions">
+      <button type="button" class="u-btn bm-toggle" aria-pressed="false">☆ Save</button>
+      <button type="button" class="u-btn done-toggle" aria-pressed="false">Mark Read</button>
+    </div>
+  </div>
+  <div class="unit-body">
+    
+<div class="intuition-box"><strong>Core intuition:</strong> The natural <strong>greenhouse effect</strong> keeps Earth habitable by trapping infrared heat. Burning fossil fuels, deforestation, and agriculture inject excess CO<sub>2</sub>, CH<sub>4</sub>, and N<sub>2</sub>O—amplifying heat retention and shifting long-term weather patterns (climate change).</div>
+<h4>Major Atmospheric Changes &amp; Pollutants</h4>
+<div class="tbl-wrap"><table class="bio-tbl"><thead><tr><th>Issue</th><th>Primary Cause / Gases</th><th>Mechanism &amp; Consequence</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Issue">Global Warming / Climate Change</div></td><td><div class="cell-val" data-label="Primary Cause / Gases"><strong>CO<sub>2</sub></strong> (fossil fuels, deforestation), <strong>CH<sub>4</sub></strong> (livestock, landfills), N<sub>2</sub>O, HFCs</div></td><td><div class="cell-val" data-label="Mechanism &amp; Consequence">Traps outgoing IR radiation → ↑ global temp, sea-level rise, droughts, extreme storms, shifting biomes &amp; crop stress</div></td></tr><tr><td><div class="cell-val" data-label="Issue">Ozone Layer Depletion</div></td><td><div class="cell-val" data-label="Primary Cause / Gases"><strong>CFCs</strong> (chlorofluorocarbons — old refrigerants, aerosols)</div></td><td><div class="cell-val" data-label="Mechanism &amp; Consequence">UV breaks CFCs releasing Cl radicals that catalyze O<sub>3</sub> → O<sub>2</sub> in the <strong>stratosphere</strong> → ↑ UV-B radiation (skin cancer, cataracts, mutations)</div></td></tr><tr><td><div class="cell-val" data-label="Issue">Acid Rain</div></td><td><div class="cell-val" data-label="Primary Cause / Gases"><strong>SO<sub>2</sub> &amp; NO<sub>x</sub></strong> (fossil fuels, industry)</div></td><td><div class="cell-val" data-label="Mechanism &amp; Consequence">React with rainwater → H<sub>2</sub>SO<sub>4</sub> / HNO<sub>3</sub> → acidifies lakes, kills fish, leaches soil nutrients, damages leaves &amp; buildings</div></td></tr></tbody></table></div>
+<h4>International Agreements &amp; Ethiopia's Green Legacy</h4>
+<ul>
+  <li><strong>UNFCCC (1992):</strong> UN framework treaty aiming to stabilize greenhouse gas concentrations to prevent dangerous human interference with the climate system.</li>
+  <li><strong>Kyoto Protocol (1997; entered force 2005):</strong> first binding treaty obligating developed nations to cut GHG emissions (~5% below 1990 levels during 2008–2012).</li>
+  <li><strong>Paris Agreement (2015):</strong> global pledge to hold warming well below 2 °C (pursuing 1.5 °C) via nationally determined contributions.</li>
+  <li><strong>Ethiopia's Green Legacy Initiative:</strong> national reforestation/afforestation campaign planting billions of seedlings to combat desertification, restore watersheds, increase carbon sinks, and support climate resilience.</li>
+</ul>
+<div class="trap-box">
+  <strong class="trap-head">ESSLCE Examiner Traps</strong>
+  <ul>
+    <li><strong>Global warming cycle swap:</strong> human-driven global warming is linked primarily to the <strong>carbon cycle</strong> (CO<sub>2</sub>, CH<sub>4</sub>)—NOT the phosphorus cycle!</li>
+    <li><strong>CFC effect reversal:</strong> CFCs <strong>destroy stratospheric ozone (O<sub>3</sub>)</strong> and <em>reduce</em> UV absorption (they do NOT increase UV blocking or act by making HCl with H<sup>+</sup>).</li>
+    <li><strong>Acid rain pollutant swap:</strong> acid rain comes from <strong>SO<sub>2</sub> and NO<sub>x</sub></strong>—NOT CO<sub>2</sub> alone or CFCs.</li>
+  </ul>
+</div>
+
+    <div class="unit-foot">
+      <span>MoE New Curriculum · Grade 12 Biology</span>
+      <a class="practice-link" href="../exams/biology/grade-12-biology.html">Practice Grade 12 Biology →</a>
+    </div>
+  </div>
+</article>
+
+    </section>
+  </main>
+
+  <a class="back-top" href="#top" aria-label="Back to top">↑ Top</a>
+  <script>
+(function () {
+  const THEME_KEY = "bio_notes_theme_v1";
+  const DONE_KEY = "bio_notes_done_v1";
+  const BM_KEY = "bio_notes_bm_v1";
+  const THEMES = [
+    { id: "charcoal", label: "Charcoal" },
+    { id: "oled", label: "OLED" },
+    { id: "paper", label: "Paper" },
+    { id: "sepia", label: "Sepia" }
+  ];
+
+  const root = document.documentElement;
+  const themeBtn = document.getElementById("themeBtn");
+  const searchInput = document.getElementById("searchInput");
+  const searchClear = document.getElementById("searchClear");
+  const searchStatus = document.getElementById("searchStatus");
+  const progressText = document.getElementById("progressText");
+  const progressFill = document.getElementById("progressFill");
+  const cards = Array.from(document.querySelectorAll(".unit-card"));
+  const pills = Array.from(document.querySelectorAll(".jump-pill"));
+  const fltBtns = Array.from(document.querySelectorAll(".flt-btn"));
+
+  function loadSet(key) {
+    try {
+      const raw = JSON.parse(localStorage.getItem(key) || "[]");
+      return new Set(Array.isArray(raw) ? raw : []);
+    } catch (e) {
+      return new Set();
+    }
+  }
+  function saveSet(key, set) {
+    try { localStorage.setItem(key, JSON.stringify(Array.from(set))); } catch (e) {}
+  }
+
+  let doneSet = loadSet(DONE_KEY);
+  let bmSet = loadSet(BM_KEY);
+  let activeFilter = "all";
+
+  function applyTheme(id) {
+    const valid = THEMES.find(t => t.id === id) || THEMES[0];
+    root.setAttribute("data-theme", valid.id);
+    if (themeBtn) themeBtn.textContent = valid.label;
+    try { localStorage.setItem(THEME_KEY, valid.id); } catch (e) {}
+  }
+  const savedTheme = (function () {
+    try { return localStorage.getItem(THEME_KEY) || "charcoal"; } catch (e) { return "charcoal"; }
+  })();
+  applyTheme(savedTheme);
+
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      const cur = root.getAttribute("data-theme") || "charcoal";
+      const idx = THEMES.findIndex(t => t.id === cur);
+      applyTheme(THEMES[(idx + 1) % THEMES.length].id);
+    });
+  }
+
+  function syncUI() {
+    const total = cards.length;
+    let doneCount = 0;
+    cards.forEach(card => {
+      const uid = card.getAttribute("data-uid");
+      const isDone = doneSet.has(uid);
+      const isBm = bmSet.has(uid);
+      if (isDone) doneCount++;
+      const doneBtn = card.querySelector(".done-toggle");
+      const bmBtn = card.querySelector(".bm-toggle");
+      if (doneBtn) {
+        doneBtn.classList.toggle("active", isDone);
+        doneBtn.setAttribute("aria-pressed", String(isDone));
+        doneBtn.textContent = isDone ? "✓ Read" : "Mark Read";
+      }
+      if (bmBtn) {
+        bmBtn.classList.toggle("active", isBm);
+        bmBtn.setAttribute("aria-pressed", String(isBm));
+        bmBtn.textContent = isBm ? "★ Saved" : "☆ Save";
+      }
+    });
+    pills.forEach(p => {
+      const uid = p.getAttribute("data-uid");
+      p.classList.toggle("is-done", doneSet.has(uid));
+    });
+    if (progressText) progressText.textContent = doneCount + " / " + total + " units read";
+    if (progressFill) progressFill.style.width = (total ? Math.round((doneCount / total) * 100) : 0) + "%";
+    applyFilters();
+  }
+
+  function applyFilters() {
+    const q = (searchInput ? searchInput.value : "").trim().toLowerCase();
+    let visible = 0;
+    cards.forEach(card => {
+      const uid = card.getAttribute("data-uid");
+      let show = true;
+      if (activeFilter === "bookmarked" && !bmSet.has(uid)) show = false;
+      if (activeFilter === "unread" && doneSet.has(uid)) show = false;
+      if (show && q) {
+        const hay = (card.textContent || "").toLowerCase();
+        if (!hay.includes(q)) show = false;
+      }
+      card.classList.toggle("hidden", !show);
+      if (show) visible++;
+    });
+    if (searchStatus) {
+      searchStatus.textContent = (q || activeFilter !== "all")
+        ? (visible + " of " + cards.length + " units")
+        : (cards.length + " units • 900 ESSLCE Qs");
+    }
+  }
+
+  cards.forEach(card => {
+    const uid = card.getAttribute("data-uid");
+    const doneBtn = card.querySelector(".done-toggle");
+    const bmBtn = card.querySelector(".bm-toggle");
+    if (doneBtn) {
+      doneBtn.addEventListener("click", function () {
+        if (doneSet.has(uid)) doneSet.delete(uid); else doneSet.add(uid);
+        saveSet(DONE_KEY, doneSet);
+        syncUI();
+      });
+    }
+    if (bmBtn) {
+      bmBtn.addEventListener("click", function () {
+        if (bmSet.has(uid)) bmSet.delete(uid); else bmSet.add(uid);
+        saveSet(BM_KEY, bmSet);
+        syncUI();
+      });
+    }
+  });
+
+  fltBtns.forEach(btn => {
+    btn.addEventListener("click", function () {
+      activeFilter = btn.getAttribute("data-filter") || "all";
+      fltBtns.forEach(b => b.classList.toggle("active", b === btn));
+      applyFilters();
+    });
+  });
+
+  if (searchInput) searchInput.addEventListener("input", applyFilters);
+  if (searchClear) {
+    searchClear.addEventListener("click", function () {
+      if (searchInput) searchInput.value = "";
+      applyFilters();
+      if (searchInput) searchInput.focus();
+    });
+  }
+
+  syncUI();
+})();
+</script>
+</body>
+</html>

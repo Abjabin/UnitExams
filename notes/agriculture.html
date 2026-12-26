@@ -1,0 +1,1941 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Grade 12 Agriculture — Deep Short Notes</title>
+  <style>
+
+:root,
+[data-theme="dark"] {
+  --bg: #181a1b;
+  --bg-elev: #202325;
+  --bg-card: #1f2224;
+  --bg-soft: #262a2d;
+  --bg-code: #121415;
+  --border: #313639;
+  --border-strong: #40464a;
+  --text: #e8eaed;
+  --text-muted: #a3abb2;
+  --text-dim: #7c858d;
+  --accent: #10b981;
+  --accent-soft: rgba(16, 185, 129, 0.14);
+  --accent-border: rgba(16, 185, 129, 0.38);
+  --accent-strong: #34d399;
+  --warn: #f59e0b;
+  --warn-soft: rgba(245, 158, 11, 0.12);
+  --warn-border: rgba(245, 158, 11, 0.36);
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+}
+
+[data-theme="oled"] {
+  --bg: #000000;
+  --bg-elev: #0a0c0d;
+  --bg-card: #0e1011;
+  --bg-soft: #161a1b;
+  --bg-code: #050606;
+  --border: #22272a;
+  --border-strong: #32393d;
+  --text: #f0f2f4;
+  --text-muted: #a5aeb5;
+  --text-dim: #747e86;
+  --accent: #10b981;
+  --accent-soft: rgba(16, 185, 129, 0.16);
+  --accent-border: rgba(16, 185, 129, 0.42);
+  --accent-strong: #34d399;
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.12);
+  --warn-border: rgba(251, 191, 36, 0.38);
+  --shadow: none;
+}
+
+[data-theme="paper"] {
+  --bg: #f7f4ee;
+  --bg-elev: #fffdf8;
+  --bg-card: #fffdf9;
+  --bg-soft: #efeae0;
+  --bg-code: #ece6da;
+  --border: #ddd5c7;
+  --border-strong: #c8beac;
+  --text: #1e2124;
+  --text-muted: #4d545b;
+  --text-dim: #6f767e;
+  --accent: #059669;
+  --accent-soft: rgba(16, 185, 129, 0.12);
+  --accent-border: rgba(5, 150, 105, 0.35);
+  --accent-strong: #047857;
+  --warn: #b45309;
+  --warn-soft: rgba(245, 158, 11, 0.12);
+  --warn-border: rgba(180, 83, 9, 0.35);
+  --shadow: 0 2px 10px rgba(30, 33, 36, 0.06);
+}
+
+[data-theme="sepia"] {
+  --bg: #efe5d1;
+  --bg-elev: #f7efe0;
+  --bg-card: #f8f1e3;
+  --bg-soft: #e6d8be;
+  --bg-code: #e2d3b8;
+  --border: #d2c1a3;
+  --border-strong: #bba685;
+  --text: #2e2418;
+  --text-muted: #5b4b36;
+  --text-dim: #7a6850;
+  --accent: #059669;
+  --accent-soft: rgba(16, 185, 129, 0.13);
+  --accent-border: rgba(5, 150, 105, 0.38);
+  --accent-strong: #047857;
+  --warn: #a14b0c;
+  --warn-soft: rgba(217, 119, 6, 0.12);
+  --warn-border: rgba(161, 75, 12, 0.36);
+  --shadow: 0 2px 10px rgba(46, 36, 24, 0.08);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 122px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 15.5px;
+  line-height: 1.64;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* Baseline-locked superscript & subscript */
+sup, sub {
+  font-size: 0.72em;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+sup { top: -0.45em; }
+sub { bottom: -0.25em; }
+
+/* Clean 3-part sticky header */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: var(--bg-elev);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.topbar-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  height: 52px;
+  padding: 0 12px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.hub-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  text-decoration: none;
+  color: var(--accent-strong);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  white-space: nowrap;
+}
+.hub-link:hover { filter: brightness(1.08); }
+
+.brand-title {
+  margin: 0;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  background: var(--bg-soft);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  padding: 6px 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.theme-btn:hover { border-color: var(--accent); color: var(--accent-strong); }
+
+/* Reading progress thin bar */
+.progress-track {
+  width: 100%;
+  height: 3px;
+  background: var(--bg-soft);
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  transition: width 0.25s ease;
+}
+
+/* Pill navigation strip */
+.pill-bar {
+  position: sticky;
+  top: 55px;
+  z-index: 50;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.pill-scroll {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 8px 12px;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.pill-scroll::-webkit-scrollbar { display: none; }
+
+.unit-pill {
+  flex: 0 0 auto;
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 999px;
+  color: var(--text-muted);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+.unit-pill:hover {
+  color: var(--text);
+  border-color: var(--accent-border);
+}
+.unit-pill.active {
+  color: #ffffff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.unit-pill.is-done {
+  border-color: var(--accent-border);
+  color: var(--accent-strong);
+}
+.unit-pill.active.is-done {
+  color: #ffffff;
+}
+
+/* Main container */
+.page-wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 16px 12px 72px;
+}
+
+/* Hero / Intro card */
+.hero {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 14px;
+  padding: 16px 16px 14px;
+  margin-bottom: 14px;
+}
+.hero h2 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+}
+.hero p {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.stat-box {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 10px;
+  text-align: center;
+}
+.stat-num {
+  display: block;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--accent-strong);
+  line-height: 1.15;
+}
+.stat-lbl {
+  display: block;
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-top: 2px;
+}
+
+/* Controls bar (Search + Filter) */
+.controls {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  margin-bottom: 12px;
+  align-items: center;
+}
+.search-wrap {
+  position: relative;
+}
+.search-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 36px 0 12px;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  outline: none;
+}
+.search-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+.search-clear {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 16px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.search-clear.visible { display: inline-flex; }
+
+.filter-btn {
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.filter-btn.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+.search-meta {
+  font-size: 12.5px;
+  color: var(--text-dim);
+  margin: 0 0 10px;
+  min-height: 18px;
+}
+
+/* Strand group label */
+.strand-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 22px 0 10px;
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-strong);
+}
+.strand-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* Unit card */
+.unit-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  margin-bottom: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.unit-card.hidden-by-filter { display: none; }
+
+.unit-header {
+  padding: 14px 16px;
+  background: var(--bg-elev);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.unit-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.unit-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+.unit-pages {
+  font-size: 11.5px;
+  color: var(--text-dim);
+  font-weight: 600;
+}
+.unit-title {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.unit-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-soft);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.action-btn:hover { color: var(--text); border-color: var(--accent-border); }
+.action-btn.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+.unit-body {
+  padding: 15px 16px 18px;
+}
+
+.unit-body h3 {
+  margin: 18px 0 8px;
+  font-size: 15.5px;
+  font-weight: 750;
+  color: var(--text);
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border);
+}
+.unit-body h3:first-child { margin-top: 2px; }
+
+.unit-body h4 {
+  margin: 12px 0 5px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent-strong);
+}
+
+.unit-body p {
+  margin: 0 0 9px;
+  font-size: 14.5px;
+}
+
+.unit-body ul, .unit-body ol {
+  margin: 4px 0 10px;
+  padding-left: 19px;
+  font-size: 14.25px;
+}
+.unit-body li {
+  margin-bottom: 4px;
+}
+
+/* Intuition / Mechanism box */
+.intuition-box {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-left: 3px solid var(--accent);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin: 0 0 14px;
+  font-size: 14px;
+}
+.intuition-box strong {
+  color: var(--accent-strong);
+}
+
+/* Formula / Calculation box */
+.calc-box {
+  background: var(--bg-code);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin: 10px 0 12px;
+  font-size: 13.75px;
+}
+.calc-title {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+  margin-bottom: 5px;
+}
+
+/* Key terms compact grid */
+.terms-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px;
+  margin: 8px 0 12px;
+}
+.term-item {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 8px 10px;
+  font-size: 13.25px;
+  line-height: 1.48;
+}
+.term-item strong {
+  display: block;
+  color: var(--accent-strong);
+  margin-bottom: 2px;
+  font-size: 13.25px;
+}
+
+/* Exam Trap / Review callout */
+.trap-box {
+  background: var(--warn-soft);
+  border: 1px solid var(--warn-border);
+  border-left: 3px solid var(--warn);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin: 14px 0 8px;
+  font-size: 13.75px;
+}
+.trap-box .trap-head {
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--warn);
+  margin-bottom: 5px;
+}
+.trap-box ul { margin: 4px 0 0; padding-left: 18px; }
+
+/* Responsive tables — EVERY <td> value wrapped in .cell-val CSS grid */
+.table-wrap {
+  margin: 10px 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg-elev);
+}
+table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.25px;
+  line-height: 1.45;
+}
+table.data-table thead th {
+  background: var(--bg-soft);
+  color: var(--text);
+  font-weight: 700;
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border-strong);
+  font-size: 12.25px;
+}
+table.data-table tbody td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+table.data-table tbody tr:last-child td { border-bottom: none; }
+table.data-table tbody tr:nth-child(even) td { background: rgba(127, 127, 127, 0.035); }
+
+.cell-val {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2px;
+  word-break: break-word;
+}
+
+/* Mobile stacked card table layout at <= 620px (includes 360px phones) */
+@media (max-width: 620px) {
+  .stats-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .controls { grid-template-columns: 1fr; }
+  .table-wrap { border: none; background: transparent; overflow: visible; }
+  table.data-table,
+  table.data-table thead,
+  table.data-table tbody,
+  table.data-table th,
+  table.data-table td,
+  table.data-table tr {
+    display: block;
+    width: 100%;
+  }
+  table.data-table thead {
+    position: absolute;
+    left: -9999px;
+    top: -9999px;
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+  }
+  table.data-table tbody tr {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 8px;
+    padding: 4px 0;
+  }
+  table.data-table tbody td {
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  table.data-table tbody td:last-child { border-bottom: none; }
+  table.data-table tbody td .cell-val {
+    display: grid;
+    grid-template-columns: minmax(96px, 38%) 1fr;
+    gap: 8px;
+    align-items: start;
+  }
+  table.data-table tbody td .cell-val::before {
+    content: attr(data-label);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--accent-strong);
+    padding-top: 1px;
+  }
+}
+
+/* Inline SVG diagram frames */
+.diagram-box {
+  background: var(--bg-code);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  margin: 12px 0 14px;
+  overflow-x: auto;
+}
+.diagram-box svg {
+  display: block;
+  width: 100%;
+  max-width: 760px;
+  height: auto;
+  margin: 0 auto;
+}
+.diagram-cap {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--text-dim);
+  text-align: center;
+}
+
+/* Collapsible Review Answers */
+details.review-box {
+  margin-top: 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-soft);
+}
+details.review-box summary {
+  cursor: pointer;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  list-style: none;
+}
+details.review-box summary::-webkit-details-marker { display: none; }
+details.review-box summary::before {
+  content: "▸ ";
+  color: var(--accent-strong);
+}
+details.review-box[open] summary::before { content: "▾ "; }
+details.review-box .review-inner {
+  padding: 2px 12px 10px;
+  font-size: 13.5px;
+  border-top: 1px solid var(--border);
+}
+
+/* Footer */
+.page-footer {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 16px 12px 32px;
+  font-size: 12.5px;
+  color: var(--text-dim);
+  text-align: center;
+  border-top: 1px solid var(--border);
+}
+
+/* Floating Back-to-top button */
+.btt-btn {
+  position: fixed;
+  right: 14px;
+  bottom: 16px;
+  z-index: 55;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--accent-border);
+  background: var(--bg-elev);
+  color: var(--accent-strong);
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.btt-btn.visible { display: inline-flex; }
+
+mark.search-hit {
+  background: rgba(16, 185, 129, 0.28);
+  color: inherit;
+  padding: 0 2px;
+  border-radius: 3px;
+}
+
+@media print {
+  .topbar, .pill-bar, .controls, .unit-actions, .btt-btn { display: none !important; }
+  body { background: #fff; color: #000; }
+  .unit-card { box-shadow: none; break-inside: avoid; }
+}
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="hub-link" href="../index.html" aria-label="Back to Study Hub">‹ Hub</a>
+      <div class="header-title">Agriculture</div>
+      <button type="button" class="theme-btn" id="themeBtn" aria-label="Switch reading theme">
+        <span class="theme-dot" aria-hidden="true"></span>
+        <span id="themeLabel">Charcoal</span>
+      </button>
+    </div>
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Grade 12 Agriculture</h1>
+    <p class="hero-sub">
+      Comprehensive, offline-ready deep short notes covering all <strong>17 units</strong> (PDF pp. 1–302, Book pp. 1–293) of the Ethiopian Grade 12 Agriculture Student Textbook (MoE / Hawassa University, Aug 2023). Concept mechanisms first, exact taxonomy, structured tables, inline SVG diagrams, key ratios, and exam traps.
+    </p>
+    <div class="stat-strip">
+      <div class="stat-chip"><strong id="doneCount">0 / 17</strong> units read</div>
+      <div class="stat-chip"><strong id="bookmarkCount">0</strong> saved</div>
+      <div class="stat-chip"><strong>302</strong> PDF pages covered</div>
+    </div>
+  </section>
+
+  <nav class="controls-bar" aria-label="Unit navigation and search">
+    <div class="search-row">
+      <div class="search-box">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="search" id="searchInput" class="search-input" placeholder="Search crops, breeds, terms, formulas, exams…" aria-label="Search agriculture notes" />
+        <button type="button" id="searchClear" class="search-clear" aria-label="Clear search">×</button>
+      </div>
+      <button type="button" id="filterBookmarkedBtn" class="filter-btn" aria-pressed="false">☆ Saved</button>
+    </div>
+    <div class="search-meta" id="searchMeta" aria-live="polite"></div>
+    <div class="pill-strip" role="navigation" aria-label="Quick jump to unit">
+      <a class="unit-pill" href="#unit-1" data-unit="u1">U1 · Vegetables</a>
+      <a class="unit-pill" href="#unit-2" data-unit="u2">U2 · Fruits</a>
+      <a class="unit-pill" href="#unit-3" data-unit="u3">U3 · Roots &amp; Tubers</a>
+      <a class="unit-pill" href="#unit-4" data-unit="u4">U4 · Coffee, Tea &amp; Spices</a>
+      <a class="unit-pill" href="#unit-5" data-unit="u5">U5 · Biotech</a>
+      <a class="unit-pill" href="#unit-6" data-unit="u6">U6 · Beef Cattle</a>
+      <a class="unit-pill" href="#unit-7" data-unit="u7">U7 · Sheep &amp; Goat</a>
+      <a class="unit-pill" href="#unit-8" data-unit="u8">U8 · Camel</a>
+      <a class="unit-pill" href="#unit-9" data-unit="u9">U9 · Poultry</a>
+      <a class="unit-pill" href="#unit-10" data-unit="u10">U10 · Fishery</a>
+      <a class="unit-pill" href="#unit-11" data-unit="u11">U11 · Apiculture</a>
+      <a class="unit-pill" href="#unit-12" data-unit="u12">U12 · Nursery</a>
+      <a class="unit-pill" href="#unit-13" data-unit="u13">U13 · Agro-Forestry</a>
+      <a class="unit-pill" href="#unit-14" data-unit="u14">U14 · Soil &amp; Water</a>
+      <a class="unit-pill" href="#unit-15" data-unit="u15">U15 · Gender &amp; Nutrition</a>
+      <a class="unit-pill" href="#unit-16" data-unit="u16">U16 · Food Safety</a>
+      <a class="unit-pill" href="#unit-17" data-unit="u17">U17 · ICT in Agri</a>
+    </div>
+  </nav>
+
+  <main class="main-wrap">
+<div class="strand-label">Strand I · Crop Production &amp; Biotechnology (Units 1–5)</div>
+<article class="unit-card" id="unit-1" data-unit-id="u1"><div class="unit-header"><div class="unit-top-row"><span class="unit-badge">Unit 1</span><span class="unit-pages">PDF pp. 10–29 · Book pp. 1–20</span></div><h2 class="unit-title">Vegetable Crops Production and Management</h2><div class="unit-actions"><button type="button" class="action-btn" data-action="toggle-done" aria-pressed="false">○ Mark read</button><button type="button" class="action-btn" data-action="toggle-bookmark" aria-pressed="false">☆ Save</button></div></div><div class="unit-body">
+<div class="intuition-box"><strong>Core Mechanism:</strong> Unlike grain cereals harvested dry at maturity, <strong>vegetables are harvested fresh with 80–90% water content</strong>. That single fact explains almost everything about them: short growth cycles, high value per hectare, intense management, high perishability, and urgent postharvest cooling/handling.</div>
+
+<h3>1.1 Importance, Potentials &amp; Constraints in Ethiopia</h3>
+<ul>
+  <li><strong>Major Ethiopian vegetables:</strong> pepper, Ethiopian mustard/kale, onion, tomato, potato, chili, carrot, garlic, and cabbage (also green beans, asparagus, broccoli, celery, cucumber). Domestic staples: cabbage, tomato, garlic; main exports: <strong>green beans, peas, tomato, and chili</strong> (to Middle East, Europe, Djibouti, Somalia).</li>
+  <li><strong>Economic footprint:</strong> Over <strong>6.7 million households</strong> (2018 estimate) depend on vegetable production; smallholder average landholding is <strong>0.9 ha</strong>.</li>
+  <li><strong>Nutrition ("hidden hunger"):</strong> Fights micronutrient deficiency by supplying iron, zinc, iodine, vitamin A, vitamin C (ascorbic acid), thiamine, niacin, folic acid, and <strong>beta carotene</strong> (vital for vision; prolonged deficiency causes blindness). Leafy &amp; leguminous vegetables supply plant proteins.</li>
+  <li><strong>Potentials:</strong> Altitude spans <strong>−126 m to 4,620 m a.s.l.</strong> (humid tropics to Alpine climate), abundant labor, vast land/water, small-scale irrigation, rising health awareness, tax-exemption incentives, and local agro-processing (tomato paste, juices).</li>
+  <li><strong>Constraints:</strong> Inadequate production/marketing knowledge, low domestic consumption, high input costs (fertilizers, improved seeds, pesticides), poor management, small processing facilities, poor soil fertility, pests, drought, postharvest losses, and high fuel cost for irrigation pumps.</li>
+</ul>
+
+<h3>1.2 Key Environmental Factors</h3>
+<ul>
+  <li><strong>Temperature:</strong> Drives photosynthesis, respiration, transpiration, germination, flowering, and vegetative-to-reproductive transition. Tropical/subtropical vegetables suffer <strong>chilling injury below 10 °C</strong>. Biennials &amp; cool-season crops (e.g., onion, carrot) need cold exposure to flower — <strong>vernalization</strong>.</li>
+  <li><strong>Water:</strong> Fresh vegetables are <strong>80–90% water</strong>. Producing <strong>1 kg of dry matter requires ~322 L of water</strong>. Critical growth stages (germination, flowering, seed setting) are highly vulnerable; excess rain causes leaching, erosion, flooding, and disease.</li>
+  <li><strong>Light (Photoperiodism):</strong> Full light builds vigorous growth and high chlorophyll; reduced light produces low chlorophyll and succulent stems. Day length regulates flowering: <strong>short-day</strong> (night &gt; 12 h), <strong>long-day</strong> (night &lt; 12 h), and <strong>day-neutral</strong> plants.</li>
+  <li><strong>Humidity:</strong> Moderate humidity keeps stomata open for CO<sub>2</sub> uptake and transpiration. Very high humidity promotes fungal germination and can close stomata (overheating plants by blocking evaporative cooling). Low humidity increases transpiration and attracts pests.</li>
+  <li><strong>Altitude &amp; Soil:</strong> Temperature drops <strong>0.6 °C for every 100 m rise in altitude</strong>. Soil texture (sand = largest with high pore space/free drainage but low water storage; silt = medium; clay = smallest, slow drainage/poor aeration). Compaction delays emergence and raises vulnerability.</li>
+  <li><strong>Biotic factors:</strong> Bacteria, fungi, nematodes, viruses, weeds, and animals.</li>
+</ul>
+
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Day-Length Class</th><th>Examples (Table 1.1)</th><th>Humidity Preference (Table 1.2)</th><th>Crop Examples</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Day-Length Class"><strong>Short-day</strong> (night &gt; 12 h)</div></td><td><div class="cell-val" data-label="Examples (Table 1.1)">Sweet potato</div></td><td><div class="cell-val" data-label="Humidity Preference (Table 1.2)"><strong>High humidity</strong></div></td><td><div class="cell-val" data-label="Crop Examples">Cabbage, carrot, lettuce, onion, spinach, broccoli</div></td></tr><tr><td><div class="cell-val" data-label="Day-Length Class"><strong>Day-neutral</strong></div></td><td><div class="cell-val" data-label="Examples (Table 1.1)">Cucumber, tomato, pepper, eggplant, artichoke</div></td><td><div class="cell-val" data-label="Humidity Preference (Table 1.2)"><strong>Low humidity</strong></div></td><td><div class="cell-val" data-label="Crop Examples">Pepper, sweet potato, watermelon, cucumber, squash, tomato, pumpkin, potato</div></td></tr><tr><td><div class="cell-val" data-label="Day-Length Class"><strong>Long-day</strong> (night &lt; 12 h)</div></td><td><div class="cell-val" data-label="Examples (Table 1.1)">Spinach, onion, cabbage, carrot, potato</div></td><td><div class="cell-val" data-label="Humidity Preference (Table 1.2)"><strong>Altitude lapse</strong></div></td><td><div class="cell-val" data-label="Crop Examples">−0.6 °C per +100 m elevation gain</div></td></tr></tbody></table></div>
+
+<h3>1.3 Classifications of Vegetable Crops</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Classification Criterion</th><th>Category</th><th>Defining Trait / Examples</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Classification Criterion"><strong>Edible part</strong></div></td><td><div class="cell-val" data-label="Category">Root / Leafy / Flower</div></td><td><div class="cell-val" data-label="Defining Trait / Examples">Root: carrot, garlic, radish, cassava, sweet potato, beet. Leafy/stem: cabbage, Swiss chard, celery, lettuce, asparagus. Flower: cauliflower, broccoli.</div></td></tr><tr><td><div class="cell-val" data-label="Classification Criterion"><strong>Temperature (Cool season — hardy/semi-hardy)</strong></div></td><td><div class="cell-val" data-label="Category">Hardy (frost-tolerant)</div></td><td><div class="cell-val" data-label="Defining Trait / Examples">Asparagus, broccoli, Brussels sprouts, cabbage, collards, garlic, kale, leek, onion, parsley, pea, radish, rhubarb, spinach, turnip. Shallow-rooted; respond readily to N fertilizer.</div></td></tr><tr><td><div class="cell-val" data-label="Classification Criterion"><strong>Temperature (Cool season)</strong></div></td><td><div class="cell-val" data-label="Category">Semi-hardy</div></td><td><div class="cell-val" data-label="Defining Trait / Examples">Beetroot, carrot, cauliflower, celery, globe artichoke, lettuce, potato.</div></td></tr><tr><td><div class="cell-val" data-label="Classification Criterion"><strong>Temperature (Warm season, 18–29 °C)</strong></div></td><td><div class="cell-val" data-label="Category">Tender &amp; Very Tender</div></td><td><div class="cell-val" data-label="Defining Trait / Examples">Tender: southern pea, snap bean, sweet corn, tomato. Very tender: cucumber, eggplant, lima bean, muskmelon, okra, pepper, pumpkin, squash, sweet potato, watermelon.</div></td></tr><tr><td><div class="cell-val" data-label="Classification Criterion"><strong>Life cycle (phenology)</strong></div></td><td><div class="cell-val" data-label="Category">Annual / Biennial / Perennial</div></td><td><div class="cell-val" data-label="Defining Trait / Examples">Annual (1 yr): spinach, lettuce, beans. Biennial (2 seasons — veg then reprod): carrot, cabbage, beet. Perennial (&gt;2 yrs, up to 10 yrs): asparagus, artichoke.</div></td></tr></tbody></table></div>
+
+<h3>1.4 Production Systems &amp; 1.5 Management Principles</h3>
+<ul>
+  <li><strong>4 Production Systems:</strong> (1) <em>Gathering wild vegetables</em> — shola, wild mango, moringa (<em>shiferaw</em>), sama (<em>Urtica pilulifera</em>), water berry (<em>dokma</em>), <em>agam</em> (<em>Carissa edulis</em>), <em>kega</em>, amaranthus. (2) <em>Mixed with cereals</em> — Ethiopian mustard in maize; taro/kale with coffee. (3) <em>Home gardening</em> — homestead plots fertilized with household organic waste (very common in Ethiopia). (4) <em>Commercial production</em> — intensive, input-heavy, located near urban centers for transport.</li>
+  <li><strong>Management Principles:</strong> Site selection (gentle slope, terraces, clean water, land-use history); sustainability record-keeping (yield, varieties, fertilizers, pesticides, irrigation, soil analysis, market prices); quality planting material (local adaptation, resistance, consumer quality); <strong>Integrated Crop Management</strong> (crop rotation, organic matter/compost, balanced fertilization, avoid over-reliance on chemicals); economical water use &amp; safe fertilizer storage.</li>
+</ul>
+
+<div class="calc-box">
+  <div class="calc-title">Indicative Tomato Profit Analysis (1 ha, 1 season · PDF p. 26)</div>
+  Yield: <strong>45 quintals = 4,500 kg</strong> × <strong>25 ETB/kg</strong> = <strong>112,500 ETB</strong> gross income.<br>
+  Estimated expenses (seed, fertilizer, chemical, transport, labor) = <strong>51,300 ETB</strong>.<br>
+  Net profit = 112,500 − 51,300 = <strong>61,200 ETB per cropping season</strong>. <em>(Note: textbook typo says "per month" on the formula line before clarifying "per one cropping season.")</em>
+</div>
+
+<div class="trap-box">
+  <div class="trap-head">Exam Traps &amp; Review Exercise Focus (PDF pp. 28–29)</div>
+  <ul>
+    <li>Vegetables differ from cereal grains on <strong>all three</strong> fronts: consumed fresh, up to 80–90% moisture, and often vegetative parts eaten.</li>
+    <li><strong>Green beans</strong> (leguminous) are highlighted as protein-rich — not sweet potato or carrot.</li>
+    <li><strong>Tomato</strong> is warm-season; carrot, celery, and cauliflower are cool-season.</li>
+    <li><strong>Chilling injury</strong> (&lt; 10 °C damage) vs. <strong>vernalization</strong> (cold trigger required for flowering) are frequently confused.</li>
+  </ul>
+</div>
+</div></article>
+<article class="unit-card" id="unit-2" data-unit-id="u2"><div class="unit-header"><div class="unit-top-row"><span class="unit-badge">Unit 2</span><span class="unit-pages">PDF pp. 30–53 · Book pp. 21–44</span></div><h2 class="unit-title">Fruit Crops Production and Management</h2><div class="unit-actions"><button type="button" class="action-btn" data-action="toggle-done" aria-pressed="false">○ Mark read</button><button type="button" class="action-btn" data-action="toggle-bookmark" aria-pressed="false">☆ Save</button></div></div><div class="unit-body">
+<div class="intuition-box"><strong>Core Mechanism:</strong> Fruits are <strong>perennial edible plants</strong> grown for their <em>true botanical fruit</em>. Unlike annual vegetables, orchards demand high upfront investment and long juvenile periods — so propagating the right <strong>scion + rootstock</strong> and matching <strong>climacteric vs. non-climacteric</strong> ripening behavior decides profit and shelf life.</div>
+
+<div class="terms-grid">
+  <div class="term-item"><strong>Fruit set</strong>Persistence and development of an ovary after flowering.</div>
+  <div class="term-item"><strong>Orchard</strong>Farmland allocated exclusively for growing fruit crops.</div>
+  <div class="term-item"><strong>Chilling injury</strong>Damage from prolonged low, non-freezing temps (discoloration, pitting, flesh breakdown in tropical fruits).</div>
+  <div class="term-item"><strong>Chilling requirement</strong>Cool non-freezing winter exposure needed for normal spring bud break and flowering.</div>
+  <div class="term-item"><strong>Cambial region</strong>Actively dividing cell layer between xylem and phloem — must align during grafting!</div>
+  <div class="term-item"><strong>Adventitious root</strong>Specialized root forming from non-root tissue (stem, branch, or leaf).</div>
+</div>
+
+<h3>2.2 Importance, Problems &amp; Prospects in Ethiopia</h3>
+<p>Major Ethiopian fruits: pineapple, passion fruit, banana, avocado, mango, citrus, mandarin, papaya, guava, and grapes. Commercial fruit production began in the <strong>late 1960s / early 1970s</strong>. Highland areas face acute shortages (children gather wild <em>agam</em>, <em>kega</em>, <em>shola</em>, <em>koshim</em>). Prospects are strong due to diverse agro-ecology, water, cheap labor, proximity to Middle East/Europe, and government incentives.</p>
+
+<h3>2.3 Fruit Classification (4 Criteria)</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Criterion</th><th>Classes</th><th>Key Mechanism &amp; Examples</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Criterion"><strong>Structure</strong> (ovaries/flowers)</div></td><td><div class="cell-val" data-label="Classes">Simple · Aggregate · Multiple</div></td><td><div class="cell-val" data-label="Key Mechanism &amp;amp; Examples"><strong>Simple:</strong> 1 ovary, 1 flower — fleshy (grape, banana), dry (coconut, peanut), dehiscent/split (silique), indehiscent (pome, sunflower). <strong>Aggregate:</strong> many ovaries/fruitlets on 1 receptacle (strawberry). <strong>Multiple:</strong> ovaries of several flowers fused (pineapple).</div></td></tr><tr><td><div class="cell-val" data-label="Criterion"><strong>Temperature</strong></div></td><td><div class="cell-val" data-label="Classes">Tropical · Sub-tropical · Temperate</div></td><td><div class="cell-val" data-label="Key Mechanism &amp;amp; Examples"><strong>Tropical</strong> (no frost): banana, pineapple, papaya, mango, guava. <strong>Sub-tropical</strong> (some winter chill): citrus, figs, olives. <strong>Temperate</strong> (cold winter, freezing tolerant): apple, cherry, peach.</div></td></tr><tr><td><div class="cell-val" data-label="Criterion"><strong>Ripening / Ethylene</strong></div></td><td><div class="cell-val" data-label="Classes">Climacteric · Non-climacteric</div></td><td><div class="cell-val" data-label="Key Mechanism &amp;amp; Examples"><strong>Climacteric</strong> (respiration + ethylene spike): tomato, apple, pear, melon. <strong>Non-climacteric</strong> (no ethylene peak): grape, orange, pineapple.</div></td></tr><tr><td><div class="cell-val" data-label="Criterion"><strong>Plant characteristic</strong></div></td><td><div class="cell-val" data-label="Classes">Tree · Small fruit</div></td><td><div class="cell-val" data-label="Key Mechanism &amp;amp; Examples"><strong>Tree:</strong> peach, plum, mango, citrus, avocado, guava, coffee, apple. <strong>Small (shrub):</strong> blackberry, raspberry, blueberry.</div></td></tr></tbody></table></div>
+
+<h3>2.4 Sexual vs. Asexual Propagation</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Method</th><th>How It Works</th><th>Pros / Cons / Key Ratios</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Method"><strong>Sexual (Seed)</strong></div></td><td><div class="cell-val" data-label="How It Works">Seed = outer seed coat + endosperm (food) + embryo. Pre-sowing dormancy breaks: hot/cold water soak, heating/fire, chemical soak, wet-dry cycling.</div></td><td><div class="cell-val" data-label="Pros / Cons / Key Ratios">Easiest/cheapest, hardier/longer-lived, required for <strong>papaya, phalsa, coconut</strong>, rootstocks, and poly-embryonic types. Cons: late bearing, large trees, no genetic purity, unknown sex. <strong>Nursery soil mix = Forest soil : Sand : FYM = 2 : 1 : 1.</strong></div></td></tr><tr><td><div class="cell-val" data-label="Method"><strong>Cuttings</strong></div></td><td><div class="cell-val" data-label="How It Works">Hardwood, semi-hardwood, or softwood stem (<strong>15–30 cm</strong> long). Strip lower leaves/buds, dip in rooting hormone, place in moist medium.</div></td><td><div class="cell-val" data-label="Pros / Cons / Key Ratios">True-to-type clone of parent; avoids juvenile phase; cheap and fast (e.g., apple).</div></td></tr><tr><td><div class="cell-val" data-label="Method"><strong>Air layering</strong></div></td><td><div class="cell-val" data-label="How It Works">Induce adventitious roots on intact stem while still attached to parent; detach only after roots form.</div></td><td><div class="cell-val" data-label="Pros / Cons / Key Ratios">Best for hard-to-root species (camellia, azalea, rhododendron, holly) — continuous water/hormone supply.</div></td></tr><tr><td><div class="cell-val" data-label="Method"><strong>Grafting</strong> (cleft / wedge)</div></td><td><div class="cell-val" data-label="How It Works">Join upper <strong>scion</strong> (canopy) onto compatible lower <strong>rootstock</strong> (root system). Avocado commercially grafted.</div></td><td><div class="cell-val" data-label="Pros / Cons / Key Ratios">Align <strong>cambial regions</strong> tightly; wax/tape cut surfaces; remove competing rootstock shoots; keep knife razor sharp; tie vigorous scion shoots.</div></td></tr></tbody></table></div>
+
+<h3>2.5 Nursery, 2.6 Orchards, Irrigation &amp; Spacing</h3>
+<ul>
+  <li><strong>Nursery site criteria:</strong> Gentle slope, continuous reliable water, windbreak protection, well-drained fertile soil, separated from but near main field, dependable labor, flood-free, away from tree/building shade. <strong>Polythene bags</strong> outperform beds because taproots stay undisturbed. Discard twisted/weak seedlings.</li>
+  <li><strong>Orchard planting holes:</strong> <strong>30×30 cm</strong> or <strong>50×50 cm</strong> wide, <strong>80–100 cm deep</strong>. Separate topsoil and subsoil; mix topsoil with mature manure or decomposed coffee husk, fill to 40–50 cm, add topsoil to ~30 cm from surface, and firm.</li>
+</ul>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Fruit Crop (Table 2.1)</th><th>Permanent Spacing (m)</th><th>Trees per Hectare</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Fruit Crop (Table 2.1)">Avocado</div></td><td><div class="cell-val" data-label="Permanent Spacing (m)">9 × 12</div></td><td><div class="cell-val" data-label="Trees per Hectare"><strong>93</strong></div></td></tr><tr><td><div class="cell-val" data-label="Fruit Crop (Table 2.1)">Guava</div></td><td><div class="cell-val" data-label="Permanent Spacing (m)">6.2 × 7.6</div></td><td><div class="cell-val" data-label="Trees per Hectare"><strong>212</strong></div></td></tr><tr><td><div class="cell-val" data-label="Fruit Crop (Table 2.1)">Mango</div></td><td><div class="cell-val" data-label="Permanent Spacing (m)">10 × 10</div></td><td><div class="cell-val" data-label="Trees per Hectare"><strong>100</strong></div></td></tr><tr><td><div class="cell-val" data-label="Fruit Crop (Table 2.1)">Papaya</div></td><td><div class="cell-val" data-label="Permanent Spacing (m)">2.4 × 3.1</div></td><td><div class="cell-val" data-label="Trees per Hectare"><strong>1,344</strong></div></td></tr><tr><td><div class="cell-val" data-label="Fruit Crop (Table 2.1)">Passion fruit</div></td><td><div class="cell-val" data-label="Permanent Spacing (m)">3.3 × 4.0</div></td><td><div class="cell-val" data-label="Trees per Hectare"><strong>1,324</strong></div></td></tr></tbody></table></div>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Irrigation Method</th><th>Mechanism</th><th>Key Advantages</th><th>Key Disadvantages</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Irrigation Method"><strong>Surface / Gravity</strong> (flood, furrow, basin)</div></td><td><div class="cell-val" data-label="Mechanism">Water flows directly over soil surface.</div></td><td><div class="cell-val" data-label="Key Advantages">Low cost, easy maintenance, no modern tech, works on low-infiltration soil.</div></td><td><div class="cell-val" data-label="Key Disadvantages">Needs accurate leveling, unsuitable for high-infiltration soil, over-waters/no drainage.</div></td></tr><tr><td><div class="cell-val" data-label="Irrigation Method"><strong>Sprinkler</strong> (pressurized)</div></td><td><div class="cell-val" data-label="Mechanism">Sprayed into air, falls as rain/mist.</div></td><td><div class="cell-val" data-label="Key Advantages">Fits high-infiltration &amp; uneven land, <strong>fertigation possible</strong>.</div></td><td><div class="cell-val" data-label="Key Disadvantages">Costly install/maintain, wind drift, needs continuous power &amp; ample water.</div></td></tr><tr><td><div class="cell-val" data-label="Irrigation Method"><strong>Drip</strong> (pressurized)</div></td><td><div class="cell-val" data-label="Mechanism">Drop-by-drop at root zone via pipes.</div></td><td><div class="cell-val" data-label="Key Advantages">Saves water, easy infiltration, maintains root moisture, fertigation.</div></td><td><div class="cell-val" data-label="Key Disadvantages">High maintenance cost, uneconomical for closely spaced crops.</div></td></tr></tbody></table></div>
+
+<h3>2.7 Postharvest Handling &amp; 2.8 Floriculture</h3>
+<ul>
+  <li><strong>Postharvest chain:</strong> Harvest nearly ripe → <strong>pre-cooling</strong> immediately → sorting &amp; grading → moisture-retaining packaging → clean dirt/insects before storage → store near freezing point (crop-specific) at <strong>&gt;90% relative humidity</strong> → gentle transport (mechanical injury speeds disease!).</li>
+  <li><strong>Floriculture (Ornamental Horticulture):</strong> Cultivation of flowering/foliage plants, cacti, orchids, succulents, bonsai, ferns, and landscaping. Now a top Ethiopian export earner. Major exports: <strong>roses, poinsettia, geranium/pelargonium, chrysanthemum, lilies, carnation, gypsophila, statice, hypericum, freesia</strong>.</li>
+</ul>
+
+<div class="trap-box">
+  <div class="trap-head">Exam Traps &amp; Review Exercise Focus (PDF pp. 52–53)</div>
+  <ul>
+    <li><strong>Non-climacteric</strong> = orange (also grape, pineapple). Apple, tomato, pear, melon = climacteric.</li>
+    <li><strong>Papaya</strong> is propagated by <strong>seed (sexual)</strong>.</li>
+    <li><strong>Blueberry</strong> is a <em>small fruit</em> (shrub), not a tree fruit.</li>
+    <li>Remember nursery soil ratio <strong>2 : 1 : 1</strong> (forest soil : sand : FYM) and storage RH <strong>&gt;90%</strong>.</li>
+  </ul>
+</div>
+</div></article>
+<article class="unit-card" id="unit-3" data-unit-id="u3"><div class="unit-header"><div class="unit-top-row"><span class="unit-badge">Unit 3</span><span class="unit-pages">PDF pp. 54–68 · Book pp. 45–59</span></div><h2 class="unit-title">Root and Tuber Crops Production and Management</h2><div class="unit-actions"><button type="button" class="action-btn" data-action="toggle-done" aria-pressed="false">○ Mark read</button><button type="button" class="action-btn" data-action="toggle-bookmark" aria-pressed="false">☆ Save</button></div></div><div class="unit-body">
+<div class="intuition-box"><strong>Core Mechanism:</strong> Every tuber crop is a root crop in everyday grouping, <em>but not every root crop is a tuber!</em> True <strong>roots</strong> develop from root tissue (swollen primary/secondary roots), while <strong>tubers</strong> develop from swollen underground <em>stem/rhizome</em> tissue. Because they stay moist and metabolically active after harvest, losses come mainly from <strong>physiological disorders and microbial spoilage</strong> — unlike dry grains where external insects/rodents dominate.</div>
+
+<h3>3.1 Core Definitions &amp; Global / African Context</h3>
+<ul>
+  <li><strong>Root:</strong> Compact enlarged storage organ developed from root tissue. <strong>Fleshy root</strong> = enlarged primary root (carrot <em>Daucus carota</em>, sugar beet <em>Beta vulgaris</em>). <strong>Tuberous root</strong> = thickened secondary root (sweet potato <em>Ipomoea batatas</em>, cassava <em>Manihot esculenta</em>).</li>
+  <li><strong>Tuber:</strong> Enlarged storage organ developed from elongated stem tissue or rhizome (potato <em>Solanum tuberosum</em>, yam <em>Dioscorea</em> spp.).</li>
+  <li><strong>Rhizome:</strong> Horizontal underground stem sending stems and roots from its nodes (ginger, bamboo, poplar).</li>
+  <li><strong>Global scale:</strong> Second staple energy source after cereals in the tropics. Major 4 (potato, sweet potato, cassava, yam) cover ~<strong>53.93 million ha</strong> producing <strong>736.747 million tons/yr</strong>. Africa: ~23 million ha, &gt;240 million tons/yr (exceeds cereal output of 169 million tons on 108 million ha!).</li>
+  <li><strong>Ethiopia:</strong> Indigenous = <strong>enset, anchote, Ethiopian potato, yams</strong>. Exotic = <strong>taro, tannia, cassava, potato, sweet potato</strong>. About <strong>0.7%</strong> of Ethiopia is covered by natural water bodies ("water tower of East Africa").</li>
+</ul>
+
+<h3>3.2 Major Root &amp; Tuber Crops (FAO Primary Classification)</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Crop &amp; Botanical Name</th><th>Origin / Habit</th><th>Key Facts &amp; Nutrition</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Crop &amp;amp; Botanical Name"><strong>Potato</strong> (<em>Solanum tuberosum</em>)</div></td><td><div class="cell-val" data-label="Origin / Habit">Temperate / seasonal</div></td><td><div class="cell-val" data-label="Key Facts &amp;amp; Nutrition"><strong>4th most important food crop globally</strong> (after maize, wheat, rice; 368M tons). Carbs, K, vitamin C (ascorbic acid protects folates from oxidative breakdown).</div></td></tr><tr><td><div class="cell-val" data-label="Crop &amp;amp; Botanical Name"><strong>Sweet potato</strong> (<em>Ipomoea batatas</em>)</div></td><td><div class="cell-val" data-label="Origin / Habit">Central America / tropical-subtropical</div></td><td><div class="cell-val" data-label="Key Facts &amp;amp; Nutrition"><strong>“Insurance crop”</strong> / food-security crop — drought-resistant, year-round where warm. Rich in dietary fiber, minerals, vitamins.</div></td></tr><tr><td><div class="cell-val" data-label="Crop &amp;amp; Botanical Name"><strong>Cassava</strong> (<em>Manihot esculenta</em>)</div></td><td><div class="cell-val" data-label="Origin / Habit">Tropical / semi-permanent</div></td><td><div class="cell-val" data-label="Key Facts &amp;amp; Nutrition">~276M MT (2013). Top: Nigeria ~19%, Thailand ~11%, Indonesia ~9%, Brazil ~8%, DRC ~6%. Food, livestock feed, ethanol, starch.</div></td></tr><tr><td><div class="cell-val" data-label="Crop &amp;amp; Botanical Name"><strong>Cocoyam / Yautia</strong> &amp; <strong>Taro</strong> (<em>Colocasia esculenta</em>)</div></td><td><div class="cell-val" data-label="Origin / Habit">Taro: SE Asia (Araceae corm)</div></td><td><div class="cell-val" data-label="Key Facts &amp;amp; Nutrition">Starchy spherical corm (“taro root”); Polynesian <em>poi</em>; stewed leaves. Note: textbook labels both cocoyam and taro as <em>Colocasia esculenta</em>. Vitamin C, riboflavin, thiamine, iron.</div></td></tr><tr><td><div class="cell-val" data-label="Crop &amp;amp; Botanical Name"><strong>Yams</strong> (<em>Dioscorea</em> spp.)</div></td><td><div class="cell-val" data-label="Origin / Habit">Tropics</div></td><td><div class="cell-val" data-label="Key Facts &amp;amp; Nutrition">Boiled, baked, fried; pounded into <em>fufu</em> (stiff glutinous dough) in West Africa.</div></td></tr></tbody></table></div>
+
+<h3>3.5 Constraints in Ethiopia</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Constraint Group</th><th>Specific Causes in Textbook (PDF pp. 61–63)</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Constraint Group"><strong>Poor input access</strong></div></td><td><div class="cell-val" data-label="Specific Causes in Textbook (PDF pp. 61–63)">Lack of wide-adaptive improved varieties, shortage of quality planting material, lack of pesticides, weak extension &amp; technology transfer, input delays.</div></td></tr><tr><td><div class="cell-val" data-label="Constraint Group"><strong>Diseases &amp; pests</strong></div></td><td><div class="cell-val" data-label="Specific Causes in Textbook (PDF pp. 61–63)"><strong>Pests:</strong> sweet potato weevil &amp; butterfly; potato tuber moth; cassava green mite &amp; red spider mite; aphids, leaf miners, beetles, hornworms. <strong>Diseases:</strong> <strong>late blight</strong> (most serious threat to potato!), viruses, bacterial wilt.</div></td></tr><tr><td><div class="cell-val" data-label="Constraint Group"><strong>Policy bias</strong></div></td><td><div class="cell-val" data-label="Specific Causes in Textbook (PDF pp. 61–63)">Focus favors cereals over roots/tubers; pesticide coverage for root crops is even lower than for pulses.</div></td></tr><tr><td><div class="cell-val" data-label="Constraint Group"><strong>Socio-economic</strong></div></td><td><div class="cell-val" data-label="Specific Causes in Textbook (PDF pp. 61–63)">Capital-intensive bulky seed, weak market/transport/logistics, lack of storage, processing, and information services.</div></td></tr><tr><td><div class="cell-val" data-label="Constraint Group"><strong>Technical</strong></div></td><td><div class="cell-val" data-label="Specific Causes in Textbook (PDF pp. 61–63)">Bulkiness, low multiplication rates, phytosanitary restrictions, variable dry matter yield.</div></td></tr></tbody></table></div>
+
+<h3>3.6 Management &amp; 3.7 Postharvest Handling</h3>
+<ul>
+  <li><strong>Field care:</strong> Evaluate irrigation water (total dissolved salts, heavy metals, microbial load, pH); check soil moisture by finger-feeling or lab. Weed <strong>before flowering and seed setting</strong>. <strong>Mound soil</strong> around stems with a hoe and <strong>never expose tubers to direct sunlight</strong> during cultivation.</li>
+  <li><strong>IPM:</strong> Cultural (crop rotation, sanitation, resistant varieties, host eradication, mulching), mechanical/physical (traps, handpicking, tillage, seed treatment), and biological (using living organisms against pests).</li>
+  <li><strong>Postharvest control:</strong> Gentle handling against bruising/skin breaks, uniform stackable packaging, and <strong>temperature control</strong> (single most important factor governing respiration, sprouting, rot microbes, and insects).</li>
+</ul>
+
+<div class="trap-box">
+  <div class="trap-head">Exam Traps &amp; Review Exercise Focus (PDF pp. 67–68)</div>
+  <ul>
+    <li><em>True/False traps:</em> A <strong>tuber</strong> develops from elongated <em>stem/rhizome</em> tissue, NOT root tissue (False!). A <strong>root crop</strong> is grown for edible <em>roots</em>, NOT seeds (False!). <strong>Beetroot and cassava</strong> are <em>root</em> crops, NOT tubers (False!).</li>
+    <li><strong>Grains vs. Roots/Tubers loss cause:</strong> Grains = external (insects, rodents, molds); Roots/tubers = physiological (moisture loss, respiration, sprouting) + microbial spoilage.</li>
+  </ul>
+</div>
+</div></article>
+<article class="unit-card" id="unit-4" data-unit-id="u4"><div class="unit-header"><div class="unit-top-row"><span class="unit-badge">Unit 4</span><span class="unit-pages">PDF pp. 69–102 · Book pp. 60–93</span></div><h2 class="unit-title">Coffee, Tea and Spices Production and Management</h2><div class="unit-actions"><button type="button" class="action-btn" data-action="toggle-done" aria-pressed="false">○ Mark read</button><button type="button" class="action-btn" data-action="toggle-bookmark" aria-pressed="false">☆ Save</button></div></div><div class="unit-body">
+<div class="intuition-box"><strong>Core Mechanism:</strong> Ethiopia's flagship beverage &amp; spice sector hinges on <strong>altitude, acidity, and postharvest fermentation</strong>. Coffee needs slightly acidic volcanic soil (<strong>pH 5.5–6.5</strong>), tea demands even more acidic soil (<strong>pH 4.5–5.5</strong>), and precise moisture control (coffee → <strong>11%</strong>, tea → <strong>2–3%</strong>) locks in aroma and prevents mold.</div>
+
+<h3>4.1 History, Origin &amp; Economic Importance</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Crop</th><th>Origin &amp; Species</th><th>Global &amp; Ethiopian Standing</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Crop"><strong>Coffee</strong></div></td><td><div class="cell-val" data-label="Origin &amp;amp; Species">Name from <strong>Kaffa</strong> (~850 CE, Kaldi legend). Genus <em>Coffea</em> (&gt;100 spp.): <strong><em>C. arabica</em></strong> (SW Ethiopian highlands), <em>C. canephora</em> (Robusta), <em>C. liberica</em>.</div></td><td><div class="cell-val" data-label="Global &amp;amp; Ethiopian Standing">10.3M ha, 25M families (FAO 2021), ~9M tons green beans/yr, grown 22°N–26°S. 2nd most valuable commodity after fuel. <strong>25–30% of Ethiopia's export earnings &amp; 5% of GDP.</strong></div></td></tr><tr><td><div class="cell-val" data-label="Crop"><strong>Tea</strong></div></td><td><div class="cell-val" data-label="Origin &amp;amp; Species"><em>Camellia sinensis</em>. Legend: Shen Nung, Yunnan/Shang dynasty, China. Introduced to Ethiopia early <strong>1920s</strong> (Empress Zewditu).</div></td><td><div class="cell-val" data-label="Global &amp;amp; Ethiopian Standing">World: 2.68B → 3.1B kg (2005). Consumption: Britain 1.9 kg/yr vs. Ethiopia <strong>70 g/yr</strong>. 3 private estates in Ethiopia produce ~<strong>7,000 tons</strong>.</div></td></tr><tr><td><div class="cell-val" data-label="Crop"><strong>Spices</strong></div></td><td><div class="cell-val" data-label="Origin &amp;amp; Species">Aromatic seeds, fruits, roots, bark. Ancient Egypt → Middle East → Europe → Americas (17th c.).</div></td><td><div class="cell-val" data-label="Global &amp;amp; Ethiopian Standing">World: 12.8M tons (2018); top 5: India, China, Turkey, Bangladesh, Indonesia. Ethiopia: &gt;50 spice crops, 200,000 ha lowland potential, grew from 107k t (1995) to <strong>356,000 t on 207,000 ha (2018)</strong>.</div></td></tr></tbody></table></div>
+
+<h3>4.2 Ecological &amp; Soil Requirements (Table 1, PDF pp. 75–76)</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Crop</th><th>Optimal Rainfall</th><th>Optimal Temp</th><th>Soil &amp; pH Requirement</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Crop"><strong>Coffee — Arabica</strong></div></td><td><div class="cell-val" data-label="Optimal Rainfall">1,524–2,286 mm</div></td><td><div class="cell-val" data-label="Optimal Temp">18–24 °C</div></td><td><div class="cell-val" data-label="Soil &amp;amp; pH Requirement">Volcanic red earth / sandy loam, aerated, free-draining, <strong>pH 5.5–6.5</strong>.</div></td></tr><tr><td><div class="cell-val" data-label="Crop"><strong>Coffee — Robusta</strong></div></td><td><div class="cell-val" data-label="Optimal Rainfall">1,016–2,540 mm</div></td><td><div class="cell-val" data-label="Optimal Temp">24–26 °C</div></td><td><div class="cell-val" data-label="Soil &amp;amp; pH Requirement">Same well-drained slightly acidic profile.</div></td></tr><tr><td><div class="cell-val" data-label="Crop"><strong>Tea</strong></div></td><td><div class="cell-val" data-label="Optimal Rainfall">Moderate–high (irrigate if &lt; 1,200 mm)</div></td><td><div class="cell-val" data-label="Optimal Temp">21–29 °C</div></td><td><div class="cell-val" data-label="Soil &amp;amp; pH Requirement">Volcanic origin, depth &gt;100 cm, &lt;10% gravel, slope &lt;55%, <strong>pH 4.5–5.5</strong>.</div></td></tr><tr><td><div class="cell-val" data-label="Crop"><strong>Ginger</strong></div></td><td><div class="cell-val" data-label="Optimal Rainfall">Heavy, well-distributed</div></td><td><div class="cell-val" data-label="Optimal Temp">28–35 °C</div></td><td><div class="cell-val" data-label="Soil &amp;amp; pH Requirement">Deep, well-drained, humus-rich soil.</div></td></tr><tr><td><div class="cell-val" data-label="Crop"><strong>Turmeric</strong></div></td><td><div class="cell-val" data-label="Optimal Rainfall">1,000–2,000 mm</div></td><td><div class="cell-val" data-label="Optimal Temp">20–30 °C</div></td><td><div class="cell-val" data-label="Soil &amp;amp; pH Requirement">Drained, friable sandy or clay loam.</div></td></tr><tr><td><div class="cell-val" data-label="Crop"><strong>Korerima</strong></div></td><td><div class="cell-val" data-label="Optimal Rainfall">&gt;1,500 mm/yr</div></td><td><div class="cell-val" data-label="Optimal Temp">12–28 °C</div></td><td><div class="cell-val" data-label="Soil &amp;amp; pH Requirement">Well-drained humus forest soil, <strong>pH 5.0–6.5</strong>.</div></td></tr><tr><td><div class="cell-val" data-label="Crop"><strong>Black Pepper</strong></div></td><td><div class="cell-val" data-label="Optimal Rainfall">1,250–2,000 mm</div></td><td><div class="cell-val" data-label="Optimal Temp">10–40 °C</div></td><td><div class="cell-val" data-label="Soil &amp;amp; pH Requirement">Clay/red/sandy loam or lateritic, <strong>pH 4.5–6.0</strong>.</div></td></tr></tbody></table></div>
+
+<h3>4.3 Propagation, Nursery &amp; 4.4 Field Establishment</h3>
+<ul>
+  <li><strong>Coffee seed propagation:</strong> Mark healthy mother trees <strong>≥1 year</strong> ahead; pick big red cherries; discard peaberries, broken, insect-damaged, or &gt;2-bean parchment. Seedbed: <strong>1.2 m wide × 20 cm deep</strong>, 50% topsoil + 50% sand, treat with <strong>2% lime (20 g/L water, 24 h)</strong> to raise pH and stimulate germination; sow 1 cm deep under shade.</li>
+  <li><strong>Coffee poly-bags &amp; transplanting:</strong> Min <strong>17 cm diameter × 25 cm depth</strong>; 80% fertile topsoil + 20% organic manure + <strong>10 kg phosphate (16.5% P<sub>2</sub>O<sub>5</sub>) per m<sup>3</sup></strong>. Field holes: <strong>600×600×600 mm</strong> dug 1 month early; mix <strong>2 kg dry FYM + ~85 g (3 heaped tbsp) TSP</strong>. Best planting window: <strong>June–August</strong>.</li>
+  <li><strong>Coffee vegetative:</strong> Cuttings (3/16–5/16 in, 4–5 in long, single node, half-trimmed leaves) avoid 4–5 yr seed wait; grafting at <strong>soldier/butterfly</strong> stage; micro-propagation (tissue culture).</li>
+  <li><strong>Tea clonal propagation:</strong> Single-node cutting with 1 leaf + axillary bud (reject upper 3 internodes); shade nursery at <strong>2 m height</strong>; insert leaving <strong>12 mm stem above soil</strong>. Cons: fibrous roots are weaker than seed taproots. Field density: <strong>15,000–16,000 plants/ha</strong>; spacing <strong>60 cm</strong> (plants) × <strong>100 cm</strong> (rows max); prune to <strong>1.5 m</strong>. Manual weed control includes <strong>cheeling</strong> (removing above-ground weed growth).</li>
+</ul>
+
+
+<div class="diagram-box">
+<svg viewBox="0 0 740 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Coffee wet vs dry processing and tea processing chain">
+  <style>
+    .t-head { font: 700 12px -apple-system, sans-serif; fill: #10b981; }
+    .t-box { font: 600 10.5px -apple-system, sans-serif; fill: #e8eaed; }
+    .t-sub { font: 400 9.5px -apple-system, sans-serif; fill: #a3abb2; }
+    .bx { fill: #202325; stroke: #10b981; stroke-width: 1.4; rx: 7; }
+    .bx2 { fill: #202325; stroke: #4b5563; stroke-width: 1.2; rx: 7; }
+    .ar { stroke: #10b981; stroke-width: 1.6; fill: none; marker-end: url(#arrCT); }
+  </style>
+  <defs>
+    <marker id="arrCT" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#10b981"/>
+    </marker>
+  </defs>
+  <text x="12" y="18" class="t-head">Coffee Wet Processing (Washed)</text>
+  <rect x="12" y="28" width="110" height="44" class="bx"/>
+  <text x="67" y="47" text-anchor="middle" class="t-box">1. Pulping</text>
+  <text x="67" y="61" text-anchor="middle" class="t-sub">Remove skin &amp; pulp</text>
+  <line x1="122" y1="50" x2="144" y2="50" class="ar"/>
+  <rect x="146" y="28" width="128" height="44" class="bx"/>
+  <text x="210" y="47" text-anchor="middle" class="t-box">2. Water Floatation</text>
+  <text x="210" y="61" text-anchor="middle" class="t-sub">Heavy ripe sink</text>
+  <line x1="274" y1="50" x2="296" y2="50" class="ar"/>
+  <rect x="298" y="28" width="136" height="44" class="bx"/>
+  <text x="366" y="47" text-anchor="middle" class="t-box">3. Ferment (12–48 h)</text>
+  <text x="366" y="61" text-anchor="middle" class="t-sub">Remove mucilage</text>
+  <line x1="434" y1="50" x2="456" y2="50" class="ar"/>
+  <rect x="458" y="28" width="124" height="44" class="bx"/>
+  <text x="520" y="47" text-anchor="middle" class="t-box">4. Dry to ~11%</text>
+  <text x="520" y="61" text-anchor="middle" class="t-sub">Parchment coffee</text>
+  <line x1="582" y1="50" x2="604" y2="50" class="ar"/>
+  <rect x="606" y="28" width="122" height="44" class="bx2"/>
+  <text x="667" y="47" text-anchor="middle" class="t-box">5. Mill &amp; Export</text>
+  <text x="667" y="61" text-anchor="middle" class="t-sub">Hull · Polish · Grade</text>
+
+  <text x="12" y="100" class="t-head">Coffee Dry Processing (Unwashed)</text>
+  <rect x="12" y="108" width="210" height="32" class="bx2"/>
+  <text x="117" y="128" text-anchor="middle" class="t-box">Fresh cherries spread in sun (water-limited)</text>
+  <line x1="222" y1="124" x2="254" y2="124" class="ar"/>
+  <rect x="256" y="108" width="225" height="32" class="bx2"/>
+  <text x="368" y="128" text-anchor="middle" class="t-box">Hull entire dried husk (meso/mono/endocarp)</text>
+  <line x1="481" y1="124" x2="513" y2="124" class="ar"/>
+  <rect x="515" y="108" width="213" height="32" class="bx2"/>
+  <text x="621" y="128" text-anchor="middle" class="t-box">Green coffee → Roast (importing country)</text>
+
+  <text x="12" y="160" class="t-head">Black Tea Processing Chain</text>
+  <rect x="12" y="168" width="118" height="34" class="bx"/>
+  <text x="71" y="183" text-anchor="middle" class="t-box">Pluck (morning)</text>
+  <text x="71" y="195" text-anchor="middle" class="t-sub">2 leaves + 1 bud</text>
+  <line x1="130" y1="185" x2="152" y2="185" class="ar"/>
+  <rect x="154" y="168" width="132" height="34" class="bx"/>
+  <text x="220" y="183" text-anchor="middle" class="t-box">Withering (12–18 h)</text>
+  <text x="220" y="195" text-anchor="middle" class="t-sub">80% → 68–70% H₂O</text>
+  <line x1="286" y1="185" x2="308" y2="185" class="ar"/>
+  <rect x="310" y="168" width="124" height="34" class="bx"/>
+  <text x="372" y="183" text-anchor="middle" class="t-box">Rolling / Shaping</text>
+  <text x="372" y="195" text-anchor="middle" class="t-sub">Damage cell walls</text>
+  <line x1="434" y1="185" x2="456" y2="185" class="ar"/>
+  <rect x="458" y="168" width="128" height="34" class="bx"/>
+  <text x="522" y="183" text-anchor="middle" class="t-box">Ferment (2–3 h)</text>
+  <text x="522" y="195" text-anchor="middle" class="t-sub">10 cm → copper-red</text>
+  <line x1="586" y1="185" x2="608" y2="185" class="ar"/>
+  <rect x="610" y="168" width="118" height="34" class="bx"/>
+  <text x="669" y="183" text-anchor="middle" class="t-box">Dry (20 min)</text>
+  <text x="669" y="195" text-anchor="middle" class="t-sub">100–150°C → 2–3%</text>
+</svg>
+<div class="diagram-cap">Unit 4 processing pipelines reconstructed from Grade 12 Agriculture PDF pp. 86–92 (Book pp. 77–83).</div>
+</div>
+
+
+<h3>4.5 Spices Processing &amp; Individual Cultivation</h3>
+<ul>
+  <li><strong>6-step spice processing:</strong> Washing (floaters removed in nutmeg; sodium bicarbonate dip preserves green cardamom color) → Grading/cleaning → Drying (solar/powered dryers reduce dust/microbial load vs. sun drying) → Storage (heavy-gauge plastic sacks + airtight sample bottles) → Grinding (hammer/disc mill + fine sieve) → Packaging.</li>
+</ul>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Spice</th><th>Nickname / Note</th><th>Propagation &amp; Seed Rate</th><th>Spacing / Planting Time / Key Practice</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Spice"><strong>Ginger</strong> (SNNPR “ginger belt”)</div></td><td><div class="cell-val" data-label="Nickname / Note">Oil, oleoresin, drinks</div></td><td><div class="cell-val" data-label="Propagation &amp;amp; Seed Rate">Rhizome setts (2.5–5 cm, 15–20 g, 1–2 buds); <strong>1,500–1,800 kg/ha</strong></div></td><td><div class="cell-val" data-label="Spacing / Planting Time / Key Practice">15×30 or 20×30 cm; March–April; mulching critical; irrigate every 4–10 d.</div></td></tr><tr><td><div class="cell-val" data-label="Spice"><strong>Turmeric</strong> (<em>Curcuma longa</em>)</div></td><td><div class="cell-val" data-label="Nickname / Note">Orange rhizome perennial</div></td><td><div class="cell-val" data-label="Propagation &amp;amp; Seed Rate">Mother rhizomes <strong>2,000–2,500 kg/ha</strong>; primary fingers 1,500–2,000 kg/ha</div></td><td><div class="cell-val" data-label="Spacing / Planting Time / Key Practice">Red loam 30×15 cm; black heavy 46×23 cm; 1 m beds; 2nd mulch at 50–60 d.</div></td></tr><tr><td><div class="cell-val" data-label="Spice"><strong>Korerima</strong> (<em>Aframomum corrorima</em>)</div></td><td><div class="cell-val" data-label="Nickname / Note">Ethiopian / false cardamom</div></td><td><div class="cell-val" data-label="Propagation &amp;amp; Seed Rate">Dried seeds (Zingiberaceae family)</div></td><td><div class="cell-val" data-label="Spacing / Planting Time / Key Practice">Holes 45–60 cm × 60–75 cm deep; <strong>3×3 m</strong>; June–Aug (SW Ethiopia); intercrops w/ coffee &amp; pepper.</div></td></tr><tr><td><div class="cell-val" data-label="Spice"><strong>Cardamom</strong> (<em>Elettaria cardamomum</em>)</div></td><td><div class="cell-val" data-label="Nickname / Note"><strong>“Queen of Spices” / Green Gold</strong></div></td><td><div class="cell-val" data-label="Propagation &amp;amp; Seed Rate">Nursery seed rate <strong>10 g/m<sup>2</sup></strong>; 90g N : 60g P : 120g K per 5×1 m bed (3 splits, 45 d)</div></td><td><div class="cell-val" data-label="Spacing / Planting Time / Key Practice">Primary &amp; secondary nurseries; transplant May–June on cloudy/drizzly days.</div></td></tr><tr><td><div class="cell-val" data-label="Spice"><strong>Black Pepper</strong> (<em>Piper nigrum</em>)</div></td><td><div class="cell-val" data-label="Nickname / Note"><strong>“King of Spices”</strong></div></td><td><div class="cell-val" data-label="Propagation &amp;amp; Seed Rate">Cuttings in 3:1 forest soil:sand at <strong>45° angle, 3–4 nodes deep</strong></div></td><td><div class="cell-val" data-label="Spacing / Planting Time / Key Practice">45×45 cm pits, 15–30 cm from support; <strong>3×3 m</strong> (flat) or 3×2 m (slope).</div></td></tr></tbody></table></div>
+
+<div class="trap-box">
+  <div class="trap-head">Exam Traps &amp; Review Exercise Focus (PDF pp. 100–102)</div>
+  <ul>
+    <li><strong>Queen of Spices</strong> = Cardamom; <strong>King of Spices</strong> = Black Pepper.</li>
+    <li><strong>Basil</strong> is an herb; ginger, pepper, and cardamom are spices.</li>
+    <li><strong>Morning tea plucking</strong> preserves highest flavor, less soluble sugar, and more catechins — leaving time for same-day processing.</li>
+    <li><strong>Soil pH trap:</strong> Tea needs <em>more acidic</em> soil (4.5–5.5) than coffee (5.5–6.5).</li>
+  </ul>
+</div>
+</div></article>
+<article class="unit-card" id="unit-5" data-unit-id="u5"><div class="unit-header"><div class="unit-top-row"><span class="unit-badge">Unit 5</span><span class="unit-pages">PDF pp. 103–112 · Book pp. 94–103</span></div><h2 class="unit-title">Introduction to Plant Biotechnology</h2><div class="unit-actions"><button type="button" class="action-btn" data-action="toggle-done" aria-pressed="false">○ Mark read</button><button type="button" class="action-btn" data-action="toggle-bookmark" aria-pressed="false">☆ Save</button></div></div><div class="unit-body">
+<div class="intuition-box"><strong>Core Mechanism:</strong> Plant biotechnology rests on two pillars: <strong>Tissue Culture</strong> (cloning identical, disease-free plants from a tiny piece via <em>totipotency</em>) and <strong>Genetic Engineering</strong> (inserting specific genes across <em>distantly related</em> species using recombinant DNA — breaking the species barrier that limits conventional breeding).</div>
+
+<div class="terms-grid">
+  <div class="term-item"><strong>Totipotency</strong>Capacity of a single cell to regenerate into a complete living organism.</div>
+  <div class="term-item"><strong>Aseptic condition</strong>Complete absence of germs (bacteria, viruses, fungi) during lab culture.</div>
+  <div class="term-item"><strong>Explant</strong>Minute piece of mother plant (leaf, stem, root, embryo, cell, protoplast) placed on culture media.</div>
+  <div class="term-item"><strong>Protoplast</strong>Plant cell with its cell wall removed.</div>
+</div>
+
+
+<div class="diagram-box">
+<svg viewBox="0 0 740 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plant tissue culture micropropagation workflow">
+  <style>
+    .tc-b { fill: #202325; stroke: #10b981; stroke-width: 1.4; rx: 8; }
+    .tc-t { font: 700 11px -apple-system, sans-serif; fill: #e8eaed; }
+    .tc-s { font: 400 9.5px -apple-system, sans-serif; fill: #a3abb2; }
+    .tc-a { stroke: #10b981; stroke-width: 1.6; fill: none; marker-end: url(#arrTC); }
+  </style>
+  <defs>
+    <marker id="arrTC" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#10b981"/>
+    </marker>
+  </defs>
+  <rect x="8" y="20" width="128" height="72" class="tc-b"/>
+  <text x="72" y="45" text-anchor="middle" class="tc-t">1. Explant Selection</text>
+  <text x="72" y="61" text-anchor="middle" class="tc-s">Minute leaf, stem,</text>
+  <text x="72" y="75" text-anchor="middle" class="tc-s">root, or protoplast</text>
+  <line x1="136" y1="56" x2="156" y2="56" class="tc-a"/>
+  <rect x="158" y="20" width="132" height="72" class="tc-b"/>
+  <text x="224" y="45" text-anchor="middle" class="tc-t">2. Aseptic Prep</text>
+  <text x="224" y="61" text-anchor="middle" class="tc-s">Autoclave &amp; sterile</text>
+  <text x="224" y="75" text-anchor="middle" class="tc-s">detergent/distilled wash</text>
+  <line x1="290" y1="56" x2="310" y2="56" class="tc-a"/>
+  <rect x="312" y="20" width="134" height="72" class="tc-b"/>
+  <text x="379" y="45" text-anchor="middle" class="tc-t">3. Shoot Induction</text>
+  <text x="379" y="61" text-anchor="middle" class="tc-s">Cytokinins stimulate</text>
+  <text x="379" y="75" text-anchor="middle" class="tc-s">shoot multiplication</text>
+  <line x1="446" y1="56" x2="466" y2="56" class="tc-a"/>
+  <rect x="468" y="20" width="128" height="72" class="tc-b"/>
+  <text x="532" y="45" text-anchor="middle" class="tc-t">4. Root Induction</text>
+  <text x="532" y="61" text-anchor="middle" class="tc-s">Auxins stimulate</text>
+  <text x="532" y="75" text-anchor="middle" class="tc-s">root development</text>
+  <line x1="596" y1="56" x2="616" y2="56" class="tc-a"/>
+  <rect x="618" y="20" width="114" height="72" class="tc-b"/>
+  <text x="675" y="45" text-anchor="middle" class="tc-t">5. Clone Out</text>
+  <text x="675" y="61" text-anchor="middle" class="tc-s">Virus-free uniform</text>
+  <text x="675" y="75" text-anchor="middle" class="tc-s">plantlets (clones)</text>
+</svg>
+<div class="diagram-cap">Basis: totipotency — the capacity of a single plant cell to regenerate into a complete organism (PDF pp. 104–106).</div>
+</div>
+
+
+<h3>5.1 Hormones &amp; Lab Requirements</h3>
+<ul>
+  <li><strong>Key plant hormones (memorize direction!):</strong> <strong>Auxins</strong> stimulate <strong>root</strong> development; <strong>Cytokinins</strong> stimulate <strong>shoot</strong> development.</li>
+  <li><strong>Lab gear:</strong> Autoclave (sterilization), vacuum pump, culture tubes, flasks, glassware, controlled nutrients, pH, temperature, and gases.</li>
+</ul>
+
+<h3>5.2 Crops Produced &amp; 5.3 Benefits of Tissue Culture</h3>
+<ul>
+  <li><strong>Medicinal &amp; aromatic:</strong> <em>Aloe</em>, <em>Eucalyptus globulus</em>, <em>Acmella caulirhiza</em>, <em>Acacia</em>, <em>Citrus</em>, <em>Clematis</em>, <em>Coffea arabica</em>.</li>
+  <li><strong>Ornamentals / threatened:</strong> coriander, myrrh, cardamom, chat, caraway, rose, iris, hyacinth, freesia, begonia.</li>
+  <li><strong>Agricultural:</strong> <strong>asparagus</strong> (dioecious — tissue culture clones high-yielding <strong>male</strong> plants!), <strong>potato</strong> (<em>Solanum tuberosum</em> — detergent + distilled water wash to produce virus/disease-free tubers), cucumber, grapevine, banana, alfalfa, citrus, sugarcane, groundnut.</li>
+  <li><strong>6 Core Benefits:</strong> (1) Rapid multiplication of uniform clones; (2) Propagation without seeds or pollinators; (3) Regenerating whole plants from GM cells; (4) Sterile containers reduce pest/pathogen movement across borders; (5) Germinating low-viability seeds (e.g., <strong>orchids, nepenthes</strong>); (6) Producing virus-free <strong>“cleaned stock.”</strong></li>
+</ul>
+
+<h3>5.4 Conventional Breeding vs. Genetic Engineering</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Feature</th><th>Conventional Breeding</th><th>Genetic Engineering (Recombinant DNA)</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Feature"><strong>Species range</strong></div></td><td><div class="cell-val" data-label="Conventional Breeding">Same or very closely related species only.</div></td><td><div class="cell-val" data-label="Genetic Engineering (Recombinant DNA)">Closely <strong>or distantly related</strong> organisms (crosses taxonomic boundaries).</div></td></tr><tr><td><div class="cell-val" data-label="Feature"><strong>Precision</strong></div></td><td><div class="cell-val" data-label="Conventional Breeding">Millions of random crosses; undesirable genes often tag along.</div></td><td><div class="cell-val" data-label="Genetic Engineering (Recombinant DNA)">Transfers 1 or a few specific genes; can remove or switch off targeted genes.</div></td></tr><tr><td><div class="cell-val" data-label="Feature"><strong>Speed</strong></div></td><td><div class="cell-val" data-label="Conventional Breeding">Takes a long time to stabilize desired traits.</div></td><td><div class="cell-val" data-label="Genetic Engineering (Recombinant DNA)">Much shorter time to achieve crop/animal improvement.</div></td></tr><tr><td><div class="cell-val" data-label="Feature"><strong>Flagship example</strong></div></td><td><div class="cell-val" data-label="Conventional Breeding">Cross-pollination within crop species.</div></td><td><div class="cell-val" data-label="Genetic Engineering (Recombinant DNA)"><strong>Golden Rice</strong>: 4 genes (from daffodil, pea, bacterium, virus) → accumulates beta-carotene (vitamin A precursor).</div></td></tr></tbody></table></div>
+
+<h3>5.5 Applications in Crop Production</h3>
+<ul>
+  <li>Resistance to: <strong>herbicides, insects, viral infections, bacterial &amp; fungal pathogens</strong>.</li>
+  <li>Improvement of <strong>nutritional quality</strong> (e.g., Golden Rice) and tolerance to <strong>abiotic stresses</strong> (drought, salinity, heat).</li>
+  <li>Broader benefits: higher yields, lower food/drug production costs, reduced pesticide use, stronger food security.</li>
+</ul>
+
+<div class="trap-box">
+  <div class="trap-head">Exam Traps &amp; Review Exercise Focus (PDF pp. 111–112)</div>
+  <ul>
+    <li><strong>Auxins → Roots; Cytokinins → Shoots.</strong> Classic flipped-option MCQ trap!</li>
+    <li><strong>Explants</strong> = minute parts of the mother plant (leaf, stem, root pieces) — NOT the plant cell wall alone.</li>
+    <li><strong>Male asparagus</strong> plants are commercially preferred because they out-yield females.</li>
+    <li><strong>Golden Rice</strong> combines <strong>4 genes</strong> (daffodil + pea + bacterium + virus) for beta-carotene → Vitamin A.</li>
+  </ul>
+</div>
+</div></article>
+
+<div class="strand-label">Strand II · Animal Production, Fishery &amp; Apiculture (Units 6–11)</div>
+<article class="unit-card" id="unit-6" data-unit-id="u6"><div class="unit-header"><div class="unit-top-row"><span class="unit-badge">Unit 6</span><span class="unit-pages">PDF pp. 113–143 · Book pp. 104–134</span></div><h2 class="unit-title">Beef Cattle Production and Management</h2><div class="unit-actions"><button type="button" class="action-btn" data-action="toggle-done" aria-pressed="false">○ Mark read</button><button type="button" class="action-btn" data-action="toggle-bookmark" aria-pressed="false">☆ Save</button></div></div><div class="unit-body">
+<div class="intuition-box"><strong>Core Mechanism:</strong> Tropical countries lack purely specialized beef breeds — they rely on hardy zebu/adapted breeds (<strong>Boran, Brahman, Afrikander</strong>) for heat, tick, and drought resistance, while temperate breeds (<strong>Hereford, Angus, Charolais</strong>) deliver huge carcasses and marbling without a hump. Ethiopia has a massive herd but low output (~<strong>0.2% of world meat</strong>) due to low offtake (<strong>14%</strong>) and average carcass weight of <strong>110 kg</strong> (44% dressing).</div>
+
+<h3>6.1 Beef Cattle Breeds (Tropical vs. Temperate)</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Breed</th><th>Origin / Type</th><th>Size &amp; Weights (Bull / Cow)</th><th>Coat · Horns · Key Trait</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Breed"><strong>Boran</strong></div></td><td><div class="cell-val" data-label="Origin / Type">Southern Ethiopia (Tropical)</div></td><td><div class="cell-val" data-label="Size &amp;amp; Weights (Bull / Cow)">Small–medium: <strong>250–395 kg</strong> (Kenya Boran 500–850) / 225–355 kg</div></td><td><div class="cell-val" data-label="Coat · Horns · Key Trait">Black, fawn, red, white · Horned · Very hardy, excellent meat quality, poor milk.</div></td></tr><tr><td><div class="cell-val" data-label="Breed"><strong>Brahman</strong></div></td><td><div class="cell-val" data-label="Origin / Type">India (Tropical)</div></td><td><div class="cell-val" data-label="Size &amp;amp; Weights (Bull / Cow)">Medium–large: <strong>800–1,000 kg</strong> / 500–700 kg</div></td><td><div class="cell-val" data-label="Coat · Horns · Key Trait">Gray/red · Horned · Extreme heat &amp; insect tolerance (thick skin); good milk; meat/milk/draft.</div></td></tr><tr><td><div class="cell-val" data-label="Breed"><strong>Afrikander</strong></div></td><td><div class="cell-val" data-label="Origin / Type">South Africa (Tropical)</div></td><td><div class="cell-val" data-label="Size &amp;amp; Weights (Bull / Cow)">Medium–large: <strong>820–1,090 kg</strong> / 450–600 kg</div></td><td><div class="cell-val" data-label="Coat · Horns · Key Trait">Deep red · Horned · Tick-borne disease resistance, maternal, good fertility.</div></td></tr><tr><td><div class="cell-val" data-label="Breed"><strong>Hereford</strong></div></td><td><div class="cell-val" data-label="Origin / Type">England (Temperate, no hump)</div></td><td><div class="cell-val" data-label="Size &amp;amp; Weights (Bull / Cow)">Medium–large: <strong>~1,200 kg</strong> / ~800 kg</div></td><td><div class="cell-val" data-label="Coat · Horns · Key Trait">Dark red to red-yellow · Horned or polled · Very hardy, all climates.</div></td></tr><tr><td><div class="cell-val" data-label="Breed"><strong>Angus</strong> (Aberdeen Angus)</div></td><td><div class="cell-val" data-label="Origin / Type">Scotland (Temperate, no hump)</div></td><td><div class="cell-val" data-label="Size &amp;amp; Weights (Bull / Cow)">Medium–large: <strong>~850 kg</strong> / ~550 kg</div></td><td><div class="cell-val" data-label="Coat · Horns · Key Trait">Black or red · <strong>Polled</strong> · Cold-adapted, very hardy.</div></td></tr><tr><td><div class="cell-val" data-label="Breed"><strong>Charolais</strong></div></td><td><div class="cell-val" data-label="Origin / Type">France (Temperate, no hump)</div></td><td><div class="cell-val" data-label="Size &amp;amp; Weights (Bull / Cow)">Large: <strong>~1,100 kg</strong> / ~900 kg</div></td><td><div class="cell-val" data-label="Coat · Horns · Key Trait">Mainly white · Horned or polled · Easy calving, meat &amp; draft.</div></td></tr></tbody></table></div>
+
+<h3>Carcass &amp; Selection Traits</h3>
+<ul>
+  <li><strong>Weaning weight</strong> (~<strong>205 days</strong>): evaluates calf growth + dam's milking ability. <strong>Yearling weight</strong>: taken at <strong>320–410 days</strong> (combined pre- &amp; post-weaning).</li>
+  <li><strong>Dressing percentage</strong> = (Dressed carcass weight ÷ Live weight) × 100.</li>
+  <li><strong>Carcass quality traits:</strong> <strong>marbling</strong> (intramuscular fat flecks → flavor &amp; juiciness), fat thickness (between <strong>10th–11th ribs</strong>), rib-eye area (<em>longissimus dorsi</em> between <strong>12th–13th ribs</strong>), loin-eye area, KPH fat %, tenderness, yield grade.</li>
+  <li><strong>Carcass quantity traits:</strong> pre-slaughter live weight, hot carcass weight, dressing %.</li>
+</ul>
+
+<h3>6.2 Feeds, Feeding &amp; 6.3 Housing</h3>
+<ul>
+  <li><strong>3 Feed classes:</strong> (1) <strong>Dry feeds</strong> (hay, grains, oilseed meals, straw, stover, hulls), (2) <strong>Green feeds</strong> (pasture, green chop), (3) <strong>High-moisture feeds</strong> (silage, haylage, roots/tubers, cactus, enset, wet byproducts). Ethiopian fatteners: roughage (maize stover, teff straw) fed <strong>first</strong>, then concentrate (protein: noug/cottonseed cake, faba/lentil bran; energy: wheat bran, sorghum, maize) twice daily.</li>
+  <li><strong>Nutrient levels:</strong> maintenance → maintenance + production → maintenance + production + reproduction. Affected by age/weight, breed, production level, activity, environment (above <strong>thermal neutral zone</strong> → heat stress → lower DMI), and physiological status.</li>
+  <li><strong>Housing:</strong> Orient <strong>east–west</strong> to shield morning/afternoon sun &amp; rain; prefer <strong>gable roof</strong>; elevated, well-ventilated site. Ethiopia predominantly uses <strong>open overhead shelters with enclosures</strong> (commercial) or open enclosures (small/medium).</li>
+</ul>
+
+<h3>6.4 Major Diseases of Beef Cattle</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Category</th><th>Disease &amp; Agent</th><th>Key Signs / Transmission</th><th>Treatment &amp; Prevention</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Category"><strong>Viral</strong></div></td><td><div class="cell-val" data-label="Disease &amp;amp; Agent">Rinderpest (RP)</div></td><td><div class="cell-val" data-label="Key Signs / Transmission">High fever, punched-out mouth erosions, bloody diarrhea, “milk fever position.” Direct/fomites.</div></td><td><div class="cell-val" data-label="Treatment &amp;amp; Prevention">No treatment · Vaccinate, destroy/dispose carcasses, disinfect.</div></td></tr><tr><td><div class="cell-val" data-label="Category"><strong>Viral</strong></div></td><td><div class="cell-val" data-label="Disease &amp;amp; Agent">Foot &amp; Mouth Disease (FMD)</div></td><td><div class="cell-val" data-label="Key Signs / Transmission">Vesicles on muzzle/tongue/teats/hooves, drooling, lameness, hoof “clicking.” Aerosol/contact/swill.</div></td><td><div class="cell-val" data-label="Treatment &amp;amp; Prevention">No specific treatment (antibiotics secondary) · Vaccination.</div></td></tr><tr><td><div class="cell-val" data-label="Category"><strong>Viral</strong></div></td><td><div class="cell-val" data-label="Disease &amp;amp; Agent">Rabies (CNS)</div></td><td><div class="cell-val" data-label="Key Signs / Transmission">Aggression, bellowing, drooling, paralysis, tail to one side. Bite of rabid dog/jackal (zoonotic).</div></td><td><div class="cell-val" data-label="Treatment &amp;amp; Prevention">No treatment · Vaccination, restrict movement.</div></td></tr><tr><td><div class="cell-val" data-label="Category"><strong>Viral</strong></div></td><td><div class="cell-val" data-label="Disease &amp;amp; Agent">Bovine Viral Diarrhea (BVD)</div></td><td><div class="cell-val" data-label="Key Signs / Transmission">Erosive stomatitis, foul diarrhea, abortion, calf cerebellar ataxia.</div></td><td><div class="cell-val" data-label="Treatment &amp;amp; Prevention">No treatment · Vaccinate <strong>2 weeks prior</strong> to moving.</div></td></tr><tr><td><div class="cell-val" data-label="Category"><strong>Bacterial</strong></div></td><td><div class="cell-val" data-label="Disease &amp;amp; Agent">CBPP (<em>Mycoplasma mycoides</em>)</div></td><td><div class="cell-val" data-label="Key Signs / Transmission">Extended neck, arched back, outward elbows; “lungers” act as carriers.</div></td><td><div class="cell-val" data-label="Treatment &amp;amp; Prevention">Tylosin / danofloxacin (endemic only) · Vaccination.</div></td></tr><tr><td><div class="cell-val" data-label="Category"><strong>Bacterial</strong></div></td><td><div class="cell-val" data-label="Disease &amp;amp; Agent">Bovine TB (<em>Mycobacterium bovis</em>)</div></td><td><div class="cell-val" data-label="Key Signs / Transmission">Chronic cough, swollen lymph nodes, emaciation. Inhalation / infected milk (zoonotic).</div></td><td><div class="cell-val" data-label="Treatment &amp;amp; Prevention">Antibiotics · No proven effective prevention.</div></td></tr><tr><td><div class="cell-val" data-label="Category"><strong>Bacterial</strong></div></td><td><div class="cell-val" data-label="Disease &amp;amp; Agent">Anthrax (<em>Bacillus anthracis</em>)</div></td><td><div class="cell-val" data-label="Key Signs / Transmission">Peracute sudden death, <strong>tarry blood from openings</strong>. Zoonotic (spores/biting flies).</div></td><td><div class="cell-val" data-label="Treatment &amp;amp; Prevention">Antibiotics · Vaccinate; burn or bury <strong>≥1.8 m deep with 1-ft quicklime</strong>.</div></td></tr><tr><td><div class="cell-val" data-label="Category"><strong>Bacterial</strong></div></td><td><div class="cell-val" data-label="Disease &amp;amp; Agent">Blackleg (<em>Clostridium chauvoei</em>)</div></td><td><div class="cell-val" data-label="Key Signs / Transmission">41 °C fever, <strong>crepitating swellings</strong> on hips/shoulders. Soil spores.</div></td><td><div class="cell-val" data-label="Treatment &amp;amp; Prevention">Treatment ineffective · Vaccinate calves; condemn carcass.</div></td></tr><tr><td><div class="cell-val" data-label="Category"><strong>Protozoal</strong></div></td><td><div class="cell-val" data-label="Disease &amp;amp; Agent">Trypanosomiasis</div></td><td><div class="cell-val" data-label="Key Signs / Transmission">Fever, anemia, lethargy, low fertility/milk. <strong>Tsetse fly</strong> vector.</div></td><td><div class="cell-val" data-label="Treatment &amp;amp; Prevention">Diminazene aceturate, homidium chloride/bromide · Vector control.</div></td></tr><tr><td><div class="cell-val" data-label="Category"><strong>Protozoal</strong></div></td><td><div class="cell-val" data-label="Disease &amp;amp; Agent">Coccidia / <em>Cryptosporidium parvum</em></div></td><td><div class="cell-val" data-label="Key Signs / Transmission">Bloody/watery diarrhea, dehydration. Fecal–oral route.</div></td><td><div class="cell-val" data-label="Treatment &amp;amp; Prevention">Antibiotics / antiprotozoals · Hygiene, reduce overcrowding.</div></td></tr></tbody></table></div>
+<p><strong>Parasites:</strong> Internal = nematodes (roundworms), tapeworms, liver flukes. External = horn/face/stable flies, grubs, ticks, lice, mites.</p>
+
+<h3>6.5 Meat Production &amp; Processing</h3>
+<ul>
+  <li><strong>Ethiopia stats:</strong> Avg live wt <strong>250 kg</strong> · offtake <strong>14%</strong> · carcass <strong>110 kg</strong> (44% dressing) vs. East Africa 143 kg, Africa 156 kg, World 212 kg. Per-capita meat consumption <strong>~8 kg/yr</strong> (developing 25 kg; developed 77 kg). Sheep/goat offtake: 30% / 36%.</li>
+  <li><strong>Physical processing:</strong> cutting/chopping, mixing, stuffing, heat treatment. <strong>Chemical/biochemical:</strong> <strong>salting</strong> (up to 5% NaCl binds water), <strong>curing</strong> (NaCl + <strong>NaNO<sub>2</sub></strong> sodium nitrite → red/pink color), <strong>smoking</strong> (wood pyrolysis → flavor/color/preservation), <strong>drying</strong> (lowers water activity, e.g., <em>quanta</em>), and <strong>canning</strong> (high heat + hermetic seal specifically destroys <strong><em>Clostridium botulinum</em></strong> spores → prevents botulism).</li>
+</ul>
+
+<div class="trap-box">
+  <div class="trap-head">Exam Traps &amp; Review Exercise Focus (PDF pp. 142–143)</div>
+  <ul>
+    <li><strong>Holstein Friesian</strong> is a <em>dairy</em> breed — NOT a beef breed (Hereford, Angus, Charolais are beef).</li>
+    <li><strong>Coat color</strong> does NOT determine beef cattle nutrient requirements (breed, age/sex, production level, environmental stress do).</li>
+    <li><strong>Anthrax burial rule:</strong> ≥1.8 m deep surrounded by 1-foot thick layer of quicklime.</li>
+  </ul>
+</div>
+</div></article>
+<article class="unit-card" id="unit-7" data-unit-id="u7"><div class="unit-header"><div class="unit-top-row"><span class="unit-badge">Unit 7</span><span class="unit-pages">PDF pp. 144–167 · Book pp. 135–158</span></div><h2 class="unit-title">Sheep and Goat Production and Management</h2><div class="unit-actions"><button type="button" class="action-btn" data-action="toggle-done" aria-pressed="false">○ Mark read</button><button type="button" class="action-btn" data-action="toggle-bookmark" aria-pressed="false">☆ Save</button></div></div><div class="unit-body">
+<div class="intuition-box"><strong>Core Mechanism:</strong> Ethiopia holds <strong>14–15 indigenous sheep breeds</strong> and <strong>4 goat families</strong> adapted to harsh climates. Remember the biggest practical contrast: <strong>goats are selective browsers</strong> (wider diet, prefer twigs/shrubs), while sheep graze closer to the ground. Production losses from <strong>poor nutrition &amp; internal parasites</strong> actually <em>exceed</em> losses from epidemic disease outbreaks!</div>
+
+<h3>7.1 Indigenous &amp; Exotic Breeds</h3>
+<p><strong>Terminology:</strong> <strong>Ewe</strong> = adult female sheep · <strong>Ram</strong> = intact male sheep &gt;12 mo · <strong>Lamb</strong> = sheep &lt;12 mo · <strong>Doe</strong> = adult female goat · <strong>Buck</strong> = intact male goat.</p>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Breed</th><th>Species &amp; Origin</th><th>Key Stats &amp; Distinctive Features</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Breed"><strong>Menz</strong></div></td><td><div class="cell-val" data-label="Species &amp;amp; Origin">Sheep · North Shoa &amp; Wollo</div></td><td><div class="cell-val" data-label="Key Stats &amp;amp; Distinctive Features">Most prominent <strong>coarse wool</strong> sheep (1–1.6 kg/yr, sheared 2×, used for <em>burnos</em>). Ewe ~35 kg. Birth 2.3 / weaning 11 / 1-yr 26–30 kg. Twin births up to <strong>60%</strong>. Short fat tail.</div></td></tr><tr><td><div class="cell-val" data-label="Breed"><strong>Afar (Adali)</strong></div></td><td><div class="cell-val" data-label="Species &amp;amp; Origin">Sheep · Middle Awash Valley</div></td><td><div class="cell-val" data-label="Key Stats &amp;amp; Distinctive Features">Drought-hardy, solid blond, fat tail below hocks. Ewe ~31.6 kg. Birth 2.5 / weaning 13 / 1-yr 25.8 kg. Twins rare.</div></td></tr><tr><td><div class="cell-val" data-label="Breed"><strong>Afar (Adal / Danakil)</strong></div></td><td><div class="cell-val" data-label="Species &amp;amp; Origin">Goat · Afar, Hararghe</div></td><td><div class="cell-val" data-label="Key Stats &amp;amp; Distinctive Features">Arid-adapted, watered every <strong>3–4 days</strong>, leggy, horned both sexes. Meat, milk, skin, dowry.</div></td></tr><tr><td><div class="cell-val" data-label="Breed"><strong>Arsi-Bale</strong></div></td><td><div class="cell-val" data-label="Species &amp;amp; Origin">Goat · Arsi, Bale, Sidama</div></td><td><div class="cell-val" data-label="Key Stats &amp;amp; Distinctive Features">30–42 kg, straight facial profile, curved backward horns. Famous for <strong>twin &amp; multiple kidding</strong>.</div></td></tr><tr><td><div class="cell-val" data-label="Breed"><strong>Awassi</strong></div></td><td><div class="cell-val" data-label="Species &amp;amp; Origin">Sheep (Exotic) · Middle East</div></td><td><div class="cell-val" data-label="Key Stats &amp;amp; Distinctive Features">Fat-tailed, meat/coarse wool/dairy: <strong>&gt;300 L per 210-day lactation</strong>. 40–50 kg mature.</div></td></tr><tr><td><div class="cell-val" data-label="Breed"><strong>Dorper</strong></div></td><td><div class="cell-val" data-label="Species &amp;amp; Origin">Sheep (Exotic) · South Africa</div></td><td><div class="cell-val" data-label="Key Stats &amp;amp; Distinctive Features">Cross of Dorset Horn × Blackhead Persian. Fast-growing meat, black head/neck + white body, ewe ~60 kg.</div></td></tr><tr><td><div class="cell-val" data-label="Breed"><strong>Boer</strong></div></td><td><div class="cell-val" data-label="Species &amp;amp; Origin">Goat (Exotic) · South Africa</div></td><td><div class="cell-val" data-label="Key Stats &amp;amp; Distinctive Features">Heavy meat goat: buck up to <strong>130 kg</strong>, doe 80 kg; white body + red/brown head, drooping ears.</div></td></tr><tr><td><div class="cell-val" data-label="Breed"><strong>Anglo-Nubian</strong></div></td><td><div class="cell-val" data-label="Species &amp;amp; Origin">Goat (Exotic) · Jamnapari × Zaraiby</div></td><td><div class="cell-val" data-label="Key Stats &amp;amp; Distinctive Features">Dual-purpose (meat+milk); introduced by <strong>FARM-Africa</strong> to upgrade Hararghe Highland goats. Doe ≥64 kg.</div></td></tr></tbody></table></div>
+
+<h3>7.2 Daily Nutrient Requirements (Tables 7.2 &amp; 7.3)</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Live Wt (kg)</th><th>ME Confined (MJ/kg DM)</th><th>ME Extensive</th><th>DCP Maint. (g/d)</th><th>DCP Pregnancy (g/d)</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Live Wt (kg)">10</div></td><td><div class="cell-val" data-label="ME Confined (MJ/kg DM)">2.32</div></td><td><div class="cell-val" data-label="ME Extensive">3.25</div></td><td><div class="cell-val" data-label="DCP Maint. (g/d)">15</div></td><td><div class="cell-val" data-label="DCP Pregnancy (g/d)">30</div></td></tr><tr><td><div class="cell-val" data-label="Live Wt (kg)">20</div></td><td><div class="cell-val" data-label="ME Confined (MJ/kg DM)">3.91</div></td><td><div class="cell-val" data-label="ME Extensive">5.47</div></td><td><div class="cell-val" data-label="DCP Maint. (g/d)">26</div></td><td><div class="cell-val" data-label="DCP Pregnancy (g/d)">50</div></td></tr><tr><td><div class="cell-val" data-label="Live Wt (kg)">30</div></td><td><div class="cell-val" data-label="ME Confined (MJ/kg DM)">5.30</div></td><td><div class="cell-val" data-label="ME Extensive">7.42</div></td><td><div class="cell-val" data-label="DCP Maint. (g/d)">35</div></td><td><div class="cell-val" data-label="DCP Pregnancy (g/d)">67</div></td></tr><tr><td><div class="cell-val" data-label="Live Wt (kg)">40</div></td><td><div class="cell-val" data-label="ME Confined (MJ/kg DM)">6.58</div></td><td><div class="cell-val" data-label="ME Extensive">9.21</div></td><td><div class="cell-val" data-label="DCP Maint. (g/d)">43</div></td><td><div class="cell-val" data-label="DCP Pregnancy (g/d)">83</div></td></tr><tr><td><div class="cell-val" data-label="Live Wt (kg)">50</div></td><td><div class="cell-val" data-label="ME Confined (MJ/kg DM)">7.78</div></td><td><div class="cell-val" data-label="ME Extensive">10.89</div></td><td><div class="cell-val" data-label="DCP Maint. (g/d)">51</div></td><td><div class="cell-val" data-label="DCP Pregnancy (g/d)">99</div></td></tr><tr><td><div class="cell-val" data-label="Live Wt (kg)">60</div></td><td><div class="cell-val" data-label="ME Confined (MJ/kg DM)">8.92</div></td><td><div class="cell-val" data-label="ME Extensive">12.49</div></td><td><div class="cell-val" data-label="DCP Maint. (g/d)">59</div></td><td><div class="cell-val" data-label="DCP Pregnancy (g/d)">113</div></td></tr></tbody></table></div>
+<p><strong>Per kg milk (Table 7.3):</strong> 3.5% fat → 4.5 MJ ME, 47 g DCP, 0.8 g Ca, 0.7 g P · 4.5% fat → 5.2 MJ, 59 g, 0.9 g Ca · 5.5% fat → 5.7 MJ, 73 g, 1.1 g Ca. Pregnancy demand spikes during the <strong>last 2 months of gestation</strong>.</p>
+
+<h3>7.3 Housing Types &amp; Space Requirements (Table 7.4)</h3>
+<ul>
+  <li><strong>Ground-level housing:</strong> Common in semi-arid tropics; lean-to shed (2–3 m sloping to 1–1.5 m). <strong>Stilted housing:</strong> High-rainfall Asia; floor raised <strong>1.5 m</strong>, slatted gaps ~<strong>2 cm</strong>. <strong>Corrals:</strong> Large flocks (500–2,000), common in Central America (front 1.5–1.8 m, rear 1–1.2 m).</li>
+  <li><strong>Floor space (m<sup>2</sup>/animal):</strong> Permanent confinement = Female <strong>1.2</strong> · Male <strong>2.0</strong> · Young <strong>0.8</strong>. Night housing + daytime grazing = Female <strong>0.8</strong> · Male <strong>1.5</strong> · Young <strong>0.5</strong>.</li>
+</ul>
+
+<h3>7.4 Major Diseases, Parasites &amp; 7.5 Products</h3>
+<ul>
+  <li><strong>Major diseases:</strong> <strong>CCPP</strong> (respiratory, goats, Rift Valley/lowlands), <strong>Maedi-visna</strong> (imported sheep 1986 Agarfa/Bale, milk/colostrum &amp; nasal discharge), <strong>Rift Valley Fever (RVF)</strong> (viral, mosquito-borne after wet periods, disrupts live exports), <strong>Sheep &amp; goat pox</strong>, PPR, FMD, pasteurellosis, anthrax.</li>
+  <li><strong>Internal parasites (4 groups):</strong> abomasal worms (nematodes), liver flukes (trematodes), intestinal tapeworms (cestodes), protozoa (coccidia). Controlled with anthelmintics + pasture management.</li>
+  <li><strong>Meat &amp; Milk efficiency:</strong> Goat meat efficiency = <strong>4.7% energy</strong>, <strong>9.1% protein</strong>. Lamb growth = 20–200 g/day. Chill carcass &lt;4 °C; age <strong>3–7 days</strong> for tenderness; freeze &lt;0 °C; keep hot foods &gt;63 °C. <strong>Goat milk</strong> has less lactose and <strong>smaller fat globules</strong> (easier for lipase digestion); <strong>sheep milk</strong> has higher solids/fat/protein (high cheese yield).</li>
+</ul>
+
+<div class="trap-box">
+  <div class="trap-head">Exam Traps &amp; Review Exercise Focus (PDF pp. 166–167)</div>
+  <ul>
+    <li><em>True/False:</em> Losses from <strong>poor nutrition &amp; internal parasites</strong> are indeed <em>higher</em> than those from epidemic outbreaks (<strong>TRUE</strong>).</li>
+    <li><strong>Match highlights:</strong> Menz = coarse wool; Afar sheep = Middle Awash; Arsi-Bale goat = twin/multiple kidding; Awassi = fat-tailed; Boer = South Africa; Anglo-Nubian = Indian &amp; Egyptian ancestry.</li>
+  </ul>
+</div>
+</div></article>
+<article class="unit-card" id="unit-8" data-unit-id="u8"><div class="unit-header"><div class="unit-top-row"><span class="unit-badge">Unit 8</span><span class="unit-pages">PDF pp. 168–183 · Book pp. 159–174</span></div><h2 class="unit-title">Camel Production and Management</h2><div class="unit-actions"><button type="button" class="action-btn" data-action="toggle-done" aria-pressed="false">○ Mark read</button><button type="button" class="action-btn" data-action="toggle-bookmark" aria-pressed="false">☆ Save</button></div></div><div class="unit-body">
+<div class="intuition-box"><strong>Core Mechanism:</strong> Camels dominate Ethiopia's arid lowlands (Borena, Ogaden, Afar — 50% of pastoralist areas) thanks to extreme physiology: <strong>trapdoor nostrils</strong>, long limbs/broad feet, and the ability to <strong>lose up to 20% of body weight without water</strong> then drink <strong>200 L in 20 minutes</strong>!</div>
+
+<h3>8.1 Species &amp; Key Breeds</h3>
+<p><strong>FAO officially recognizes 5 Ethiopian breeds:</strong> Somali/Ogaden, Ethiopian Dromedary, Afar, Anfi, and Borena. Wild Bactrian (<em>Camelus ferus</em>): critically endangered (~1,000 left in China/Mongolia).</p>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Breed</th><th>Type &amp; Origin</th><th>Male / Female Weight</th><th>Purpose &amp; Milk Yield</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Breed"><strong>Kalmyk</strong></div></td><td><div class="cell-val" data-label="Type &amp;amp; Origin">Bactrian (2-hump) · Kazakh SSR</div></td><td><div class="cell-val" data-label="Male / Female Weight">760 kg (max 1,042) / 650–700 kg</div></td><td><div class="cell-val" data-label="Purpose &amp;amp; Milk Yield">Heavy pack/work · <strong>1,925–2,012.5 L/lactation</strong>.</div></td></tr><tr><td><div class="cell-val" data-label="Breed"><strong>Alashan</strong></div></td><td><div class="cell-val" data-label="Type &amp;amp; Origin">Bactrian (2-hump) · China/Mongolia</div></td><td><div class="cell-val" data-label="Male / Female Weight">680 kg / 454 kg</div></td><td><div class="cell-val" data-label="Purpose &amp;amp; Milk Yield">Multi-purpose (work, wool, meat) · 1.4 kg/d + suckled.</div></td></tr><tr><td><div class="cell-val" data-label="Breed"><strong>Afar</strong></div></td><td><div class="cell-val" data-label="Type &amp;amp; Origin">Dromedary (1-hump) · Somalia/Afar</div></td><td><div class="cell-val" data-label="Male / Female Weight">400–600 kg / 300–540 kg</div></td><td><div class="cell-val" data-label="Purpose &amp;amp; Milk Yield">Milk &amp; pack · <strong>2.01–12.0 L/day</strong> (2–3 milkings).</div></td></tr><tr><td><div class="cell-val" data-label="Breed"><strong>Bikaneri</strong></div></td><td><div class="cell-val" data-label="Type &amp;amp; Origin">Dromedary (1-hump) · India</div></td><td><div class="cell-val" data-label="Male / Female Weight">670 kg / 556 kg</div></td><td><div class="cell-val" data-label="Purpose &amp;amp; Milk Yield">Multi-purpose (heavy built) · 2.7 ± 0.05 L/day.</div></td></tr></tbody></table></div>
+<ul>
+  <li><strong>Selection criteria:</strong> <em>Males</em> = body size, growth rate, color, work performance, <strong>libido</strong>. <em>Females</em> = age at first calving, milking ability, udder posture/size, mammary gland, pedigree, growth rate.</li>
+</ul>
+
+<h3>8.2 Feeds, Water, Salt &amp; 8.3 Housing</h3>
+<ul>
+  <li><strong>Opportunistic browsers:</strong> Prefer trees/bushes (<strong>camel thorn, acacia, salt bushes</strong>); graze grasses only when trees are scarce. Lactating camel supplement: <strong>4 kg/day</strong> protein supplement (groundnut/oilseed cake) boosts milk yield.</li>
+  <li><strong>High salt need:</strong> Higher than other livestock! Ethiopian herders give <strong>0.5 kg table salt/head every 2 months</strong> (especially wet season).</li>
+  <li><strong>Housing:</strong> Open vs. closed (by age/predators). Ethiopia almost universally uses a traditional circular thorny-bush <strong>kraal</strong>; calves housed in a separate enclosure.</li>
+</ul>
+
+<h3>8.4 Diseases &amp; 8.5 Meat &amp; Milk Production</h3>
+<ul>
+  <li><strong>Viral:</strong> Camel pox, FMD. <strong>Bacterial:</strong> Anthrax, brucellosis, corynebacteriosis, pulmonary-affection-complex, rickettsiosis. <strong>Parasites:</strong> Helminthiasis, hydatidosis, myiasis, mange, ticks. (Also trypanosomiasis, RVF, BVD.) Core control: <strong>isolation + disinfection</strong>.</li>
+  <li><strong>Meat:</strong> Adult 320–750 kg (reached at 5–7 yrs). Dressing = <strong>45–55%</strong>. Low reproductive rate → offtake of just <strong>3–5%</strong> can stress the herd! Global camel meat grew 2.8% (123k → 356k t). Major producers: Sudan, Egypt, Saudi Arabia, Somalia.</li>
+  <li><strong>Milk (Ethiopia #4 globally!):</strong> Total Ethiopian milk = 4.2M m<sup>3</sup> (2021, 80% cow). Camel milk = <strong>170,000 tons/yr</strong> (#4 after <strong>Somalia, Kenya, Mali</strong>). Composition: dry matter <strong>12–15%</strong>, protein <strong>2.7–4.5%</strong>, fat <strong>2.9–5.2%</strong>, lactose <strong>5.5%</strong>, high <strong>vitamin C (up to 2.9 mg/100 g)</strong>. Yield: 3.5–20+ L/day; 800–4,000+ L/yr. Traditional fermented products: <strong><em>dhanaan</em></strong> (Somali region) and <strong><em>ititu</em></strong> (Borana zone).</li>
+</ul>
+
+<div class="trap-box">
+  <div class="trap-head">Exam Traps &amp; Review Exercise Focus (PDF p. 183)</div>
+  <ul>
+    <li><em>True/False:</em> Camels have a <strong>higher</strong> (NOT lower!) salt requirement than other livestock → statement is <strong>FALSE</strong>!</li>
+    <li><strong>Kalmyk</strong> is a <em>two-humped Bactrian</em> breed — NOT a dromedary!</li>
+  </ul>
+</div>
+</div></article>
+<article class="unit-card" id="unit-9" data-unit-id="u9"><div class="unit-header"><div class="unit-top-row"><span class="unit-badge">Unit 9</span><span class="unit-pages">PDF pp. 184–199 · Book pp. 175–190</span></div><h2 class="unit-title">Poultry Production and Management</h2><div class="unit-actions"><button type="button" class="action-btn" data-action="toggle-done" aria-pressed="false">○ Mark read</button><button type="button" class="action-btn" data-action="toggle-bookmark" aria-pressed="false">☆ Save</button></div></div><div class="unit-body">
+<div class="intuition-box"><strong>Core Mechanism:</strong> Poultry turns feed into eggs and meat faster than any other farm animal — making <strong>Calorie:Protein ratio</strong>, <strong>incubation temperature (37.5–39 °C)</strong>, <strong>16-hour lighting</strong>, and the <strong>“all-in, all-out”</strong> biosecurity cycle the exact levers of profit.</div>
+
+<h3>9.1 Breeds, Classification &amp; Selection</h3>
+<ul>
+  <li><strong>By utility (4 types):</strong> Egg type (Leghorn), Meat type (broiler/synthetic), Dual-purpose (Rhode Island Red, Fayoumi), Ornamental (Bantam).</li>
+  <li><strong>10 Ethiopian indigenous ecotypes:</strong> Chefe, Gebsima, Horro, Jarso, Kei, Naked neck, Netch, Tepi, Tikur, Tilili. Hardy, disease-resistant, pronounced broodiness, scavenging habit, <em>less</em> prone to predators — but slow growth &amp; low yield.</li>
+  <li><strong>Exotic breeds:</strong> Layers = <strong>Bovans Brown</strong> (docile, high egg count), <strong>White Leghorn</strong> (small, efficient white eggs, little meat). Broiler = <strong>Babcock</strong> (commercial broilers reach 4–5 lb dressed in 5 wks; free-range 12–16 wks). Dual-purpose = <strong>Fayoumi</strong> (adapted to hot, arid Egypt).</li>
+  <li><strong>Selection:</strong> Performance (precocity, intensity, persistency of laying) + appearance (vigor, head/comb, pubic bone, abdomen, vent, pigmentation/molting).</li>
+</ul>
+
+<h3>9.2 Nutrition Ratios &amp; Requirements</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Bird Type / Stage</th><th>Feed Intake</th><th>Calorie : Protein (C:P) Ratio</th><th>Key Specs</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Bird Type / Stage"><strong>Chicks (up to 8 wks)</strong></div></td><td><div class="cell-val" data-label="Feed Intake">40 g/head/day</div></td><td><div class="cell-val" data-label="Calorie : Protein (C:P) Ratio"><strong>135 : 1</strong></div></td><td><div class="cell-val" data-label="Key Specs">Start with flat feeders (chick boxes/egg trays) &amp; shallow drinkers.</div></td></tr><tr><td><div class="cell-val" data-label="Bird Type / Stage"><strong>Broiler Starter (0–3 wks)</strong></div></td><td><div class="cell-val" data-label="Feed Intake">Ad libitum</div></td><td><div class="cell-val" data-label="Calorie : Protein (C:P) Ratio"><strong>135 : 1</strong></div></td><td><div class="cell-val" data-label="Key Specs">Goal: rapid early muscle/frame growth.</div></td></tr><tr><td><div class="cell-val" data-label="Bird Type / Stage"><strong>Broiler Finisher (&gt;3 wks)</strong></div></td><td><div class="cell-val" data-label="Feed Intake">Ad libitum</div></td><td><div class="cell-val" data-label="Calorie : Protein (C:P) Ratio"><strong>155 : 1</strong></div></td><td><div class="cell-val" data-label="Key Specs">Slaughter at ~8 wks; 2-wk empty rest between batches.</div></td></tr><tr><td><div class="cell-val" data-label="Bird Type / Stage"><strong>Layers</strong></div></td><td><div class="cell-val" data-label="Feed Intake">115–125 g/head/day</div></td><td><div class="cell-val" data-label="Calorie : Protein (C:P) Ratio"><strong>170–180 : 1</strong></div></td><td><div class="cell-val" data-label="Key Specs">ME 2,750 kcal/kg · CP 16.5% · Ca 3.5% · P 0.8% · Normal <strong>FCR = 1.8</strong>.</div></td></tr></tbody></table></div>
+
+<h3>9.3 Housing, 9.4 Incubation, 9.5 Brooding &amp; 9.6 Layers/Broilers</h3>
+<ul>
+  <li><strong>Housing:</strong> Open (2 open sides, overhang ≥1 m, width ≤9 m), Open Front (1 side open, 15–30 °C), Curtain, Closed, Deep Pit, <strong>High-Rise</strong> (elevated above ground or fishpond, full slats/cages).</li>
+  <li><strong>Incubation (21 days / 3 weeks):</strong> Temperature <strong>37.5–39 °C</strong> · fresh air · humidity · egg turning (prevents embryo sticking). Collect hatching eggs <strong>≥4 times/day</strong>.</li>
+  <li><strong>Brooding (Day 1 to ~4 weeks in tropics):</strong> Most critical high-mortality phase! Artificial heat: electric/IR bulbs, kerosene, hot air/water/radiant heat.</li>
+  <li><strong>Layers (start ~20 wks, move pullets at 18 wks):</strong> Individual nest <strong>30×35×40 cm</strong> (1 nest per <strong>4–5 hens</strong>; communal nests unsuitable for tropics). Perch: <strong>15–20 cm/bird</strong>, 1 m high. Feeder: <strong>5–10 cm/bird</strong> (&gt;12 cm deep + spinner). Drinker: <strong>3 cm/bird</strong>. <strong>Lighting: 16 h/day</strong> (min 12 h, max 16 h; 40 W bulbs 3 m apart or 60 W 5 m apart).</li>
+  <li><strong>Broilers:</strong> <strong>“All-in, all-out”</strong> (single age group per site; 8 wks grow + 2 wks cleanout). Avoid caked litter → causes <strong>breast blisters</strong> and carcass downgrading!</li>
+</ul>
+
+<div class="calc-box">
+  <div class="calc-title">Small Poultry Business Scenario — Mr. Tadesse (PDF p. 196)</div>
+  50 layers → <strong>43 eggs/day</strong> (laying % = 43/50 = <strong>86%</strong>).<br>
+  Price: <strong>8.5 ETB/egg</strong> → Gross = 43 × 8.5 = <strong>365.5 ETB/day</strong>.<br>
+  Cost: <strong>4.70 ETB/egg</strong> → Profit = (8.5 − 4.70) × 43 = <strong>163.4 ETB/day</strong> → <strong>1,143.8 ETB/week</strong> (<strong>4,575.2 ETB/month</strong>).
+</div>
+
+<h3>9.7 Major Diseases</h3>
+<p><strong>Newcastle disease</strong>, infectious bursal disease (Gumboro), avian coccidiosis, helminths, ectoparasites, <em>Salmonella</em>, and <em>Campylobacter</em>. Also feather pecking &amp; cannibalism. Control: hygiene/disinfection, all-in-all-out, vaccination calendar, anti-coccidials, quarantine.</p>
+
+<div class="trap-box">
+  <div class="trap-head">Exam Traps &amp; Review Exercise Focus (PDF p. 199)</div>
+  <ul>
+    <li>Local chickens are <strong>LESS</strong> prone to predator attacks — saying they are "prone to predator attacks" is the incorrect MCQ option!</li>
+    <li>Broiler <strong>C:P ratio</strong> goes UP from starter (<strong>135:1</strong>) to finisher (<strong>155:1</strong>) to layer (<strong>170–180:1</strong>).</li>
+  </ul>
+</div>
+</div></article>
+<article class="unit-card" id="unit-10" data-unit-id="u10"><div class="unit-header"><div class="unit-top-row"><span class="unit-badge">Unit 10</span><span class="unit-pages">PDF pp. 200–218 · Book pp. 191–209</span></div><h2 class="unit-title">Fishery Production and Management</h2><div class="unit-actions"><button type="button" class="action-btn" data-action="toggle-done" aria-pressed="false">○ Mark read</button><button type="button" class="action-btn" data-action="toggle-bookmark" aria-pressed="false">☆ Save</button></div></div><div class="unit-body">
+<div class="intuition-box"><strong>Core Mechanism:</strong> Ethiopia hosts <strong>153 indigenous + 10 exotic</strong> freshwater bony (teleost) fish species across 3 biogeographic forms. Success in aquaculture is a <strong>water-chemistry balancing act</strong> (DO ≈ <strong>4 mg/L</strong>, pH &gt; <strong>6.5</strong>, temp ≈ <strong>25 °C</strong>), and preserving fish means blocking spoilage bacteria via <em>temperature, water activity, pH, or heat/radiation</em>.</div>
+
+<h3>10.1 Ethiopian Fish Fauna &amp; 4 Key Families</h3>
+<ul>
+  <li><strong>3 Indigenous forms:</strong> (1) <em>Nilo-Sudanic</em> (Omo-Gibe, Baro-Akobo, Tekeze, Abay, Abaya, Chamo, Shebelle-Genale — absent from Awash &amp; northern Rift), (2) <em>East African highland</em> (Hawassa, Ziway, Langano, Tana, Hayq, Awash), (3) <em>Endemic</em> (<strong>38 species &amp; 2 subspecies</strong>, e.g., <em>Danakilia, Nemacheilus, Garra, Barbus</em>).</li>
+</ul>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Family</th><th>Key Species / Local Names</th><th>Locations &amp; Notes</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Family"><strong>Cichlidae</strong></div></td><td><div class="cell-val" data-label="Key Species / Local Names"><strong><em>Oreochromis niloticus</em></strong> (Nile tilapia / <em>qoroso</em>, St. Peter's fish), <em>Tilapia zillii</em>, <em>T. galilaea</em></div></td><td><div class="cell-val" data-label="Locations &amp;amp; Notes">Most Ethiopian freshwaters; <strong>predominant fishery species</strong>.</div></td></tr><tr><td><div class="cell-val" data-label="Family"><strong>Centropomidae</strong></div></td><td><div class="cell-val" data-label="Key Species / Local Names"><strong><em>Lates niloticus</em></strong> (Nile perch)</div></td><td><div class="cell-val" data-label="Locations &amp;amp; Notes">Chamo, Abaya, Gambella, Baro. <strong>Carnivorous</strong> — do not introduce outside natural habitat!</div></td></tr><tr><td><div class="cell-val" data-label="Family"><strong>Clariidae</strong></div></td><td><div class="cell-val" data-label="Key Species / Local Names"><strong><em>Clarias gariepinus</em></strong> (catfish / <em>ambaza</em>)</div></td><td><div class="cell-val" data-label="Locations &amp;amp; Notes">Tana, Abaya, Awash. Elongated body + long hair-like barbels around mouth.</div></td></tr><tr><td><div class="cell-val" data-label="Family"><strong>Cyprinidae</strong></div></td><td><div class="cell-val" data-label="Key Species / Local Names"><em>Barbus</em> (<em>nech-asa</em>), <em>Labeo</em>, 3 introduced <strong>carp</strong> spp. (common, grass, silver)</div></td><td><div class="cell-val" data-label="Locations &amp;amp; Notes"><em>Barbus</em> common in rivers &amp; Lake Tana; carp in Koka &amp; Fincha dams.</div></td></tr></tbody></table></div>
+
+<h3>10.2 Basic Anatomy of Bony Fishes</h3>
+
+<div class="diagram-box">
+<svg viewBox="0 0 740 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="External and internal anatomy of a bony fish">
+  <style>
+    .f-body { fill: #263136; stroke: #10b981; stroke-width: 1.8; }
+    .f-fin { fill: #1b2a2e; stroke: #34d399; stroke-width: 1.3; }
+    .f-lbl { font: 600 10.5px -apple-system, sans-serif; fill: #e8eaed; }
+    .f-head { font: 700 12px -apple-system, sans-serif; fill: #10b981; }
+    .f-ln { stroke: #6b7280; stroke-width: 1; }
+  </style>
+  <text x="180" y="20" text-anchor="middle" class="f-head">External Anatomy (Fig. 10.3)</text>
+  <path d="M55,112 C95,62 215,58 275,98 L315,72 L303,112 L315,152 L275,126 C215,166 95,162 55,112 Z" class="f-body"/>
+  <path d="M128,73 L152,48 L195,66 Z" class="f-fin"/>
+  <path d="M200,68 L228,50 L254,84 Z" class="f-fin"/>
+  <path d="M205,152 L236,168 L254,136 Z" class="f-fin"/>
+  <path d="M122,126 L146,142 L134,122 Z" class="f-fin"/>
+  <path d="M148,144 L172,162 L162,140 Z" class="f-fin"/>
+  <path d="M108,85 Q122,112 108,139" fill="none" stroke="#10b981" stroke-width="1.5"/>
+  <circle cx="80" cy="100" r="6" fill="#10b981"/>
+  <circle cx="80" cy="100" r="2.5" fill="#111"/>
+  <path d="M98,106 Q190,94 272,112" fill="none" stroke="#34d399" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <text x="148" y="42" text-anchor="middle" class="f-lbl">Spiny Dorsal Fin</text>
+  <text x="234" y="42" text-anchor="middle" class="f-lbl">Soft Dorsal Fin</text>
+  <text x="315" y="64" text-anchor="middle" class="f-lbl">Caudal (Tail)</text>
+  <text x="292" y="170" text-anchor="middle" class="f-lbl">Peduncle / Lateral line</text>
+  <text x="225" y="185" text-anchor="middle" class="f-lbl">Anal Fin · Vent</text>
+  <text x="145" y="180" text-anchor="middle" class="f-lbl">Pelvic &amp; Pectoral Fins</text>
+  <text x="64" y="66" text-anchor="middle" class="f-lbl">Nares · Eye</text>
+  <text x="58" y="148" text-anchor="middle" class="f-lbl">Mouth</text>
+  <text x="98" y="162" text-anchor="middle" class="f-lbl">Operculum</text>
+
+  <line x1="365" y1="20" x2="365" y2="205" stroke="#313639" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <text x="555" y="20" text-anchor="middle" class="f-head">Key Internal Systems (Fig. 10.2)</text>
+  <rect x="385" y="34" width="165" height="48" rx="7" fill="#202325" stroke="#10b981" stroke-width="1.2"/>
+  <text x="467" y="53" text-anchor="middle" class="f-lbl" fill="#34d399">Nervous &amp; Sensory</text>
+  <text x="467" y="69" text-anchor="middle" class="f-lbl">Brain · Olfactory bulb · Spinal cord</text>
+
+  <rect x="562" y="34" width="165" height="48" rx="7" fill="#202325" stroke="#10b981" stroke-width="1.2"/>
+  <text x="644" y="53" text-anchor="middle" class="f-lbl" fill="#34d399">Resp. &amp; Buoyancy</text>
+  <text x="644" y="69" text-anchor="middle" class="f-lbl">5 pairs of Gills · Swim bladder</text>
+
+  <rect x="385" y="94" width="342" height="50" rx="7" fill="#202325" stroke="#4b5563" stroke-width="1.2"/>
+  <text x="556" y="113" text-anchor="middle" class="f-lbl" fill="#34d399">Digestive &amp; Accessory Organs</text>
+  <text x="556" y="130" text-anchor="middle" class="f-lbl">Mouth → Pharynx → Stomach → Pyloric cecum → Intestine → Anus  |  Liver · Pancreas</text>
+
+  <rect x="385" y="156" width="165" height="48" rx="7" fill="#202325" stroke="#4b5563" stroke-width="1.2"/>
+  <text x="467" y="175" text-anchor="middle" class="f-lbl" fill="#34d399">Circulatory</text>
+  <text x="467" y="191" text-anchor="middle" class="f-lbl">Heart · Dorsal aorta · Spleen</text>
+
+  <rect x="562" y="156" width="165" height="48" rx="7" fill="#202325" stroke="#4b5563" stroke-width="1.2"/>
+  <text x="644" y="175" text-anchor="middle" class="f-lbl" fill="#34d399">Excretory &amp; Reprod.</text>
+  <text x="644" y="191" text-anchor="middle" class="f-lbl">Kidney · Ureter · Bladder · Ovary</text>
+</svg>
+<div class="diagram-cap">Verified directly against rendered textbook page PDF p. 204 (Book p. 195). Swim bladder regulates depth; operculum protects 5 pairs of gills.</div>
+</div>
+
+
+<h3>10.3 Feeding, 10.4 Culture Techniques &amp; 10.5 Tilapia Rearing</h3>
+<ul>
+  <li><strong>3 Food-capture styles:</strong> ram feeding, suction feeding, manipulating/biting. <strong>Trophic groups:</strong> detritivores (tilapia, <em>Barbus</em>), scavengers (eel, <em>Clarias</em>), plankton feeders, herbivores (broad-lipped, small acidic stomach, <em>long intestine</em>).</li>
+  <li><strong>By species:</strong> <strong>Monoculture</strong> (1 species — easy feeding/management, higher risk) vs. <strong>Polyculture</strong> (2+ species — full pond utilization, higher yield, less risky, harder selective harvest). Also mono-sex &amp; poly-sex culture.</li>
+  <li><strong>By enclosure / density / integration:</strong> Pond, cage, pen/enclosure · Intensive / semi-intensive / extensive · Integrated with pig, duck, horticulture, or rice paddy.</li>
+  <li><strong>Tilapia optimal rearing targets:</strong> Dissolved O<sub>2</sub> ≈ <strong>4 mg/L</strong> · pH <strong>&gt;6.5</strong> · Temp ≈ <strong>25 °C</strong> · Stocking up to <strong>60 kg/m<sup>3</sup></strong> (too high → poor growth/health; too low → aggression).</li>
+  <li><strong>GERD potential (PDF p. 207):</strong> Filled to 600 m, volume <strong>74 billion m<sup>3</sup></strong> (~6× more fish potential than Lake Hawassa's 1.3B m<sup>3</sup> / 600 t/yr).</li>
+</ul>
+
+<h3>10.6 Fishing Gear, 10.7 Processing, 10.8 Diseases &amp; 10.9 Indigenous <em>Quanta</em></h3>
+<ul>
+  <li><strong>Passive gear</strong> (stationary): long line, gill net, traps, pots. <strong>Active gear</strong> (towed/pulled): trawl nets, seine nets, dredge nets, lift nets.</li>
+  <li><strong>Preservation controls (Table 10.1):</strong> <em>Temperature</em> (chilling, refrigeration, freezing) · <em>Water activity</em> (smoking, freeze-drying, vacuum pumping) · <em>Chemical/pH</em> (addition of acids, fermentation) · <em>Physical</em> (microwave heating, ionizing radiation).</li>
+  <li><strong>Major aquaculture diseases:</strong> <strong>CCVD</strong> (Channel Catfish Virus Disease — herpesvirus, fry to 10 cm at ≥25 °C, up to <strong>90% mortality</strong>) and <strong>MAS</strong> (Motile Aeromonad Septicemia — gram-negative ubiquitous bacteria).</li>
+  <li><strong>Indigenous processing:</strong> <strong><em>Quanta</em></strong> (dried fish strips, Arba-Minch — sun-dried 2–3 days, stores up to 1 month if dry, though often hurt by lack of cold chain and poor hygiene).</li>
+</ul>
+
+<div class="trap-box">
+  <div class="trap-head">Exam Traps &amp; Review Exercise Focus (PDF p. 218)</div>
+  <ul>
+    <li><strong>LOW</strong> (NOT high!) dissolved oxygen causes mass fish death!</li>
+    <li><strong>Monoculture vs. Polyculture:</strong> Monoculture = easier feeding/diagnosis; Polyculture = higher yield/full pond utilization/lower risk.</li>
+    <li><strong>Note:</strong> Original PDF p. 214 accidentally repeats the "Fermented fish" paragraph verbatim.</li>
+  </ul>
+</div>
+</div></article>
+<article class="unit-card" id="unit-11" data-unit-id="u11"><div class="unit-header"><div class="unit-top-row"><span class="unit-badge">Unit 11</span><span class="unit-pages">PDF pp. 219–234 · Book pp. 210–225</span></div><h2 class="unit-title">Apiculture</h2><div class="unit-actions"><button type="button" class="action-btn" data-action="toggle-done" aria-pressed="false">○ Mark read</button><button type="button" class="action-btn" data-action="toggle-bookmark" aria-pressed="false">☆ Save</button></div></div><div class="unit-body">
+<div class="intuition-box"><strong>Core Mechanism:</strong> Ethiopia is Africa's apiculture powerhouse: <strong>&gt;7,000 melliferous plants</strong>, bimodal rains (≥2 harvests/yr), &gt;2M wild colonies, and potential for <strong>500,000 t honey + 50,000 t beeswax/yr</strong>. Even bigger than honey is <strong>pollination</strong>: <strong>33 of 53 major crops (62.2%)</strong> depend on pollinators — worth <strong>USD 0.815 billion (6.24% of agricultural GDP)</strong>!</div>
+
+<h3>11.2 Bee Biology &amp; Castes</h3>
+<ul>
+  <li><strong>Complete metamorphosis (4 stages):</strong> egg → larva → pupa → adult. 3 body regions: <strong>head</strong> (antennae, eyes, chewing-lapping mouthparts with proboscis + mandibles), <strong>thorax</strong> (2 pairs veined wings — forewings larger — legs), <strong>abdomen</strong> (thin waist, stinger in females).</li>
+  <li><strong>5 Ethiopian honeybee races:</strong> <em>Apis mellifera adansanii</em> (S &amp; W), <em>A. m. jemenitica</em> (E lowlands), <em>A. m. monticola</em> (SE mountains, Bale-Dinsho), <em>A. m. litorea</em> (SW lowlands), <em>A. m. abyssinica</em> (central, W, S highlands).</li>
+</ul>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Caste</th><th>Count per Strong Colony</th><th>Anatomy &amp; Sting</th><th>Primary Colony Role</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Caste"><strong>Queen</strong></div></td><td><div class="cell-val" data-label="Count per Strong Colony">1</div></td><td><div class="cell-val" data-label="Anatomy &amp;amp; Sting">Well-developed ovaries, small jaws, no pollen baskets; <strong>smooth curved sting</strong></div></td><td><div class="cell-val" data-label="Primary Colony Role">Lays all eggs; directs colony via <strong>pheromones</strong>.</div></td></tr><tr><td><div class="cell-val" data-label="Caste"><strong>Worker</strong> (non-reprod. female)</div></td><td><div class="cell-val" data-label="Count per Strong Colony">50,000–60,000</div></td><td><div class="cell-val" data-label="Anatomy &amp;amp; Sting">Smallest; ventral <strong>wax glands</strong>, pollen baskets, barbed sting</div></td><td><div class="cell-val" data-label="Primary Colony Role">Foraging/pollination, comb building, brood care, honey making, guarding/cleaning.</div></td></tr><tr><td><div class="cell-val" data-label="Caste"><strong>Drone</strong> (male)</div></td><td><div class="cell-val" data-label="Count per Strong Colony">1,000+</div></td><td><div class="cell-val" data-label="Anatomy &amp;amp; Sting">Heavy body, large eyes meeting at front, small jaws, <strong>no sting</strong></div></td><td><div class="cell-val" data-label="Primary Colony Role">Mating with virgin queens.</div></td></tr></tbody></table></div>
+
+<h3>11.4 Beekeeping Systems &amp; 11.5 Colony Management</h3>
+<ul>
+  <li><strong>4 Ethiopian systems:</strong> (1) Traditional forest (cylindrical log hives), (2) Traditional backyard, (3) <strong>Transitional</strong> (top-bar hive, sloping sidewalls), (4) <strong>Modern movable-frame</strong> (invented <strong>1851 by Lorenzo Lorraine Langstroth</strong>, USA; also Zander, Dadant).</li>
+  <li><strong>Dearth-period supplements:</strong> sugar syrup, <em>shiro</em> (pea/bean flour), barley flour, maize flour, honey, <em>fafa</em>.</li>
+  <li><strong>3 Natural triggers for raising a new queen:</strong> (1) <strong>Aging or ill queen</strong>, (2) <strong>Swarming</strong> (main cause = lack of space), (3) <strong>Missing queen</strong>.</li>
+  <li><strong>Hive products:</strong> Honey (simple sugars, instant assimilation) — <strong>85%</strong> of marketed Ethiopian honey goes to <strong><em>Tej</em></strong>, only <strong>15%</strong> consumed at home! Annual beeswax ≈ <strong>3,658 tons</strong> (much wasted). Also royal jelly, propolis, bee pollen, bee venom.</li>
+</ul>
+
+<h3>11.7 Pests/Diseases &amp; 11.8 Indigenous Knowledge</h3>
+<ul>
+  <li><strong>Diseases:</strong> Chalk brood, nosematosis, amoeba. <strong>Pests/predators:</strong> small hive beetle (<em>Aethina tumida</em>), bee lice, ants (<em>Dorylus fulvus</em>), wax moth (<em>Galleria mellonella</em>), honey badgers, birds, mice, spiders, snakes. Mechanical control: thorny woods, smooth iron sheet on trunks, hanging hives on smooth-barked <em>Ficus</em> trees.</li>
+  <li><strong>Indigenous knowledge:</strong> Night <strong>queen piping sound</strong> signals impending swarming; smoke bait hives with bark of <em>Ekebergia capensis</em> (<strong><em>sombo</em></strong>); smoke from <em>Olea europaea</em> induces brood rearing; thin-stick hive check (milky = brood, sweet yellow = mature honey).</li>
+  <li><strong>Traditional honey medicines (Table 11.1):</strong> Pure honey = cough · + barley + flax (<em>telba</em>) = back pain · + coffee = stomach pain · + barley + <em>aja</em> = broken bones · + garlic + bishop's weed + black cumin = eye disease · + <em>chat</em> (boiled) = gonorrhea.</li>
+</ul>
+
+<div class="trap-box">
+  <div class="trap-head">Exam Traps &amp; Review Exercise Focus (PDF p. 234)</div>
+  <ul>
+    <li><em>True/False:</em> Ethiopia has <strong>FIVE</strong> (not four!) honeybee races → statement is <strong>FALSE</strong>!</li>
+    <li><strong>Workers DO NOT lay eggs</strong> (in a normal colony, only the queen lays eggs).</li>
+    <li><strong>85%</strong> of marketed honey → <em>Tej</em>; <strong>15%</strong> → home consumption.</li>
+  </ul>
+</div>
+</div></article>
+
+<div class="strand-label">Strand III · Forestry, Soil &amp; Water, Nutrition, Food Safety &amp; ICT (Units 12–17)</div>
+<article class="unit-card" id="unit-12" data-unit-id="u12"><div class="unit-header"><div class="unit-top-row"><span class="unit-badge">Unit 12</span><span class="unit-pages">PDF pp. 235–243 · Book pp. 226–234</span></div><h2 class="unit-title">Nursery and Plantation Technology</h2><div class="unit-actions"><button type="button" class="action-btn" data-action="toggle-done" aria-pressed="false">○ Mark read</button><button type="button" class="action-btn" data-action="toggle-bookmark" aria-pressed="false">☆ Save</button></div></div><div class="unit-body">
+<div class="intuition-box"><strong>Core Mechanism:</strong> Forest &amp; plantation success is decided in the <strong>first 12–18 months</strong>. A well-designed square nursery (short hauling paths, raised/sunken beds 1 m wide, sterile medium, gradual hardening off) produces sturdy seedlings that survive harsh field planting.</div>
+
+<h3>12.1 Nursery Establishment &amp; 12.2 Design &amp; Layout</h3>
+<ul>
+  <li><strong>Site inspection factors:</strong> climate, soil (depth, texture, pH, drainage, compaction), topography, vegetation, biotic threats (fire, livestock, pests), supplementary water, distance to nursery/market, labor.</li>
+  <li><strong>Ideal nursery layout:</strong> <strong>Square shape</strong> (minimizes boundary fencing &amp; walking distance to seedbeds). Roads: <strong>3–5 m wide</strong>, placed between every <strong>6–10 beds</strong>. Beds: <strong>1 m wide × 5–10 m long</strong> (raised or sunken), shaded with palm/bamboo/wire mesh. Width stays ≤1 m so workers can weed/hoe without stepping on seedlings.</li>
+</ul>
+
+<h3>12.3 10 Steps to Produce Plants from Seeds</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Step</th><th>Core Rule / Number (PDF pp. 239–241)</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Step">1. Container</div></td><td><div class="cell-val" data-label="Core Rule / Number (PDF pp. 239–241)">Clean, <strong>≥2–3 in deep</strong>, with drainage holes.</div></td></tr><tr><td><div class="cell-val" data-label="Step">2. Soil</div></td><td><div class="cell-val" data-label="Core Rule / Number (PDF pp. 239–241)">Sterile seed-starting mix (<strong>NOT garden soil</strong> — too heavy, has weed seeds &amp; diseases). Wet w/ warm water first.</div></td></tr><tr><td><div class="cell-val" data-label="Step">3. Planting depth</div></td><td><div class="cell-val" data-label="Core Rule / Number (PDF pp. 239–241)">Rule of thumb: cover seed with soil = <strong>3× its thickness</strong> (light-requiring seeds rest on moist surface).</div></td></tr><tr><td><div class="cell-val" data-label="Step">4. Water</div></td><td><div class="cell-val" data-label="Core Rule / Number (PDF pp. 239–241)">Room-temperature; let chlorinated water sit overnight; avoid overwatering &amp; leaf splashing.</div></td></tr><tr><td><div class="cell-val" data-label="Step">5. Moisture</div></td><td><div class="cell-val" data-label="Core Rule / Number (PDF pp. 239–241)">Cover loosely before sprouting; <strong>remove cover immediately</strong> after sprouting.</div></td></tr><tr><td><div class="cell-val" data-label="Step">6. Temperature</div></td><td><div class="cell-val" data-label="Core Rule / Number (PDF pp. 239–241)">Soil ~<strong>78 °F</strong> to germinate; after germination air &lt;70 °F (tolerates 50 °F if soil stays 65–70 °F).</div></td></tr><tr><td><div class="cell-val" data-label="Step">7. Fertilize</div></td><td><div class="cell-val" data-label="Core Rule / Number (PDF pp. 239–241)">After <strong>2nd set of true leaves</strong>: half-strength liquid weekly; after 4 wks: full-strength every other week.</div></td></tr><tr><td><div class="cell-val" data-label="Step">8. Light</div></td><td><div class="cell-val" data-label="Core Rule / Number (PDF pp. 239–241)">Partial shade beats full shade (prevents <strong>etiolation</strong> — spindly weak stems); ideal <strong>14–16 h/day</strong>.</div></td></tr><tr><td><div class="cell-val" data-label="Step">9. Air &amp; 10. Harden off</div></td><td><div class="cell-val" data-label="Core Rule / Number (PDF pp. 239–241)">Airflow prevents disease &amp; strengthens stems. <strong>Hardening off</strong> = gradual acclimatization to outdoor conditions.</div></td></tr></tbody></table></div>
+
+<h3>12.4 Plantation Establishment &amp; Management</h3>
+<ul>
+  <li>Focus most labor/inputs in the <strong>initial 12–18 months</strong> (especially N-fixing fuelwood species). Establish via seedlings, stem cuttings, or direct seeding during reliable rains.</li>
+  <li><strong>Most important maintenance operation:</strong> <strong>weed control</strong>. Fertilization boosts forest yield.</li>
+  <li><strong>Sustaining harvest sites:</strong> (1) <em>Fertility management</em> — let harvested trees dry on site so leaves fall back and return nutrients; plant N-fixers. (2) <em>Erosion control</em> — avoid exposing bare soil to rain/runoff.</li>
+</ul>
+
+<div class="trap-box">
+  <div class="trap-head">Exam Traps &amp; Review Exercise Focus (PDF p. 243)</div>
+  <ul>
+    <li><strong>Acclimation</strong> = physiological/anatomical/morphological adjustment to new environment (hardening off).</li>
+    <li><strong>Etiolation</strong> = weak, spindly, pale growth caused by <em>lack of light</em> (too much shade).</li>
+    <li><strong>3× seed thickness</strong> depth rule and <strong>1 m max bed width</strong> are classic short-answer facts.</li>
+  </ul>
+</div>
+</div></article>
+<article class="unit-card" id="unit-13" data-unit-id="u13"><div class="unit-header"><div class="unit-top-row"><span class="unit-badge">Unit 13</span><span class="unit-pages">PDF pp. 244–259 · Book pp. 235–250</span></div><h2 class="unit-title">Basics of Agro-Forestry Systems and Practices</h2><div class="unit-actions"><button type="button" class="action-btn" data-action="toggle-done" aria-pressed="false">○ Mark read</button><button type="button" class="action-btn" data-action="toggle-bookmark" aria-pressed="false">☆ Save</button></div></div><div class="unit-body">
+<div class="intuition-box"><strong>Core Mechanism:</strong> Agroforestry deliberately integrates <strong>woody perennials</strong> (trees, shrubs, palms, bamboo) with <strong>crops and/or livestock</strong> on the same land (spatially or sequentially). Instead of competing, deep tree roots recycle nutrients and shelter topsoil — boosting total output, resilience, and soil health on small farms.</div>
+
+<h3>13.1 Core Practices &amp; 13.2 Significance</h3>
+<ul>
+  <li><strong>Key practices:</strong> <em>Home gardens (multistory)</em> — banana, enset, papaya, yam, coffee, timber/fruit trees + livestock near house. <em>Alley cropping (hedgerow intercropping)</em> — annual food crops grown in "alleys" between rows of leguminous trees/shrubs. <em>Boundary planting</em> — living fences delimiting property/fields. <em>Windbreaks &amp; shelterbelts</em> — cut wind speed, wind erosion, and evapotranspiration. <em>Silvopastoral / tree fodder</em> — trees scattered in pasture for shade + browse.</li>
+  <li><strong>3 Benefits:</strong> <em>Economic</em> (diversified income: food, fodder, lumber, fuelwood, lower input costs), <em>Social</em> (nutrition, less fuel/fodder gathering burden on women, social bonds), <em>Environmental</em> (soil fertility, erosion/wind control, degraded-land restoration, biodiversity, climate mitigation).</li>
+</ul>
+
+<h3>13.3 Classification of Agroforestry Systems</h3>
+<p>Classified by <strong>structure, function, agro-ecological zone, and socioeconomic/management scale</strong> into 3 major systems:</p>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>System</th><th>Components Combined</th><th>Classic Examples</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="System"><strong>Agrisilvicultural</strong></div></td><td><div class="cell-val" data-label="Components Combined"><strong>Crops + Trees</strong></div></td><td><div class="cell-val" data-label="Classic Examples">Alley cropping, home gardens, taungya.</div></td></tr><tr><td><div class="cell-val" data-label="System"><strong>Silvopastoral</strong></div></td><td><div class="cell-val" data-label="Components Combined"><strong>Trees + Livestock</strong></div></td><td><div class="cell-val" data-label="Classic Examples">Improved pasture with scattered fodder trees, live fences.</div></td></tr><tr><td><div class="cell-val" data-label="System"><strong>Agrosilvopastoral</strong></div></td><td><div class="cell-val" data-label="Components Combined"><strong>Trees + Crops + Livestock</strong></div></td><td><div class="cell-val" data-label="Classic Examples">Three-way integrated farms (sustainable on fragile soils).</div></td></tr></tbody></table></div>
+
+<h3>13.4 Multipurpose Trees (MPTs) &amp; Management Methods</h3>
+<ul>
+  <li><strong>MPTs examples:</strong> <em>Leucaena</em>, <em>Acacia</em>, <em>Casuarina</em>, <em>Calliandra calothyrsus</em>. <strong>Fodder trees:</strong> <em>Acacia mangium, A. nilotica, A. tortilis, Albizia lebbeck</em>. <strong>Fuelwood:</strong> <em>Acacia mearnsii</em> (charcoal &amp; firewood).</li>
+</ul>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Management Method</th><th>Location &amp; Action</th><th>Primary Objective</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Management Method"><strong>Pruning</strong></div></td><td><div class="cell-val" data-label="Location &amp;amp; Action">Aboveground · Cut dead/overgrown branches</div></td><td><div class="cell-val" data-label="Primary Objective">Balance shoot/root ratio, reduce light/water/nutrient competition.</div></td></tr><tr><td><div class="cell-val" data-label="Management Method"><strong>Thinning</strong></div></td><td><div class="cell-val" data-label="Location &amp;amp; Action">Aboveground · Selectively remove weaker trees</div></td><td><div class="cell-val" data-label="Primary Objective">Let remaining trees grow steady; early firewood/poles; admit crop light.</div></td></tr><tr><td><div class="cell-val" data-label="Management Method"><strong>Pollarding</strong></div></td><td><div class="cell-val" data-label="Location &amp;amp; Action">Aboveground · Cut crown <strong>≥2 m above ground</strong></div></td><td><div class="cell-val" data-label="Primary Objective">Produce fodder/wood <strong>out of reach of cattle</strong>; reduce crop shade; crown regrowth.</div></td></tr><tr><td><div class="cell-val" data-label="Management Method"><strong>Lopping</strong></div></td><td><div class="cell-val" data-label="Location &amp;amp; Action">Aboveground · Cut leafy branches/twigs</div></td><td><div class="cell-val" data-label="Primary Objective">Seasonal food, fodder, fuelwood; new flush; tree hygiene.</div></td></tr><tr><td><div class="cell-val" data-label="Management Method"><strong>Coppicing</strong></div></td><td><div class="cell-val" data-label="Location &amp;amp; Action">Aboveground · Cut tree down to <strong>stump</strong></div></td><td><div class="cell-val" data-label="Primary Objective">Regrow vigorously to maximize biomass production.</div></td></tr><tr><td><div class="cell-val" data-label="Management Method"><strong>Root pruning</strong></div></td><td><div class="cell-val" data-label="Location &amp;amp; Action">Belowground · Trenching between trees &amp; crops</div></td><td><div class="cell-val" data-label="Primary Objective">Separate root zones to reduce water/nutrient competition in dry areas.</div></td></tr></tbody></table></div>
+
+<div class="trap-box">
+  <div class="trap-head">Exam Traps &amp; Review Exercise Focus (PDF pp. 258–259)</div>
+  <ul>
+    <li><strong>Pollarding</strong> (cut crown ≥2 m high, safe from livestock) vs. <strong>Coppicing</strong> (cut to stump at ground level) vs. <strong>Lopping</strong> (leafy branches/twigs) — frequently tested side-by-side!</li>
+    <li><strong>Agrisilvicultural</strong> = crops+trees · <strong>Silvopastoral</strong> = livestock+trees · <strong>Agrosilvopastoral</strong> = all three.</li>
+  </ul>
+</div>
+</div></article>
+<article class="unit-card" id="unit-14" data-unit-id="u14"><div class="unit-header"><div class="unit-top-row"><span class="unit-badge">Unit 14</span><span class="unit-pages">PDF pp. 260–272 · Book pp. 251–263</span></div><h2 class="unit-title">Soil and Water Conservation</h2><div class="unit-actions"><button type="button" class="action-btn" data-action="toggle-done" aria-pressed="false">○ Mark read</button><button type="button" class="action-btn" data-action="toggle-bookmark" aria-pressed="false">☆ Save</button></div></div><div class="unit-body">
+<div class="intuition-box"><strong>Core Mechanism:</strong> Soil erosion is the detachment and removal of nutrient-rich <strong>topsoil</strong> by water and wind — heavy storms can splash up to <strong>90 tons/acre</strong>, clogging pores, cutting infiltration, and accelerating runoff. Every conservation practice simply fights that chain by either <em>covering the soil</em> (biological/agronomic) or <em>breaking slope energy</em> (physical).</div>
+
+<h3>14.1 Soil Properties &amp; Components</h3>
+<ul>
+  <li><strong>Soil components:</strong> Minerals, organic matter, living organisms (plus water &amp; air in pore spaces).</li>
+  <li><strong>Physical properties:</strong> Texture (sand/silt/clay %), structure (aggregation), color, depth, porosity, stone content, consistency (cohesion/adhesion), <strong>bulk density</strong> (mass ÷ volume).</li>
+  <li><strong>Chemical properties:</strong> <strong>Cation exchange capacity (CEC)</strong> and <strong>soil reaction (pH)</strong>.</li>
+</ul>
+
+
+<div class="diagram-box">
+<svg viewBox="0 0 740 165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Soil particle sizes and bench terrace vs fanya-juu cross-sections">
+  <style>
+    .s-hd { font: 700 11.5px -apple-system, sans-serif; fill: #10b981; }
+    .s-tx { font: 600 10px -apple-system, sans-serif; fill: #e8eaed; }
+    .s-sm { font: 400 9.5px -apple-system, sans-serif; fill: #a3abb2; }
+  </style>
+  <text x="120" y="18" text-anchor="middle" class="s-hd">Soil Texture Particle Scale (14.1)</text>
+  <circle cx="52" cy="74" r="34" fill="#263136" stroke="#10b981" stroke-width="1.5"/>
+  <text x="52" y="72" text-anchor="middle" class="s-tx">Sand</text>
+  <text x="52" y="85" text-anchor="middle" class="s-sm">2–0.05 mm</text>
+  <circle cx="128" cy="74" r="18" fill="#263136" stroke="#34d399" stroke-width="1.4"/>
+  <text x="128" y="108" text-anchor="middle" class="s-tx">Silt</text>
+  <text x="128" y="121" text-anchor="middle" class="s-sm">0.05–0.002</text>
+  <circle cx="188" cy="74" r="7" fill="#10b981"/>
+  <text x="188" y="108" text-anchor="middle" class="s-tx">Clay</text>
+  <text x="188" y="121" text-anchor="middle" class="s-sm">&lt;0.002 mm</text>
+  <text x="115" y="146" text-anchor="middle" class="s-sm">Sand &amp; Silt = "inactive" matrix; Clay holds H₂O/nutrients</text>
+
+  <line x1="238" y1="15" x2="238" y2="152" stroke="#313639" stroke-dasharray="4 4"/>
+
+  <text x="368" y="18" text-anchor="middle" class="s-hd">Bench Terrace (Konso / Tigray)</text>
+  <path d="M262,126 L262,92 L322,92 L322,72 L384,72 L384,52 L446,52 L446,126 Z" fill="#202325" stroke="#10b981" stroke-width="1.6"/>
+  <text x="292" y="86" text-anchor="middle" class="s-sm">Flat step</text>
+  <text x="353" y="66" text-anchor="middle" class="s-sm">Flat step</text>
+  <text x="415" y="46" text-anchor="middle" class="s-sm">Cultivated</text>
+  <text x="354" y="146" text-anchor="middle" class="s-sm">Slope converted to steps + steep risers</text>
+
+  <line x1="474" y1="15" x2="474" y2="152" stroke="#313639" stroke-dasharray="4 4"/>
+
+  <text x="606" y="18" text-anchor="middle" class="s-hd">Fanya-Juu ("Throw Uphill")</text>
+  <path d="M494,54 L568,78 L586,62 L606,88 L628,104 L650,94 L718,122 L718,132 L494,132 Z" fill="#202325" stroke="#10b981" stroke-width="1.6"/>
+  <text x="586" y="54" text-anchor="middle" class="s-tx">Embankment</text>
+  <text x="628" y="118" text-anchor="middle" class="s-sm">Lower basin</text>
+  <text x="606" y="146" text-anchor="middle" class="s-sm">Slows overland runoff &amp; traps soil</text>
+</svg>
+<div class="diagram-cap">Unit 14 soil separates and physical conservation structures (PDF pp. 261, 267 / Book pp. 252, 258).</div>
+</div>
+
+
+<h3>14.3 Causes &amp; 14.4 Negative Impacts of Soil Erosion</h3>
+<ul>
+  <li><strong>Causes:</strong> Deforestation &amp; urbanization, overgrazing &amp; excessive tillage (fractures structure), excessive agrochemicals (microbial imbalance), construction/roads, heavy rainfall &amp; flooding.</li>
+  <li><strong>Impacts:</strong> Reduced rooting depth, fertility, organic matter &amp; water-holding capacity → lower yields &amp; income, lost arable land, downstream river pollution, fish kills, and reservoir siltation.</li>
+</ul>
+
+<h3>14.5 Conservation Practices &amp; 14.7 Indigenous Knowledge</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Type</th><th>Key Practices / Structures</th><th>Mechanism</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Type"><strong>Biological</strong></div></td><td><div class="cell-val" data-label="Key Practices / Structures">Conservation tillage/farming (<strong>3 principles:</strong> minimum soil disturbance, crop residue/cover crop, crop rotation), afforestation (new forest on treeless land), reforestation (replanting cleared forest).</div></td><td><div class="cell-val" data-label="Mechanism">Shields soil from raindrop impact; builds organic matter &amp; biodiversity.</div></td></tr><tr><td><div class="cell-val" data-label="Type"><strong>Physical / Mechanical</strong></div></td><td><div class="cell-val" data-label="Key Practices / Structures"><strong>Bench &amp; hillside terraces</strong> (Tigray, Konso), level &amp; graded <strong><em>fanya-juu</em></strong> (“throw uphill” embankment + lower basin).</div></td><td><div class="cell-val" data-label="Mechanism">Reduces slope length/gradient; slows overland flow &amp; traps sediment.</div></td></tr><tr><td><div class="cell-val" data-label="Type"><strong>Agronomic</strong></div></td><td><div class="cell-val" data-label="Key Practices / Structures"><strong>Area enclosure</strong> (no grazing/interference 2–3 yrs until <strong>50% natural grass cover</strong>), contour plowing, grass strips, alley cropping, traditional ditches.</div></td><td><div class="cell-val" data-label="Mechanism">Filters runoff, restores degraded vegetation, lowers soil compaction.</div></td></tr><tr><td><div class="cell-val" data-label="Type"><strong>Indigenous (Ethiopia)</strong></div></td><td><div class="cell-val" data-label="Key Practices / Structures">Biological: mixed/intercropping, rotation, fallow, agroforestry, mulching. Mechanical: ridges/rows, stone bunds, traditional dams/retention ditches, cut-off drains, <strong>Konso terraces</strong>.</div></td><td><div class="cell-val" data-label="Mechanism">Site-tested local barriers protecting soil &amp; harvesting excess water.</div></td></tr></tbody></table></div>
+
+<div class="trap-box">
+  <div class="trap-head">Exam Traps &amp; Review Exercise Focus (PDF p. 272)</div>
+  <ul>
+    <li><strong>Sand and silt</strong> are the <strong>“inactive”</strong> part of the soil matrix (clay is active for water/nutrient retention!).</li>
+    <li><strong>Texture</strong> = proportion of sand, silt, clay (NOT structure, which is how those particles aggregate).</li>
+    <li><strong>Afforestation</strong> (land without previous trees) vs. <strong>Reforestation</strong> (regenerating cleared forest).</li>
+  </ul>
+</div>
+</div></article>
+<article class="unit-card" id="unit-15" data-unit-id="u15"><div class="unit-header"><div class="unit-top-row"><span class="unit-badge">Unit 15</span><span class="unit-pages">PDF pp. 273–280 · Book pp. 264–271</span></div><h2 class="unit-title">Gender and Human Nutrition</h2><div class="unit-actions"><button type="button" class="action-btn" data-action="toggle-done" aria-pressed="false">○ Mark read</button><button type="button" class="action-btn" data-action="toggle-bookmark" aria-pressed="false">☆ Save</button></div></div><div class="unit-body">
+<div class="intuition-box"><strong>Core Mechanism:</strong> Women make up roughly <strong>half of the agricultural workforce</strong> — from land clearing to harvesting, livestock/poultry, processing, and household nutrition. Distinguish <strong>Sex</strong> (biological) from <strong>Gender</strong> (social/cultural roles), and <strong>Equity</strong> (fairness compensating disadvantages) from <strong>Equality</strong> (equal enjoyment of rights and resources).</div>
+
+<h3>15.1 Basic Gender Terminologies (Must Know Exact Differences!)</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Term</th><th>Exact Textbook Definition (PDF p. 274)</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Term"><strong>Sex</strong></div></td><td><div class="cell-val" data-label="Exact Textbook Definition (PDF p. 274)"><strong>Biological</strong> differences between males and females (physiology).</div></td></tr><tr><td><div class="cell-val" data-label="Term"><strong>Gender</strong></div></td><td><div class="cell-val" data-label="Exact Textbook Definition (PDF p. 274)"><strong>Social, economic, political, cultural</strong> attributes/roles associated with women and men (varies by culture &amp; time).</div></td></tr><tr><td><div class="cell-val" data-label="Term"><strong>Gender Equity</strong></div></td><td><div class="cell-val" data-label="Exact Textbook Definition (PDF p. 274)"><strong>Process of being fair</strong> — taking measures to compensate for historical/social disadvantages.</div></td></tr><tr><td><div class="cell-val" data-label="Term"><strong>Gender Equality</strong></div></td><td><div class="cell-val" data-label="Exact Textbook Definition (PDF p. 274)"><strong>State/condition</strong> giving women &amp; men equal enjoyment of rights, goods, opportunities, and resources.</div></td></tr><tr><td><div class="cell-val" data-label="Term"><strong>Gender Integration</strong></div></td><td><div class="cell-val" data-label="Exact Textbook Definition (PDF p. 274)">Strategies in program design/implementation/evaluation accounting for gender norms to compensate inequalities.</div></td></tr><tr><td><div class="cell-val" data-label="Term"><strong>Gender Mainstreaming</strong></div></td><td><div class="cell-val" data-label="Exact Textbook Definition (PDF p. 274)">Incorporating a gender equality perspective into <strong>policies, strategies, programs, budgets, and institutions</strong>.</div></td></tr><tr><td><div class="cell-val" data-label="Term"><strong>Women's Empowerment</strong></div></td><td><div class="cell-val" data-label="Exact Textbook Definition (PDF p. 274)">Improving women's status to enhance <strong>decision-making capacity</strong> at all levels.</div></td></tr><tr><td><div class="cell-val" data-label="Term"><strong>Gender Sensitivity</strong></div></td><td><div class="cell-val" data-label="Exact Textbook Definition (PDF p. 274)">Acknowledging that differences and inequalities between women and men require attention.</div></td></tr><tr><td><div class="cell-val" data-label="Term"><strong>Gender Responsive</strong></div></td><td><div class="cell-val" data-label="Exact Textbook Definition (PDF p. 274)">Being gender sensitive <em>and</em> articulating policies/initiatives addressing distinct needs &amp; capacities.</div></td></tr></tbody></table></div>
+
+<h3>15.2 Roles &amp; 15.3 5 Domains of Women's Empowerment in Food</h3>
+<ul>
+  <li>Women tend to spend a greater share of their cash income directly on <strong>household food &amp; nutrition</strong>. Dietary diversity is commonly assessed with a recall window of <strong>24 hours to 15 days</strong>.</li>
+  <li><strong>5 Empowerment Domains (WEAI-aligned, PDF pp. 276–277):</strong>
+    <ol>
+      <li><strong>Decisions about agricultural production</strong> (sole or joint over food/cash crops &amp; fisheries)</li>
+      <li><strong>Access to &amp; decision-making power over productive resources</strong> (autonomy in production)</li>
+      <li><strong>Control over use of income</strong> (income &amp; expenditures)</li>
+      <li><strong>Leadership in the community</strong></li>
+      <li><strong>Time allocation</strong> (logged across activities; reducing burden via men sharing household tasks)</li>
+    </ol>
+  </li>
+</ul>
+
+<div class="trap-box">
+  <div class="trap-head">Exam Traps &amp; Review Exercise Focus (PDF p. 279)</div>
+  <ul>
+    <li><strong>Equity</strong> = <em>process of being fair</em> · <strong>Equality</strong> = <em>equal state/enjoyment</em> · <strong>Mainstreaming</strong> = into <em>policies, strategies &amp; programs</em> · <strong>Gender blindness</strong> = failure to recognize socially given gender roles.</li>
+  </ul>
+</div>
+</div></article>
+<article class="unit-card" id="unit-16" data-unit-id="u16"><div class="unit-header"><div class="unit-top-row"><span class="unit-badge">Unit 16</span><span class="unit-pages">PDF pp. 281–291 · Book pp. 272–282</span></div><h2 class="unit-title">Safe Food Production and Postharvest Handling</h2><div class="unit-actions"><button type="button" class="action-btn" data-action="toggle-done" aria-pressed="false">○ Mark read</button><button type="button" class="action-btn" data-action="toggle-bookmark" aria-pressed="false">☆ Save</button></div></div><div class="unit-body">
+<div class="intuition-box"><strong>Core Mechanism:</strong> Food safety and nutrition are inseparable: <strong>germs don't just cause illness (diarrhea, meningitis) — they destroy nutrients and block our body's ability to absorb them.</strong> All contamination falls into 4 hazard classes: <em>biological, chemical, physical, and allergenic</em>.</div>
+
+<h3>16.1 Four Categories of Food Safety Hazards</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Hazard Class</th><th>Examples (Tables 16.1–16.3)</th><th>Common Foods / Risks</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Hazard Class"><strong>Biological</strong></div></td><td><div class="cell-val" data-label="Examples (Tables 16.1–16.3)"><em>Salmonella</em>, Norovirus, <em>Campylobacter</em>, <em>E. coli</em>, <em>Listeria</em>, <em>Clostridium perfringens</em></div></td><td><div class="cell-val" data-label="Common Foods / Risks">Raw/undercooked poultry, eggs, beef, unpasteurized milk/juice, raw produce, shellfish, ready-to-eat deli meats.</div></td></tr><tr><td><div class="cell-val" data-label="Hazard Class"><strong>Chemical</strong></div></td><td><div class="cell-val" data-label="Examples (Tables 16.1–16.3)"><strong>Mycotoxins</strong> (fungal molds), natural plant toxins, marine toxins (algae), processing-induced chemicals, <strong>pesticides</strong>, added sodium nitrate</div></td><td><div class="cell-val" data-label="Common Foods / Risks">Moldy crops/grains, fish/shellfish, sprayed produce, improperly processed foods.</div></td></tr><tr><td><div class="cell-val" data-label="Hazard Class"><strong>Physical</strong></div></td><td><div class="cell-val" data-label="Examples (Tables 16.1–16.3)"><em>Natural:</em> stems, fish bones, dirt, minute insect fragments. <em>Unnatural:</em> <strong>metal, plastic, wood chips, glass</strong></div></td><td><div class="cell-val" data-label="Common Foods / Risks">Unnatural physical hazards are generally more dangerous (puncture/choking/internal injury).</div></td></tr><tr><td><div class="cell-val" data-label="Hazard Class"><strong>Allergenic</strong></div></td><td><div class="cell-val" data-label="Examples (Tables 16.1–16.3)">Allergens triggering immune reactions</div></td><td><div class="cell-val" data-label="Common Foods / Risks">Listed among the 4 primary hazard categories.</div></td></tr></tbody></table></div>
+
+<h3>16.2 Contamination Sources &amp; 16.3 Safety–Nutrition Link</h3>
+<ul>
+  <li><strong>Sources:</strong> Water, air, dust, dirty equipment/utensils, sewage, insects, rodents, employees, soil, live animals, internal organs of meat animals, accidental mixing of chemical supplies.</li>
+  <li><strong>Nutrition link:</strong> Safe handling/storage/preparation prevents infection AND preserves nutrient content; stale food loses nutrients and threatens health.</li>
+</ul>
+
+<h3>16.4 Indigenous Postharvest Storage &amp; Milk Preservation (Ethiopia)</h3>
+<ul>
+  <li><strong>Grain structures:</strong> <strong>Underground pit</strong> (drylands, sorghum &amp; maize — unusual for <em>teff</em>; sealed w/ timber, stone, soil, dung, mud). <strong><em>Gombissa</em></strong> (above-ground cylindrical woven bamboo granary, thatched/iron roof, raised on stones/wood; plastered or unplastered). Also <strong><em>Gumbi</em></strong> and <strong><em>Kefo (Togogo / Kirchat)</em></strong>.</li>
+  <li><strong>Pest protection:</strong> <strong>Botanicals</strong> (plant repellents), <strong>wood ash</strong>, storing <strong>unshelled maize</strong> (complete husks resist pests), inert sand/dust, and <strong>mixing <em>teff</em> with maize</strong> (small grain fills air spaces and blocks insects!).</li>
+  <li><strong>Traditional dairy products &amp; utensils:</strong> <em>Ergo</em> (whole sour milk), fresh butter, <em>Okkole</em> &amp; <em>Gorfa</em> utensils.</li>
+</ul>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Scientific Name (Table 16.4)</th><th>Local Name (Amharic)</th><th>Type / Part / Form</th><th>Preservation Technique</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Scientific Name (Table 16.4)"><em>Olea africana</em></div></td><td><div class="cell-val" data-label="Local Name (Amharic)"><strong>Woira</strong></div></td><td><div class="cell-val" data-label="Type / Part / Form">Tree · stem · dry &amp; fresh</div></td><td><div class="cell-val" data-label="Preservation Technique">Smoking milk utensils</div></td></tr><tr><td><div class="cell-val" data-label="Scientific Name (Table 16.4)"><em>Catha edulis</em></div></td><td><div class="cell-val" data-label="Local Name (Amharic)"><strong>Khat</strong></div></td><td><div class="cell-val" data-label="Type / Part / Form">Tree · stem · dry</div></td><td><div class="cell-val" data-label="Preservation Technique">Smoking milk utensils</div></td></tr><tr><td><div class="cell-val" data-label="Scientific Name (Table 16.4)"><em>Ocimum hardiense</em></div></td><td><div class="cell-val" data-label="Local Name (Amharic)"><strong>Kesie</strong></div></td><td><div class="cell-val" data-label="Type / Part / Form">Shrub · leaf · dry &amp; fresh</div></td><td><div class="cell-val" data-label="Preservation Technique">Rinsing milk utensils</div></td></tr><tr><td><div class="cell-val" data-label="Scientific Name (Table 16.4)"><em>Thymus serrulatus</em></div></td><td><div class="cell-val" data-label="Local Name (Amharic)"><strong>Tosign</strong></div></td><td><div class="cell-val" data-label="Type / Part / Form">Shrub · leaf · dry &amp; fresh</div></td><td><div class="cell-val" data-label="Preservation Technique">Rinsing milk utensils</div></td></tr><tr><td><div class="cell-val" data-label="Scientific Name (Table 16.4)"><em>Ruta chalepensis</em></div></td><td><div class="cell-val" data-label="Local Name (Amharic)"><strong>Tenadam</strong></div></td><td><div class="cell-val" data-label="Type / Part / Form">Herb · leaf &amp; stem · fresh</div></td><td><div class="cell-val" data-label="Preservation Technique">Soaking directly in milk</div></td></tr></tbody></table></div>
+
+<div class="trap-box">
+  <div class="trap-head">Exam Traps &amp; Review Exercise Focus (PDF p. 291)</div>
+  <ul>
+    <li><em>True/False:</em> Traditional knowledge <strong>CAN</strong> form a basis for integrated safe food &amp; IPM systems → saying it "cannot" is <strong>FALSE</strong>!</li>
+    <li>All 4 hazard categories are primary (including <strong>Allergy</strong>).</li>
+    <li><em>Textbook note:</em> Original PDF running footer on Units 16–17 still prints "Gender and Human Nutrition."</li>
+  </ul>
+</div>
+</div></article>
+<article class="unit-card" id="unit-17" data-unit-id="u17"><div class="unit-header"><div class="unit-top-row"><span class="unit-badge">Unit 17</span><span class="unit-pages">PDF pp. 292–302 · Book pp. 283–293</span></div><h2 class="unit-title">Application of ICT in Agriculture</h2><div class="unit-actions"><button type="button" class="action-btn" data-action="toggle-done" aria-pressed="false">○ Mark read</button><button type="button" class="action-btn" data-action="toggle-bookmark" aria-pressed="false">☆ Save</button></div></div><div class="unit-body">
+<div class="intuition-box"><strong>Core Mechanism:</strong> Modern agriculture is <strong>knowledge-intensive</strong>. ICT (especially mobile phones, which jumped from <strong>1.2M subscribers in 2007 to 54.3M–56.2M in 2021</strong> in Ethiopia!) compresses distance, connects smallholders to markets &amp; finance, and makes extension possible even for illiterate farmers via voice/visual media.</div>
+
+<h3>17.1 Roles of ICT &amp; Knowledge Management</h3>
+<ul>
+  <li>Links farmers, buyers, and extension agents; enables reliable market access, mobile money/financial services, timely weather forecasts, pest alerts, and risk reduction.</li>
+  <li><strong>2 knowledge sources:</strong> <em>Scientific research</em> (universities, institutes → publications, websites, audio-video) and <em>indigenous knowledge</em> (farmers, local institutions). Disseminated via radio, TV, mobile phones, exhibitions, publications.</li>
+</ul>
+
+
+<div class="diagram-box">
+<svg viewBox="0 0 740 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ICT applications along the agricultural value chain">
+  <style>
+    .i-hd { font: 700 10.5px -apple-system, sans-serif; fill: #34d399; }
+    .i-tx { font: 400 8.5px -apple-system, sans-serif; fill: #a3abb2; }
+    .i-st { font: 700 11.5px -apple-system, sans-serif; fill: #ffffff; }
+    .i-bx { fill: #202325; stroke: #374151; stroke-width: 1.1; rx: 6; }
+  </style>
+  <rect x="6" y="8" width="100" height="54" class="i-bx"/>
+  <text x="56" y="25" text-anchor="middle" class="i-hd">Finance</text>
+  <text x="56" y="38" text-anchor="middle" class="i-tx">Mobile money</text>
+  <text x="56" y="50" text-anchor="middle" class="i-tx">Credit risk</text>
+  <rect x="112" y="8" width="96" height="54" class="i-bx"/>
+  <text x="160" y="25" text-anchor="middle" class="i-hd">Insurance</text>
+  <text x="160" y="38" text-anchor="middle" class="i-tx">Loss verify</text>
+  <text x="160" y="50" text-anchor="middle" class="i-tx">Monitoring</text>
+  <rect x="214" y="8" width="106" height="54" class="i-bx"/>
+  <text x="267" y="25" text-anchor="middle" class="i-hd">Extension</text>
+  <text x="267" y="38" text-anchor="middle" class="i-tx">Weather · Pest</text>
+  <text x="267" y="50" text-anchor="middle" class="i-tx">Farm advice</text>
+  <rect x="326" y="8" width="102" height="54" class="i-bx"/>
+  <text x="377" y="25" text-anchor="middle" class="i-hd">Management</text>
+  <text x="377" y="38" text-anchor="middle" class="i-tx">Precision ag</text>
+  <text x="377" y="50" text-anchor="middle" class="i-tx">Farming 4.0</text>
+  <rect x="434" y="8" width="98" height="54" class="i-bx"/>
+  <text x="483" y="25" text-anchor="middle" class="i-hd">Fork-Field</text>
+  <text x="483" y="38" text-anchor="middle" class="i-tx">Consumer</text>
+  <text x="483" y="50" text-anchor="middle" class="i-tx">crowdfunding</text>
+  <rect x="538" y="8" width="96" height="54" class="i-bx"/>
+  <text x="586" y="25" text-anchor="middle" class="i-hd">Food Safety</text>
+  <text x="586" y="38" text-anchor="middle" class="i-tx">Traceability</text>
+  <text x="586" y="50" text-anchor="middle" class="i-tx">Certification</text>
+  <rect x="640" y="8" width="94" height="54" class="i-bx"/>
+  <text x="687" y="25" text-anchor="middle" class="i-hd">Nutrition</text>
+  <text x="687" y="38" text-anchor="middle" class="i-tx">Dietary</text>
+  <text x="687" y="50" text-anchor="middle" class="i-tx">education</text>
+
+  <polygon points="8,74 176,74 196,94 176,114 8,114" fill="#047857"/>
+  <text x="95" y="98" text-anchor="middle" class="i-st">Service / Input</text>
+  <polygon points="184,74 366,74 386,94 366,114 184,114 204,94" fill="#059669"/>
+  <text x="285" y="98" text-anchor="middle" class="i-st">Farm Production</text>
+  <polygon points="374,74 548,74 568,94 548,114 374,114 394,94" fill="#10b981"/>
+  <text x="471" y="98" text-anchor="middle" class="i-st">Marketing</text>
+  <polygon points="556,74 732,74 732,114 556,114 576,94" fill="#065f46"/>
+  <text x="648" y="98" text-anchor="middle" class="i-st">Consumption</text>
+
+  <rect x="6" y="126" width="118" height="50" class="i-bx"/>
+  <text x="65" y="144" text-anchor="middle" class="i-hd">Machinery Rental</text>
+  <text x="65" y="159" text-anchor="middle" class="i-tx">Tractor fleet mgmt</text>
+  <rect x="130" y="126" width="112" height="50" class="i-bx"/>
+  <text x="186" y="144" text-anchor="middle" class="i-hd">Land</text>
+  <text x="186" y="159" text-anchor="middle" class="i-tx">Registry &amp; taxation</text>
+  <rect x="248" y="126" width="108" height="50" class="i-bx"/>
+  <text x="302" y="144" text-anchor="middle" class="i-hd">Labor</text>
+  <text x="302" y="159" text-anchor="middle" class="i-tx">Pooling &amp; supervision</text>
+  <rect x="362" y="126" width="122" height="50" class="i-bx"/>
+  <text x="423" y="144" text-anchor="middle" class="i-hd">Market Info</text>
+  <text x="423" y="159" text-anchor="middle" class="i-tx">Harvest pool · Prices</text>
+  <rect x="490" y="126" width="118" height="50" class="i-bx"/>
+  <text x="549" y="144" text-anchor="middle" class="i-hd">Governance</text>
+  <text x="549" y="159" text-anchor="middle" class="i-tx">E-Gov &amp; monitoring</text>
+  <rect x="614" y="126" width="120" height="50" class="i-bx"/>
+  <text x="674" y="144" text-anchor="middle" class="i-hd">Research</text>
+  <text x="674" y="159" text-anchor="middle" class="i-tx">Citizen science · Data</text>
+</svg>
+<div class="diagram-cap">Verified directly against rendered textbook page PDF p. 296 (Fig. 17.4, Book p. 287).</div>
+</div>
+
+
+<h3>17.2 Flagship African &amp; Ethiopian ICT Platforms (Table 17.1)</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Application</th><th>Country / Region</th><th>Core Function</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Application"><strong>ECX</strong> (Ethiopian Commodity Exchange)</div></td><td><div class="cell-val" data-label="Country / Region">Ethiopia</div></td><td><div class="cell-val" data-label="Core Function">Organized market venue reducing counterparty risk; secure payment via financial institutions; legal framework.</div></td></tr><tr><td><div class="cell-val" data-label="Application"><strong>iCow</strong></div></td><td><div class="cell-val" data-label="Country / Region">Kenya</div></td><td><div class="cell-val" data-label="Core Function">Mobile advisory helping smallholder dairy farmers manage cows for higher profit.</div></td></tr><tr><td><div class="cell-val" data-label="Application"><strong>AgriNet Uganda Ltd</strong></div></td><td><div class="cell-val" data-label="Country / Region">Uganda</div></td><td><div class="cell-val" data-label="Core Function">Real-time market info, niche markets, agribusiness &amp; ag-finance links via phone/boards/email.</div></td></tr><tr><td><div class="cell-val" data-label="Application"><strong>ESOKO</strong></div></td><td><div class="cell-val" data-label="Country / Region">Africa</div></td><td><div class="cell-val" data-label="Core Function">Weekly advisory (market prices, bids/offers, weather, tips) + voice messages &amp; live call center.</div></td></tr></tbody></table></div>
+<p><strong>Emerging automation technologies:</strong> <strong>Artificial Intelligence (AI)</strong>, Data Science, <strong>E-Agriculture</strong>, Remote Sensing, and <strong>GPS</strong> (precision farming / Farming 4.0).</p>
+
+<h3>17.3 Three Major Challenges &amp; Solutions (PDF pp. 299–300)</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Challenge Category</th><th>Core Barrier</th><th>Textbook Solution</th></tr></thead><tbody><tr><td><div class="cell-val" data-label="Challenge Category"><strong>1. Technology</strong></div></td><td><div class="cell-val" data-label="Core Barrier">Missing rural cellular/internet coverage; high service costs; MNOs hesitant in remote low-population areas.</div></td><td><div class="cell-val" data-label="Textbook Solution">Expand infrastructure, lower cost barriers, supportive public policy.</div></td></tr><tr><td><div class="cell-val" data-label="Challenge Category"><strong>2. Capacity</strong></div></td><td><div class="cell-val" data-label="Core Barrier">Farmers may not know tools exist or how to use them (older adults &amp; <strong>women</strong> especially disadvantaged).</div></td><td><div class="cell-val" data-label="Textbook Solution">Use <strong>intermediaries</strong>; build <strong>capacity development</strong> into every ICT service from day one.</div></td></tr><tr><td><div class="cell-val" data-label="Challenge Category"><strong>3. Content</strong></div></td><td><div class="cell-val" data-label="Core Barrier">Unclear ownership/quality control; content not tailored to local needs or format.</div></td><td><div class="cell-val" data-label="Textbook Solution">Develop <strong>up-to-date, timely, relevant, simple interactive content in local languages</strong>.</div></td></tr></tbody></table></div>
+
+<div class="trap-box">
+  <div class="trap-head">Exam Traps &amp; Review Exercise Focus (PDF p. 302)</div>
+  <ul>
+    <li>The 3 ICT challenge pillars are <strong>Technology, Capacity, and Content</strong> — easy MCQ trio!</li>
+    <li><strong>Disregarding cultural information dissemination</strong> is NOT a role of ICT in agriculture.</li>
+    <li>Ethiopia mobile subscribers (Ethio-telecom 2021): <strong>1.2M (2007) → 54.3M / 56.2M (pre- &amp; post-paid total, 2021)</strong>.</li>
+  </ul>
+</div>
+</div></article>
+
+    <footer class="site-footer">
+      <p>
+        Source: <em>Agriculture Student Textbook, Grade 12</em> — Federal Democratic Republic of Ethiopia, Ministry of Education / Hawassa University (First Published August 2023, ISBN 978-99990-0-077-2). Writers: Yohannes Batiso (MSc) &amp; Haile Welearegay (PhD).
+      </p>
+      <p>
+        Built for offline mobile reading (360px+). Progress, bookmarks, and theme choice are saved locally in your browser (<code>localStorage</code>). <a href="../index.html">‹ Back to Hub</a>
+      </p>
+    </footer>
+  </main>
+
+  <button type="button" id="bttBtn" class="btt-btn" aria-label="Back to top">↑</button>
+
+  <script>
+
+(function () {
+  "use strict";
+
+  var THEMES = ["dark", "oled", "paper", "sepia"];
+  var THEME_LABELS = {
+    dark: "Charcoal",
+    oled: "OLED",
+    paper: "Paper",
+    sepia: "Sepia"
+  };
+
+  var STORAGE_THEME = "agri12_theme_v1";
+  var STORAGE_DONE = "agri12_done_v1";
+  var STORAGE_BOOKMARKS = "agri12_bookmarks_v1";
+
+  var root = document.documentElement;
+  var themeBtn = document.getElementById("themeBtn");
+  var themeLabel = document.getElementById("themeLabel");
+  var progressFill = document.getElementById("progressFill");
+  var doneCountEl = document.getElementById("doneCount");
+  var bookmarkCountEl = document.getElementById("bookmarkCount");
+  var searchInput = document.getElementById("searchInput");
+  var searchClear = document.getElementById("searchClear");
+  var searchMeta = document.getElementById("searchMeta");
+  var filterBookmarkedBtn = document.getElementById("filterBookmarkedBtn");
+  var bttBtn = document.getElementById("bttBtn");
+
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".unit-card"));
+  var pills = Array.prototype.slice.call(document.querySelectorAll(".unit-pill"));
+  var totalUnits = cards.length;
+  var onlyBookmarked = false;
+
+  function loadJSON(key, fallback) {
+    try {
+      var raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function saveJSON(key, val) {
+    try {
+      localStorage.setItem(key, JSON.stringify(val));
+    } catch (e) {}
+  }
+
+  var doneMap = loadJSON(STORAGE_DONE, {});
+  var bookmarkMap = loadJSON(STORAGE_BOOKMARKS, {});
+
+  function applyTheme(name) {
+    var t = THEMES.indexOf(name) >= 0 ? name : "dark";
+    root.setAttribute("data-theme", t);
+    if (themeLabel) themeLabel.textContent = THEME_LABELS[t];
+    try { localStorage.setItem(STORAGE_THEME, t); } catch (e) {}
+  }
+
+  var savedTheme = "dark";
+  try { savedTheme = localStorage.getItem(STORAGE_THEME) || "dark"; } catch (e) {}
+  applyTheme(savedTheme);
+
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      var current = root.getAttribute("data-theme") || "dark";
+      var next = THEMES[(THEMES.indexOf(current) + 1) % THEMES.length];
+      applyTheme(next);
+    });
+  }
+
+  function syncStateUI() {
+    var doneCount = 0;
+    var bmCount = 0;
+
+    cards.forEach(function (card) {
+      var id = card.getAttribute("data-unit-id");
+      var isDone = !!doneMap[id];
+      var isBm = !!bookmarkMap[id];
+      if (isDone) doneCount++;
+      if (isBm) bmCount++;
+
+      var doneBtn = card.querySelector("[data-action='toggle-done']");
+      if (doneBtn) {
+        doneBtn.classList.toggle("active", isDone);
+        doneBtn.textContent = isDone ? "✓ Completed" : "○ Mark read";
+        doneBtn.setAttribute("aria-pressed", isDone ? "true" : "false");
+      }
+
+      var bmBtn = card.querySelector("[data-action='toggle-bookmark']");
+      if (bmBtn) {
+        bmBtn.classList.toggle("active", isBm);
+        bmBtn.textContent = isBm ? "★ Saved" : "☆ Save";
+        bmBtn.setAttribute("aria-pressed", isBm ? "true" : "false");
+      }
+    });
+
+    pills.forEach(function (pill) {
+      var id = pill.getAttribute("data-unit-id");
+      pill.classList.toggle("is-done", !!doneMap[id]);
+    });
+
+    var pct = totalUnits > 0 ? Math.round((doneCount / totalUnits) * 100) : 0;
+    if (progressFill) progressFill.style.width = pct + "%";
+    if (doneCountEl) doneCountEl.textContent = doneCount + "/" + totalUnits;
+    if (bookmarkCountEl) bookmarkCountEl.textContent = String(bmCount);
+  }
+
+  document.addEventListener("click", function (ev) {
+    var btn = ev.target.closest("[data-action]");
+    if (!btn) return;
+    var action = btn.getAttribute("data-action");
+    var card = btn.closest(".unit-card");
+    if (!card) return;
+    var id = card.getAttribute("data-unit-id");
+
+    if (action === "toggle-done") {
+      doneMap[id] = !doneMap[id];
+      saveJSON(STORAGE_DONE, doneMap);
+      syncStateUI();
+    } else if (action === "toggle-bookmark") {
+      bookmarkMap[id] = !bookmarkMap[id];
+      saveJSON(STORAGE_BOOKMARKS, bookmarkMap);
+      syncStateUI();
+      if (onlyBookmarked) applyFilter();
+    }
+  });
+
+  function applyFilter() {
+    var q = (searchInput ? searchInput.value : "").trim().toLowerCase();
+    if (searchClear) searchClear.classList.toggle("visible", q.length > 0);
+
+    var shown = 0;
+    cards.forEach(function (card) {
+      var id = card.getAttribute("data-unit-id");
+      var text = (card.textContent || "").toLowerCase();
+      var matchesQuery = !q || text.indexOf(q) !== -1;
+      var matchesBm = !onlyBookmarked || !!bookmarkMap[id];
+      var visible = matchesQuery && matchesBm;
+      card.classList.toggle("hidden-by-filter", !visible);
+      if (visible) shown++;
+    });
+
+    var strands = Array.prototype.slice.call(document.querySelectorAll(".strand-label"));
+    strands.forEach(function (lbl) {
+      var next = lbl.nextElementSibling;
+      var anyVisible = false;
+      while (next && !next.classList.contains("strand-label")) {
+        if (next.classList.contains("unit-card") && !next.classList.contains("hidden-by-filter")) {
+          anyVisible = true;
+          break;
+        }
+        next = next.nextElementSibling;
+      }
+      lbl.style.display = anyVisible ? "flex" : "none";
+    });
+
+    if (searchMeta) {
+      if (!q && !onlyBookmarked) {
+        searchMeta.textContent = "Showing all " + totalUnits + " units (Grade 12 Agriculture, PDF pp. 1–302).";
+      } else if (shown === 0) {
+        searchMeta.textContent = "No matching units found. Try a broader term or clear the filter.";
+      } else {
+        searchMeta.textContent = "Showing " + shown + " of " + totalUnits + " units" +
+          (q ? ' matching "' + searchInput.value.trim() + '"' : "") +
+          (onlyBookmarked ? " (saved only)" : "") + ".";
+      }
+    }
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener("input", applyFilter);
+  }
+  if (searchClear) {
+    searchClear.addEventListener("click", function () {
+      searchInput.value = "";
+      applyFilter();
+      searchInput.focus();
+    });
+  }
+  if (filterBookmarkedBtn) {
+    filterBookmarkedBtn.addEventListener("click", function () {
+      onlyBookmarked = !onlyBookmarked;
+      filterBookmarkedBtn.classList.toggle("active", onlyBookmarked);
+      filterBookmarkedBtn.textContent = onlyBookmarked ? "★ Saved only" : "☆ Saved";
+      applyFilter();
+    });
+  }
+
+  // Highlight active pill while scrolling
+  if ("IntersectionObserver" in window && pills.length) {
+    var pillMap = {};
+    pills.forEach(function (p) { pillMap[p.getAttribute("data-unit-id")] = p; });
+
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var id = entry.target.getAttribute("data-unit-id");
+        pills.forEach(function (p) { p.classList.remove("active"); });
+        var target = pillMap[id];
+        if (target) {
+          target.classList.add("active");
+          if (target.scrollIntoView) {
+            target.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+          }
+        }
+      });
+    }, { rootMargin: "-130px 0px -60% 0px", threshold: 0.01 });
+
+    cards.forEach(function (c) { obs.observe(c); });
+  }
+
+  // Back to top button
+  window.addEventListener("scroll", function () {
+    if (!bttBtn) return;
+    bttBtn.classList.toggle("visible", window.scrollY > 420);
+  }, { passive: true });
+  if (bttBtn) {
+    bttBtn.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  syncStateUI();
+  applyFilter();
+})();
+
+  </script>
+</body>
+</html>
