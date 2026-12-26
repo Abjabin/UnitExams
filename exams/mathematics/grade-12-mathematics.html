@@ -2,6 +2,7 @@
 
 <html data-theme="light" lang="en">
 <head>
+<script>(function(){try{var t=localStorage.getItem('unitexams-theme')||'dark';if(['dark','oled','light','sepia'].indexOf(t)===-1)t='dark';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Grade 12 Mathematics — 2002–2018 E.C. (ESSLCE)</title>
@@ -420,38 +421,660 @@ sub { bottom: -0.22em; }
   background: #ef4444;
   color: #ffffff;
 }
-</style></head>
+</style><style id="ue-unified-theme-css">
+
+/* =====================================================================
+   UNIFIED 4-THEME SYSTEM (Matches Hub index.html — Zero Blue, Emerald #10b981)
+   ===================================================================== */
+:root,
+html[data-theme="dark"] {
+  --bg: #0b0d10 !important;
+  --surface: #12151a !important;
+  --surface-2: #181c22 !important;
+  --surface-soft: #181c22 !important;
+  --card: #12151a !important;
+  --border: #232830 !important;
+  --border-strong: #323946 !important;
+  --text: #f3f4f6 !important;
+  --text-2: #a1a8b5 !important;
+  --ink: #f3f4f6 !important;
+  --muted: #8b93a1 !important;
+  --accent: #10b981 !important;
+  --accent-hover: #059669 !important;
+  --accent-soft: rgba(16, 185, 129, 0.14) !important;
+  --accent-border: rgba(16, 185, 129, 0.34) !important;
+  --accent-text: #34d399 !important;
+  --accent-ink: #34d399 !important;
+  --accent-on: #041b12 !important;
+  --primary: #10b981 !important;
+  --primary-soft: rgba(16, 185, 129, 0.14) !important;
+  --primary-ink: #34d399 !important;
+  --ok: #10b981 !important;
+  --ok-soft: rgba(16, 185, 129, 0.16) !important;
+  --ok-border: rgba(16, 185, 129, 0.45) !important;
+  --ok-text: #34d399 !important;
+  --bad: #f87171 !important;
+  --bad-soft: rgba(248, 113, 113, 0.14) !important;
+  --bad-border: rgba(248, 113, 113, 0.45) !important;
+  --warn-bg: rgba(245, 158, 11, 0.12) !important;
+  --warn-border: rgba(245, 158, 11, 0.35) !important;
+  --warn-text: #fbbf24 !important;
+  --header-bg: rgba(11, 13, 16, 0.94) !important;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.35) !important;
+  --scheme: dark;
+  color-scheme: dark;
+}
+
+html[data-theme="oled"] {
+  --bg: #000000 !important;
+  --surface: #0a0a0c !important;
+  --surface-2: #121216 !important;
+  --surface-soft: #121216 !important;
+  --card: #0a0a0c !important;
+  --border: #1e1e24 !important;
+  --border-strong: #2c2c35 !important;
+  --text: #f3f4f6 !important;
+  --text-2: #a1a8b5 !important;
+  --ink: #f3f4f6 !important;
+  --muted: #8b93a1 !important;
+  --accent: #10b981 !important;
+  --accent-hover: #059669 !important;
+  --accent-soft: rgba(16, 185, 129, 0.16) !important;
+  --accent-border: rgba(16, 185, 129, 0.38) !important;
+  --accent-text: #34d399 !important;
+  --accent-ink: #34d399 !important;
+  --accent-on: #041b12 !important;
+  --primary: #10b981 !important;
+  --primary-soft: rgba(16, 185, 129, 0.16) !important;
+  --primary-ink: #34d399 !important;
+  --ok: #10b981 !important;
+  --ok-soft: rgba(16, 185, 129, 0.18) !important;
+  --ok-border: rgba(16, 185, 129, 0.5) !important;
+  --ok-text: #34d399 !important;
+  --bad: #f87171 !important;
+  --bad-soft: rgba(248, 113, 113, 0.16) !important;
+  --bad-border: rgba(248, 113, 113, 0.5) !important;
+  --warn-bg: rgba(245, 158, 11, 0.12) !important;
+  --warn-border: rgba(245, 158, 11, 0.38) !important;
+  --warn-text: #fbbf24 !important;
+  --header-bg: rgba(0, 0, 0, 0.96) !important;
+  --shadow: none !important;
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  --bg: #f7f6f2 !important;
+  --surface: #ffffff !important;
+  --surface-2: #f0eee8 !important;
+  --surface-soft: #f0eee8 !important;
+  --card: #ffffff !important;
+  --border: #e5e2d9 !important;
+  --border-strong: #cfc9ba !important;
+  --text: #18181b !important;
+  --text-2: #52525b !important;
+  --ink: #18181b !important;
+  --muted: #6b6b73 !important;
+  --accent: #059669 !important;
+  --accent-hover: #047857 !important;
+  --accent-soft: rgba(5, 150, 105, 0.10) !important;
+  --accent-border: rgba(5, 150, 105, 0.28) !important;
+  --accent-text: #047857 !important;
+  --accent-ink: #047857 !important;
+  --accent-on: #ffffff !important;
+  --primary: #059669 !important;
+  --primary-soft: rgba(5, 150, 105, 0.10) !important;
+  --primary-ink: #047857 !important;
+  --ok: #059669 !important;
+  --ok-soft: rgba(5, 150, 105, 0.12) !important;
+  --ok-border: rgba(5, 150, 105, 0.42) !important;
+  --ok-text: #047857 !important;
+  --bad: #dc2626 !important;
+  --bad-soft: rgba(220, 38, 38, 0.10) !important;
+  --bad-border: rgba(220, 38, 38, 0.42) !important;
+  --warn-bg: #fffbeb !important;
+  --warn-border: #fcd34d !important;
+  --warn-text: #92400e !important;
+  --header-bg: rgba(247, 246, 242, 0.94) !important;
+  --shadow: 0 1px 4px rgba(0, 0, 0, 0.06) !important;
+  color-scheme: light;
+}
+
+html[data-theme="sepia"] {
+  --bg: #f4ecd8 !important;
+  --surface: #fbf6e9 !important;
+  --surface-2: #ece2c9 !important;
+  --surface-soft: #ece2c9 !important;
+  --card: #fbf6e9 !important;
+  --border: #d9ccb0 !important;
+  --border-strong: #c2b28f !important;
+  --text: #2e2418 !important;
+  --text-2: #5d4c37 !important;
+  --ink: #2e2418 !important;
+  --muted: #6f5d46 !important;
+  --accent: #2f7d57 !important;
+  --accent-hover: #256445 !important;
+  --accent-soft: rgba(47, 125, 87, 0.12) !important;
+  --accent-border: rgba(47, 125, 87, 0.30) !important;
+  --accent-text: #235e41 !important;
+  --accent-ink: #235e41 !important;
+  --accent-on: #fbf6e9 !important;
+  --primary: #2f7d57 !important;
+  --primary-soft: rgba(47, 125, 87, 0.12) !important;
+  --primary-ink: #235e41 !important;
+  --ok: #2f7d57 !important;
+  --ok-soft: rgba(47, 125, 87, 0.14) !important;
+  --ok-border: rgba(47, 125, 87, 0.42) !important;
+  --ok-text: #235e41 !important;
+  --bad: #b91c1c !important;
+  --bad-soft: rgba(185, 28, 28, 0.10) !important;
+  --bad-border: rgba(185, 28, 28, 0.38) !important;
+  --warn-bg: #f6ead0 !important;
+  --warn-border: #d4b26a !important;
+  --warn-text: #714b14 !important;
+  --header-bg: rgba(244, 236, 216, 0.94) !important;
+  --shadow: 0 1px 4px rgba(46, 36, 24, 0.08) !important;
+  color-scheme: light;
+}
+
+/* Global viewport safety — zero horizontal page overflow */
+html, body {
+  max-width: 100% !important;
+  overflow-x: hidden !important;
+  background: var(--bg) !important;
+  color: var(--ink) !important;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Baseline-locked sup/sub everywhere */
+sup, sub {
+  display: inline !important;
+  line-height: 0 !important;
+  position: relative !important;
+  vertical-align: baseline !important;
+}
+sup { top: -0.45em !important; font-size: 0.72em !important; }
+sub { bottom: -0.22em !important; font-size: 0.72em !important; }
+
+/* Unified Clean 360px Mobile Header */
+header.topbar, header.site-header, header.ue-header {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 40 !important;
+  background: var(--header-bg) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border-bottom: 1px solid var(--border) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.ue-hdr-wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 8px 12px 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ue-hdr-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+.ue-hdr-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+.ue-hdr-btn:hover {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+.ue-hdr-hub {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-text);
+}
+.ue-hdr-title {
+  margin: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: center;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ue-hdr-right {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.ue-hdr-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ue-hdr-eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.ue-hdr-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+}
+.ue-hdr-pills .progress-pill,
+.ue-hdr-pills .meta-pill,
+.ue-hdr-pills #donePill,
+.ue-hdr-pills #totalPill {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  padding: 3px 8px !important;
+  border-radius: 999px !important;
+  background: var(--accent-soft) !important;
+  border: 1px solid var(--accent-border) !important;
+  color: var(--accent-text) !important;
+  white-space: nowrap !important;
+}
+.ue-hdr-pills .ue-print-btn {
+  padding: 3px 8px;
+  font-size: 11px;
+  border-radius: 999px;
+}
+.ue-progress-track {
+  width: 100%;
+  height: 3px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.ue-progress-fill, #progressFill {
+  height: 100%;
+  background: var(--accent) !important;
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+/* 4-Theme Dropdown Picker */
+.ue-theme-wrap { position: relative; flex-shrink: 0; }
+.ue-theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: inherit;
+}
+.ue-theme-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid rgba(128,128,128,0.5);
+  display: inline-block;
+  flex-shrink: 0;
+}
+.ue-theme-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  min-width: 148px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 5px;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.35);
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 90;
+}
+.ue-theme-menu.open { display: flex; }
+.ue-theme-opt {
+  appearance: none;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 8px 10px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+}
+.ue-theme-opt:hover { background: var(--surface-2); }
+.ue-theme-opt.active {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-text);
+}
+
+/* Override ALL old harsh blue buttons / pills / badges with Emerald #10b981 */
+.pill.active,
+.unit-pill[aria-pressed="true"],
+.year-pill[aria-pressed="true"],
+.filter-pill.active,
+.btn-primary,
+.sol-btn,
+.sol-toggle,
+.check-btn,
+.explain-btn,
+.action-btn.primary,
+button.primary {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: var(--accent-on) !important;
+}
+.pill.active .cnt,
+.pill.active .pill-cnt,
+.unit-pill[aria-pressed="true"] .pill-cnt,
+.year-pill[aria-pressed="true"] .pill-cnt {
+  background: rgba(0, 0, 0, 0.18) !important;
+  color: var(--accent-on) !important;
+}
+.q-badge,
+.yq-badge,
+.yr-badge,
+[class*="yr-20"] {
+  background: var(--accent-soft) !important;
+  border: 1px solid var(--accent-border) !important;
+  color: var(--accent-text) !important;
+}
+.q-unit-tag, .unit-tag, .step-tag, .q-step-tag {
+  background: var(--surface-2) !important;
+  border: 1px solid var(--border-strong) !important;
+  color: var(--text-2) !important;
+}
+.q-card, .question-card {
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+  box-shadow: var(--shadow) !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+.q-card.is-done, .question-card.is-done {
+  border-color: var(--accent-border) !important;
+}
+.opt-btn {
+  background: var(--surface-2) !important;
+  border: 1.5px solid var(--border-strong) !important;
+  color: var(--text) !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  white-space: normal !important;
+  overflow: visible !important;
+}
+.opt-btn[aria-pressed="true"], .opt-btn.selected {
+  border-color: var(--accent) !important;
+  background: var(--accent-soft) !important;
+}
+.opt-btn.is-correct, .opt-btn.correct {
+  border-color: var(--ok-border) !important;
+  background: var(--ok-soft) !important;
+  color: var(--text) !important;
+}
+.opt-btn.is-wrong, .opt-btn.wrong {
+  border-color: var(--bad-border) !important;
+  background: var(--bad-soft) !important;
+  color: var(--text) !important;
+}
+.opt-k, .opt-key {
+  background: var(--surface) !important;
+  border: 1.5px solid var(--border-strong) !important;
+  color: var(--text) !important;
+  flex-shrink: 0 !important;
+}
+.opt-btn.is-correct .opt-k, .opt-btn.is-correct .opt-key,
+.opt-btn.correct .opt-k, .opt-btn.correct .opt-key {
+  background: var(--ok) !important;
+  border-color: var(--ok) !important;
+  color: var(--accent-on) !important;
+}
+.opt-btn.is-wrong .opt-k, .opt-btn.is-wrong .opt-key,
+.opt-btn.wrong .opt-k, .opt-btn.wrong .opt-key {
+  background: var(--bad) !important;
+  border-color: var(--bad) !important;
+  color: #ffffff !important;
+}
+
+/* Fix clipped MathML / long sets / equations across ALL 20 exams */
+.opt-v, .opt-text {
+  display: block !important;
+  flex: 1 1 0% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+  overflow-x: auto !important;
+  overflow-y: visible !important;
+  -webkit-overflow-scrolling: touch;
+  line-height: 1.55 !important;
+  color: inherit !important;
+}
+math {
+  max-width: 100% !important;
+  display: inline-flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  column-gap: 0.08em;
+  row-gap: 0.25em;
+  vertical-align: middle !important;
+  line-height: 1.45;
+}
+math mfrac, math msup, math msub, math msubsup, math msqrt, math mroot, math mover, math munder, math munderover, math mtable {
+  flex-shrink: 0;
+}
+.q-stem, .stem, .expl-body, .solution-body, .sol-box, .trap-list, .passage-box {
+  max-width: 100% !important;
+  min-width: 0 !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+}
+.q-stem table, .expl-body table, .solution-body table, .passage-box table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+img, svg { max-width: 100%; height: auto; }
+
+/* Filter bar contrast & clean scrolling */
+.filter-bar, .filters-wrap, .filter-wrap {
+  background: var(--surface) !important;
+  border-bottom: 1px solid var(--border) !important;
+  max-width: 100% !important;
+}
+.pill, .unit-pill, .year-pill {
+  background: var(--surface-2) !important;
+  border: 1px solid var(--border-strong) !important;
+  color: var(--text) !important;
+}
+.sol-box, .explanation, .expl-box, .solution-box {
+  background: var(--surface-2) !important;
+  border-color: var(--border-strong) !important;
+  color: var(--text) !important;
+}
+.trap-list {
+  background: var(--warn-bg) !important;
+  border: 1px solid var(--warn-border) !important;
+  color: var(--text) !important;
+  border-radius: 10px;
+}
+.trap-list strong, .trap-title {
+  color: var(--warn-text) !important;
+}
+.done-btn, .reset-btn, .rst-btn, .mini-btn, .print-btn, #resetBtn, #printBtn, #clearFiltersBtn {
+  background: var(--surface-2) !important;
+  border: 1px solid var(--border-strong) !important;
+  color: var(--text) !important;
+}
+.done-btn[aria-pressed="true"], .q-card.is-done .done-btn {
+  background: var(--accent-soft) !important;
+  border-color: var(--accent-border) !important;
+  color: var(--accent-text) !important;
+}
+.sol-toggle, .sol-btn, .check-btn {
+  background: var(--accent-soft) !important;
+  border: 1.5px solid var(--accent-border) !important;
+  color: var(--accent-text) !important;
+}
+.sol-toggle:hover, .sol-btn:hover, .check-btn:hover {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: var(--accent-on) !important;
+}
+/* Keep primary solution buttons crisp Emerald in light/sepia/dark */
+button.sol-btn, button.sol-toggle, button.check-btn, .q-actions .sol-btn, .card-actions .sol-btn {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: var(--accent-on) !important;
+}
+/* Empty filter recovery */
+.empty-state, .empty-box {
+  background: var(--surface) !important;
+  border: 1px dashed var(--border-strong) !important;
+  color: var(--text-2) !important;
+}
+/* Subtle links use emerald, never blue */
+a { color: var(--accent-text); }
+.ue-hdr-btn { color: var(--text); }
+.ue-hdr-hub { color: var(--accent-text); }
+
+/* Small screen (<=380px) header tightness */
+@media (max-width: 390px) {
+  .ue-hdr-wrap { padding: 7px 9px 6px; }
+  .ue-hdr-btn { padding: 5px 8px; font-size: 11px; }
+  .ue-theme-btn { padding: 5px 7px; font-size: 11px; }
+  .ue-hdr-title { font-size: 0.85rem; }
+  .ue-hdr-eyebrow { font-size: 9.5px; }
+}
+
+
+/* === POLISH PASS: Zero chunky scrollbars, crisp sticky offset, clean filter rows === */
+.opt-v, .opt-text {
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+  padding-bottom: 1px !important;
+}
+.opt-v::-webkit-scrollbar, .opt-text::-webkit-scrollbar { display: none !important; height: 0 !important; width: 0 !important; }
+math {
+  overflow: visible !important;
+  scrollbar-width: none !important;
+}
+.q-stem, .stem {
+  overflow: visible !important;
+}
+.filter-bar, .filters-wrap, .filter-wrap, .filter-panel {
+  position: relative !important;
+  top: auto !important;
+  z-index: 5 !important;
+}
+.filter-row, .pill-row, .unit-row, .year-row, #unitRow, #yearRow, #stepRow {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+.filter-row::-webkit-scrollbar, .pill-row::-webkit-scrollbar, .unit-row::-webkit-scrollbar, .year-row::-webkit-scrollbar, #unitRow::-webkit-scrollbar, #yearRow::-webkit-scrollbar, #stepRow::-webkit-scrollbar {
+  display: none !important;
+  height: 0 !important;
+}
+/* Ensure filter bar is never covered by header */
+header.ue-header { position: sticky !important; top: 0 !important; z-index: 50 !important; }
+/* Tighter pill row labels */
+.filter-row .filter-label, .pill-row .filter-label {
+  flex-shrink: 0;
+}
+
+</style>
+</head>
 <body>
-<header class="topbar">
-<div class="topbar-inner">
-<div class="topbar-row"><a aria-label="Back to UnitExams Hub" class="hub-back-btn" href="../../index.html">‹ Hub</a>
-<div class="brand">
-<span class="brand-eyebrow">ESSLCE CLASSIFIED EXAMS · 2002–2018 E.C.</span>
-<h1>Grade 12 Mathematics</h1>
-</div>
-<div class="top-actions">
-<span class="progress-pill" id="progressPill">0 / 390 done</span>
-<button aria-label="Toggle dark mode" class="theme-btn" id="themeBtn" type="button">☾ Dark</button>
-</div>
-</div>
-<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-<nav aria-label="Filter by Unit" class="filter-row">
-<span class="filter-label">Unit</span>
-<button aria-pressed="true" class="filter-pill unit-pill" data-unit="all" type="button">All Units (390)</button><button aria-pressed="false" class="filter-pill unit-pill" data-unit="unit1" type="button">Unit 1: Sequences and Series (95)</button><button aria-pressed="false" class="filter-pill unit-pill" data-unit="unit2" type="button">Unit 2: Introduction to Calculus (269)</button><button aria-pressed="false" class="filter-pill unit-pill" data-unit="unit3" type="button">Unit 3: Statistics (7)</button><button aria-pressed="false" class="filter-pill unit-pill" data-unit="unit4" type="button">Unit 4: Introduction to Linear Programming (7)</button><button aria-pressed="false" class="filter-pill unit-pill" data-unit="unit5" type="button">Unit 5: Mathematical Applications in Business (12)</button>
-</nav>
-<nav aria-label="Filter by Year" class="filter-row">
-<span class="filter-label">Year</span>
-<button aria-pressed="true" class="filter-pill year-pill" data-year="all" type="button">All Years (390)</button><button aria-pressed="false" class="filter-pill year-pill" data-year="2018" type="button">2018 E.C. (16)</button><button aria-pressed="false" class="filter-pill year-pill" data-year="2017" type="button">2017 E.C. (12)</button><button aria-pressed="false" class="filter-pill year-pill" data-year="2016" type="button">2016 E.C. (11)</button><button aria-pressed="false" class="filter-pill year-pill" data-year="2014_15" type="button">2014/15 E.C. (19)</button><button aria-pressed="false" class="filter-pill year-pill" data-year="2013" type="button">2013 E.C. (27)</button><button aria-pressed="false" class="filter-pill year-pill" data-year="2012" type="button">2012 E.C. (29)</button><button aria-pressed="false" class="filter-pill year-pill" data-year="2011" type="button">2011 E.C. (28)</button><button aria-pressed="false" class="filter-pill year-pill" data-year="2010" type="button">2010 E.C. (26)</button><button aria-pressed="false" class="filter-pill year-pill" data-year="2009" type="button">2009 E.C. (27)</button><button aria-pressed="false" class="filter-pill year-pill" data-year="2008" type="button">2008 E.C. (27)</button><button aria-pressed="false" class="filter-pill year-pill" data-year="2007" type="button">2007 E.C. (27)</button><button aria-pressed="false" class="filter-pill year-pill" data-year="2006" type="button">2006 E.C. (25)</button><button aria-pressed="false" class="filter-pill year-pill" data-year="2005" type="button">2005 E.C. (25)</button><button aria-pressed="false" class="filter-pill year-pill" data-year="2004" type="button">2004 E.C. (26)</button><button aria-pressed="false" class="filter-pill year-pill" data-year="2003" type="button">2003 E.C. (27)</button><button aria-pressed="false" class="filter-pill year-pill" data-year="2002" type="button">2002 E.C. (22)</button>
-</nav>
-</div>
+<header class="ue-header" role="banner">
+  <div class="ue-hdr-wrap">
+    <div class="ue-hdr-top">
+      <a class="ue-hdr-btn ue-hdr-hub" href="../../index.html" aria-label="Back to UnitExams Hub">‹ Hub</a>
+      <h1 class="ue-hdr-title">Grade 12 Math</h1>
+      <div class="ue-hdr-right">
+        <a class="ue-hdr-btn" href="../../index.html#notebook" aria-label="Open Review Notes Notebook">Notes</a>
+        <div class="ue-theme-wrap">
+          <button id="ueThemeBtn" class="ue-theme-btn" type="button" aria-label="Choose reading theme" aria-expanded="false" aria-haspopup="menu">
+            <span class="ue-theme-dot" id="ueThemeDot" style="background:#0b0d10;"></span>
+            <span id="ueThemeLabel">Charcoal</span>
+          </button>
+          <div class="ue-theme-menu" id="ueThemeMenu" role="menu" aria-label="Reading themes">
+            <button class="ue-theme-opt" data-set-theme="dark" type="button" role="menuitem"><span class="ue-theme-dot" style="background:#0b0d10;"></span>Charcoal</button>
+            <button class="ue-theme-opt" data-set-theme="oled" type="button" role="menuitem"><span class="ue-theme-dot" style="background:#000000;"></span>OLED Black</button>
+            <button class="ue-theme-opt" data-set-theme="light" type="button" role="menuitem"><span class="ue-theme-dot" style="background:#f7f6f2;"></span>Warm Paper</button>
+            <button class="ue-theme-opt" data-set-theme="sepia" type="button" role="menuitem"><span class="ue-theme-dot" style="background:#f4ecd8;"></span>Sepia</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ue-hdr-meta">
+      <span class="ue-hdr-eyebrow">ESSLCE CLASSIFIED EXAMS · 2002–2018 E.C.</span>
+      <div class="ue-hdr-pills"><span class="progress-pill" id="progressPill">0 / 390 done</span></div>
+    </div>
+    <div class="ue-progress-track"><div class="ue-progress-fill" id="progressFill" style="width:0%"></div></div>
+  </div>
+  <!-- Hidden legacy #themeBtn stub for existing scripts that bind to it -->
+  <button id="themeBtn" type="button" style="display:none;" aria-hidden="true"></button>
 </header>
 <main class="container">
 <div class="print-header">
 <h1>Grade 12 Mathematics — ESSLCE (2002–2018 E.C.)</h1>
-<p>374 Classified Questions · Sorted by Year (2018 → 2002 E.C.) and Question Number</p>
+<p>390 Classified Questions · Sorted by Year (2018 → 2002 E.C.) and Question Number</p>
 </div>
 <div class="status-bar">
-<span>Showing <strong id="visibleCount">374</strong> of <strong>374</strong> questions · Sorted newest year first</span>
+<span>Showing <strong id="visibleCount">390</strong> of <strong>390</strong> questions · Sorted newest year first</span>
 <button class="clear-filters-btn" id="clearFiltersBtn" type="button">Reset Filters</button>
 </div>
 <div class="empty-state" id="emptyState">
@@ -490,19 +1113,14 @@ sub { bottom: -0.22em; }
 
 (function () {
   const GRADE_KEY = "esslce_math_g12_v2";
-  const THEME_KEY = "esslce_math_theme";
+  const THEME_KEY = "unitexams-theme";
   const root = document.documentElement;
   const themeBtn = document.getElementById("themeBtn");
 
   // Theme restore & toggle
   const savedTheme = localStorage.getItem(THEME_KEY);
-  if (savedTheme === "dark" || savedTheme === "light") {
-    root.setAttribute("data-theme", savedTheme);
-  }
-  function syncThemeBtn() {
-    const isDark = root.getAttribute("data-theme") === "dark";
-    themeBtn.textContent = isDark ? "☀ Light" : "☾ Dark";
-  }
+  /* 4-theme restored by unified head script */
+  function syncThemeBtn() { /* unified 4-theme picker */ }
   syncThemeBtn();
   themeBtn.addEventListener("click", function () {
     const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
@@ -529,7 +1147,7 @@ sub { bottom: -0.22em; }
   const visibleCountEl = document.getElementById("visibleCount");
   const emptyState = document.getElementById("emptyState");
   const clearFiltersBtn = document.getElementById("clearFiltersBtn");
-  const TOTAL = 374;
+  const TOTAL = cards.length;
 
   function updateProgress() {
     const count = doneSet.size;
@@ -760,5 +1378,82 @@ sub { bottom: -0.22em; }
 })();
 
 </script>
+
+<script>
+(function(){
+  var THEMES = {
+    dark:  { label: 'Charcoal',   swatch: '#0b0d10' },
+    oled:  { label: 'OLED Black', swatch: '#000000' },
+    light: { label: 'Warm Paper', swatch: '#f7f6f2' },
+    sepia: { label: 'Sepia',      swatch: '#f4ecd8' }
+  };
+  var KEY = 'unitexams-theme';
+  function getTheme() {
+    var t = document.documentElement.getAttribute('data-theme');
+    return THEMES[t] ? t : 'dark';
+  }
+  function setTheme(t) {
+    if (!THEMES[t]) t = 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem(KEY, t); } catch (e) {}
+    syncUI();
+  }
+  function syncUI() {
+    var t = getTheme();
+    var info = THEMES[t];
+    var dot = document.getElementById('ueThemeDot');
+    var lbl = document.getElementById('ueThemeLabel');
+    if (dot) dot.style.background = info.swatch;
+    if (lbl) lbl.textContent = info.label;
+    document.querySelectorAll('.ue-theme-opt').forEach(function(b){
+      b.classList.toggle('active', b.getAttribute('data-set-theme') === t);
+    });
+  }
+  function initThemePicker() {
+    var btn = document.getElementById('ueThemeBtn');
+    var menu = document.getElementById('ueThemeMenu');
+    if (!btn || !menu) return;
+    syncUI();
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      var open = menu.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    menu.querySelectorAll('.ue-theme-opt').forEach(function(opt){
+      opt.addEventListener('click', function(){
+        setTheme(opt.getAttribute('data-set-theme'));
+        menu.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      });
+    });
+    document.addEventListener('click', function(e){
+      if (!e.target.closest('.ue-theme-wrap')) {
+        menu.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+    window.addEventListener('storage', function(e){
+      if (e.key === KEY && e.newValue && THEMES[e.newValue]) {
+        document.documentElement.setAttribute('data-theme', e.newValue);
+        syncUI();
+      }
+    });
+    var printProxy = document.getElementById('uePrintProxy');
+    if (printProxy) {
+      printProxy.addEventListener('click', function(){
+        var oldPrint = document.getElementById('printBtn');
+        if (oldPrint && oldPrint !== printProxy) oldPrint.click();
+        else window.print();
+      });
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initThemePicker);
+  } else {
+    initThemePicker();
+  }
+})();
+</script>
+
 </body>
 </html>
