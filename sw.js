@@ -1,6 +1,6 @@
-/* UnitExams Service Worker — Complete Master Build (Prayer + 26 Unified Notebooks + 20 Exams) */
-const SHELL_CACHE = 'unitexams-v-complete-shell';
-const EXAMS_CACHE = 'unitexams-v-complete-exams';
+/* UnitExams Service Worker v13 (Restored Original Hub + 26 Unified Notebooks) */
+const SHELL_CACHE = 'unitexams-shell-v13';
+const EXAMS_CACHE = 'unitexams-exams-v3';
 
 const SHELL_ASSETS = [
   './',
@@ -13,26 +13,26 @@ const SHELL_ASSETS = [
 ];
 
 const NOTE_FILES = [
-  './notes/agriculture-complete-notebook.html',
-  './notes/english-complete-notebook.html',
-  './notes/grade-10-biology.html',
-  './notes/grade-10-chemistry.html',
-  './notes/grade-10-mathematics.html',
-  './notes/grade-10-physics.html',
-  './notes/grade-11-biology.html',
-  './notes/grade-11-chemistry.html',
-  './notes/grade-11-mathematics.html',
-  './notes/grade-11-physics.html',
-  './notes/grade-12-biology.html',
-  './notes/grade-12-chemistry.html',
-  './notes/grade-12-mathematics.html',
-  './notes/grade-12-physics.html',
   './notes/grade-9-biology.html',
+  './notes/grade-10-biology.html',
+  './notes/grade-11-biology.html',
+  './notes/grade-12-biology.html',
   './notes/grade-9-chemistry.html',
+  './notes/grade-10-chemistry.html',
+  './notes/grade-11-chemistry.html',
+  './notes/grade-12-chemistry.html',
   './notes/grade-9-mathematics.html',
+  './notes/grade-10-mathematics.html',
+  './notes/grade-11-mathematics.html',
+  './notes/grade-12-mathematics.html',
   './notes/grade-9-physics.html',
-  './notes/it-complete-notebook.html',
+  './notes/grade-10-physics.html',
+  './notes/grade-11-physics.html',
+  './notes/grade-12-physics.html',
+  './notes/english-complete-notebook.html',
   './notes/sat-complete-notebook.html',
+  './notes/agriculture-complete-notebook.html',
+  './notes/it-complete-notebook.html',
   './notes/webdesign-module-1.html',
   './notes/webdesign-module-2.html',
   './notes/webdesign-module-3.html',
@@ -42,26 +42,26 @@ const NOTE_FILES = [
 ];
 
 const EXAM_FILES = [
-  './exams/biology/grade-10-biology.html',
-  './exams/biology/grade-11-biology.html',
-  './exams/biology/grade-12-biology.html',
-  './exams/biology/grade-9-biology.html',
-  './exams/chemistry/grade-10-chemistry.html',
-  './exams/chemistry/grade-11-chemistry.html',
-  './exams/chemistry/grade-12-chemistry.html',
-  './exams/chemistry/grade-9-chemistry.html',
-  './exams/english/english-grammar-and-vocabulary.html',
-  './exams/english/english-reading-dialogue-and-writing.html',
+  './exams/mathematics/grade-9-mathematics.html',
   './exams/mathematics/grade-10-mathematics.html',
   './exams/mathematics/grade-11-mathematics.html',
   './exams/mathematics/grade-12-mathematics.html',
-  './exams/mathematics/grade-9-mathematics.html',
+  './exams/physics/grade-9-physics.html',
   './exams/physics/grade-10-physics.html',
   './exams/physics/grade-11-physics.html',
   './exams/physics/grade-12-physics.html',
-  './exams/physics/grade-9-physics.html',
+  './exams/chemistry/grade-9-chemistry.html',
+  './exams/chemistry/grade-10-chemistry.html',
+  './exams/chemistry/grade-11-chemistry.html',
+  './exams/chemistry/grade-12-chemistry.html',
+  './exams/biology/grade-9-biology.html',
+  './exams/biology/grade-10-biology.html',
+  './exams/biology/grade-11-biology.html',
+  './exams/biology/grade-12-biology.html',
   './exams/sat/sat-quantitative-reasoning.html',
-  './exams/sat/sat-verbal-reasoning.html'
+  './exams/sat/sat-verbal-reasoning.html',
+  './exams/english/english-grammar-and-vocabulary.html',
+  './exams/english/english-reading-dialogue-and-writing.html'
 ];
 
 self.addEventListener('install', (event) => {
@@ -96,28 +96,37 @@ self.addEventListener('fetch', (event) => {
     ? './' + url.pathname.slice(scopePath.length)
     : null;
 
+  // Always network-first for index.html / root so Hub updates land immediately
+  if (req.mode === 'navigate' || relPath === './' || relPath === './index.html') {
+    event.respondWith(
+      fetch(req).then((response) => {
+        if (response && response.ok && response.type === 'basic') {
+          const copy = response.clone();
+          caches.open(SHELL_CACHE).then((cache) => cache.put(req, copy));
+        }
+        return response;
+      }).catch(() => caches.match(req, { ignoreSearch: true }).then((c) => c || caches.match('./index.html')))
+    );
+    return;
+  }
+
   const isExam = relPath !== null && relPath.startsWith('./exams/');
   const targetCache = isExam ? EXAMS_CACHE : SHELL_CACHE;
 
   event.respondWith(
     caches.match(req, { ignoreSearch: true }).then((cached) => {
-      if (cached) return cached;
-
-      return fetch(req).then((response) => {
+      const fetchPromise = fetch(req).then((response) => {
         if (response && response.ok && response.type === 'basic') {
           const copy = response.clone();
           caches.open(targetCache).then((cache) => cache.put(req, copy));
         }
         return response;
-      }).catch(() => {
-        if (req.mode === 'navigate') {
-          return caches.match('./index.html');
-        }
-        return new Response('Offline — reconnect once to cache this page for offline study.', {
-          status: 503,
-          headers: { 'Content-Type': 'text/plain; charset=utf-8' }
-        });
-      });
+      }).catch(() => cached);
+
+      return cached || fetchPromise.then((res) => res || new Response('Offline — reconnect once to cache this file.', {
+        status: 503,
+        headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+      }));
     })
   );
 });
