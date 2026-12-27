@@ -41,156 +41,824 @@ jobs:
             unzip -o UnitExams_Android_APK_Builder.zip "android/*" -d .
           fi
 
-      - name: Patch widget layout and free resizing for Samsung One UI
+      - name: Install UnitExams Sunset Glass Widgets (4x2 Hero & 4x1 Slim)
         run: |
           python3 - << 'EOF'
           import os
+          import re
+          import glob
 
-          layout_path = "android/app/src/main/res/layout/widget_countdown.xml"
-          info_path = "android/app/src/main/res/xml/countdown_widget_info.xml"
-          os.makedirs(os.path.dirname(layout_path), exist_ok=True)
-          os.makedirs(os.path.dirname(info_path), exist_ok=True)
+          manifest_path = "android/app/src/main/AndroidManifest.xml"
+          res_root = "android/app/src/main/res"
+          java_root = "android/app/src/main/java"
 
-          widget_layout = '''<?xml version="1.0" encoding="utf-8"?>
+          # 1. Auto-detect exact namespace / package name & MainActivity class
+          r_pkg = None
+          app_pkg = None
+
+          for gradle_file in ("android/app/build.gradle", "android/app/build.gradle.kts"):
+              if os.path.exists(gradle_file):
+                  with open(gradle_file, "r", encoding="utf-8") as gf:
+                      gtxt = gf.read()
+                  m_ns = re.search(r'namespace\s*[=]?\s*["\']([^"\']+)["\']', gtxt)
+                  if m_ns:
+                      r_pkg = m_ns.group(1).strip()
+                  m_id = re.search(r'applicationId\s*[=]?\s*["\']([^"\']+)["\']', gtxt)
+                  if m_id:
+                      app_pkg = m_id.group(1).strip()
+
+          manifest_txt = ""
+          if os.path.exists(manifest_path):
+              with open(manifest_path, "r", encoding="utf-8") as mf:
+                  manifest_txt = mf.read()
+              m_mp = re.search(r'package\s*=\s*["\']([^"\']+)["\']', manifest_txt)
+              if m_mp and not r_pkg:
+                  r_pkg = m_mp.group(1).strip()
+
+          main_activity_fqcn = None
+          main_activity_pkg = None
+          if os.path.isdir(java_root):
+              for jf in glob.glob(os.path.join(java_root, "**", "*.java"), recursive=True):
+                  if os.path.basename(jf) == "MainActivity.java":
+                      with open(jf, "r", encoding="utf-8") as f:
+                          jtxt = f.read()
+                      m_p = re.search(r'^\s*package\s+([a-zA-Z0-9_.]+)\s*;', jtxt, re.M)
+                      if m_p:
+                          main_activity_pkg = m_p.group(1).strip()
+                          main_activity_fqcn = main_activity_pkg + ".MainActivity"
+                          break
+
+          pkg = main_activity_pkg or r_pkg or app_pkg or "com.unitexams.app"
+          r_import_pkg = r_pkg or pkg
+          r_import_line = f"import {r_import_pkg}.R;\n" if r_import_pkg != pkg else ""
+          launch_fallback = f"{main_activity_fqcn}.class" if main_activity_fqcn else "UnitExamsWidgetProvider.class"
+          refresh_action = f"{pkg}.ACTION_REFRESH_SUNSET_WIDGET"
+
+          print(f"Detected package: {pkg} (R: {r_import_pkg}, MainActivity: {main_activity_fqcn})")
+
+          pkg_dir = os.path.join(java_root, *pkg.split("."))
+          os.makedirs(pkg_dir, exist_ok=True)
+          for sub in ("drawable", "layout", "xml", "values"):
+              os.makedirs(os.path.join(res_root, sub), exist_ok=True)
+
+          # 2. Write 4x2 Hero Widget Java Provider (Day 7 / 21 on Dec 27, 2026)
+          hero_java = f"""package {pkg};
+
+          import android.app.PendingIntent;
+          import android.appwidget.AppWidgetManager;
+          import android.appwidget.AppWidgetProvider;
+          import android.content.ComponentName;
+          import android.content.Context;
+          import android.content.Intent;
+          import android.widget.RemoteViews;
+
+          import java.util.Calendar;
+          import java.util.Locale;
+          import java.util.TimeZone;
+
+          {r_import_line}
+          public class UnitExamsWidgetProvider extends AppWidgetProvider {{
+
+              public static final String ACTION_REFRESH = "{refresh_action}";
+              public static final String EXTRA_TARGET_HASH = "target_hash";
+
+              private static final int TARGET_YEAR = 2027;
+              private static final int TARGET_MONTH = Calendar.JANUARY;
+              private static final int TARGET_DAY = 11;
+              private static final int PLAN_TOTAL_DAYS = 21;
+
+              private static final String[] GREG_MONTHS = {{
+                  "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+                  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+              }};
+
+              private static final String[] ETH_MONTHS = {{
+                  "መስከረም", "ጥቅምት", "ኅዳር", "ታህሳስ", "ጥር", "የካቲት",
+                  "መጋቢት", "ሚያዝያ", "ግንቦት", "ሰኔ", "ሐምሌ", "ነሐሴ", "ጳጉሜ"
+              }};
+
+              @Override
+              public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {{
+                  for (int appWidgetId : appWidgetIds) {{
+                      updateWidget(context, appWidgetManager, appWidgetId);
+                  }}
+              }}
+
+              @Override
+              public void onReceive(Context context, Intent intent) {{
+                  super.onReceive(context, intent);
+                  String action = intent != null ? intent.getAction() : null;
+                  if (ACTION_REFRESH.equals(action)
+                          || Intent.ACTION_DATE_CHANGED.equals(action)
+                          || Intent.ACTION_TIME_CHANGED.equals(action)
+                          || Intent.ACTION_TIMEZONE_CHANGED.equals(action)) {{
+                      AppWidgetManager manager = AppWidgetManager.getInstance(context);
+                      ComponentName thisWidget = new ComponentName(context, UnitExamsWidgetProvider.class);
+                      for (int id : manager.getAppWidgetIds(thisWidget)) {{
+                          updateWidget(context, manager, id);
+                      }}
+                  }}
+              }}
+
+              public static void updateWidget(Context context, AppWidgetManager appWidgetManager, int appWidgetId) {{
+                  RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_unitexams);
+
+                  Calendar now = Calendar.getInstance();
+                  int daysLeft = Math.max(0, computeDaysLeft(now));
+                  // Inclusive 1-indexed study day: Dec 27, 2026 (15 days left) => Day 7 / 21 (33%)
+                  int currentDay = Math.max(1, Math.min(PLAN_TOTAL_DAYS, PLAN_TOTAL_DAYS - daysLeft + 1));
+                  int percent = Math.round((currentDay * 100f) / PLAN_TOTAL_DAYS);
+
+                  views.setTextViewText(R.id.tv_today_date, formatDualDate(now));
+                  views.setTextViewText(R.id.tv_days_left, String.valueOf(daysLeft));
+                  views.setTextViewText(R.id.tv_days_unit, daysLeft == 1 ? "day left" : "days left");
+                  views.setTextViewText(R.id.tv_plan_progress_text,
+                          String.format(Locale.US, "Day %d / %d · %d%%", currentDay, PLAN_TOTAL_DAYS, percent));
+                  views.setProgressBar(R.id.pb_study_plan, 100, percent, false);
+
+                  views.setOnClickPendingIntent(R.id.widget_root, createLaunchIntent(context, "", 100));
+                  views.setOnClickPendingIntent(R.id.btn_notes, createLaunchIntent(context, "#notes", 101));
+                  views.setOnClickPendingIntent(R.id.btn_exams, createLaunchIntent(context, "#exams", 102));
+                  views.setOnClickPendingIntent(R.id.btn_plan, createLaunchIntent(context, "#plan", 103));
+
+                  appWidgetManager.updateAppWidget(appWidgetId, views);
+              }}
+
+              static int computeDaysLeft(Calendar now) {{
+                  Calendar startOfToday = (Calendar) now.clone();
+                  startOfToday.set(Calendar.HOUR_OF_DAY, 0);
+                  startOfToday.set(Calendar.MINUTE, 0);
+                  startOfToday.set(Calendar.SECOND, 0);
+                  startOfToday.set(Calendar.MILLISECOND, 0);
+
+                  Calendar target = Calendar.getInstance(now.getTimeZone());
+                  target.set(TARGET_YEAR, TARGET_MONTH, TARGET_DAY, 0, 0, 0);
+                  target.set(Calendar.MILLISECOND, 0);
+
+                  long diffMs = target.getTimeInMillis() - startOfToday.getTimeInMillis();
+                  return (int) Math.round(diffMs / 86400000.0);
+              }}
+
+              static String formatDualDate(Calendar now) {{
+                  String greg = GREG_MONTHS[now.get(Calendar.MONTH)] + " " + now.get(Calendar.DAY_OF_MONTH);
+
+                  // 2019 EC anchor: Meskerem 1 = Sep 11, 2026
+                  Calendar meskerem1 = Calendar.getInstance(TimeZone.getDefault());
+                  meskerem1.set(2026, Calendar.SEPTEMBER, 11, 0, 0, 0);
+                  meskerem1.set(Calendar.MILLISECOND, 0);
+
+                  Calendar today0 = (Calendar) now.clone();
+                  today0.set(Calendar.HOUR_OF_DAY, 0);
+                  today0.set(Calendar.MINUTE, 0);
+                  today0.set(Calendar.SECOND, 0);
+                  today0.set(Calendar.MILLISECOND, 0);
+
+                  long diffDays = Math.round((today0.getTimeInMillis() - meskerem1.getTimeInMillis()) / 86400000.0);
+                  if (diffDays >= 0 && diffDays < 365) {{
+                      int monthIdx = (int) (diffDays / 30);
+                      int ethDay = (int) (diffDays % 30) + 1;
+                      return greg + " · " + ETH_MONTHS[monthIdx] + " " + ethDay;
+                  }}
+                  return greg;
+              }}
+
+              static PendingIntent createLaunchIntent(Context context, String hash, int requestCode) {{
+                  Intent launch = context.getPackageManager().getLaunchIntentForPackage(context.getPackageName());
+                  if (launch == null) {{
+                      launch = new Intent(context, {launch_fallback});
+                  }}
+                  launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                  if (hash != null && !hash.isEmpty()) {{
+                      launch.putExtra(EXTRA_TARGET_HASH, hash);
+                  }}
+                  return PendingIntent.getActivity(
+                          context,
+                          requestCode,
+                          launch,
+                          PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+                  );
+              }}
+          }}
+          """
+
+          # 3. Write 4x1 Slim Pill Widget Java Provider
+          slim_java = f"""package {pkg};
+
+          import android.appwidget.AppWidgetManager;
+          import android.appwidget.AppWidgetProvider;
+          import android.content.ComponentName;
+          import android.content.Context;
+          import android.content.Intent;
+          import android.widget.RemoteViews;
+
+          import java.util.Calendar;
+          import java.util.Locale;
+
+          {r_import_line}
+          public class UnitExamsSlimWidgetProvider extends AppWidgetProvider {{
+
+              private static final int PLAN_TOTAL_DAYS = 21;
+
+              @Override
+              public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {{
+                  for (int appWidgetId : appWidgetIds) {{
+                      updateWidget(context, appWidgetManager, appWidgetId);
+                  }}
+              }}
+
+              @Override
+              public void onReceive(Context context, Intent intent) {{
+                  super.onReceive(context, intent);
+                  String action = intent != null ? intent.getAction() : null;
+                  if (Intent.ACTION_DATE_CHANGED.equals(action)
+                          || Intent.ACTION_TIME_CHANGED.equals(action)
+                          || Intent.ACTION_TIMEZONE_CHANGED.equals(action)) {{
+                      AppWidgetManager manager = AppWidgetManager.getInstance(context);
+                      ComponentName thisWidget = new ComponentName(context, UnitExamsSlimWidgetProvider.class);
+                      for (int id : manager.getAppWidgetIds(thisWidget)) {{
+                          updateWidget(context, manager, id);
+                      }}
+                  }}
+              }}
+
+              public static void updateWidget(Context context, AppWidgetManager appWidgetManager, int appWidgetId) {{
+                  RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_unitexams_slim);
+
+                  Calendar now = Calendar.getInstance();
+                  int daysLeft = Math.max(0, UnitExamsWidgetProvider.computeDaysLeft(now));
+                  int currentDay = Math.max(1, Math.min(PLAN_TOTAL_DAYS, PLAN_TOTAL_DAYS - daysLeft + 1));
+                  int percent = Math.round((currentDay * 100f) / PLAN_TOTAL_DAYS);
+
+                  views.setTextViewText(R.id.tv_slim_days, daysLeft + "d");
+                  views.setTextViewText(R.id.tv_slim_sub,
+                          String.format(Locale.US, "%s · Plan %d%%", UnitExamsWidgetProvider.formatDualDate(now), percent));
+
+                  views.setOnClickPendingIntent(R.id.widget_slim_root,
+                          UnitExamsWidgetProvider.createLaunchIntent(context, "", 200));
+                  views.setOnClickPendingIntent(R.id.btn_slim_notes,
+                          UnitExamsWidgetProvider.createLaunchIntent(context, "#notes", 201));
+                  views.setOnClickPendingIntent(R.id.btn_slim_exams,
+                          UnitExamsWidgetProvider.createLaunchIntent(context, "#exams", 202));
+
+                  appWidgetManager.updateAppWidget(appWidgetId, views);
+              }}
+          }}
+          """
+
+          def write_clean(path, content, strip_indent=10):
+              lines = [ln[strip_indent:] if ln.startswith(" " * strip_indent) else ln for ln in content.splitlines()]
+              with open(path, "w", encoding="utf-8") as f:
+                  f.write("\n".join(lines).strip() + "\n")
+
+          write_clean(os.path.join(pkg_dir, "UnitExamsWidgetProvider.java"), hero_java)
+          write_clean(os.path.join(pkg_dir, "UnitExamsSlimWidgetProvider.java"), slim_java)
+
+          # 4. Write Sunset Glass Drawables
+          drawables = {
+              "widget_bg_sunset.xml": """<?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android"
+              android:shape="rectangle">
+              <solid android:color="#B80A121C" />
+              <corners android:radius="24dp" />
+              <stroke
+                  android:width="1dp"
+                  android:color="#47FF9366" />
+          </shape>""",
+
+              "widget_bg_sunset_pill.xml": """<?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android"
+              android:shape="rectangle">
+              <solid android:color="#B00A121C" />
+              <corners android:radius="999dp" />
+              <stroke
+                  android:width="1dp"
+                  android:color="#47FF9366" />
+          </shape>""",
+
+              "widget_pill_bg.xml": """<?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android"
+              android:shape="rectangle">
+              <solid android:color="#14FFFFFF" />
+              <corners android:radius="11dp" />
+              <stroke
+                  android:width="1dp"
+                  android:color="#38FF9366" />
+          </shape>""",
+
+              "widget_icon_circle_bg.xml": """<?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android"
+              android:shape="oval">
+              <solid android:color="#14FFFFFF" />
+              <stroke
+                  android:width="1dp"
+                  android:color="#38FF9366" />
+          </shape>""",
+
+              "widget_date_chip_bg.xml": """<?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android"
+              android:shape="rectangle">
+              <solid android:color="#10FFFFFF" />
+              <corners android:radius="999dp" />
+              <stroke
+                  android:width="0.75dp"
+                  android:color="#1AFFFFFF" />
+          </shape>""",
+
+              "widget_ember_badge.xml": """<?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android"
+              android:shape="rectangle">
+              <gradient
+                  android:angle="315"
+                  android:startColor="#E85D3F"
+                  android:endColor="#F58457" />
+              <corners android:radius="999dp" />
+          </shape>""",
+
+              "widget_ember_dot.xml": """<?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android"
+              android:shape="oval">
+              <solid android:color="#F58457" />
+          </shape>""",
+
+              "widget_progress_sunset.xml": """<?xml version="1.0" encoding="utf-8"?>
+          <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+              <item android:id="@android:id/background">
+                  <shape android:shape="rectangle">
+                      <corners android:radius="999dp" />
+                      <solid android:color="#1FFFFFFF" />
+                  </shape>
+              </item>
+              <item android:id="@android:id/progress">
+                  <clip>
+                      <shape android:shape="rectangle">
+                          <corners android:radius="999dp" />
+                          <gradient
+                              android:angle="0"
+                              android:startColor="#E85D3F"
+                              android:centerColor="#F58457"
+                              android:endColor="#FFBD96" />
+                      </shape>
+                  </clip>
+              </item>
+          </layer-list>""",
+
+              "ic_widget_notes.xml": """<?xml version="1.0" encoding="utf-8"?>
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="16dp"
+              android:height="16dp"
+              android:viewportWidth="24"
+              android:viewportHeight="24">
+              <path
+                  android:fillColor="@android:color/transparent"
+                  android:strokeColor="#F58457"
+                  android:strokeWidth="2"
+                  android:strokeLineCap="round"
+                  android:strokeLineJoin="round"
+                  android:pathData="M4,19.5A2.5,2.5 0,0 1,6.5 17H20M6.5,2H20v20H6.5A2.5,2.5 0,0 1,4 19.5v-15A2.5,2.5 0,0 1,6.5 2z" />
+          </vector>""",
+
+              "ic_widget_exams.xml": """<?xml version="1.0" encoding="utf-8"?>
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="16dp"
+              android:height="16dp"
+              android:viewportWidth="24"
+              android:viewportHeight="24">
+              <path
+                  android:fillColor="@android:color/transparent"
+                  android:strokeColor="#F58457"
+                  android:strokeWidth="2"
+                  android:strokeLineCap="round"
+                  android:strokeLineJoin="round"
+                  android:pathData="M9,11l3,3L22,4M21,12v7a2,2 0,0 1,-2 2H5a2,2 0,0 1,-2 -2V5a2,2 0,0 1,2 -2h11" />
+          </vector>""",
+
+              "ic_widget_plan.xml": """<?xml version="1.0" encoding="utf-8"?>
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="16dp"
+              android:height="16dp"
+              android:viewportWidth="24"
+              android:viewportHeight="24">
+              <path
+                  android:fillColor="@android:color/transparent"
+                  android:strokeColor="#F58457"
+                  android:strokeWidth="2"
+                  android:strokeLineCap="round"
+                  android:strokeLineJoin="round"
+                  android:pathData="M5,4h14a2,2 0,0 1,2 2v14a2,2 0,0 1,-2 2H5a2,2 0,0 1,-2 -2V6a2,2 0,0 1,2 -2zM16,2v4M8,2v4M3,10h18" />
+          </vector>""",
+          }
+
+          for name, content in drawables.items():
+              write_clean(os.path.join(res_root, "drawable", name), content)
+
+          # 5. Write 4x2 Hero & 4x1 Slim Layouts
+          hero_layout = """<?xml version="1.0" encoding="utf-8"?>
           <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
               android:id="@+id/widget_root"
               android:layout_width="match_parent"
               android:layout_height="match_parent"
-              android:background="@drawable/widget_bg"
-              android:gravity="center_vertical"
+              android:background="@drawable/widget_bg_sunset"
               android:orientation="vertical"
-              android:paddingLeft="14dp"
-              android:paddingTop="10dp"
-              android:paddingRight="14dp"
-              android:paddingBottom="10dp">
-
-              <TextView
-                  android:layout_width="wrap_content"
-                  android:layout_height="wrap_content"
-                  android:fontFamily="sans-serif-medium"
-                  android:text="@string/widget_header"
-                  android:textColor="@color/accent_emerald"
-                  android:textSize="10sp"
-                  android:textStyle="bold" />
+              android:paddingLeft="16dp"
+              android:paddingTop="13dp"
+              android:paddingRight="16dp"
+              android:paddingBottom="13dp">
 
               <LinearLayout
                   android:layout_width="match_parent"
                   android:layout_height="wrap_content"
-                  android:layout_marginTop="4dp"
                   android:gravity="center_vertical"
+                  android:orientation="horizontal">
+
+                  <ImageView
+                      android:layout_width="6dp"
+                      android:layout_height="6dp"
+                      android:layout_marginEnd="6dp"
+                      android:contentDescription="@null"
+                      android:src="@drawable/widget_ember_dot" />
+
+                  <TextView
+                      android:layout_width="0dp"
+                      android:layout_height="wrap_content"
+                      android:layout_weight="1"
+                      android:fontFamily="sans-serif-medium"
+                      android:letterSpacing="0.06"
+                      android:text="MODEL EXAM COUNTDOWN"
+                      android:textColor="#FFAB78"
+                      android:textSize="10sp"
+                      android:textStyle="bold" />
+
+                  <TextView
+                      android:id="@+id/tv_today_date"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:background="@drawable/widget_date_chip_bg"
+                      android:paddingLeft="8dp"
+                      android:paddingTop="2dp"
+                      android:paddingRight="8dp"
+                      android:paddingBottom="2dp"
+                      android:text="Dec 27 · ታህሳስ 18"
+                      android:textColor="#A8D6E0EA"
+                      android:textSize="10sp" />
+              </LinearLayout>
+
+              <LinearLayout
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:layout_marginTop="8dp"
+                  android:gravity="bottom"
                   android:orientation="horizontal">
 
                   <LinearLayout
                       android:layout_width="0dp"
                       android:layout_height="wrap_content"
                       android:layout_weight="1"
-                      android:orientation="vertical">
+                      android:orientation="horizontal">
 
                       <TextView
+                          android:id="@+id/tv_days_left"
                           android:layout_width="wrap_content"
                           android:layout_height="wrap_content"
                           android:fontFamily="sans-serif-medium"
-                          android:text="@string/esslce_title"
-                          android:textColor="@color/text_primary"
-                          android:textSize="14sp"
+                          android:includeFontPadding="false"
+                          android:text="--"
+                          android:textColor="#FFF5EF"
+                          android:textSize="34sp"
                           android:textStyle="bold" />
 
                       <TextView
+                          android:id="@+id/tv_days_unit"
                           android:layout_width="wrap_content"
                           android:layout_height="wrap_content"
-                          android:layout_marginTop="1dp"
-                          android:fontFamily="sans-serif"
-                          android:text="@string/esslce_date_eth"
-                          android:textColor="@color/text_muted"
-                          android:textSize="10sp" />
+                          android:layout_marginStart="6dp"
+                          android:layout_marginBottom="4dp"
+                          android:fontFamily="sans-serif-medium"
+                          android:text="days left"
+                          android:textColor="#F58457"
+                          android:textSize="13sp"
+                          android:textStyle="bold" />
                   </LinearLayout>
 
                   <LinearLayout
                       android:layout_width="wrap_content"
                       android:layout_height="wrap_content"
                       android:gravity="end"
-                      android:orientation="vertical">
+                      android:orientation="vertical"
+                      android:paddingBottom="3dp">
 
                       <TextView
-                          android:id="@+id/tv_esslce_days"
                           android:layout_width="wrap_content"
                           android:layout_height="wrap_content"
                           android:fontFamily="sans-serif-medium"
-                          android:text="--"
-                          android:textColor="@color/accent_emerald"
-                          android:textSize="26sp"
+                          android:text="Jan 11, 2027"
+                          android:textColor="#FFF5EF"
+                          android:textSize="13sp"
                           android:textStyle="bold" />
 
                       <TextView
-                          android:id="@+id/tv_esslce_label"
                           android:layout_width="wrap_content"
                           android:layout_height="wrap_content"
-                          android:fontFamily="sans-serif"
-                          android:text="@string/days_left"
-                          android:textColor="@color/text_muted"
-                          android:textSize="9sp" />
+                          android:text="ጥር 3, 2019 EC"
+                          android:textColor="#CCF5E6DC"
+                          android:textSize="10.5sp" />
                   </LinearLayout>
               </LinearLayout>
-
-              <ImageView
-                  android:layout_width="match_parent"
-                  android:layout_height="1dp"
-                  android:layout_marginTop="8dp"
-                  android:layout_marginBottom="7dp"
-                  android:background="@color/card_stroke"
-                  android:contentDescription="@null" />
 
               <LinearLayout
                   android:layout_width="match_parent"
                   android:layout_height="wrap_content"
-                  android:gravity="center_vertical"
-                  android:orientation="horizontal">
+                  android:layout_marginTop="9dp"
+                  android:orientation="vertical">
 
-                  <TextView
-                      android:layout_width="0dp"
+                  <LinearLayout
+                      android:layout_width="match_parent"
                       android:layout_height="wrap_content"
-                      android:layout_weight="1"
-                      android:fontFamily="sans-serif"
-                      android:text="@string/model_label_full"
-                      android:textColor="@color/text_secondary"
-                      android:textSize="11sp" />
+                      android:orientation="horizontal">
 
-                  <TextView
-                      android:id="@+id/tv_model_days"
-                      android:layout_width="wrap_content"
-                      android:layout_height="wrap_content"
-                      android:fontFamily="sans-serif-medium"
-                      android:text="-- days"
-                      android:textColor="@color/text_primary"
-                      android:textSize="12sp"
-                      android:textStyle="bold" />
+                      <TextView
+                          android:layout_width="0dp"
+                          android:layout_height="wrap_content"
+                          android:layout_weight="1"
+                          android:text="21-day study plan"
+                          android:textColor="#9ED6E0EA"
+                          android:textSize="10sp" />
+
+                      <TextView
+                          android:id="@+id/tv_plan_progress_text"
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"
+                          android:fontFamily="sans-serif-medium"
+                          android:text="Day -- / 21"
+                          android:textColor="#FFAB78"
+                          android:textSize="10sp"
+                          android:textStyle="bold" />
+                  </LinearLayout>
+
+                  <ProgressBar
+                      android:id="@+id/pb_study_plan"
+                      style="?android:attr/progressBarStyleHorizontal"
+                      android:layout_width="match_parent"
+                      android:layout_height="5dp"
+                      android:layout_marginTop="4dp"
+                      android:max="100"
+                      android:progress="33"
+                      android:progressDrawable="@drawable/widget_progress_sunset" />
               </LinearLayout>
 
-          </LinearLayout>
-          '''
+              <LinearLayout
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:layout_marginTop="11dp"
+                  android:orientation="horizontal">
 
-          widget_info = '''<?xml version="1.0" encoding="utf-8"?>
+                  <LinearLayout
+                      android:id="@+id/btn_notes"
+                      android:layout_width="0dp"
+                      android:layout_height="32dp"
+                      android:layout_marginEnd="6dp"
+                      android:layout_weight="1"
+                      android:background="@drawable/widget_pill_bg"
+                      android:gravity="center"
+                      android:orientation="horizontal">
+
+                      <ImageView
+                          android:layout_width="13dp"
+                          android:layout_height="13dp"
+                          android:layout_marginEnd="5dp"
+                          android:contentDescription="Notes"
+                          android:src="@drawable/ic_widget_notes" />
+
+                      <TextView
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"
+                          android:fontFamily="sans-serif-medium"
+                          android:text="Notes"
+                          android:textColor="#FFF5EF"
+                          android:textSize="11.5sp"
+                          android:textStyle="bold" />
+                  </LinearLayout>
+
+                  <LinearLayout
+                      android:id="@+id/btn_exams"
+                      android:layout_width="0dp"
+                      android:layout_height="32dp"
+                      android:layout_marginEnd="6dp"
+                      android:layout_weight="1"
+                      android:background="@drawable/widget_pill_bg"
+                      android:gravity="center"
+                      android:orientation="horizontal">
+
+                      <ImageView
+                          android:layout_width="13dp"
+                          android:layout_height="13dp"
+                          android:layout_marginEnd="5dp"
+                          android:contentDescription="Exams"
+                          android:src="@drawable/ic_widget_exams" />
+
+                      <TextView
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"
+                          android:fontFamily="sans-serif-medium"
+                          android:text="Exams"
+                          android:textColor="#FFF5EF"
+                          android:textSize="11.5sp"
+                          android:textStyle="bold" />
+                  </LinearLayout>
+
+                  <LinearLayout
+                      android:id="@+id/btn_plan"
+                      android:layout_width="0dp"
+                      android:layout_height="32dp"
+                      android:layout_weight="1"
+                      android:background="@drawable/widget_pill_bg"
+                      android:gravity="center"
+                      android:orientation="horizontal">
+
+                      <ImageView
+                          android:layout_width="13dp"
+                          android:layout_height="13dp"
+                          android:layout_marginEnd="5dp"
+                          android:contentDescription="Plan"
+                          android:src="@drawable/ic_widget_plan" />
+
+                      <TextView
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"
+                          android:fontFamily="sans-serif-medium"
+                          android:text="Plan"
+                          android:textColor="#FFF5EF"
+                          android:textSize="11.5sp"
+                          android:textStyle="bold" />
+                  </LinearLayout>
+              </LinearLayout>
+
+          </LinearLayout>"""
+
+          slim_layout = """<?xml version="1.0" encoding="utf-8"?>
+          <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:id="@+id/widget_slim_root"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:background="@drawable/widget_bg_sunset_pill"
+              android:gravity="center_vertical"
+              android:orientation="horizontal"
+              android:paddingLeft="8dp"
+              android:paddingTop="6dp"
+              android:paddingRight="8dp"
+              android:paddingBottom="6dp">
+
+              <TextView
+                  android:id="@+id/tv_slim_days"
+                  android:layout_width="wrap_content"
+                  android:layout_height="36dp"
+                  android:background="@drawable/widget_ember_badge"
+                  android:fontFamily="sans-serif-medium"
+                  android:gravity="center"
+                  android:minWidth="46dp"
+                  android:paddingLeft="11dp"
+                  android:paddingRight="11dp"
+                  android:text="--d"
+                  android:textColor="#FFFFFF"
+                  android:textSize="13sp"
+                  android:textStyle="bold" />
+
+              <LinearLayout
+                  android:layout_width="0dp"
+                  android:layout_height="wrap_content"
+                  android:layout_marginStart="10dp"
+                  android:layout_marginEnd="6dp"
+                  android:layout_weight="1"
+                  android:orientation="vertical">
+
+                  <TextView
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:ellipsize="end"
+                      android:fontFamily="sans-serif-medium"
+                      android:maxLines="1"
+                      android:text="Model Exam · Jan 11 (ጥር 3)"
+                      android:textColor="#FFF5EF"
+                      android:textSize="12sp"
+                      android:textStyle="bold" />
+
+                  <TextView
+                      android:id="@+id/tv_slim_sub"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:ellipsize="end"
+                      android:maxLines="1"
+                      android:text="Dec 27 · ታህሳስ 18"
+                      android:textColor="#9ED6E0EA"
+                      android:textSize="10sp" />
+              </LinearLayout>
+
+              <ImageView
+                  android:id="@+id/btn_slim_notes"
+                  android:layout_width="34dp"
+                  android:layout_height="34dp"
+                  android:layout_marginEnd="5dp"
+                  android:background="@drawable/widget_icon_circle_bg"
+                  android:contentDescription="Open Notes"
+                  android:padding="9dp"
+                  android:src="@drawable/ic_widget_notes" />
+
+              <ImageView
+                  android:id="@+id/btn_slim_exams"
+                  android:layout_width="34dp"
+                  android:layout_height="34dp"
+                  android:background="@drawable/widget_icon_circle_bg"
+                  android:contentDescription="Open Exams"
+                  android:padding="9dp"
+                  android:src="@drawable/ic_widget_exams" />
+
+          </LinearLayout>"""
+
+          write_clean(os.path.join(res_root, "layout", "widget_unitexams.xml"), hero_layout)
+          write_clean(os.path.join(res_root, "layout", "widget_unitexams_slim.xml"), slim_layout)
+
+          # 6. Write Widget Provider Info XMLs (Samsung One UI free resizing)
+          hero_info = """<?xml version="1.0" encoding="utf-8"?>
           <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
-              android:initialLayout="@layout/widget_countdown"
-              android:maxResizeHeight="400dp"
+              android:initialLayout="@layout/widget_unitexams"
+              android:maxResizeHeight="360dp"
               android:maxResizeWidth="500dp"
-              android:minHeight="40dp"
-              android:minResizeHeight="40dp"
-              android:minResizeWidth="110dp"
-              android:minWidth="220dp"
-              android:previewLayout="@layout/widget_countdown"
+              android:minHeight="110dp"
+              android:minResizeHeight="90dp"
+              android:minResizeWidth="220dp"
+              android:minWidth="250dp"
+              android:previewLayout="@layout/widget_unitexams"
               android:resizeMode="horizontal|vertical"
               android:targetCellHeight="2"
               android:targetCellWidth="4"
               android:updatePeriodMillis="1800000"
-              android:widgetCategory="home_screen" />
-          '''
+              android:widgetCategory="home_screen" />"""
 
-          with open(layout_path, "w", encoding="utf-8") as f:
-              f.write("\n".join(line[10:] if line.startswith("          ") else line for line in widget_layout.splitlines()).strip() + "\n")
+          slim_info = """<?xml version="1.0" encoding="utf-8"?>
+          <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+              android:initialLayout="@layout/widget_unitexams_slim"
+              android:maxResizeHeight="96dp"
+              android:maxResizeWidth="500dp"
+              android:minHeight="40dp"
+              android:minResizeHeight="40dp"
+              android:minResizeWidth="180dp"
+              android:minWidth="250dp"
+              android:previewLayout="@layout/widget_unitexams_slim"
+              android:resizeMode="horizontal"
+              android:targetCellHeight="1"
+              android:targetCellWidth="4"
+              android:updatePeriodMillis="1800000"
+              android:widgetCategory="home_screen" />"""
 
-          with open(info_path, "w", encoding="utf-8") as f:
-              f.write("\n".join(line[10:] if line.startswith("          ") else line for line in widget_info.splitlines()).strip() + "\n")
+          write_clean(os.path.join(res_root, "xml", "widget_unitexams_info.xml"), hero_info)
+          write_clean(os.path.join(res_root, "xml", "widget_unitexams_slim_info.xml"), slim_info)
+
+          # 7. Inject <receiver> blocks into AndroidManifest.xml (idempotent)
+          if manifest_txt and "</application>" in manifest_txt:
+              receivers = []
+              if "UnitExamsWidgetProvider" not in manifest_txt:
+                  receivers.append(f"""        <receiver
+                      android:name="{pkg}.UnitExamsWidgetProvider"
+                      android:exported="true"
+                      android:label="UnitExams Sunset (4x2)">
+                      <intent-filter>
+                          <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                          <action android:name="{refresh_action}" />
+                          <action android:name="android.intent.action.DATE_CHANGED" />
+                          <action android:name="android.intent.action.TIME_SET" />
+                          <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                      </intent-filter>
+                      <meta-data
+                          android:name="android.appwidget.provider"
+                          android:resource="@xml/widget_unitexams_info" />
+                  </receiver>""")
+              if "UnitExamsSlimWidgetProvider" not in manifest_txt:
+                  receivers.append(f"""        <receiver
+                      android:name="{pkg}.UnitExamsSlimWidgetProvider"
+                      android:exported="true"
+                      android:label="UnitExams Sunset Slim (4x1)">
+                      <intent-filter>
+                          <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                          <action android:name="android.intent.action.DATE_CHANGED" />
+                          <action android:name="android.intent.action.TIME_SET" />
+                          <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                      </intent-filter>
+                      <meta-data
+                          android:name="android.appwidget.provider"
+                          android:resource="@xml/widget_unitexams_slim_info" />
+                  </receiver>""")
+              if receivers:
+                  cleaned = "\n\n".join(
+                      "\n".join(ln[12:] if ln.startswith("            ") else ln for ln in blk.splitlines())
+                      for blk in receivers
+                  )
+                  updated_manifest = manifest_txt.replace("</application>", cleaned + "\n    </application>", 1)
+                  with open(manifest_path, "w", encoding="utf-8") as mf:
+                      mf.write(updated_manifest)
+                  print(f"Injected {len(receivers)} widget receiver(s) into {manifest_path}")
+              else:
+                  print("Widget receivers already present in AndroidManifest.xml")
+          else:
+              print(f"WARNING: {manifest_path} not found or missing </application>")
           EOF
 
       - name: Copy web app assets from repo root into Android assets
@@ -324,12 +992,12 @@ jobs:
 
           anydpi_dir = os.path.join(res_root, "mipmap-anydpi-v26")
           os.makedirs(anydpi_dir, exist_ok=True)
-          adaptive_xml = '''<?xml version="1.0" encoding="utf-8"?>
+          adaptive_xml = """<?xml version="1.0" encoding="utf-8"?>
           <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
               <background android:drawable="@color/ic_launcher_bg"/>
               <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
           </adaptive-icon>
-          '''
+          """
           for name in ("ic_launcher.xml", "ic_launcher_round.xml"):
               with open(os.path.join(anydpi_dir, name), "w", encoding="utf-8") as f:
                   f.write(adaptive_xml)
