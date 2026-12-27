@@ -831,6 +831,29 @@ jobs:
           write_clean(os.path.join(pkg_dir, "UnitExamsSlimWidgetProvider.java"), slim_java)
           write_clean(os.path.join(pkg_dir, "WidgetConfigActivity.java"), config_java)
 
+          # Replace legacy disabled CountdownWidgetProvider.java so it never references removed R.id.tv_esslce_label
+          for legacy_jf in glob.glob(os.path.join(java_root, "**", "CountdownWidgetProvider.java"), recursive=True):
+              with open(legacy_jf, "r", encoding="utf-8") as lf:
+                  ltxt = lf.read()
+              m_lp = re.search(r'^\s*package\s+([a-zA-Z0-9_.]+)\s*;', ltxt, re.M)
+              legacy_pkg = m_lp.group(1).strip() if m_lp else pkg
+              stub_java = f"""package {legacy_pkg};
+
+          import android.appwidget.AppWidgetManager;
+          import android.appwidget.AppWidgetProvider;
+          import android.content.Context;
+
+          /** Legacy stub kept disabled in AndroidManifest.xml; delegates to Sunset Glass widget. */
+          public class CountdownWidgetProvider extends AppWidgetProvider {{
+              @Override
+              public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {{
+                  {pkg}.UnitExamsWidgetProvider.updateAllWidgets(context);
+              }}
+          }}
+          """
+              write_clean(legacy_jf, stub_java)
+              print(f"Replaced legacy stub: {legacy_jf}")
+
           # 5. Write Sunset Glass Drawables
           drawables = {
               "widget_bg_sunset.xml": """<?xml version="1.0" encoding="utf-8"?>
