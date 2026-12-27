@@ -102,7 +102,7 @@ jobs:
               os.makedirs(os.path.join(res_root, sub), exist_ok=True)
 
           # 2. Write 4x2 Hero Widget Java Provider (Fixed ESSLCE + 2 Editable Custom Slots)
-          hero_java = f"""package {pkg};
+          hero_java = f"""/* Copyright © 2026 Abebe Endalamaw (Joab). All Rights Reserved. */\n          package {pkg};
 
           import android.app.PendingIntent;
           import android.appwidget.AppWidgetManager;
@@ -464,7 +464,7 @@ jobs:
           """
 
           # 4. Write pure Android SDK WidgetConfigActivity (Fixed ESSLCE + 2 Editable Custom Slots)
-          config_java = f"""package {pkg};
+          config_java = f"""/* Copyright © 2026 Abebe Endalamaw (Joab). All Rights Reserved. */\n          package {pkg};
 
           import android.app.Activity;
           import android.app.DatePickerDialog;
@@ -834,7 +834,7 @@ jobs:
 
           # Write DailyExamReminderReceiver.java (5 daily EAT reminders: 06:00, 17:00, 18:00, 19:00, 20:00)
           reminder_action = f"{pkg}.ACTION_DAILY_EXAM_REMINDER"
-          reminder_java = f"""package {pkg};
+          reminder_java = f"""/* Copyright © 2026 Abebe Endalamaw (Joab). All Rights Reserved. */\n          package {pkg};
 
           import android.app.AlarmManager;
           import android.app.Notification;
@@ -1055,7 +1055,7 @@ jobs:
           print("Generated DailyExamReminderReceiver.java (5 EAT daily alarms + smart homework sync)")
 
           # Write pure Android SDK JavascriptInterface bridge: window.UnitExamsNative.syncTasks(json)
-          bridge_java = f"""package {pkg};
+          bridge_java = f"""/* Copyright © 2026 Abebe Endalamaw (Joab). All Rights Reserved. */\n          package {pkg};
 
           import android.content.Context;
           import android.webkit.JavascriptInterface;
@@ -1090,6 +1090,23 @@ jobs:
               if os.path.exists(ma_path):
                   with open(ma_path, "r", encoding="utf-8") as mf:
                       ma_txt = mf.read()
+                  if "import android.view.WindowManager;" not in ma_txt:
+                      ma_txt = re.sub(
+                          r'(^\s*package\s+[a-zA-Z0-9_.]+\s*;)',
+                          r'\1\nimport android.view.WindowManager;',
+                          ma_txt,
+                          count=1,
+                          flags=re.M
+                      )
+                  if "FLAG_SECURE" not in ma_txt:
+                      ma_txt, _fc = re.subn(
+                          r'(super\.onCreate\s*\([^)]*\)\s*;)',
+                          r'\1\n        getWindow().setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE);',
+                          ma_txt,
+                          count=1
+                      )
+                      if _fc == 1:
+                          print(f"Enabled FLAG_SECURE screenshot/recording protection in {ma_path}")
                   if "DailyExamReminderReceiver.scheduleAll" not in ma_txt:
                       hook = (
                           "\n        DailyExamReminderReceiver.scheduleAll(this);"
