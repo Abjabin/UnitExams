@@ -939,6 +939,74 @@ jobs:
                   }}
               }}
 
+              private static String[] buildSmartContent(Context context, int slotIndex) {{
+                  String prefsJson = context.getSharedPreferences("unitexams_student_prefs", Context.MODE_PRIVATE)
+                          .getString("tasks_json", "[]");
+                  java.util.List<String> urgent = new java.util.ArrayList<String>();
+                  try {{
+                      org.json.JSONArray arr = new org.json.JSONArray(prefsJson);
+                      TimeZone eat = TimeZone.getTimeZone("Africa/Addis_Ababa");
+                      Calendar today = Calendar.getInstance(eat);
+                      today.set(Calendar.HOUR_OF_DAY, 0);
+                      today.set(Calendar.MINUTE, 0);
+                      today.set(Calendar.SECOND, 0);
+                      today.set(Calendar.MILLISECOND, 0);
+
+                      for (int i = 0; i < arr.length() && urgent.size() < 3; i++) {{
+                          org.json.JSONObject obj = arr.optJSONObject(i);
+                          if (obj == null || obj.optBoolean("done", false)) continue;
+                          String title = obj.optString("title", "").trim();
+                          String subject = obj.optString("subject", "").trim();
+                          String dueStr = obj.optString("dueDate", "").trim();
+                          int remindDays = obj.optInt("remindDays", 2);
+                          if (remindDays < 0) remindDays = 0;
+                          if (remindDays > 7) remindDays = 7;
+                          if (dueStr.length() < 10) continue;
+
+                          String[] parts = dueStr.substring(0, 10).split("-");
+                          if (parts.length != 3) continue;
+                          int y = Integer.parseInt(parts[0]);
+                          int m = Integer.parseInt(parts[1]) - 1;
+                          int d = Integer.parseInt(parts[2]);
+
+                          Calendar due = Calendar.getInstance(eat);
+                          due.set(y, m, d, 0, 0, 0);
+                          due.set(Calendar.MILLISECOND, 0);
+                          long diffDays = Math.round((due.getTimeInMillis() - today.getTimeInMillis()) / 86400000.0);
+
+                          if (diffDays <= remindDays) {{
+                              String when;
+                              if (diffDays < 0) when = "ያለፈ";
+                              else if (diffDays == 0) when = "ዛሬ";
+                              else if (diffDays == 1) when = "ነገ";
+                              else when = "በ" + diffDays + " ቀን";
+
+                              String label = !title.isEmpty() ? title : (!subject.isEmpty() ? subject : "Task");
+                              urgent.add(when + ": " + label);
+                          }}
+                      }}
+                  }} catch (Exception ignored) {{
+                  }}
+
+                  if (!urgent.isEmpty()) {{
+                      StringBuilder sb = new StringBuilder();
+                      for (int i = 0; i < urgent.size(); i++) {{
+                          if (i > 0) sb.append(" · ");
+                          sb.append(urgent.get(i));
+                      }}
+                      sb.append(" + Daily Exam (10 ጥያቄ)");
+                      return new String[]{{
+                          "UnitExams · ዛሬ ምን ስራ አለብህ?",
+                          sb.toString()
+                      }};
+                  }}
+
+                  return new String[]{{
+                      "UnitExams · Daily Exam & Study Check",
+                      "የዛሬውን 10 ጥያቄ ፈተና ስራ — አዲስ የቤት ስራ ወይም አሳይመንት ካለ ጨምር!"
+                  }};
+              }}
+
               private static void showNotification(Context context, int slotIndex) {{
                   // Android 13+ runtime permission guard (no SecurityException crashes)
                   if (Build.VERSION.SDK_INT >= 33) {{
@@ -964,8 +1032,9 @@ jobs:
                           PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
                   );
 
-                  String title = "UnitExams · Daily Exam (10 ጥያቄ)";
-                  String body = "የዛሬውን 10 ጥያቄ ፈተና (15 ደቂቃ timer) ለመስራት ንካ! (" + TIME_LABELS[slotIndex] + ")";
+                  String[] content = buildSmartContent(context, slotIndex);
+                  String title = content[0];
+                  String body = content[1];
 
                   Notification.Builder nb = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
                           ? new Notification.Builder(context, CHANNEL_ID)
@@ -974,6 +1043,7 @@ jobs:
                   nb.setSmallIcon(android.R.drawable.ic_popup_reminder)
                           .setContentTitle(title)
                           .setContentText(body)
+                          .setStyle(new Notification.BigTextStyle().bigText(body))
                           .setAutoCancel(true)
                           .setContentIntent(contentPi);
 
@@ -982,7 +1052,37 @@ jobs:
           }}
           """
           write_clean(os.path.join(pkg_dir, "DailyExamReminderReceiver.java"), reminder_java)
-          print("Generated DailyExamReminderReceiver.java (5 EAT daily alarms)")
+          print("Generated DailyExamReminderReceiver.java (5 EAT daily alarms + smart homework sync)")
+
+          # Write pure Android SDK JavascriptInterface bridge: window.UnitExamsNative.syncTasks(json)
+          bridge_java = f"""package {pkg};
+
+          import android.content.Context;
+          import android.webkit.JavascriptInterface;
+
+          public class UnitExamsNativeBridge {{
+
+              public static final String PREFS_NAME = "unitexams_student_prefs";
+              public static final String KEY_TASKS_JSON = "tasks_json";
+
+              private final Context appContext;
+
+              public UnitExamsNativeBridge(Context context) {{
+                  this.appContext = context.getApplicationContext();
+              }}
+
+              @JavascriptInterface
+              public void syncTasks(String json) {{
+                  if (json == null) json = "[]";
+                  appContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                          .edit()
+                          .putString(KEY_TASKS_JSON, json)
+                          .apply();
+              }}
+          }}
+          """
+          write_clean(os.path.join(pkg_dir, "UnitExamsNativeBridge.java"), bridge_java)
+          print("Generated UnitExamsNativeBridge.java (window.UnitExamsNative.syncTasks)")
 
           # Safely hook DailyExamReminderReceiver.scheduleAll(this) + Android 13+ permission request into MainActivity.java
           if main_activity_fqcn:
@@ -1006,9 +1106,30 @@ jobs:
                           count=1
                       )
                       if count == 1:
-                          with open(ma_path, "w", encoding="utf-8") as mf:
-                              mf.write(new_ma)
+                          ma_txt = new_ma
                           print(f"Hooked reminder scheduler & permission prompt into {ma_path}")
+                  if "UnitExamsNative" not in ma_txt:
+                      m_wv = re.search(r'\b([a-zA-Z_][a-zA-Z0-9_]*)\s*\.\s*loadUrl\s*\(', ma_txt)
+                      if m_wv:
+                          wv = m_wv.group(1)
+                          wv_patch = (
+                              f"android.webkit.WebSettings _ueSettings = {wv}.getSettings();\n"
+                              f"        String _ueUa = _ueSettings.getUserAgentString();\n"
+                              f"        if (_ueUa != null && !_ueUa.contains(\"UnitExamsAPK\")) {{\n"
+                              f"            _ueSettings.setUserAgentString(_ueUa + \" UnitExamsAPK\");\n"
+                              f"        }}\n"
+                              f"        {wv}.addJavascriptInterface(new UnitExamsNativeBridge(this), \"UnitExamsNative\");\n"
+                              f"        "
+                          )
+                          ma_txt = re.sub(
+                              rf'(\b{re.escape(wv)}\s*\.\s*loadUrl\s*\()',
+                              wv_patch + r'\1',
+                              ma_txt,
+                              count=1
+                          )
+                          print(f"Added UnitExamsAPK UA + window.UnitExamsNative bridge to {ma_path} ({wv})")
+                  with open(ma_path, "w", encoding="utf-8") as mf:
+                      mf.write(ma_txt)
 
                     # Replace legacy disabled CountdownWidgetProvider.java so it never references removed R.id.tv_esslce_label
           for legacy_jf in glob.glob(os.path.join(java_root, "**", "CountdownWidgetProvider.java"), recursive=True):
@@ -1795,7 +1916,7 @@ jobs:
           with open(p, "r", encoding="utf-8") as f:
               html = f.read()
 
-          patch = """<script>
+          patch = """<style>#installBtn, .install-btn, [data-install-btn] { display: none !important; }</style>\n<script>
           (function(){
             if (location.protocol !== 'file:') return;
             var busy = false;
@@ -1816,7 +1937,7 @@ jobs:
               try {
                 document.querySelectorAll('button, a').forEach(function(el){
                   var t = (el.textContent || '').trim();
-                  if (t === 'Install App' || t === 'Save All for Offline') {
+                  if (t === 'Install' || t === 'Install App' || t === 'Save All for Offline') {
                     el.style.setProperty('display', 'none', 'important');
                   }
                 });
