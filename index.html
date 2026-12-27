@@ -2214,6 +2214,746 @@ input, textarea, select, [contenteditable="true"], .ue-allow-select {
   -webkit-touch-callout: default !important;
 }
 </style>
+
+<style id="ue-redesign-v20-css">
+/* ============================================================================
+   UnitExams Flagship Minimal Redesign (v19)
+   Calm, airy, Linear / Apple / Notion aesthetic across all 4 themes
+   ============================================================================ */
+:root,
+[data-theme="dark"] {
+  --ue-hairline: rgba(255, 255, 255, 0.08);
+  --ue-hairline-strong: rgba(255, 255, 255, 0.14);
+  --ue-glass: rgba(11, 13, 16, 0.78);
+  --ue-card-bg: #12161c;
+  --ue-card-bg-2: #171c24;
+  --ue-elev-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+  --ue-subtle-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+  --ue-radius-lg: 18px;
+  --ue-radius-md: 14px;
+  --ue-danger-dot: #f87171;
+  --ue-amber-dot: #fbbf24;
+}
+[data-theme="oled"] {
+  --ue-hairline: rgba(255, 255, 255, 0.10);
+  --ue-hairline-strong: rgba(255, 255, 255, 0.18);
+  --ue-glass: rgba(0, 0, 0, 0.84);
+  --ue-card-bg: #0a0a0c;
+  --ue-card-bg-2: #121215;
+  --ue-elev-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+  --ue-subtle-shadow: none;
+}
+[data-theme="light"] {
+  --ue-hairline: rgba(17, 24, 39, 0.08);
+  --ue-hairline-strong: rgba(17, 24, 39, 0.14);
+  --ue-glass: rgba(247, 246, 242, 0.82);
+  --ue-card-bg: #ffffff;
+  --ue-card-bg-2: #f2f1ec;
+  --ue-elev-shadow: 0 10px 28px rgba(17, 24, 39, 0.08);
+  --ue-subtle-shadow: 0 1px 3px rgba(17, 24, 39, 0.04);
+  --ue-danger-dot: #dc2626;
+  --ue-amber-dot: #d97706;
+}
+[data-theme="sepia"] {
+  --ue-hairline: rgba(68, 49, 28, 0.11);
+  --ue-hairline-strong: rgba(68, 49, 28, 0.2);
+  --ue-glass: rgba(244, 236, 216, 0.84);
+  --ue-card-bg: #fbf6ea;
+  --ue-card-bg-2: #ede3cb;
+  --ue-elev-shadow: 0 10px 26px rgba(68, 49, 28, 0.10);
+  --ue-subtle-shadow: 0 1px 3px rgba(68, 49, 28, 0.05);
+  --ue-danger-dot: #b91c1c;
+  --ue-amber-dot: #b45309;
+}
+
+/* Base Rhythm & Breathing Room */
+html, body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.app-main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 18px 16px calc(104px + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+/* Minimal Glass Top Header */
+.app-header {
+  background: var(--ue-glass) !important;
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border-bottom: 1px solid var(--ue-hairline) !important;
+}
+.header-inner {
+  max-width: 720px;
+  padding: 12px 16px !important;
+}
+.brand img {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 10px !important;
+  border: 1px solid var(--ue-hairline);
+}
+.brand-text h1 {
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.brand-text span {
+  font-size: 0.72rem !important;
+  color: var(--muted) !important;
+  letter-spacing: 0.01em;
+}
+.theme-trigger {
+  height: 34px !important;
+  padding: 0 11px !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--ue-hairline) !important;
+  background: var(--ue-card-bg) !important;
+  font-size: 0.75rem !important;
+  font-weight: 500 !important;
+  box-shadow: var(--ue-subtle-shadow);
+}
+.theme-swatch-dot {
+  width: 9px !important;
+  height: 9px !important;
+  box-shadow: inset 0 0 0 1px rgba(128,128,128,0.35);
+}
+
+/* Calm Home Stack (EXACTLY 4 visual elements!) */
+.ue-home-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Element 1: Unified Hero Countdown Card */
+.countdown-card.ue-hero-cd {
+  margin: 0 !important;
+  padding: 20px 20px 18px !important;
+  border-radius: var(--ue-radius-lg) !important;
+  background: var(--ue-card-bg) !important;
+  border: 1px solid var(--ue-hairline) !important;
+  box-shadow: var(--ue-subtle-shadow);
+}
+.ue-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.ue-hero-label-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ue-hero-label-row .cd-kicker {
+  font-size: 0.7rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase;
+  color: var(--accent-text) !important;
+  margin: 0 !important;
+}
+.ue-hero-dot {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.ue-hero-label-row .cd-date-label {
+  font-size: 0.76rem !important;
+  color: var(--text-2) !important;
+  margin: 0 !important;
+}
+.ue-hero-edit {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 10px !important;
+  border: 1px solid var(--ue-hairline) !important;
+  background: transparent !important;
+  color: var(--muted) !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+.ue-hero-edit:hover {
+  background: var(--ue-card-bg-2) !important;
+  color: var(--text) !important;
+  border-color: var(--ue-hairline-strong) !important;
+}
+.ue-hero-edit svg { width: 14px; height: 14px; }
+
+.ue-hero-main-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.ue-hero-days-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ue-hero-days {
+  font-size: clamp(2.6rem, 11vw, 3.35rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.ue-hero-subtime {
+  font-size: 0.78rem !important;
+  font-weight: 500 !important;
+  color: var(--muted) !important;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em !important;
+  line-height: 1.4 !important;
+  margin-top: 2px !important;
+}
+.ue-model-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  padding: 9px 13px;
+  border-radius: 13px;
+  background: var(--ue-card-bg-2);
+  border: 1px solid var(--ue-hairline);
+}
+.ue-model-pill-kicker {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.ue-model-pill-val {
+  font-size: 0.92rem !important;
+  font-weight: 700 !important;
+  color: var(--accent-text) !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  font-variant-numeric: tabular-nums;
+}
+.ue-sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
+
+/* Element 2: Side-by-Side Quick Action Tiles */
+.ue-quick-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.ue-qtile {
+  appearance: none;
+  -webkit-appearance: none;
+  text-align: left;
+  width: 100%;
+  padding: 16px;
+  border-radius: var(--ue-radius-lg);
+  border: 1px solid var(--ue-hairline);
+  background: var(--ue-card-bg);
+  color: var(--text);
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: var(--ue-subtle-shadow);
+  transition: transform .14s ease, border-color .15s ease, background .15s ease;
+}
+.ue-qtile:active {
+  transform: scale(0.98);
+}
+.ue-qtile:hover {
+  border-color: var(--ue-hairline-strong);
+  background: var(--ue-card-bg-2);
+}
+.ue-qtile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.ue-qtile-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--ue-hairline);
+}
+.ue-qtile-icon svg { width: 17px; height: 17px; }
+.ue-qtile-icon.daily {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  border-color: var(--accent-border);
+}
+.ue-qtile-icon.tasks {
+  background: rgba(99, 102, 241, 0.12);
+  color: #818cf8;
+  border-color: rgba(99, 102, 241, 0.26);
+}
+[data-theme="light"] .ue-qtile-icon.tasks,
+[data-theme="sepia"] .ue-qtile-icon.tasks {
+  color: #4f46e5;
+}
+.ue-qtile-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--muted);
+  opacity: 0.45;
+  flex-shrink: 0;
+}
+.ue-qtile-dot.ok {
+  background: var(--accent);
+  opacity: 1;
+}
+.ue-qtile-dot.warn {
+  background: var(--ue-amber-dot);
+  opacity: 1;
+}
+.ue-qtile-dot.urgent {
+  background: var(--ue-danger-dot);
+  opacity: 1;
+  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.18);
+}
+.ue-qtile-title {
+  font-size: 0.96rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+.ue-qtile-meta {
+  font-size: 0.78rem;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Element 3: Calm Today Strip */
+.today-card {
+  margin: 0 !important;
+  padding: 18px !important;
+  border-radius: var(--ue-radius-lg) !important;
+  background: var(--ue-card-bg) !important;
+  border: 1px solid var(--ue-hairline) !important;
+  box-shadow: var(--ue-subtle-shadow);
+}
+.today-kicker {
+  font-size: 0.7rem !important;
+  letter-spacing: 0.08em !important;
+  font-weight: 700 !important;
+  color: var(--accent-text) !important;
+}
+.today-date {
+  font-size: 0.85rem !important;
+  color: var(--text-2) !important;
+  margin-top: 2px !important;
+}
+.today-pct {
+  border-radius: 999px !important;
+  border: 1px solid var(--ue-hairline) !important;
+  background: var(--ue-card-bg-2) !important;
+  color: var(--text) !important;
+  font-size: 0.75rem !important;
+  font-weight: 650 !important;
+  padding: 4px 10px !important;
+  font-variant-numeric: tabular-nums;
+}
+.today-tasks {
+  margin: 12px 0 14px !important;
+  gap: 7px !important;
+}
+.today-bar {
+  height: 5px !important;
+  border-radius: 999px !important;
+  background: var(--ue-card-bg-2) !important;
+}
+.today-bar > div {
+  border-radius: 999px !important;
+}
+.open-plan-btn {
+  border: none !important;
+  background: transparent !important;
+  color: var(--accent-text) !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  padding: 4px 0 4px 8px !important;
+  box-shadow: none !important;
+}
+
+/* Element 4: Quiet Continue Studying Pill */
+.continue-card {
+  margin: 0 !important;
+  padding: 15px 18px !important;
+  border-radius: var(--ue-radius-lg) !important;
+  background: var(--ue-card-bg) !important;
+  border: 1px solid var(--ue-hairline) !important;
+  box-shadow: var(--ue-subtle-shadow);
+  transition: border-color .15s ease, background .15s ease;
+}
+.continue-card:hover {
+  border-color: var(--ue-hairline-strong) !important;
+  background: var(--ue-card-bg-2) !important;
+}
+.continue-kicker {
+  font-size: 0.68rem !important;
+  letter-spacing: 0.08em !important;
+  color: var(--muted) !important;
+}
+.continue-card h2 {
+  font-size: 0.96rem !important;
+  font-weight: 650 !important;
+  margin-top: 2px !important;
+}
+.continue-meta {
+  font-size: 0.78rem !important;
+  color: var(--text-2) !important;
+  margin-top: 2px !important;
+}
+.continue-pill {
+  border-radius: 999px !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+  padding: 6px 13px !important;
+}
+
+/* Segmented Pill Switcher (Plan & Subjects tabs) */
+.ue-seg-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--ue-card-bg-2);
+  border: 1px solid var(--ue-hairline);
+  margin-bottom: 18px;
+}
+.ue-seg-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--text-2);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 9px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background .16s ease, color .16s ease, box-shadow .16s ease;
+}
+.ue-seg-btn.active {
+  background: var(--ue-card-bg);
+  color: var(--text);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16), 0 0 0 1px var(--ue-hairline);
+}
+.ue-seg-badge {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  border: 1px solid var(--accent-border);
+  font-size: 0.68rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+.ue-seg-panel { display: none; }
+.ue-seg-panel.active { display: block; animation: ueFadeIn .18s ease; }
+
+@keyframes ueFadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Daily Exam Bottom Sheet / Modal */
+.ue-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: rgba(0, 0, 0, 0.54);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+}
+.ue-sheet-backdrop.open {
+  display: flex;
+  animation: ueFadeBackdrop .18s ease;
+}
+@keyframes ueFadeBackdrop {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.ue-sheet {
+  width: 100%;
+  max-width: 520px;
+  background: var(--ue-card-bg);
+  border: 1px solid var(--ue-hairline-strong);
+  border-bottom: none;
+  border-radius: 24px 24px 0 0;
+  padding: 10px 18px calc(24px + env(safe-area-inset-bottom, 0px));
+  box-shadow: var(--ue-elev-shadow);
+  animation: ueSlideUp .22s cubic-bezier(.2,.9,.2,1);
+}
+@media (min-width: 600px) {
+  .ue-sheet-backdrop { align-items: center; padding: 20px; }
+  .ue-sheet { border-radius: 22px; border-bottom: 1px solid var(--ue-hairline-strong); padding: 14px 22px 22px; }
+  .ue-sheet-handle { display: none; }
+}
+@keyframes ueSlideUp {
+  from { transform: translateY(28px); opacity: 0.7; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.ue-sheet-handle {
+  width: 38px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--ue-hairline-strong);
+  margin: 0 auto 12px;
+}
+.ue-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.ue-sheet-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.ue-sheet-close {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 1px solid var(--ue-hairline);
+  background: var(--ue-card-bg-2);
+  color: var(--text-2);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+/* Clean inside Daily Exam modal (remove loud green left bar & nested card box) */
+#ueDailyModal #ueDailyExamCard {
+  margin: 0 !important;
+  padding: 6px 0 0 !important;
+  border: none !important;
+  border-left: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  display: block !important;
+  visibility: visible !important;
+}
+#ueDailyModal .ue-daily-title { font-size: 1.08rem !important; font-weight: 700 !important; }
+#ueDailyModal .ue-qcount-seg {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr);
+  width: 100%;
+  border-radius: 12px !important;
+  padding: 3px !important;
+  border: 1px solid var(--ue-hairline) !important;
+  background: var(--ue-card-bg-2) !important;
+}
+#ueDailyModal .ue-qcount-btn {
+  border-radius: 9px !important;
+  padding: 8px 6px !important;
+  font-weight: 600 !important;
+}
+#ueDailyModal .ue-daily-controls {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  margin-top: 14px !important;
+}
+#ueDailyModal #ueStartDailyBtn {
+  width: 100%;
+  text-align: center;
+  padding: 12px 16px !important;
+  border-radius: 12px !important;
+  font-size: 0.92rem !important;
+  font-weight: 650 !important;
+}
+.ue-daily-secondary-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: 100%;
+}
+.ue-daily-secondary-row .ue-daily-btn {
+  text-align: center;
+  border-radius: 12px !important;
+  padding: 10px 12px !important;
+  border: 1px solid var(--ue-hairline) !important;
+  background: var(--ue-card-bg-2) !important;
+}
+
+/* Soften Student Tasks inside Plan -> Tasks */
+#uePlanTasksPanel #ueStudentTasksCard {
+  margin: 0 !important;
+  padding: 18px !important;
+  border-radius: var(--ue-radius-lg) !important;
+  background: var(--ue-card-bg) !important;
+  border: 1px solid var(--ue-hairline) !important;
+  border-left: 1px solid var(--ue-hairline) !important;
+  box-shadow: var(--ue-subtle-shadow);
+  display: block !important;
+  visibility: visible !important;
+}
+#uePlanTasksPanel .ue-tasks-checkin {
+  border-radius: 12px !important;
+  border: 1px solid var(--ue-hairline) !important;
+  background: var(--ue-card-bg-2) !important;
+}
+#uePlanTasksPanel .ue-task-item {
+  border-radius: 0 12px 12px 0 !important;
+  border: 1px solid var(--ue-hairline) !important;
+  background: var(--ue-card-bg-2) !important;
+}
+#uePlanTasksPanel .ue-task-item.due-overdue { border-left: 3px solid #ef4444 !important; }
+#uePlanTasksPanel .ue-task-item.due-today   { border-left: 3px solid #f59e0b !important; }
+#uePlanTasksPanel .ue-task-item.due-tomorrow{ border-left: 3px solid #38bdf8 !important; }
+#uePlanTasksPanel .ue-task-item.due-soon    { border-left: 3px solid #10b981 !important; }
+#uePlanTasksPanel .ue-task-item.done        { border-left: 3px solid var(--muted) !important; opacity: 0.62; }
+
+/* Soften Plan Stats, Notebook, Subjects, Notes & Contact */
+.plan-stats-card,
+.day-detail-card,
+.nb-editor-card,
+.nb-toolbar-card,
+.nb-item,
+.acc-item,
+.subj-card,
+.note-tile,
+.contact-card,
+.search-box {
+  border-radius: var(--ue-radius-lg) !important;
+  border-color: var(--ue-hairline) !important;
+  background-color: var(--ue-card-bg) !important;
+  box-shadow: var(--ue-subtle-shadow);
+}
+.notes-section { margin-top: 0 !important; }
+.notes-section .section-label { margin-top: 0 !important; }
+.notes-grid { gap: 10px !important; }
+.note-tile { padding: 14px !important; }
+.subject-grid { gap: 10px !important; }
+.contact-card { padding: 28px 22px !important; }
+.ue-contact-credit {
+  text-align: center;
+  font-size: 0.74rem;
+  color: var(--muted);
+  margin-top: 22px;
+  padding: 0 12px;
+  letter-spacing: 0.01em;
+}
+
+/* Refined Floating/Blur Bottom Navigation */
+.bottom-nav {
+  background: var(--ue-glass) !important;
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border-top: 1px solid var(--ue-hairline) !important;
+  padding-bottom: max(6px, env(safe-area-inset-bottom, 0px)) !important;
+}
+.nav-inner {
+  max-width: 720px;
+  padding: 6px 8px !important;
+}
+.nav-btn {
+  border-radius: 12px !important;
+  padding: 7px 6px !important;
+  gap: 3px !important;
+  font-size: 0.68rem !important;
+  font-weight: 500 !important;
+  transition: background .15s ease, color .15s ease;
+}
+.nav-btn.active {
+  background: var(--accent-soft) !important;
+  color: var(--accent-text) !important;
+  font-weight: 650 !important;
+}
+.nav-btn svg {
+  width: 19px !important;
+  height: 19px !important;
+}
+
+/* Keep Install Guard & Anti-Copy Rules Intact */
+#ueDailyExamCard, #ueStudentTasksCard { visibility: visible; }
+</style>
+
+
+<style id="ue-anticapture-v20-css">
+/* Block browser print / Save-as-PDF */
+@media print {
+  html, body {
+    display: none !important;
+    visibility: hidden !important;
+  }
+}
+
+/* Tasteful faint copyright watermark overlay (non-interactive) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.035;
+  background-repeat: repeat;
+  background-size: 260px 160px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='160' viewBox='0 0 260 160'%3E%3Ctext x='18' y='92' transform='rotate(-22 130 80)' font-family='system-ui, -apple-system, sans-serif' font-size='13' font-weight='600' fill='%23888888'%3E%C2%A9 UnitExams %C2%B7 Abebe Endalamaw%3C/text%3E%3C/svg%3E");
+}
+[data-theme="light"] body::before,
+[data-theme="sepia"] body::before {
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='160' viewBox='0 0 260 160'%3E%3Ctext x='18' y='92' transform='rotate(-22 130 80)' font-family='system-ui, -apple-system, sans-serif' font-size='13' font-weight='600' fill='%23222222'%3E%C2%A9 UnitExams %C2%B7 Abebe Endalamaw%3C/text%3E%3C/svg%3E");
+}
+.app-header, .app-main, .bottom-nav, .modal-backdrop, .ue-sheet-backdrop {
+  position: relative;
+  z-index: 2;
+}
+.app-header { position: sticky; z-index: 40; }
+.bottom-nav { position: fixed; z-index: 45; }
+.modal-backdrop { position: fixed; z-index: 90; }
+.ue-sheet-backdrop { position: fixed; z-index: 95; }
+
+/* Non-sticky focus-loss blur deterrent */
+html.ue-privacy-blur body {
+  filter: blur(14px);
+  transition: filter 0.12s ease;
+}
+</style>
+
 </head>
 <body>
   <header class="app-header">
@@ -2260,33 +3000,159 @@ input, textarea, select, [contenteditable="true"], .ue-allow-select {
     
 
 <section id="viewHome" class="view active" aria-label="Home">
-      <section class="ue-daily-card" id="ueDailyExamCard" aria-label="Daily Exam">
-      <div class="ue-daily-top">
+      <div class="ue-home-stack">
+      <!-- 1. Hero Countdown Card (Calm & Unified) -->
+      <div class="countdown-card ue-hero-cd">
+        <div class="ue-hero-top">
+          <div class="ue-hero-label-row">
+            <span class="cd-kicker">ESSLCE 2019</span>
+            <span class="ue-hero-dot" aria-hidden="true">·</span>
+            <span class="cd-date-label" id="cdEsslceLabel">ሰኔ 14, 2019 ዓ.ም.</span>
+          </div>
+          <button id="editCountdownBtn" class="cd-edit-btn ue-hero-edit" type="button" aria-label="Edit countdown dates" title="Edit exam dates">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          </button>
+        </div>
+        <div class="ue-hero-main-row">
+          <div class="ue-hero-days-wrap">
+            <span class="ue-hero-days" id="ueHeroDays">--d</span>
+            <span class="ue-hero-subtime" id="cdEsslce">--d --h --m --s</span>
+          </div>
+          <div class="ue-model-pill" id="ueModelPillWrap" title="Model Exam Countdown">
+            <span class="ue-model-pill-kicker">Model Exam</span>
+            <span class="cd-sub-pill ue-model-pill-val" id="cdModel">--d --h</span>
+            <span class="cd-sub-date ue-sr-only" id="cdModelLabel">ጥር 3, 2019 ዓ.ም.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Two Calm Side-by-Side Quick Action Tiles -->
+      <div class="ue-quick-grid" role="group" aria-label="Quick actions">
+        <button type="button" class="ue-qtile" id="ueTileDaily" aria-haspopup="dialog" aria-controls="ueDailyModal">
+          <div class="ue-qtile-top">
+            <span class="ue-qtile-icon daily" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </span>
+            <span class="ue-qtile-dot" id="ueDailyDot" aria-hidden="true"></span>
+          </div>
+          <div class="ue-qtile-title">Daily Exam</div>
+          <div class="ue-qtile-meta" id="ueDailyTileMeta">10 Qs &middot; 15m</div>
+        </button>
+
+        <button type="button" class="ue-qtile" id="ueTileTasks">
+          <div class="ue-qtile-top">
+            <span class="ue-qtile-icon tasks" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m8.5 12 2.2 2.2L15.5 9.4"/></svg>
+            </span>
+            <span class="ue-qtile-dot" id="ueTasksDot" aria-hidden="true"></span>
+          </div>
+          <div class="ue-qtile-title">Tasks</div>
+          <div class="ue-qtile-meta" id="ueTasksTileMeta">All clear</div>
+        </button>
+      </div>
+
+      <!-- 3. Calm Today Strip -->
+      <div class="today-card" id="todayWidget">
+        <div class="today-top">
+          <div>
+            <div class="today-kicker" id="todayKicker">Today · Day 5</div>
+            <div class="today-date" id="todayDateLabel">ታኅሣሥ 16, 2019 ዓ.ም.</div>
+          </div>
+          <span class="today-pct" id="todayPct">0%</span>
+        </div>
+        <div class="today-tasks" id="todayTasksList"></div>
+        <div class="today-footer">
+          <div class="today-bar"><div id="todayBarFill" style="width:0%"></div></div>
+          <button id="openPlanBtn" class="open-plan-btn" type="button">Open Plan →</button>
+        </div>
+      </div>
+
+      <!-- 4. Quiet Continue Studying Pill -->
+      <a id="continueCard" class="continue-card" href="#subjects">
         <div>
-          <h2 class="ue-daily-title">Daily Exam &middot; የየዕለት ፈተና</h2>
-          <div class="ue-daily-meta" id="ueDailyDateLabel">Loading today&rsquo;s exam&hellip;</div>
+          <div class="continue-kicker">Continue Last Opened</div>
+          <h2 id="continueTitle">Start Studying</h2>
+          <div class="continue-meta" id="continueMeta">Tap any subject below to open an exam.</div>
         </div>
-        <span class="ue-streak-badge" id="ueDailyStreakBadge">Streak: 0d</span>
+        <span class="continue-pill" id="continuePill" style="display:none;">Resume</span>
+      </a>
       </div>
-      <div class="ue-daily-subject" id="ueDailySubjectLabel"></div>
-      <div class="ue-daily-controls">
-        <div class="ue-qcount-seg" role="group" aria-label="Question count">
-          <button type="button" class="ue-qcount-btn active" data-dcount="10">10 Qs</button>
-          <button type="button" class="ue-qcount-btn" data-dcount="15">15 Qs</button>
-          <button type="button" class="ue-qcount-btn" data-dcount="20">20 Qs</button>
-        </div>
-        <a id="ueStartDailyBtn" class="ue-daily-btn primary" href="#">Start Daily Exam</a>
-        <a id="ueRandomMixBtn" class="ue-daily-btn" href="#">Random Mix</a>
-        <button id="ueMarkDailyBtn" class="ue-daily-btn" type="button">Mark Done</button>
-      </div>
-      <div class="ue-daily-status" id="ueDailyStatusLine"></div>
     </section>
 
-      <section class="ue-tasks-card" id="ueStudentTasksCard" aria-label="Student Tasks and Deadlines">
+    <!-- SUBJECT DETAIL DRILL-DOWN VIEW -->
+    <section id="viewDetail" class="view" aria-label="Subject exams">
+      <div class="detail-header">
+        <button id="detailBackBtn" class="back-btn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          <span>Back</span>
+        </button>
+        <div class="detail-title">
+          <h2 id="detailSubjectName">Subject</h2>
+          <span id="detailSubjectMeta">0 apps · 0 questions</span>
+        </div>
+      </div>
+      <div class="exam-list" id="detailExamList"></div>
+    </section>
+
+    <!-- PLAN TAB (21-Day Model Exam Study Plan + Progress + Review Notes) -->
+    <section id="viewPlan" class="view" aria-label="Study plan and tasks">
+      <div class="ue-seg-wrap" role="tablist" aria-label="Plan views">
+        <button type="button" class="ue-seg-btn active" id="uePlanSegStudy" data-plan-seg="study" role="tab" aria-selected="true">21-Day Plan</button>
+        <button type="button" class="ue-seg-btn" id="uePlanSegTasks" data-plan-seg="tasks" aria-label="Tasks and Planner" role="tab" aria-selected="false">
+          Planner
+          <span class="ue-seg-badge" id="uePlanTasksBadge" style="display:none;">0</span>
+        </button>
+      </div>
+
+      <div id="uePlanStudyPanel" class="ue-seg-panel active" role="tabpanel" aria-labelledby="uePlanSegStudy">
+        
+      <div class="plan-stats-card">
+        <div class="plan-stats-top">
+          <div>
+            <div class="continue-kicker">Overall Exam Progress</div>
+            <div class="plan-big-num" id="aggDoneText">0 / 7,347</div>
+            <div class="plan-big-sub">Real progress synced from all 20 exam apps</div>
+          </div>
+          <span class="plan-pct-badge" id="aggPctBadge">0%</span>
+        </div>
+        <div class="progress-track"><div id="aggBarFill" class="progress-fill"></div></div>
+        <div class="plan-mini-grid">
+          <div class="mini-stat"><strong id="statDaysDone">0 / 21</strong><span>Days Done</span></div>
+          <div class="mini-stat"><strong id="statStreak">0 days</strong><span>Streak</span></div>
+          <div class="mini-stat"><strong id="statTasksDone">0 / 53</strong><span>Blocks Done</span></div>
+        </div>
+      </div>
+
+      <div class="section-label">
+        <h2>21-Day Model Exam Plan</h2>
+        <span>ታኅሣሥ 12 – ጥር 2, 2019</span>
+      </div>
+      <div class="plan-toolbar">
+        <div class="plan-toolbar-group">
+          <button id="addBlockBtn" class="plan-action-btn primary" type="button">+ Add Block</button>
+          <button id="toggleHiddenBtn" class="plan-action-btn" type="button" style="display:none;">Restore Hidden (<span id="hiddenCountSpan">0</span>)</button>
+        </div>
+        <button id="resetPlanBtn" class="plan-action-btn danger" type="button">Reset Original</button>
+      </div>
+      <div class="day-strip" id="dayStrip"></div>
+      <div class="day-detail-card" id="dayDetailCard"></div>
+      <div class="hidden-tray" id="hiddenTray" style="display:none;">
+        <div class="hidden-tray-head">
+          <strong>Hidden Original Blocks</strong>
+          <button id="restoreAllHiddenBtn" class="nb-btn" type="button">Restore All</button>
+        </div>
+        <div class="hidden-list" id="hiddenList"></div>
+      </div>
+
+    
+      </div>
+
+      <div id="uePlanTasksPanel" class="ue-seg-panel" role="tabpanel" aria-labelledby="uePlanSegTasks">
+        <section class="ue-tasks-card" id="ueStudentTasksCard" aria-label="Tasks and Planner">
       <div class="ue-tasks-head">
         <div>
-          <h2 class="ue-tasks-title">Tasks &amp; Deadlines &middot; የቤት ስራ እና አሳይመንት</h2>
-          <div class="ue-tasks-sub" id="ueTasksSummary">Homework, assignments, projects &amp; reminders</div>
+          <h2 class="ue-tasks-title">Tasks &amp; Planner &middot; ተግባራት እና እቅዶች</h2>
+          <div class="ue-tasks-sub" id="ueTasksSummary">Assignments, homework, projects, exams, study goals &amp; reminders</div>
         </div>
         <button type="button" class="ue-tbtn primary" id="ueToggleTaskFormBtn">+ Add Task</button>
       </div>
@@ -2302,10 +3168,11 @@ input, textarea, select, [contenteditable="true"], .ue-allow-select {
         <div class="ue-task-field">
           <label for="ueTaskType">Type</label>
           <select id="ueTaskType">
-            <option value="Homework">Homework (የቤት ስራ)</option>
-            <option value="Assignment">Assignment (አሳይመንት)</option>
+            <option value="Homework">Homework</option>
+            <option value="Assignment">Assignment</option>
             <option value="Project">Project</option>
-            <option value="Quiz">Quiz</option>
+            <option value="Quiz">Exam / Quiz</option>
+            <option value="Study Goal">Study Goal</option>
             <option value="Group Work">Group Work</option>
             <option value="Reminder">Reminder</option>
           </select>
@@ -2332,7 +3199,7 @@ input, textarea, select, [contenteditable="true"], .ue-allow-select {
         <div class="ue-task-field">
           <label for="ueTaskRemind">Remind me</label>
           <select id="ueTaskRemind">
-            <option value="1">1 day before (በዋዜማው)</option>
+            <option value="1">1 day before</option>
             <option value="0">Same day</option>
             <option value="2">2 days before</option>
             <option value="3">3 days before</option>
@@ -2358,87 +3225,139 @@ input, textarea, select, [contenteditable="true"], .ue-allow-select {
 
       <div class="ue-tasks-filters" role="group" aria-label="Task filter">
         <button type="button" class="ue-tfilter-btn active" data-tfilter="active">Active</button>
-        <button type="button" class="ue-tfilter-btn" data-tfilter="soon">Today &amp; Tomorrow</button>
+        <button type="button" class="ue-tfilter-btn" data-tfilter="soon">Upcoming</button>
         <button type="button" class="ue-tfilter-btn" data-tfilter="done">Done</button>
       </div>
 
       <div class="ue-task-list" id="ueTaskList"></div>
     </section>
+      </div>
+    </section>
 
-      <!-- Live Countdown Widget -->
-      <div class="countdown-card">
-        <div class="cd-top">
+    <!-- NOTEBOOK TAB -->
+    <section id="viewNotebook" class="view" aria-label="Review Notes Notebook">
+      <div class="section-label" style="margin-top:0;">
+        <h2>Notebook</h2>
+        <span>Saved locally · offline</span>
+      </div>
+      <!-- #4 Professional Review Notes Notebook -->
+      <div class="nb-card" id="notebookCard">
+        <div class="nb-header">
           <div>
-            <div class="cd-kicker">ESSLCE 2019</div>
-            <div class="cd-main-time" id="cdEsslce">--d --h --m --s</div>
-            <div class="cd-date-label" id="cdEsslceLabel">ሰኔ 14, 2019 ዓ.ም.</div>
+            <h3>Review Notes Notebook</h3>
+            <div class="nb-sub" id="nbCountMeta">Structured notes for Math, Physics, Chemistry, Biology, English &amp; SAT</div>
           </div>
-          <button id="editCountdownBtn" class="cd-edit-btn" type="button" aria-label="Edit countdown dates">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
-          </button>
+          <div class="nb-header-actions">
+            <button id="nbNewBtn" class="nb-btn primary" type="button">+ New Note</button>
+          </div>
         </div>
-        <div class="cd-divider"></div>
-        <div class="cd-sub-row">
-          <div class="cd-sub-left">
-            <span>Model Exam</span>
-            <span class="cd-sub-date" id="cdModelLabel">ጥር 3, 2019 ዓ.ም.</span>
+
+        <!-- Browser View -->
+        <div id="nbBrowser">
+          <div class="nb-search-row">
+            <input id="nbSearch" type="search" placeholder="Search title, topic, ref, or formula…" autocomplete="off" />
           </div>
-          <span class="cd-sub-pill" id="cdModel">--d --h</span>
+          <div class="nb-filter-row" id="nbSubjectFilters"></div>
+          <div class="nb-list" id="nbList"></div>
+          <div class="nb-backup-row">
+            <button id="nbExportJsonBtn" class="nb-btn" type="button">Export JSON</button>
+            <button id="nbExportMdBtn" class="nb-btn" type="button">Export Markdown</button>
+            <button id="nbImportBtn" class="nb-btn" type="button">Import JSON</button>
+            <input id="nbImportFile" type="file" accept=".json,application/json" style="display:none;" />
+          </div>
+        </div>
+
+        <!-- Editor View -->
+        <div class="nb-editor" id="nbEditor">
+          <div class="nb-meta-grid">
+            <div class="nb-field full">
+              <label for="nbTitle">Title</label>
+              <input id="nbTitle" type="text" placeholder="e.g. Integration by Parts, Ideal Gas Law, Lay vs Laid" />
+            </div>
+            <div class="nb-field">
+              <label for="nbSubject">Subject</label>
+              <select id="nbSubject">
+                <option value="Mathematics">Mathematics</option>
+                <option value="Physics">Physics</option>
+                <option value="Chemistry">Chemistry</option>
+                <option value="Biology">Biology</option>
+                <option value="English">English</option>
+                <option value="SAT">SAT</option>
+              </select>
+            </div>
+            <div class="nb-field">
+              <label for="nbUnit">Grade / Unit (optional)</label>
+              <input id="nbUnit" type="text" placeholder="e.g. G12 U3" />
+            </div>
+            <div class="nb-field full">
+              <label for="nbRef">Topic / Question Reference (optional)</label>
+              <input id="nbRef" type="text" placeholder="e.g. 2016 E.C. Q14 — equilibrium shift" />
+            </div>
+          </div>
+
+          <div class="nb-mode-bar">
+            <div class="nb-seg" role="tablist" aria-label="Editor mode">
+              <button id="nbModeWrite" class="active" type="button" role="tab" aria-selected="true">Write</button>
+              <button id="nbModePreview" type="button" role="tab" aria-selected="false">Preview</button>
+            </div>
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.78rem;color:var(--text-2);cursor:pointer;">
+              <input id="nbPinToggle" type="checkbox" /> Pin to top
+            </label>
+          </div>
+
+          <div class="sym-panel" id="symPanel">
+            <div class="sym-tabs" id="symTabs" role="tablist" aria-label="Symbol groups">
+              <button class="sym-tab active" data-sym-tab="math" type="button">Math</button>
+              <button class="sym-tab" data-sym-tab="calc" type="button">Calc / Trig</button>
+              <button class="sym-tab" data-sym-tab="chem" type="button">Chem / Sci</button>
+              <button class="sym-tab" data-sym-tab="fmt" type="button">Format</button>
+            </div>
+            <div class="sym-grid" id="symGrid"></div>
+          </div>
+
+          <textarea id="nbBody" class="nb-textarea" placeholder="Write structured notes, steps, or formulas…&#10;Tip: Use **bold**, > Key Formula: ..., frac(a,b), x^{2}, H_{2}O"></textarea>
+          <div id="nbPreview" class="nb-preview" aria-label="Note preview"></div>
+
+          <div class="nb-editor-foot">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button id="nbSaveBtn" class="nb-btn primary" type="button">Save Note</button>
+              <button id="nbCopyBtn" class="nb-btn" type="button">Copy</button>
+              <button id="nbCancelBtn" class="nb-btn" type="button">Back</button>
+            </div>
+            <button id="nbDeleteBtn" class="nb-btn danger" type="button" style="display:none;">Delete</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUBJECTS SEARCH & FILTER TAB -->
+    <section id="viewSubjects" class="view" aria-label="Browse exams and notes">
+      <div class="ue-seg-wrap" role="tablist" aria-label="Library views">
+        <button type="button" class="ue-seg-btn active" id="ueSubjSegExams" data-subj-seg="exams" role="tab" aria-selected="true">20 Exams (7,347 Qs)</button>
+        <button type="button" class="ue-seg-btn" id="ueSubjSegNotes" data-subj-seg="notes" role="tab" aria-selected="false">26 Notes</button>
+      </div>
+
+      <div id="ueSubjExamsPanel" class="ue-seg-panel active" role="tabpanel" aria-labelledby="ueSubjSegExams">
+        
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input id="searchInput" type="search" placeholder="Search grade or subject (e.g. Grade 12, Biology)…" autocomplete="off" />
+      </div>
+      <div class="chips" id="subjectChips" role="tablist"></div>
+      <div class="accordion-list" id="accordionList"></div>
+      <div id="emptyState" class="empty-state">No exams match your search. Try clearing the filter.</div>
+    
+        <div class="ue-subj-quick-wrap">
+          <div class="section-label" style="margin-top:20px;">
+            <h2>Browse by Subject</h2>
+            <span>6 Subjects</span>
+          </div>
+          <div class="subject-grid" id="subjectGrid"></div>
         </div>
       </div>
 
-      <!-- Compact Today's Study Widget -->
-      <div class="today-card" id="todayWidget">
-        <div class="today-top">
-          <div>
-            <div class="today-kicker" id="todayKicker">Today · Day 5</div>
-            <div class="today-date" id="todayDateLabel">ታኅሣሥ 16, 2019 ዓ.ም.</div>
-          </div>
-          <span class="today-pct" id="todayPct">0%</span>
-        </div>
-        <div class="today-tasks" id="todayTasksList"></div>
-        <div class="today-footer">
-          <div class="today-bar"><div id="todayBarFill" style="width:0%"></div></div>
-          <button id="openPlanBtn" class="open-plan-btn" type="button">Open Plan →</button>
-        </div>
-      </div>
-
-      <!-- Continue Last Opened -->
-      <a id="continueCard" class="continue-card" href="#subjects">
-        <div>
-          <div class="continue-kicker">Continue Last Opened</div>
-          <h2 id="continueTitle">Start Studying</h2>
-          <div class="continue-meta" id="continueMeta">Tap any subject below to open an exam.</div>
-        </div>
-        <span class="continue-pill" id="continuePill" style="display:none;">Resume</span>
-      </a>
-
-      <!-- Quick Access: Review Notes Notebook -->
-      <button id="homeNotebookBtn" type="button" style="
-        width:100%;margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;
-        padding:12px 14px;border-radius:14px;border:1px solid var(--accent-border);
-        background:var(--accent-soft);color:var(--text);font-family:inherit;cursor:pointer;text-align:left;
-        transition:transform 0.12s ease,border-color 0.14s ease;">
-        <span style="display:flex;align-items:center;gap:10px;min-width:0;">
-          <span style="width:34px;height:34px;border-radius:10px;background:var(--accent);color:var(--accent-on);
-            display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 8h6M9 12h6"/></svg>
-          </span>
-          <span style="min-width:0;">
-            <strong style="display:block;font-size:0.9rem;color:var(--text);">Review Notes Notebook</strong>
-            <span style="display:block;font-size:0.74rem;color:var(--text-2);">Write, format formulas &amp; save study notes offline</span>
-          </span>
-        </span>
-        <span style="font-size:0.78rem;font-weight:700;color:var(--accent-text);white-space:nowrap;">Open →</span>
-      </button>
-
-      <div class="section-label">
-        <h2>Subjects</h2>
-        <span>7,347 questions · 20 apps</span>
-      </div>
-      <div class="subject-grid" id="subjectGrid"></div>
-
-      <div class="notes-section" id="shortNotesSection" aria-label="Deep Short Notes">
+      <div id="ueSubjNotesPanel" class="ue-seg-panel" role="tabpanel" aria-labelledby="ueSubjSegNotes">
+        <div class="notes-section" id="shortNotesSection" aria-label="Deep Short Notes">
         <div class="section-label">
           <h2>Short Notes</h2>
           <span>26 notebooks · offline</span>
@@ -2766,170 +3685,7 @@ input, textarea, select, [contenteditable="true"], .ue-allow-select {
           </a>
         </div>
       </div>
-    </section>
-
-    <!-- SUBJECT DETAIL DRILL-DOWN VIEW -->
-    <section id="viewDetail" class="view" aria-label="Subject exams">
-      <div class="detail-header">
-        <button id="detailBackBtn" class="back-btn" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-          <span>Back</span>
-        </button>
-        <div class="detail-title">
-          <h2 id="detailSubjectName">Subject</h2>
-          <span id="detailSubjectMeta">0 apps · 0 questions</span>
-        </div>
       </div>
-      <div class="exam-list" id="detailExamList"></div>
-    </section>
-
-    <!-- PLAN TAB (21-Day Model Exam Study Plan + Progress + Review Notes) -->
-    <section id="viewPlan" class="view" aria-label="Study plan">
-      <div class="plan-stats-card">
-        <div class="plan-stats-top">
-          <div>
-            <div class="continue-kicker">Overall Exam Progress</div>
-            <div class="plan-big-num" id="aggDoneText">0 / 7,347</div>
-            <div class="plan-big-sub">Real progress synced from all 20 exam apps</div>
-          </div>
-          <span class="plan-pct-badge" id="aggPctBadge">0%</span>
-        </div>
-        <div class="progress-track"><div id="aggBarFill" class="progress-fill"></div></div>
-        <div class="plan-mini-grid">
-          <div class="mini-stat"><strong id="statDaysDone">0 / 21</strong><span>Days Done</span></div>
-          <div class="mini-stat"><strong id="statStreak">0 days</strong><span>Streak</span></div>
-          <div class="mini-stat"><strong id="statTasksDone">0 / 53</strong><span>Blocks Done</span></div>
-        </div>
-      </div>
-
-      <div class="section-label">
-        <h2>21-Day Model Exam Plan</h2>
-        <span>ታኅሣሥ 12 – ጥር 2, 2019</span>
-      </div>
-      <div class="plan-toolbar">
-        <div class="plan-toolbar-group">
-          <button id="addBlockBtn" class="plan-action-btn primary" type="button">+ Add Block</button>
-          <button id="toggleHiddenBtn" class="plan-action-btn" type="button" style="display:none;">Restore Hidden (<span id="hiddenCountSpan">0</span>)</button>
-        </div>
-        <button id="resetPlanBtn" class="plan-action-btn danger" type="button">Reset Original</button>
-      </div>
-      <div class="day-strip" id="dayStrip"></div>
-      <div class="day-detail-card" id="dayDetailCard"></div>
-      <div class="hidden-tray" id="hiddenTray" style="display:none;">
-        <div class="hidden-tray-head">
-          <strong>Hidden Original Blocks</strong>
-          <button id="restoreAllHiddenBtn" class="nb-btn" type="button">Restore All</button>
-        </div>
-        <div class="hidden-list" id="hiddenList"></div>
-      </div>
-
-    </section>
-
-    <!-- NOTEBOOK TAB -->
-    <section id="viewNotebook" class="view" aria-label="Review Notes Notebook">
-      <div class="section-label" style="margin-top:0;">
-        <h2>Notebook</h2>
-        <span>Saved locally · offline</span>
-      </div>
-      <!-- #4 Professional Review Notes Notebook -->
-      <div class="nb-card" id="notebookCard">
-        <div class="nb-header">
-          <div>
-            <h3>Review Notes Notebook</h3>
-            <div class="nb-sub" id="nbCountMeta">Structured notes for Math, Physics, Chemistry, Biology, English &amp; SAT</div>
-          </div>
-          <div class="nb-header-actions">
-            <button id="nbNewBtn" class="nb-btn primary" type="button">+ New Note</button>
-          </div>
-        </div>
-
-        <!-- Browser View -->
-        <div id="nbBrowser">
-          <div class="nb-search-row">
-            <input id="nbSearch" type="search" placeholder="Search title, topic, ref, or formula…" autocomplete="off" />
-          </div>
-          <div class="nb-filter-row" id="nbSubjectFilters"></div>
-          <div class="nb-list" id="nbList"></div>
-          <div class="nb-backup-row">
-            <button id="nbExportJsonBtn" class="nb-btn" type="button">Export JSON</button>
-            <button id="nbExportMdBtn" class="nb-btn" type="button">Export Markdown</button>
-            <button id="nbImportBtn" class="nb-btn" type="button">Import JSON</button>
-            <input id="nbImportFile" type="file" accept=".json,application/json" style="display:none;" />
-          </div>
-        </div>
-
-        <!-- Editor View -->
-        <div class="nb-editor" id="nbEditor">
-          <div class="nb-meta-grid">
-            <div class="nb-field full">
-              <label for="nbTitle">Title</label>
-              <input id="nbTitle" type="text" placeholder="e.g. Integration by Parts, Ideal Gas Law, Lay vs Laid" />
-            </div>
-            <div class="nb-field">
-              <label for="nbSubject">Subject</label>
-              <select id="nbSubject">
-                <option value="Mathematics">Mathematics</option>
-                <option value="Physics">Physics</option>
-                <option value="Chemistry">Chemistry</option>
-                <option value="Biology">Biology</option>
-                <option value="English">English</option>
-                <option value="SAT">SAT</option>
-              </select>
-            </div>
-            <div class="nb-field">
-              <label for="nbUnit">Grade / Unit (optional)</label>
-              <input id="nbUnit" type="text" placeholder="e.g. G12 U3" />
-            </div>
-            <div class="nb-field full">
-              <label for="nbRef">Topic / Question Reference (optional)</label>
-              <input id="nbRef" type="text" placeholder="e.g. 2016 E.C. Q14 — equilibrium shift" />
-            </div>
-          </div>
-
-          <div class="nb-mode-bar">
-            <div class="nb-seg" role="tablist" aria-label="Editor mode">
-              <button id="nbModeWrite" class="active" type="button" role="tab" aria-selected="true">Write</button>
-              <button id="nbModePreview" type="button" role="tab" aria-selected="false">Preview</button>
-            </div>
-            <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.78rem;color:var(--text-2);cursor:pointer;">
-              <input id="nbPinToggle" type="checkbox" /> Pin to top
-            </label>
-          </div>
-
-          <div class="sym-panel" id="symPanel">
-            <div class="sym-tabs" id="symTabs" role="tablist" aria-label="Symbol groups">
-              <button class="sym-tab active" data-sym-tab="math" type="button">Math</button>
-              <button class="sym-tab" data-sym-tab="calc" type="button">Calc / Trig</button>
-              <button class="sym-tab" data-sym-tab="chem" type="button">Chem / Sci</button>
-              <button class="sym-tab" data-sym-tab="fmt" type="button">Format</button>
-            </div>
-            <div class="sym-grid" id="symGrid"></div>
-          </div>
-
-          <textarea id="nbBody" class="nb-textarea" placeholder="Write structured notes, steps, or formulas…&#10;Tip: Use **bold**, > Key Formula: ..., frac(a,b), x^{2}, H_{2}O"></textarea>
-          <div id="nbPreview" class="nb-preview" aria-label="Note preview"></div>
-
-          <div class="nb-editor-foot">
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button id="nbSaveBtn" class="nb-btn primary" type="button">Save Note</button>
-              <button id="nbCopyBtn" class="nb-btn" type="button">Copy</button>
-              <button id="nbCancelBtn" class="nb-btn" type="button">Back</button>
-            </div>
-            <button id="nbDeleteBtn" class="nb-btn danger" type="button" style="display:none;">Delete</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SUBJECTS SEARCH & FILTER TAB -->
-    <section id="viewSubjects" class="view" aria-label="Browse all subjects">
-      <div class="search-box">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
-        <input id="searchInput" type="search" placeholder="Search grade or subject (e.g. Grade 12, Biology)…" autocomplete="off" />
-      </div>
-      <div class="chips" id="subjectChips" role="tablist"></div>
-      <div class="accordion-list" id="accordionList"></div>
-      <div id="emptyState" class="empty-state">No exams match your search. Try clearing the filter.</div>
     </section>
 
     <!-- CONTACT TAB -->
@@ -2949,9 +3705,10 @@ input, textarea, select, [contenteditable="true"], .ue-allow-select {
           </a>
         </div>
       </div>
+          <div class="ue-contact-credit">
+        © 2026 Developed by Abebe Endalamaw (Joab) · All Rights Reserved
+      </div>
     </section>
-  
-    <div class="dev-credit" style="text-align:center;font-size:12px;color:var(--muted, var(--text-2));padding:18px 16px 6px;letter-spacing:0.02em;opacity:0.9;">© 2026 Developed by Abebe Endalamaw (Joab) · All Rights Reserved</div>
   </main>
 
   <!-- Fixed 4-Tab Bottom Navigation Bar -->
@@ -3055,6 +3812,39 @@ input, textarea, select, [contenteditable="true"], .ue-allow-select {
         <button id="rpCancelBtn" class="btn btn-icon" style="width:auto;padding:0 14px;flex:1;" type="button">Cancel</button>
         <button id="rpConfirmBtn" class="btn btn-primary" style="flex:1;background:var(--danger);color:#fff;" type="button">Reset Plan</button>
       </div>
+    </div>
+  </div>
+
+  
+  <!-- Daily Exam Bottom Sheet / Modal -->
+  <div id="ueDailyModal" class="ue-sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="ueDailySheetTitle" aria-hidden="true">
+    <div class="ue-sheet" role="document">
+      <div class="ue-sheet-handle" aria-hidden="true"></div>
+      <div class="ue-sheet-head">
+        <span id="ueDailySheetTitle" class="ue-sheet-kicker">Daily Practice</span>
+        <button type="button" class="ue-sheet-close" id="ueCloseDailyModal" aria-label="Close Daily Exam">&times;</button>
+      </div>
+      <section class="ue-daily-card" id="ueDailyExamCard" aria-label="Daily Exam">
+      <div class="ue-daily-top">
+        <div>
+          <h2 class="ue-daily-title">Daily Exam &middot; የየዕለት ፈተና</h2>
+          <div class="ue-daily-meta" id="ueDailyDateLabel">Loading today&rsquo;s exam&hellip;</div>
+        </div>
+        <span class="ue-streak-badge" id="ueDailyStreakBadge">Streak: 0d</span>
+      </div>
+      <div class="ue-daily-subject" id="ueDailySubjectLabel"></div>
+      <div class="ue-daily-controls">
+        <div class="ue-qcount-seg" role="group" aria-label="Question count">
+          <button type="button" class="ue-qcount-btn active" data-dcount="10">10 Qs</button>
+          <button type="button" class="ue-qcount-btn" data-dcount="15">15 Qs</button>
+          <button type="button" class="ue-qcount-btn" data-dcount="20">20 Qs</button>
+        </div>
+        <a id="ueStartDailyBtn" class="ue-daily-btn primary" href="#">Start Daily Exam</a>
+        <a id="ueRandomMixBtn" class="ue-daily-btn" href="#">Random Mix</a>
+        <button id="ueMarkDailyBtn" class="ue-daily-btn" type="button">Mark Done</button>
+      </div>
+      <div class="ue-daily-status" id="ueDailyStatusLine"></div>
+    </section>
     </div>
   </div>
 
@@ -5526,7 +6316,7 @@ input, textarea, select, [contenteditable="true"], .ue-allow-select {
       statusEl.textContent = 'Completed today' + (rec.total ? (' — ' + rec.score + '/' + rec.total + ' (' + rec.pct + '%)') : ' ✓');
       markBtn.textContent = 'Completed ✓';
     } else {
-      statusEl.textContent = 'Not completed yet today. Opens directly in one-question-at-a-time Exam Mode.';
+      statusEl.textContent = 'Not completed yet today. Opens in one-question-at-a-time Exam Mode.';
       markBtn.textContent = 'Mark Done';
     }
   }
@@ -5757,7 +6547,7 @@ input, textarea, select, [contenteditable="true"], .ue-allow-select {
     var urgentSoon = tasks.filter(function (t) { return !t.done && daysUntil(t.due) <= 1; })
       .sort(function (a, b) { return daysUntil(a.due) - daysUntil(b.due); });
 
-    summaryEl.textContent = activeCount + ' active · ' + urgentSoon.length + ' due today/tomorrow';
+    summaryEl.textContent = activeCount + ' active · ' + urgentSoon.length + ' upcoming · Assignments, exams & goals';
 
     // Daily Check-in Prompt Banner
     if (urgentSoon.length > 0) {
@@ -5765,11 +6555,11 @@ input, textarea, select, [contenteditable="true"], .ue-allow-select {
         return esc(t.title) + ' (' + dueInfo(t.due).label + ')';
       }).join(' · ');
       checkinEl.className = 'ue-tasks-checkin urgent';
-      checkinEl.innerHTML = '<strong>ዛሬ / ነገ ምን ስራ አለብህ?</strong> — ' + names +
+      checkinEl.innerHTML = '<strong>የዕለት ተግባራት ማስታወሻ</strong> — ' + names +
         (urgentSoon.length > 3 ? ' + ' + (urgentSoon.length - 3) + ' more' : '');
     } else {
       checkinEl.className = 'ue-tasks-checkin';
-      checkinEl.innerHTML = '<strong>ዛሬ / ነገ ምን ስራ አለብህ?</strong> — All clear! Tap <b>+ Add Task</b> to track homework or assignments.';
+      checkinEl.innerHTML = '<strong>የዕለት ተግባራት ማስታወሻ</strong> — No items due today or tomorrow. Use <b>+ Add Task</b> to track assignments, homework, projects, exams, study goals, or reminders.';
     }
 
     var shown = tasks.slice().filter(function (t) {
@@ -5883,5 +6673,241 @@ input, textarea, select, [contenteditable="true"], .ue-allow-select {
   });
 })();
 </script>
+
+<script id="ue-redesign-v20-js">
+(function () {
+  // Wrap secondary buttons inside Daily Exam modal into a clean 2-col row
+  var mixBtn = document.getElementById('ueRandomMixBtn');
+  var markBtn = document.getElementById('ueMarkDailyBtn');
+  if (mixBtn && markBtn && mixBtn.parentNode === markBtn.parentNode && !mixBtn.parentNode.classList.contains('ue-daily-secondary-row')) {
+    var row = document.createElement('div');
+    row.className = 'ue-daily-secondary-row';
+    mixBtn.parentNode.insertBefore(row, mixBtn);
+    row.appendChild(mixBtn);
+    row.appendChild(markBtn);
+  }
+
+  // 1. Daily Exam Bottom Sheet Modal
+  var dailyModal = document.getElementById('ueDailyModal');
+  var tileDaily = document.getElementById('ueTileDaily');
+  var closeDaily = document.getElementById('ueCloseDailyModal');
+
+  function openDailyModal() {
+    if (!dailyModal) return;
+    dailyModal.classList.add('open');
+    dailyModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeDailyModal() {
+    if (!dailyModal) return;
+    dailyModal.classList.remove('open');
+    dailyModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+  if (tileDaily) tileDaily.addEventListener('click', openDailyModal);
+  if (closeDaily) closeDaily.addEventListener('click', closeDailyModal);
+  if (dailyModal) {
+    dailyModal.addEventListener('click', function (e) {
+      if (e.target === dailyModal) closeDailyModal();
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && dailyModal && dailyModal.classList.contains('open')) closeDailyModal();
+  });
+
+  // 2. Plan Tab Segmented Control: [21-Day Plan | Homework & Tasks]
+  function setPlanSeg(seg) {
+    var btns = document.querySelectorAll('[data-plan-seg]');
+    for (var i = 0; i < btns.length; i++) {
+      var active = btns[i].getAttribute('data-plan-seg') === seg;
+      btns[i].classList.toggle('active', active);
+      btns[i].setAttribute('aria-selected', active ? 'true' : 'false');
+    }
+    var studyP = document.getElementById('uePlanStudyPanel');
+    var tasksP = document.getElementById('uePlanTasksPanel');
+    if (studyP) studyP.classList.toggle('active', seg === 'study');
+    if (tasksP) tasksP.classList.toggle('active', seg === 'tasks');
+  }
+  var planBtns = document.querySelectorAll('[data-plan-seg]');
+  for (var i = 0; i < planBtns.length; i++) {
+    planBtns[i].addEventListener('click', function () {
+      setPlanSeg(this.getAttribute('data-plan-seg'));
+    });
+  }
+
+  // Tasks Home Tile -> Switch directly to Plan -> Homework & Tasks
+  var tileTasks = document.getElementById('ueTileTasks');
+  if (tileTasks) {
+    tileTasks.addEventListener('click', function () {
+      var planNav = document.querySelector('.nav-btn[data-tab="plan"]');
+      if (planNav) planNav.click();
+      setPlanSeg('tasks');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  // 3. Subjects Tab Segmented Control: [20 Exams | 26 Notes]
+  function setSubjSeg(seg) {
+    var btns = document.querySelectorAll('[data-subj-seg]');
+    for (var i = 0; i < btns.length; i++) {
+      var active = btns[i].getAttribute('data-subj-seg') === seg;
+      btns[i].classList.toggle('active', active);
+      btns[i].setAttribute('aria-selected', active ? 'true' : 'false');
+    }
+    var exP = document.getElementById('ueSubjExamsPanel');
+    var ntP = document.getElementById('ueSubjNotesPanel');
+    if (exP) exP.classList.toggle('active', seg === 'exams');
+    if (ntP) ntP.classList.toggle('active', seg === 'notes');
+  }
+  var subjBtns = document.querySelectorAll('[data-subj-seg]');
+  for (var j = 0; j < subjBtns.length; j++) {
+    subjBtns[j].addEventListener('click', function () {
+      setSubjSeg(this.getAttribute('data-subj-seg'));
+    });
+  }
+
+  // 4. Live Hero Countdown Mirror (shows big crisp "175d" while keeping #cdEsslce ticking)
+  function syncHeroDays() {
+    var cd = document.getElementById('cdEsslce');
+    var hero = document.getElementById('ueHeroDays');
+    if (!cd || !hero) return;
+    var txt = (cd.textContent || '').trim();
+    var m = txt.match(/^(\d+d)/);
+    hero.textContent = m ? m[1] : (txt || '--d');
+  }
+  syncHeroDays();
+  var cdEl = document.getElementById('cdEsslce');
+  if (cdEl && typeof MutationObserver !== 'undefined') {
+    new MutationObserver(syncHeroDays).observe(cdEl, { childList: true, characterData: true, subtree: true });
+  }
+  setInterval(syncHeroDays, 1000);
+
+  // 5. Live Home Quick Tile Sync (Daily Exam meta/dot + Tasks due count/dot/badge)
+  function todayStr() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function daysUntil(dateStr) {
+    if (!dateStr) return 9999;
+    var t0 = new Date(todayStr() + 'T00:00:00');
+    var t1 = new Date(dateStr + 'T00:00:00');
+    return Math.round((t1 - t0) / 86400000);
+  }
+  function syncQuickTiles() {
+    // Daily tile
+    var dMeta = document.getElementById('ueDailyTileMeta');
+    var dDot = document.getElementById('ueDailyDot');
+    var activeCntBtn = document.querySelector('.ue-qcount-btn.active');
+    var cnt = activeCntBtn ? parseInt(activeCntBtn.getAttribute('data-dcount'), 10) || 10 : 10;
+    var mins = Math.round(cnt * 1.5);
+    var doneToday = false;
+    var streak = 0;
+    try {
+      var st = JSON.parse(localStorage.getItem('unitexams-daily-stats') || '{}');
+      doneToday = !!(st.history && st.history[todayStr()]);
+      streak = st.streak || 0;
+    } catch (e) {}
+    if (dMeta) {
+      dMeta.textContent = doneToday
+        ? ('Done · ' + streak + 'd streak')
+        : (cnt + ' Qs · ' + mins + 'm');
+    }
+    if (dDot) {
+      dDot.className = 'ue-qtile-dot ' + (doneToday ? 'ok' : 'warn');
+    }
+
+    // Tasks tile & Plan segment badge
+    var tMeta = document.getElementById('ueTasksTileMeta');
+    var tDot = document.getElementById('ueTasksDot');
+    var tBadge = document.getElementById('uePlanTasksBadge');
+    var activeCount = 0;
+    var urgent = false;
+    var soon = false;
+    try {
+      var list = JSON.parse(localStorage.getItem('unitexams-student-tasks') || '[]');
+      if (Array.isArray(list)) {
+        for (var i = 0; i < list.length; i++) {
+          var t = list[i];
+          if (!t || t.done) continue;
+          activeCount++;
+          var du = daysUntil(t.due || t.dueDate);
+          if (du <= 0) urgent = true;
+          else if (du === 1) soon = true;
+        }
+      }
+    } catch (e) {}
+    if (tMeta) {
+      tMeta.textContent = activeCount === 0 ? 'All clear' : (activeCount + ' due');
+    }
+    if (tDot) {
+      tDot.className = 'ue-qtile-dot ' + (urgent ? 'urgent' : (soon ? 'warn' : (activeCount === 0 ? 'ok' : '')));
+    }
+    if (tBadge) {
+      if (activeCount > 0) {
+        tBadge.textContent = String(activeCount);
+        tBadge.style.display = 'inline-flex';
+      } else {
+        tBadge.style.display = 'none';
+      }
+    }
+  }
+  syncQuickTiles();
+  // Re-sync after interactions inside Daily modal or Tasks form/list
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('#ueDailyModal, #uePlanTasksPanel')) {
+      setTimeout(syncQuickTiles, 60);
+    }
+  });
+  document.addEventListener('change', function (e) {
+    if (e.target.closest('#uePlanTasksPanel')) {
+      setTimeout(syncQuickTiles, 60);
+    }
+  });
+  document.addEventListener('submit', function (e) {
+    if (e.target.closest('#uePlanTasksPanel')) {
+      setTimeout(syncQuickTiles, 80);
+    }
+  });
+  window.addEventListener('storage', syncQuickTiles);
+})();
+</script>
+
+
+<script id="ue-anticapture-v20-js">
+(function () {
+  var root = document.documentElement;
+  function blurOn() {
+    root.classList.add('ue-privacy-blur');
+  }
+  function blurOff() {
+    root.classList.remove('ue-privacy-blur');
+  }
+
+  // Blur when tab loses focus or is hidden; ALWAYS unblur immediately on return or interaction
+  window.addEventListener('blur', blurOn);
+  window.addEventListener('focus', blurOff);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) blurOn();
+    else blurOff();
+  });
+  ['pointerdown', 'touchstart', 'mousedown', 'keydown'].forEach(function (ev) {
+    document.addEventListener(ev, blurOff, { passive: true, capture: true });
+  });
+
+  // PrintScreen keydown deterrent
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'PrintScreen' || e.keyCode === 44) {
+      blurOn();
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText('© 2026 UnitExams — Abebe Endalamaw (Joab). All Rights Reserved.').catch(function () {});
+        }
+      } catch (err) {}
+      setTimeout(blurOff, 600);
+    }
+  }, true);
+})();
+</script>
+
 </body>
 </html>
