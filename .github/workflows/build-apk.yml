@@ -976,10 +976,10 @@ jobs:
 
                           if (diffDays <= remindDays) {{
                               String when;
-                              if (diffDays < 0) when = "ያለፈ";
-                              else if (diffDays == 0) when = "ዛሬ";
-                              else if (diffDays == 1) when = "ነገ";
-                              else when = "በ" + diffDays + " ቀን";
+                              if (diffDays < 0) when = "Overdue";
+                              else if (diffDays == 0) when = "Today";
+                              else if (diffDays == 1) when = "Tomorrow";
+                              else when = "In " + diffDays + " days";
 
                               String label = !title.isEmpty() ? title : (!subject.isEmpty() ? subject : "Task");
                               urgent.add(when + ": " + label);
@@ -994,16 +994,16 @@ jobs:
                           if (i > 0) sb.append(" · ");
                           sb.append(urgent.get(i));
                       }}
-                      sb.append(" + Daily Exam (10 ጥያቄ)");
+                      sb.append(" · Daily Exam (10 Qs)");
                       return new String[]{{
-                          "UnitExams · ዛሬ ምን ስራ አለብህ?",
+                          "UnitExams · የዕለት ተግባራት ማስታወሻ",
                           sb.toString()
                       }};
                   }}
 
                   return new String[]{{
-                      "UnitExams · Daily Exam & Study Check",
-                      "የዛሬውን 10 ጥያቄ ፈተና ስራ — አዲስ የቤት ስራ ወይም አሳይመንት ካለ ጨምር!"
+                      "UnitExams · የየዕለት ፈተና እና የጥናት ማስታወሻ",
+                      "የዛሬው የ 10 ጥያቄ ፈተና ዝግጁ ነው። የታቀዱ ተግባራት እና ቀነ-ገደቦች ካሉ በ Planner ውስጥ መመዝገብ ይቻላል።"
                   }};
               }}
 
