@@ -1,5 +1,5 @@
-/* UnitExams Service Worker v13 (Restored Original Hub + 26 Unified Notebooks) */
-const SHELL_CACHE = 'unitexams-shell-v13';
+/* UnitExams Service Worker v14 (Restored Original Hub + 26 Unified Notebooks) */
+const SHELL_CACHE = 'unitexams-shell-v14';
 const EXAMS_CACHE = 'unitexams-exams-v3';
 
 const SHELL_ASSETS = [
