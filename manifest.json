@@ -2,7 +2,7 @@
   "id": "./",
   "name": "UnitExams",
   "short_name": "UnitExams",
-  "description": "Offline-ready Ethiopian Grade 9\u201312 ESSLCE classified exam library covering Mathematics, Physics, Chemistry, Biology, SAT, and English.",
+  "description": "Offline-ready Ethiopian Grade 9–12 ESSLCE library with 26 unified study notebooks and 20 classified practice exams (7,347 Qs).",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
