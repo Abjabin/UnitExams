@@ -1987,6 +1987,39 @@
       .brand-text h1 { font-size: 0.96rem !important; }
     }
   </style>
+<style id="ue-daily-exam-css">
+.ue-daily-card {
+  background: var(--surface, #161b22);
+  border: 1px solid var(--border, #232830);
+  border-left: 4px solid #10b981;
+  border-radius: 0 12px 12px 0;
+  padding: 14px 16px;
+  margin: 14px 0 18px;
+}
+.ue-daily-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.ue-daily-title { margin: 0; font-size: 15.5px; font-weight: 700; color: var(--text, #f3f4f6); }
+.ue-daily-meta { font-size: 12px; color: var(--text-2, var(--muted, #9ca3af)); margin-top: 2px; }
+.ue-streak-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+  background: rgba(16, 185, 129, 0.14); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.4);
+}
+.ue-daily-subject { font-size: 13.5px; font-weight: 600; color: var(--text, #f3f4f6); margin: 6px 0 10px; }
+.ue-daily-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ue-qcount-seg { display: inline-flex; border: 1px solid var(--border, #232830); border-radius: 999px; padding: 2px; gap: 2px; }
+.ue-qcount-btn {
+  border: 0; background: transparent; color: var(--text-2, var(--muted, #9ca3af));
+  font: 600 12px/1 system-ui, -apple-system, sans-serif; padding: 6px 10px; border-radius: 999px; cursor: pointer;
+}
+.ue-qcount-btn.active { background: #10b981; color: #ffffff; }
+.ue-daily-btn {
+  display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; padding: 8px 14px;
+  font: 700 12.5px/1 system-ui, -apple-system, sans-serif; text-decoration: none; cursor: pointer;
+  border: 1px solid var(--border, #232830); background: transparent; color: var(--text, #f3f4f6);
+}
+.ue-daily-btn.primary { background: #10b981; border-color: #10b981; color: #ffffff; }
+.ue-daily-status { margin-top: 8px; font-size: 12px; color: var(--text-2, var(--muted, #9ca3af)); }
+</style>
 </head>
 <body>
   <header class="app-header">
@@ -2027,7 +2060,29 @@
   <main class="app-main">
 
     <!-- HOME TAB -->
-    <section id="viewHome" class="view active" aria-label="Home">
+    
+    <section class="ue-daily-card" id="ueDailyExamCard" aria-label="Daily Exam">
+      <div class="ue-daily-top">
+        <div>
+          <h2 class="ue-daily-title">Daily Exam &middot; የየዕለት ፈተና</h2>
+          <div class="ue-daily-meta" id="ueDailyDateLabel">Loading today&rsquo;s exam&hellip;</div>
+        </div>
+        <span class="ue-streak-badge" id="ueDailyStreakBadge">Streak: 0d</span>
+      </div>
+      <div class="ue-daily-subject" id="ueDailySubjectLabel"></div>
+      <div class="ue-daily-controls">
+        <div class="ue-qcount-seg" role="group" aria-label="Question count">
+          <button type="button" class="ue-qcount-btn active" data-dcount="10">10 Qs</button>
+          <button type="button" class="ue-qcount-btn" data-dcount="15">15 Qs</button>
+          <button type="button" class="ue-qcount-btn" data-dcount="20">20 Qs</button>
+        </div>
+        <a id="ueStartDailyBtn" class="ue-daily-btn primary" href="#">Start Daily Exam</a>
+        <a id="ueRandomMixBtn" class="ue-daily-btn" href="#">Random Mix</a>
+        <button id="ueMarkDailyBtn" class="ue-daily-btn" type="button">Mark Done</button>
+      </div>
+      <div class="ue-daily-status" id="ueDailyStatusLine"></div>
+    </section>
+<section id="viewHome" class="view active" aria-label="Home">
       <!-- Live Countdown Widget -->
       <div class="countdown-card">
         <div class="cd-top">
@@ -5111,5 +5166,118 @@
     refreshCacheStatus();
     handleHashRoute();
   </script>
+
+<script id="ue-daily-exam-js">
+(function () {
+  var DAILY_KEY = 'unitexams-daily-stats';
+  var POOL = [
+    { path: './exams/biology/grade-9-biology.html', label: 'Biology Grade 9' },
+    { path: './exams/chemistry/grade-9-chemistry.html', label: 'Chemistry Grade 9' },
+    { path: './exams/mathematics/grade-9-mathematics.html', label: 'Mathematics Grade 9' },
+    { path: './exams/physics/grade-9-physics.html', label: 'Physics Grade 9' },
+    { path: './exams/english/english-grammar-and-vocabulary.html', label: 'English Grammar & Vocabulary' },
+    { path: './exams/sat/sat-quantitative-reasoning.html', label: 'SAT Quantitative Reasoning' },
+    { path: './exams/biology/grade-10-biology.html', label: 'Biology Grade 10' },
+    { path: './exams/chemistry/grade-10-chemistry.html', label: 'Chemistry Grade 10' },
+    { path: './exams/mathematics/grade-10-mathematics.html', label: 'Mathematics Grade 10' },
+    { path: './exams/physics/grade-10-physics.html', label: 'Physics Grade 10' },
+    { path: './exams/english/english-reading-dialogue-and-writing.html', label: 'English Reading, Dialogue & Writing' },
+    { path: './exams/sat/sat-verbal-reasoning.html', label: 'SAT Verbal Reasoning' },
+    { path: './exams/biology/grade-11-biology.html', label: 'Biology Grade 11' },
+    { path: './exams/chemistry/grade-11-chemistry.html', label: 'Chemistry Grade 11' },
+    { path: './exams/mathematics/grade-11-mathematics.html', label: 'Mathematics Grade 11' },
+    { path: './exams/physics/grade-11-physics.html', label: 'Physics Grade 11' },
+    { path: './exams/biology/grade-12-biology.html', label: 'Biology Grade 12' },
+    { path: './exams/chemistry/grade-12-chemistry.html', label: 'Chemistry Grade 12' },
+    { path: './exams/mathematics/grade-12-mathematics.html', label: 'Mathematics Grade 12' },
+    { path: './exams/physics/grade-12-physics.html', label: 'Physics Grade 12' }
+  ];
+
+  var now = new Date();
+  var yyyy = now.getFullYear();
+  var mm = String(now.getMonth() + 1).padStart(2, '0');
+  var dd = String(now.getDate()).padStart(2, '0');
+  var today = yyyy + '-' + mm + '-' + dd;
+  var startOfYear = new Date(yyyy, 0, 0);
+  var dayOfYear = Math.floor((now - startOfYear) / 86400000);
+  var pick = POOL[dayOfYear % POOL.length];
+  var qCount = 10;
+
+  function loadStats() {
+    try {
+      var raw = localStorage.getItem(DAILY_KEY);
+      return raw ? JSON.parse(raw) : { streak: 0, lastDate: '', history: {} };
+    } catch (e) {
+      return { streak: 0, lastDate: '', history: {} };
+    }
+  }
+  function saveStats(st) {
+    try { localStorage.setItem(DAILY_KEY, JSON.stringify(st)); } catch (e) {}
+  }
+
+  function buildUrl(item, count, dailyTag) {
+    var timerMin = Math.round(count * 1.5);
+    return item.path + '?mode=exam&daily=' + encodeURIComponent(dailyTag) + '&count=' + count + '&timer=' + timerMin;
+  }
+
+  var dateEl = document.getElementById('ueDailyDateLabel');
+  var streakEl = document.getElementById('ueDailyStreakBadge');
+  var subjEl = document.getElementById('ueDailySubjectLabel');
+  var startBtn = document.getElementById('ueStartDailyBtn');
+  var randBtn = document.getElementById('ueRandomMixBtn');
+  var markBtn = document.getElementById('ueMarkDailyBtn');
+  var statusEl = document.getElementById('ueDailyStatusLine');
+  var countBtns = document.querySelectorAll('[data-dcount]');
+
+  function refresh() {
+    var timerMin = Math.round(qCount * 1.5);
+    dateEl.textContent = today + ' · Timer: ' + timerMin + ' min (1.5m/Q)';
+    subjEl.textContent = "Today's Pick: " + pick.label;
+    startBtn.setAttribute('href', buildUrl(pick, qCount, today));
+    var rPick = POOL[Math.floor(Math.random() * POOL.length)];
+    randBtn.setAttribute('href', buildUrl(rPick, qCount, 'mix'));
+
+    var st = loadStats();
+    streakEl.textContent = 'Streak: ' + (st.streak || 0) + 'd';
+    var rec = (st.history && st.history[today]) ? st.history[today] : null;
+    if (rec) {
+      statusEl.textContent = 'Completed today' + (rec.total ? (' — ' + rec.score + '/' + rec.total + ' (' + rec.pct + '%)') : ' ✓');
+      markBtn.textContent = 'Completed ✓';
+    } else {
+      statusEl.textContent = 'Not completed yet today. Opens directly in one-question-at-a-time Exam Mode.';
+      markBtn.textContent = 'Mark Done';
+    }
+  }
+
+  for (var i = 0; i < countBtns.length; i++) {
+    countBtns[i].addEventListener('click', function () {
+      qCount = parseInt(this.getAttribute('data-dcount'), 10) || 10;
+      for (var j = 0; j < countBtns.length; j++) {
+        countBtns[j].classList.toggle('active', countBtns[j] === this);
+      }
+      refresh();
+    });
+  }
+
+  markBtn.addEventListener('click', function () {
+    var st = loadStats();
+    if (!st.history) st.history = {};
+    if (!st.history[today]) {
+      st.history[today] = { score: 0, total: 0, pct: 0, exam: pick.label, ts: Date.now() };
+      if (st.lastDate) {
+        var diff = Math.round((new Date(today + 'T00:00:00') - new Date(st.lastDate + 'T00:00:00')) / 86400000);
+        st.streak = (diff === 1) ? ((st.streak || 0) + 1) : (diff === 0 ? (st.streak || 1) : 1);
+      } else {
+        st.streak = 1;
+      }
+      st.lastDate = today;
+      saveStats(st);
+    }
+    refresh();
+  });
+
+  refresh();
+})();
+</script>
 </body>
 </html>
