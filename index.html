@@ -2020,6 +2020,177 @@
 .ue-daily-btn.primary { background: #10b981; border-color: #10b981; color: #ffffff; }
 .ue-daily-status { margin-top: 8px; font-size: 12px; color: var(--text-2, var(--muted, #9ca3af)); }
 </style>
+<style id="ue-install-guard-css">
+html.ue-is-installed #installBtn {
+  display: none !important;
+}
+</style>
+<style id="ue-tasks-css">
+.ue-tasks-card {
+  background: var(--surface, #161b22);
+  border: 1px solid var(--border, #232830);
+  border-left: 4px solid #3b82f6;
+  border-radius: 0 12px 12px 0;
+  padding: 14px 16px;
+  margin: 0 0 18px;
+}
+.ue-tasks-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.ue-tasks-title {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--text, #f3f4f6);
+}
+.ue-tasks-sub {
+  font-size: 12px;
+  color: var(--text-2, var(--muted, #9ca3af));
+  margin-top: 2px;
+}
+.ue-tasks-checkin {
+  padding: 10px 12px;
+  border-radius: 0 10px 10px 0;
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  border-left: 3px solid #3b82f6;
+  background: rgba(59, 130, 246, 0.08);
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text, #f3f4f6);
+  margin-bottom: 10px;
+}
+.ue-tasks-checkin strong { color: #3b82f6; }
+.ue-tasks-checkin.urgent {
+  border-color: rgba(239, 68, 68, 0.45);
+  border-left-color: #ef4444;
+  background: rgba(239, 68, 68, 0.09);
+}
+.ue-tasks-checkin.urgent strong { color: #ef4444; }
+.ue-tasks-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.ue-tfilter-btn {
+  border: 1px solid var(--border, #232830);
+  background: transparent;
+  color: var(--text-2, var(--muted, #9ca3af));
+  border-radius: 999px;
+  padding: 5px 11px;
+  font: 600 11.5px/1 system-ui, -apple-system, sans-serif;
+  cursor: pointer;
+}
+.ue-tfilter-btn.active {
+  background: #3b82f6;
+  border-color: #3b82f6;
+  color: #ffffff;
+}
+.ue-tbtn {
+  border: 1px solid var(--border, #232830);
+  background: transparent;
+  color: var(--text, #f3f4f6);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font: 700 12px/1 system-ui, -apple-system, sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ue-tbtn.primary {
+  background: #10b981;
+  border-color: #10b981;
+  color: #ffffff;
+}
+.ue-tbtn.danger {
+  color: #ef4444;
+  border-color: rgba(239, 68, 68, 0.4);
+}
+.ue-task-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border, #232830);
+  background: var(--bg, rgba(0, 0, 0, 0.14));
+}
+.ue-task-form[hidden] { display: none !important; }
+.ue-task-form .ue-full { grid-column: 1 / -1; }
+.ue-task-field label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-2, var(--muted, #9ca3af));
+  margin-bottom: 3px;
+}
+.ue-task-field input,
+.ue-task-field select,
+.ue-task-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--border, #232830);
+  background: var(--surface, #161b22);
+  color: var(--text, #f3f4f6);
+  border-radius: 8px;
+  padding: 7px 9px;
+  font: 500 12.5px/1.3 system-ui, -apple-system, sans-serif;
+}
+.ue-task-field textarea { resize: vertical; min-height: 50px; }
+.ue-task-list { display: flex; flex-direction: column; gap: 8px; }
+.ue-task-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 0 10px 10px 0;
+  border: 1px solid var(--border, #232830);
+  border-left: 4px solid #3b82f6;
+  background: var(--bg, rgba(0, 0, 0, 0.10));
+}
+.ue-task-item.overdue { border-left-color: #ef4444; }
+.ue-task-item.today { border-left-color: #f59e0b; }
+.ue-task-item.tomorrow { border-left-color: #10b981; }
+.ue-task-item.done { opacity: 0.62; border-left-color: #6b7280; }
+.ue-task-check {
+  width: 18px; height: 18px; margin-top: 2px; accent-color: #10b981; flex-shrink: 0; cursor: pointer;
+}
+.ue-task-body { flex: 1; min-width: 0; }
+.ue-task-row1 {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 3px;
+}
+.ue-task-name {
+  font-size: 13.5px; font-weight: 700; color: var(--text, #f3f4f6); word-break: break-word;
+}
+.ue-task-item.done .ue-task-name { text-decoration: line-through; }
+.ue-badge-due {
+  font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+  background: rgba(59, 130, 246, 0.15); color: #3b82f6;
+}
+.ue-badge-due.overdue { background: rgba(239, 68, 68, 0.16); color: #ef4444; }
+.ue-badge-due.today { background: rgba(245, 158, 11, 0.18); color: #d97706; }
+.ue-badge-due.tomorrow { background: rgba(16, 185, 129, 0.16); color: #10b981; }
+.ue-task-meta {
+  font-size: 11.5px; color: var(--text-2, var(--muted, #9ca3af)); line-height: 1.35;
+}
+.ue-task-note {
+  font-size: 11.5px; color: var(--text-2, var(--muted, #9ca3af)); margin-top: 3px;
+}
+.ue-task-actions {
+  display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px;
+}
+.ue-task-empty {
+  font-size: 12.5px; color: var(--text-2, var(--muted, #9ca3af)); text-align: center; padding: 10px 6px;
+}
+@media (max-width: 440px) {
+  .ue-task-form { grid-template-columns: 1fr; }
+}
+</style>
 </head>
 <body>
   <header class="app-header">
@@ -2082,6 +2253,90 @@
       </div>
       <div class="ue-daily-status" id="ueDailyStatusLine"></div>
     </section>
+
+    <section class="ue-tasks-card" id="ueStudentTasksCard" aria-label="Student Tasks and Deadlines">
+      <div class="ue-tasks-head">
+        <div>
+          <h2 class="ue-tasks-title">Tasks &amp; Deadlines &middot; የቤት ስራ እና አሳይመንት</h2>
+          <div class="ue-tasks-sub" id="ueTasksSummary">Homework, assignments, projects &amp; reminders</div>
+        </div>
+        <button type="button" class="ue-tbtn primary" id="ueToggleTaskFormBtn">+ Add Task</button>
+      </div>
+
+      <div class="ue-tasks-checkin" id="ueTasksCheckin"></div>
+
+      <form class="ue-task-form" id="ueTaskForm" hidden>
+        <input type="hidden" id="ueTaskId" value="">
+        <div class="ue-task-field ue-full">
+          <label for="ueTaskTitle">Title (e.g., Web Design Module II)</label>
+          <input id="ueTaskTitle" type="text" required placeholder="What is due?">
+        </div>
+        <div class="ue-task-field">
+          <label for="ueTaskType">Type</label>
+          <select id="ueTaskType">
+            <option value="Homework">Homework (የቤት ስራ)</option>
+            <option value="Assignment">Assignment (አሳይመንት)</option>
+            <option value="Project">Project</option>
+            <option value="Quiz">Quiz</option>
+            <option value="Group Work">Group Work</option>
+            <option value="Reminder">Reminder</option>
+          </select>
+        </div>
+        <div class="ue-task-field">
+          <label for="ueTaskSubject">Subject</label>
+          <select id="ueTaskSubject">
+            <option value="Math">Math</option>
+            <option value="Physics">Physics</option>
+            <option value="Chemistry">Chemistry</option>
+            <option value="Biology">Biology</option>
+            <option value="English">English</option>
+            <option value="SAT">SAT</option>
+            <option value="Agriculture">Agriculture</option>
+            <option value="IT">IT</option>
+            <option value="Web Design">Web Design</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="ue-task-field">
+          <label for="ueTaskDue">Due Date</label>
+          <input id="ueTaskDue" type="date" required>
+        </div>
+        <div class="ue-task-field">
+          <label for="ueTaskRemind">Remind me</label>
+          <select id="ueTaskRemind">
+            <option value="1">1 day before (በዋዜማው)</option>
+            <option value="0">Same day</option>
+            <option value="2">2 days before</option>
+            <option value="3">3 days before</option>
+          </select>
+        </div>
+        <div class="ue-task-field ue-full">
+          <label for="ueTaskPriority">Priority</label>
+          <select id="ueTaskPriority">
+            <option value="Urgent">Urgent</option>
+            <option value="Normal" selected>Normal</option>
+            <option value="Low">Low</option>
+          </select>
+        </div>
+        <div class="ue-task-field ue-full">
+          <label for="ueTaskNote">Note (optional)</label>
+          <textarea id="ueTaskNote" placeholder="Pages, group members, submission details..."></textarea>
+        </div>
+        <div class="ue-full" style="display:flex;gap:8px;justify-content:flex-end;">
+          <button type="button" class="ue-tbtn" id="ueCancelTaskBtn">Cancel</button>
+          <button type="submit" class="ue-tbtn primary" id="ueSaveTaskBtn">Save Task</button>
+        </div>
+      </form>
+
+      <div class="ue-tasks-filters" role="group" aria-label="Task filter">
+        <button type="button" class="ue-tfilter-btn active" data-tfilter="active">Active</button>
+        <button type="button" class="ue-tfilter-btn" data-tfilter="soon">Today &amp; Tomorrow</button>
+        <button type="button" class="ue-tfilter-btn" data-tfilter="done">Done</button>
+      </div>
+
+      <div class="ue-task-list" id="ueTaskList"></div>
+    </section>
+
 <section id="viewHome" class="view active" aria-label="Home">
       <!-- Live Countdown Widget -->
       <div class="countdown-card">
@@ -5277,6 +5532,298 @@
   });
 
   refresh();
+})();
+</script>
+
+<script id="ue-install-guard-js">
+(function () {
+  var sessionInstalled = false;
+  function isInstalledContext() {
+    if (sessionInstalled) return true;
+    try {
+      if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
+      if (window.matchMedia && window.matchMedia('(display-mode: minimal-ui)').matches) return true;
+    } catch (e) {}
+    if (window.navigator && window.navigator.standalone === true) return true;
+    if (document.referrer && document.referrer.indexOf('android-app://') === 0) return true;
+    if (/UnitExamsAPK/i.test(navigator.userAgent || '')) return true;
+    if (typeof window.UnitExamsNative !== 'undefined') return true;
+    try {
+      if (sessionStorage.getItem('unitexams-installed-session') === '1') return true;
+    } catch (e) {}
+    return false;
+  }
+
+  function applyInstallState() {
+    var btn = document.getElementById('installBtn');
+    var hidden = isInstalledContext();
+    document.documentElement.classList.toggle('ue-is-installed', hidden);
+    if (btn && hidden) btn.style.display = 'none';
+  }
+
+  applyInstallState();
+  window.addEventListener('DOMContentLoaded', applyInstallState);
+  window.addEventListener('appinstalled', function () {
+    sessionInstalled = true;
+    try {
+      sessionStorage.setItem('unitexams-installed-session', '1');
+      localStorage.setItem('unitexams-installed', '1');
+    } catch (e) {}
+    applyInstallState();
+  });
+  try {
+    if (window.matchMedia) {
+      var mq = window.matchMedia('(display-mode: standalone)');
+      if (mq.addEventListener) mq.addEventListener('change', applyInstallState);
+    }
+  } catch (e) {}
+})();
+</script>
+<script id="ue-tasks-js">
+(function () {
+  var TASKS_KEY = 'unitexams-student-tasks';
+  var filter = 'active';
+  var tasks = [];
+
+  function syncNative() {
+    try {
+      window.UnitExamsNative && window.UnitExamsNative.syncTasks(JSON.stringify(tasks));
+    } catch (e) {}
+  }
+
+  function loadTasks() {
+    try {
+      var raw = localStorage.getItem(TASKS_KEY);
+      tasks = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(tasks)) tasks = [];
+    } catch (e) {
+      tasks = [];
+    }
+    syncNative();
+  }
+
+  function saveTasks() {
+    try { localStorage.setItem(TASKS_KEY, JSON.stringify(tasks)); } catch (e) {}
+    syncNative();
+  }
+
+  function todayStr() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  function daysUntil(dateStr) {
+    if (!dateStr) return 9999;
+    var t0 = new Date(todayStr() + 'T00:00:00');
+    var t1 = new Date(dateStr + 'T00:00:00');
+    return Math.round((t1 - t0) / 86400000);
+  }
+
+  function dueInfo(dateStr) {
+    var d = daysUntil(dateStr);
+    if (d < 0) return { cls: 'overdue', label: 'Overdue (' + Math.abs(d) + 'd)' };
+    if (d === 0) return { cls: 'today', label: 'Due Today' };
+    if (d === 1) return { cls: 'tomorrow', label: 'Due Tomorrow' };
+    return { cls: 'later', label: 'In ' + d + ' days' };
+  }
+
+  function esc(str) {
+    return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  var toggleBtn = document.getElementById('ueToggleTaskFormBtn');
+  var form = document.getElementById('ueTaskForm');
+  var cancelBtn = document.getElementById('ueCancelTaskBtn');
+  var idEl = document.getElementById('ueTaskId');
+  var titleEl = document.getElementById('ueTaskTitle');
+  var typeEl = document.getElementById('ueTaskType');
+  var subjEl = document.getElementById('ueTaskSubject');
+  var dueEl = document.getElementById('ueTaskDue');
+  var remindEl = document.getElementById('ueTaskRemind');
+  var prioEl = document.getElementById('ueTaskPriority');
+  var noteEl = document.getElementById('ueTaskNote');
+  var listEl = document.getElementById('ueTaskList');
+  var checkinEl = document.getElementById('ueTasksCheckin');
+  var summaryEl = document.getElementById('ueTasksSummary');
+  var filterBtns = document.querySelectorAll('[data-tfilter]');
+
+  function openForm(task) {
+    form.hidden = false;
+    toggleBtn.textContent = 'Close';
+    if (task) {
+      idEl.value = task.id;
+      titleEl.value = task.title || '';
+      typeEl.value = task.type || 'Homework';
+      subjEl.value = task.subject || 'Other';
+      dueEl.value = task.due || todayStr();
+      remindEl.value = String(task.remindDays != null ? task.remindDays : 1);
+      prioEl.value = task.priority || 'Normal';
+      noteEl.value = task.note || '';
+    } else {
+      idEl.value = '';
+      titleEl.value = '';
+      typeEl.value = 'Homework';
+      subjEl.value = 'Math';
+      dueEl.value = todayStr();
+      remindEl.value = '1';
+      prioEl.value = 'Normal';
+      noteEl.value = '';
+    }
+    titleEl.focus();
+  }
+
+  function closeForm() {
+    form.hidden = true;
+    toggleBtn.textContent = '+ Add Task';
+    idEl.value = '';
+  }
+
+  toggleBtn.addEventListener('click', function () {
+    if (form.hidden) openForm(null);
+    else closeForm();
+  });
+  cancelBtn.addEventListener('click', closeForm);
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var title = titleEl.value.trim();
+    if (!title) return;
+    var item = {
+      id: idEl.value || ('t_' + Date.now() + '_' + Math.floor(Math.random() * 1000)),
+      title: title,
+      type: typeEl.value,
+      subject: subjEl.value,
+      due: dueEl.value || todayStr(),
+      remindDays: parseInt(remindEl.value, 10) || 0,
+      priority: prioEl.value,
+      note: noteEl.value.trim(),
+      done: false,
+      updatedAt: Date.now()
+    };
+    var existingIdx = -1;
+    for (var i = 0; i < tasks.length; i++) {
+      if (tasks[i].id === item.id) { existingIdx = i; break; }
+    }
+    if (existingIdx !== -1) {
+      item.done = !!tasks[existingIdx].done;
+      tasks[existingIdx] = item;
+    } else {
+      tasks.push(item);
+    }
+    saveTasks();
+    closeForm();
+    render();
+  });
+
+  for (var i = 0; i < filterBtns.length; i++) {
+    filterBtns[i].addEventListener('click', function () {
+      filter = this.getAttribute('data-tfilter');
+      for (var j = 0; j < filterBtns.length; j++) {
+        filterBtns[j].classList.toggle('active', filterBtns[j] === this);
+      }
+      render();
+    });
+  }
+
+  function render() {
+    var activeCount = tasks.filter(function (t) { return !t.done; }).length;
+    var urgentSoon = tasks.filter(function (t) { return !t.done && daysUntil(t.due) <= 1; })
+      .sort(function (a, b) { return daysUntil(a.due) - daysUntil(b.due); });
+
+    summaryEl.textContent = activeCount + ' active · ' + urgentSoon.length + ' due today/tomorrow';
+
+    // Daily Check-in Prompt Banner
+    if (urgentSoon.length > 0) {
+      var names = urgentSoon.slice(0, 3).map(function (t) {
+        return esc(t.title) + ' (' + dueInfo(t.due).label + ')';
+      }).join(' · ');
+      checkinEl.className = 'ue-tasks-checkin urgent';
+      checkinEl.innerHTML = '<strong>ዛሬ / ነገ ምን ስራ አለብህ?</strong> — ' + names +
+        (urgentSoon.length > 3 ? ' + ' + (urgentSoon.length - 3) + ' more' : '');
+    } else {
+      checkinEl.className = 'ue-tasks-checkin';
+      checkinEl.innerHTML = '<strong>ዛሬ / ነገ ምን ስራ አለብህ?</strong> — All clear! Tap <b>+ Add Task</b> to track homework or assignments.';
+    }
+
+    var shown = tasks.slice().filter(function (t) {
+      if (filter === 'done') return !!t.done;
+      if (filter === 'soon') return !t.done && daysUntil(t.due) <= 1;
+      return !t.done;
+    }).sort(function (a, b) {
+      var d = daysUntil(a.due) - daysUntil(b.due);
+      if (d !== 0) return d;
+      var pOrder = { Urgent: 0, Normal: 1, Low: 2 };
+      return (pOrder[a.priority] || 1) - (pOrder[b.priority] || 1);
+    });
+
+    if (!shown.length) {
+      listEl.innerHTML = '<div class="ue-task-empty">' +
+        (filter === 'done' ? 'No completed tasks yet.' : 'No tasks in this view.') +
+        '</div>';
+      return;
+    }
+
+    listEl.innerHTML = shown.map(function (t) {
+      var info = dueInfo(t.due);
+      var itemCls = 'ue-task-item ' + (t.done ? 'done' : info.cls);
+      return '<div class="' + itemCls + '" data-tid="' + esc(t.id) + '">' +
+        '<input type="checkbox" class="ue-task-check" ' + (t.done ? 'checked' : '') + ' aria-label="Mark complete">' +
+        '<div class="ue-task-body">' +
+          '<div class="ue-task-row1">' +
+            '<span class="ue-task-name">' + esc(t.title) + '</span>' +
+            '<span class="ue-badge-due ' + (t.done ? '' : info.cls) + '">' + (t.done ? 'Done' : info.label) + '</span>' +
+          '</div>' +
+          '<div class="ue-task-meta">' +
+            esc(t.type) + ' · ' + esc(t.subject) + ' · Due ' + esc(t.due) +
+            (t.priority === 'Urgent' ? ' · <b>Urgent</b>' : '') +
+            ' · Remind ' + (t.remindDays === 0 ? 'same day' : t.remindDays + 'd before') +
+          '</div>' +
+          (t.note ? '<div class="ue-task-note">' + esc(t.note) + '</div>' : '') +
+          '<div class="ue-task-actions">' +
+            '<button type="button" class="ue-tbtn" data-tact="edit">Edit</button>' +
+            '<button type="button" class="ue-tbtn danger" data-tact="delete">Delete</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  listEl.addEventListener('change', function (e) {
+    if (!e.target.classList.contains('ue-task-check')) return;
+    var row = e.target.closest('[data-tid]');
+    if (!row) return;
+    var tid = row.getAttribute('data-tid');
+    for (var i = 0; i < tasks.length; i++) {
+      if (tasks[i].id === tid) {
+        tasks[i].done = e.target.checked;
+        tasks[i].updatedAt = Date.now();
+        break;
+      }
+    }
+    saveTasks();
+    render();
+  });
+
+  listEl.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-tact]');
+    if (!btn) return;
+    var row = btn.closest('[data-tid]');
+    if (!row) return;
+    var tid = row.getAttribute('data-tid');
+    var act = btn.getAttribute('data-tact');
+    if (act === 'edit') {
+      for (var i = 0; i < tasks.length; i++) {
+        if (tasks[i].id === tid) { openForm(tasks[i]); break; }
+      }
+    } else if (act === 'delete') {
+      tasks = tasks.filter(function (t) { return t.id !== tid; });
+      saveTasks();
+      render();
+    }
+  });
+
+  loadTasks();
+  render();
 })();
 </script>
 </body>

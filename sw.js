@@ -1,5 +1,5 @@
-/* UnitExams Service Worker v16 (One-Question Exam Mode + Daily Exam 10 Qs) (Restored Original Hub + 26 Unified Notebooks) */
-const SHELL_CACHE = 'unitexams-shell-v16';
+/* UnitExams Service Worker v17 (Install Guard + Student Tasks Planner) (One-Question Exam Mode + Daily Exam 10 Qs) (Restored Original Hub + 26 Unified Notebooks) */
+const SHELL_CACHE = 'unitexams-shell-v17';
 const EXAMS_CACHE = 'unitexams-exams-v5';
 
 const SHELL_ASSETS = [
