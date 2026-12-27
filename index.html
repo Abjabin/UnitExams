@@ -1,3 +1,4 @@
+<!-- © 2026 Abebe Endalamaw (Joab). All Rights Reserved. Unauthorized copying or redistribution prohibited. -->
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
@@ -2191,6 +2192,28 @@ html.ue-is-installed #installBtn {
   .ue-task-form { grid-template-columns: 1fr; }
 }
 </style>
+<meta name="author" content="Abebe Endalamaw (Joab)">
+<meta name="copyright" content="© 2026 Abebe Endalamaw (Joab). All Rights Reserved.">
+<style id="ue-copyright-css">
+/* UnitExams — © 2026 Abebe Endalamaw (Joab). All Rights Reserved. */
+#viewHome #ueDailyExamCard,
+#viewHome #ueStudentTasksCard {
+  display: block !important;
+  visibility: visible !important;
+}
+html, body {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+input, textarea, select, [contenteditable="true"], .ue-allow-select {
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  user-select: text !important;
+  -webkit-touch-callout: default !important;
+}
+</style>
 </head>
 <body>
   <header class="app-header">
@@ -2232,7 +2255,12 @@ html.ue-is-installed #installBtn {
 
     <!-- HOME TAB -->
     
-    <section class="ue-daily-card" id="ueDailyExamCard" aria-label="Daily Exam">
+    
+
+    
+
+<section id="viewHome" class="view active" aria-label="Home">
+      <section class="ue-daily-card" id="ueDailyExamCard" aria-label="Daily Exam">
       <div class="ue-daily-top">
         <div>
           <h2 class="ue-daily-title">Daily Exam &middot; የየዕለት ፈተና</h2>
@@ -2254,7 +2282,7 @@ html.ue-is-installed #installBtn {
       <div class="ue-daily-status" id="ueDailyStatusLine"></div>
     </section>
 
-    <section class="ue-tasks-card" id="ueStudentTasksCard" aria-label="Student Tasks and Deadlines">
+      <section class="ue-tasks-card" id="ueStudentTasksCard" aria-label="Student Tasks and Deadlines">
       <div class="ue-tasks-head">
         <div>
           <h2 class="ue-tasks-title">Tasks &amp; Deadlines &middot; የቤት ስራ እና አሳይመንት</h2>
@@ -2337,7 +2365,6 @@ html.ue-is-installed #installBtn {
       <div class="ue-task-list" id="ueTaskList"></div>
     </section>
 
-<section id="viewHome" class="view active" aria-label="Home">
       <!-- Live Countdown Widget -->
       <div class="countdown-card">
         <div class="cd-top">
@@ -2924,7 +2951,7 @@ html.ue-is-installed #installBtn {
       </div>
     </section>
   
-    <div class="dev-credit" style="text-align:center;font-size:12px;color:var(--muted, var(--text-2));padding:18px 16px 6px;letter-spacing:0.02em;opacity:0.9;">Developed by Abebe Endalamaw (Joab)</div>
+    <div class="dev-credit" style="text-align:center;font-size:12px;color:var(--muted, var(--text-2));padding:18px 16px 6px;letter-spacing:0.02em;opacity:0.9;">© 2026 Developed by Abebe Endalamaw (Joab) · All Rights Reserved</div>
   </main>
 
   <!-- Fixed 4-Tab Bottom Navigation Bar -->
@@ -5824,6 +5851,36 @@ html.ue-is-installed #installBtn {
 
   loadTasks();
   render();
+})();
+</script>
+
+<script id="ue-copyright-js">
+(function () {
+  function isEditable(el) {
+    if (!el) return false;
+    var tag = (el.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select') return true;
+    if (el.isContentEditable) return true;
+    return !!(el.closest && el.closest('input, textarea, select, [contenteditable="true"]'));
+  }
+
+  ['contextmenu', 'copy', 'cut', 'dragstart'].forEach(function (ev) {
+    document.addEventListener(ev, function (e) {
+      if (!isEditable(e.target)) {
+        e.preventDefault();
+      }
+    });
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && (k === 'u' || k === 's' || k === 'p')) {
+      e.preventDefault();
+    }
+    if ((e.ctrlKey || e.metaKey) && (k === 'c' || k === 'x') && !isEditable(e.target)) {
+      e.preventDefault();
+    }
+  });
 })();
 </script>
 </body>
