@@ -41,7 +41,7 @@ jobs:
             unzip -o UnitExams_Android_APK_Builder.zip "android/*" -d .
           fi
 
-      - name: Install UnitExams Sunset Glass Widgets (4x2 Hero & 4x1 Slim)
+      - name: Install UnitExams Sunset Glass Widgets (Fixed ESSLCE + 2 Editable Slots)
         run: |
           python3 - << 'EOF'
           import os
@@ -101,7 +101,7 @@ jobs:
           for sub in ("drawable", "layout", "xml", "values"):
               os.makedirs(os.path.join(res_root, sub), exist_ok=True)
 
-          # 2. Write 4x2 Hero Widget Java Provider (Day 7 / 21 on Dec 27, 2026)
+          # 2. Write 4x2 Hero Widget Java Provider (Fixed ESSLCE + 2 Editable Custom Slots)
           hero_java = f"""package {pkg};
 
           import android.app.PendingIntent;
@@ -110,11 +110,12 @@ jobs:
           import android.content.ComponentName;
           import android.content.Context;
           import android.content.Intent;
+          import android.content.SharedPreferences;
+          import android.view.View;
           import android.widget.RemoteViews;
 
           import java.util.Calendar;
           import java.util.Locale;
-          import java.util.TimeZone;
 
           {r_import_line}
           public class UnitExamsWidgetProvider extends AppWidgetProvider {{
@@ -122,10 +123,35 @@ jobs:
               public static final String ACTION_REFRESH = "{refresh_action}";
               public static final String EXTRA_TARGET_HASH = "target_hash";
 
-              private static final int TARGET_YEAR = 2027;
-              private static final int TARGET_MONTH = Calendar.JANUARY;
-              private static final int TARGET_DAY = 11;
-              private static final int PLAN_TOTAL_DAYS = 21;
+              public static final String PREFS_NAME = "unitexams_widget_prefs";
+
+              // Editable Slot 1 (default ON: Model Exam)
+              public static final String KEY_SLOT1_NAME = "slot1_name";
+              public static final String KEY_SLOT1_YEAR = "slot1_year";
+              public static final String KEY_SLOT1_MONTH = "slot1_month"; // 0-indexed
+              public static final String KEY_SLOT1_DAY = "slot1_day";
+              public static final String DEFAULT_SLOT1_NAME = "Model Exam";
+              public static final int DEFAULT_SLOT1_YEAR = 2027;
+              public static final int DEFAULT_SLOT1_MONTH = Calendar.JANUARY;
+              public static final int DEFAULT_SLOT1_DAY = 11;
+
+              // Editable Slot 2 (optional, default OFF)
+              public static final String KEY_SLOT2_ENABLED = "slot2_enabled";
+              public static final String KEY_SLOT2_NAME = "slot2_name";
+              public static final String KEY_SLOT2_YEAR = "slot2_year";
+              public static final String KEY_SLOT2_MONTH = "slot2_month"; // 0-indexed
+              public static final String KEY_SLOT2_DAY = "slot2_day";
+              public static final String DEFAULT_SLOT2_NAME = "Mid Exam";
+              public static final int DEFAULT_SLOT2_YEAR = 2027;
+              public static final int DEFAULT_SLOT2_MONTH = Calendar.MARCH;
+              public static final int DEFAULT_SLOT2_DAY = 15;
+
+              // FIXED National Exam (ESSLCE 2019): 2027-06-21 (ሰኔ 14, 2019 ዓ.ም.)
+              public static final int ESSLCE_YEAR = 2027;
+              public static final int ESSLCE_MONTH = Calendar.JUNE;
+              public static final int ESSLCE_DAY = 21;
+
+              public static final int PLAN_TOTAL_DAYS = 21;
 
               private static final String[] GREG_MONTHS = {{
                   "Jan", "Feb", "Mar", "Apr", "May", "Jun",
@@ -149,34 +175,132 @@ jobs:
                   super.onReceive(context, intent);
                   String action = intent != null ? intent.getAction() : null;
                   if (ACTION_REFRESH.equals(action)
+                          || AppWidgetManager.ACTION_APPWIDGET_UPDATE.equals(action)
                           || Intent.ACTION_DATE_CHANGED.equals(action)
                           || Intent.ACTION_TIME_CHANGED.equals(action)
                           || Intent.ACTION_TIMEZONE_CHANGED.equals(action)) {{
-                      AppWidgetManager manager = AppWidgetManager.getInstance(context);
-                      ComponentName thisWidget = new ComponentName(context, UnitExamsWidgetProvider.class);
-                      for (int id : manager.getAppWidgetIds(thisWidget)) {{
-                          updateWidget(context, manager, id);
-                      }}
+                      updateAllWidgets(context);
                   }}
+              }}
+
+              public static void updateAllWidgets(Context context) {{
+                  AppWidgetManager manager = AppWidgetManager.getInstance(context);
+                  ComponentName heroComp = new ComponentName(context, UnitExamsWidgetProvider.class);
+                  for (int id : manager.getAppWidgetIds(heroComp)) {{
+                      updateWidget(context, manager, id);
+                  }}
+                  ComponentName slimComp = new ComponentName(context, UnitExamsSlimWidgetProvider.class);
+                  for (int id : manager.getAppWidgetIds(slimComp)) {{
+                      UnitExamsSlimWidgetProvider.updateWidget(context, manager, id);
+                  }}
+              }}
+
+              public static String getSlot1Name(Context context) {{
+                  String s = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                          .getString(KEY_SLOT1_NAME, DEFAULT_SLOT1_NAME);
+                  return (s == null || s.trim().isEmpty()) ? DEFAULT_SLOT1_NAME : s.trim();
+              }}
+
+              public static int[] getSlot1Date(Context context) {{
+                  SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+                  return new int[]{{
+                      prefs.getInt(KEY_SLOT1_YEAR, DEFAULT_SLOT1_YEAR),
+                      prefs.getInt(KEY_SLOT1_MONTH, DEFAULT_SLOT1_MONTH),
+                      prefs.getInt(KEY_SLOT1_DAY, DEFAULT_SLOT1_DAY)
+                  }};
+              }}
+
+              public static boolean isSlot2Enabled(Context context) {{
+                  return context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                          .getBoolean(KEY_SLOT2_ENABLED, false);
+              }}
+
+              public static String getSlot2Name(Context context) {{
+                  String s = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                          .getString(KEY_SLOT2_NAME, DEFAULT_SLOT2_NAME);
+                  return (s == null || s.trim().isEmpty()) ? DEFAULT_SLOT2_NAME : s.trim();
+              }}
+
+              public static int[] getSlot2Date(Context context) {{
+                  SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+                  return new int[]{{
+                      prefs.getInt(KEY_SLOT2_YEAR, DEFAULT_SLOT2_YEAR),
+                      prefs.getInt(KEY_SLOT2_MONTH, DEFAULT_SLOT2_MONTH),
+                      prefs.getInt(KEY_SLOT2_DAY, DEFAULT_SLOT2_DAY)
+                  }};
+              }}
+
+              public static void saveSlots(Context context,
+                                           String s1Name, int s1y, int s1m, int s1d,
+                                           boolean s2Enabled, String s2Name, int s2y, int s2m, int s2d) {{
+                  String n1 = (s1Name == null || s1Name.trim().isEmpty()) ? DEFAULT_SLOT1_NAME : s1Name.trim();
+                  String n2 = (s2Name == null || s2Name.trim().isEmpty()) ? DEFAULT_SLOT2_NAME : s2Name.trim();
+                  context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                          .edit()
+                          .putString(KEY_SLOT1_NAME, n1)
+                          .putInt(KEY_SLOT1_YEAR, s1y)
+                          .putInt(KEY_SLOT1_MONTH, s1m)
+                          .putInt(KEY_SLOT1_DAY, s1d)
+                          .putBoolean(KEY_SLOT2_ENABLED, s2Enabled)
+                          .putString(KEY_SLOT2_NAME, n2)
+                          .putInt(KEY_SLOT2_YEAR, s2y)
+                          .putInt(KEY_SLOT2_MONTH, s2m)
+                          .putInt(KEY_SLOT2_DAY, s2d)
+                          .apply();
               }}
 
               public static void updateWidget(Context context, AppWidgetManager appWidgetManager, int appWidgetId) {{
                   RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_unitexams);
 
                   Calendar now = Calendar.getInstance();
-                  int daysLeft = Math.max(0, computeDaysLeft(now));
-                  // Inclusive 1-indexed study day: Dec 27, 2026 (15 days left) => Day 7 / 21 (33%)
-                  int currentDay = Math.max(1, Math.min(PLAN_TOTAL_DAYS, PLAN_TOTAL_DAYS - daysLeft + 1));
+                  String s1Name = getSlot1Name(context);
+                  int[] s1 = getSlot1Date(context);
+                  int s1Days = Math.max(0, computeDaysTo(now, s1[0], s1[1], s1[2]));
+
+                  int esslceDays = Math.max(0, computeDaysTo(now, ESSLCE_YEAR, ESSLCE_MONTH, ESSLCE_DAY));
+
+                  // Inclusive 1-indexed study day based on Slot 1: Dec 27, 2026 (15 days left) => Day 7 / 21 (33%)
+                  int currentDay = Math.max(1, Math.min(PLAN_TOTAL_DAYS, PLAN_TOTAL_DAYS - s1Days + 1));
                   int percent = Math.round((currentDay * 100f) / PLAN_TOTAL_DAYS);
 
-                  views.setTextViewText(R.id.tv_today_date, formatDualDate(now));
-                  views.setTextViewText(R.id.tv_days_left, String.valueOf(daysLeft));
-                  views.setTextViewText(R.id.tv_days_unit, daysLeft == 1 ? "day left" : "days left");
+                  views.setTextViewText(R.id.tv_today_date, formatDualShort(now.get(Calendar.YEAR), now.get(Calendar.MONTH), now.get(Calendar.DAY_OF_MONTH)));
+
+                  // Slot 1 (Editable)
+                  views.setTextViewText(R.id.tv_model_title, s1Name.toUpperCase(Locale.US) + " ✎");
+                  views.setTextViewText(R.id.tv_model_days, String.valueOf(s1Days));
+                  views.setTextViewText(R.id.tv_model_unit, s1Days == 1 ? "day" : "days");
+                  views.setTextViewText(R.id.tv_model_date_label, formatDualShort(s1[0], s1[1], s1[2]));
+
+                  // Fixed ESSLCE National Exam
+                  views.setTextViewText(R.id.tv_esslce_days, String.valueOf(esslceDays));
+                  views.setTextViewText(R.id.tv_esslce_unit, esslceDays == 1 ? "day" : "days");
+                  views.setTextViewText(R.id.tv_esslce_date_label, formatDualShort(ESSLCE_YEAR, ESSLCE_MONTH, ESSLCE_DAY));
+
+                  // Optional Slot 2 (only visible when toggled ON)
+                  PendingIntent cfgPi = createConfigIntent(context, appWidgetId, 150);
+                  if (isSlot2Enabled(context)) {{
+                      String s2Name = getSlot2Name(context);
+                      int[] s2 = getSlot2Date(context);
+                      int s2Days = Math.max(0, computeDaysTo(now, s2[0], s2[1], s2[2]));
+                      views.setViewVisibility(R.id.row_slot2, View.VISIBLE);
+                      views.setTextViewText(R.id.tv_slot2_label,
+                              s2Name + "  ·  " + formatDualShort(s2[0], s2[1], s2[2]));
+                      views.setTextViewText(R.id.tv_slot2_days, s2Days + (s2Days == 1 ? " day" : " days"));
+                      views.setOnClickPendingIntent(R.id.row_slot2, cfgPi);
+                  }} else {{
+                      views.setViewVisibility(R.id.row_slot2, View.GONE);
+                  }}
+
                   views.setTextViewText(R.id.tv_plan_progress_text,
                           String.format(Locale.US, "Day %d / %d · %d%%", currentDay, PLAN_TOTAL_DAYS, percent));
                   views.setProgressBar(R.id.pb_study_plan, 100, percent, false);
 
+                  // Root opens app main hub
                   views.setOnClickPendingIntent(R.id.widget_root, createLaunchIntent(context, "", 100));
+                  // Countdown cards open WidgetConfigActivity directly for 1-tap editing
+                  views.setOnClickPendingIntent(R.id.card_model, cfgPi);
+                  views.setOnClickPendingIntent(R.id.card_esslce, cfgPi);
+                  // Quick-launch pills open MainActivity sections
                   views.setOnClickPendingIntent(R.id.btn_notes, createLaunchIntent(context, "#notes", 101));
                   views.setOnClickPendingIntent(R.id.btn_exams, createLaunchIntent(context, "#exams", 102));
                   views.setOnClickPendingIntent(R.id.btn_plan, createLaunchIntent(context, "#plan", 103));
@@ -184,7 +308,7 @@ jobs:
                   appWidgetManager.updateAppWidget(appWidgetId, views);
               }}
 
-              static int computeDaysLeft(Calendar now) {{
+              static int computeDaysTo(Calendar now, int year, int month0, int day) {{
                   Calendar startOfToday = (Calendar) now.clone();
                   startOfToday.set(Calendar.HOUR_OF_DAY, 0);
                   startOfToday.set(Calendar.MINUTE, 0);
@@ -192,34 +316,55 @@ jobs:
                   startOfToday.set(Calendar.MILLISECOND, 0);
 
                   Calendar target = Calendar.getInstance(now.getTimeZone());
-                  target.set(TARGET_YEAR, TARGET_MONTH, TARGET_DAY, 0, 0, 0);
+                  target.set(year, month0, day, 0, 0, 0);
                   target.set(Calendar.MILLISECOND, 0);
 
                   long diffMs = target.getTimeInMillis() - startOfToday.getTimeInMillis();
                   return (int) Math.round(diffMs / 86400000.0);
               }}
 
-              static String formatDualDate(Calendar now) {{
-                  String greg = GREG_MONTHS[now.get(Calendar.MONTH)] + " " + now.get(Calendar.DAY_OF_MONTH);
+              // Exact Gregorian -> Ethiopian conversion via Julian Day Number (works for ANY date)
+              public static int[] gregorianToEthiopian(int year, int month0, int day) {{
+                  int m = month0 + 1;
+                  int a = (14 - m) / 12;
+                  int yy = year + 4800 - a;
+                  int mm = m + 12 * a - 3;
+                  int jdn = day + (153 * mm + 2) / 5 + 365 * yy + yy / 4 - yy / 100 + yy / 400 - 32045;
 
-                  // 2019 EC anchor: Meskerem 1 = Sep 11, 2026
-                  Calendar meskerem1 = Calendar.getInstance(TimeZone.getDefault());
-                  meskerem1.set(2026, Calendar.SEPTEMBER, 11, 0, 0, 0);
-                  meskerem1.set(Calendar.MILLISECOND, 0);
+                  int r = (jdn - 1723856) % 1461;
+                  if (r < 0) r += 1461;
+                  int n = (r % 365) + 365 * (r / 1460);
+                  int ethYear = 4 * ((jdn - 1723856) / 1461) + (r / 365) - (r / 1460);
+                  int ethMonth = (n / 30) + 1;
+                  int ethDay = (n % 30) + 1;
+                  return new int[]{{ ethYear, ethMonth, ethDay }};
+              }}
 
-                  Calendar today0 = (Calendar) now.clone();
-                  today0.set(Calendar.HOUR_OF_DAY, 0);
-                  today0.set(Calendar.MINUTE, 0);
-                  today0.set(Calendar.SECOND, 0);
-                  today0.set(Calendar.MILLISECOND, 0);
+              public static String formatDualShort(int year, int month0, int day) {{
+                  int[] eth = gregorianToEthiopian(year, month0, day);
+                  String greg = GREG_MONTHS[month0] + " " + day;
+                  String ethName = ETH_MONTHS[Math.max(0, Math.min(12, eth[1] - 1))];
+                  return greg + " · " + ethName + " " + eth[2];
+              }}
 
-                  long diffDays = Math.round((today0.getTimeInMillis() - meskerem1.getTimeInMillis()) / 86400000.0);
-                  if (diffDays >= 0 && diffDays < 365) {{
-                      int monthIdx = (int) (diffDays / 30);
-                      int ethDay = (int) (diffDays % 30) + 1;
-                      return greg + " · " + ETH_MONTHS[monthIdx] + " " + ethDay;
-                  }}
-                  return greg;
+              public static String formatDualFull(int year, int month0, int day) {{
+                  int[] eth = gregorianToEthiopian(year, month0, day);
+                  String greg = GREG_MONTHS[month0] + " " + day + ", " + year;
+                  String ethName = ETH_MONTHS[Math.max(0, Math.min(12, eth[1] - 1))];
+                  return greg + "  (" + ethName + " " + eth[2] + ", " + eth[0] + " ዓ.ም.)";
+              }}
+
+              static PendingIntent createConfigIntent(Context context, int appWidgetId, int requestCode) {{
+                  Intent cfg = new Intent(context, WidgetConfigActivity.class);
+                  cfg.setAction(AppWidgetManager.ACTION_APPWIDGET_CONFIGURE);
+                  cfg.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId);
+                  cfg.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                  return PendingIntent.getActivity(
+                          context,
+                          requestCode + (appWidgetId % 50),
+                          cfg,
+                          PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+                  );
               }}
 
               static PendingIntent createLaunchIntent(Context context, String hash, int requestCode) {{
@@ -244,9 +389,9 @@ jobs:
           # 3. Write 4x1 Slim Pill Widget Java Provider
           slim_java = f"""package {pkg};
 
+          import android.app.PendingIntent;
           import android.appwidget.AppWidgetManager;
           import android.appwidget.AppWidgetProvider;
-          import android.content.ComponentName;
           import android.content.Context;
           import android.content.Intent;
           import android.widget.RemoteViews;
@@ -256,8 +401,6 @@ jobs:
 
           {r_import_line}
           public class UnitExamsSlimWidgetProvider extends AppWidgetProvider {{
-
-              private static final int PLAN_TOTAL_DAYS = 21;
 
               @Override
               public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {{
@@ -270,14 +413,11 @@ jobs:
               public void onReceive(Context context, Intent intent) {{
                   super.onReceive(context, intent);
                   String action = intent != null ? intent.getAction() : null;
-                  if (Intent.ACTION_DATE_CHANGED.equals(action)
+                  if (AppWidgetManager.ACTION_APPWIDGET_UPDATE.equals(action)
+                          || Intent.ACTION_DATE_CHANGED.equals(action)
                           || Intent.ACTION_TIME_CHANGED.equals(action)
                           || Intent.ACTION_TIMEZONE_CHANGED.equals(action)) {{
-                      AppWidgetManager manager = AppWidgetManager.getInstance(context);
-                      ComponentName thisWidget = new ComponentName(context, UnitExamsSlimWidgetProvider.class);
-                      for (int id : manager.getAppWidgetIds(thisWidget)) {{
-                          updateWidget(context, manager, id);
-                      }}
+                      UnitExamsWidgetProvider.updateAllWidgets(context);
                   }}
               }}
 
@@ -285,22 +425,399 @@ jobs:
                   RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_unitexams_slim);
 
                   Calendar now = Calendar.getInstance();
-                  int daysLeft = Math.max(0, UnitExamsWidgetProvider.computeDaysLeft(now));
-                  int currentDay = Math.max(1, Math.min(PLAN_TOTAL_DAYS, PLAN_TOTAL_DAYS - daysLeft + 1));
-                  int percent = Math.round((currentDay * 100f) / PLAN_TOTAL_DAYS);
+                  String s1Name = UnitExamsWidgetProvider.getSlot1Name(context);
+                  int[] s1 = UnitExamsWidgetProvider.getSlot1Date(context);
+                  int s1Days = Math.max(0, UnitExamsWidgetProvider.computeDaysTo(now, s1[0], s1[1], s1[2]));
+                  int esslceDays = Math.max(0, UnitExamsWidgetProvider.computeDaysTo(
+                          now, UnitExamsWidgetProvider.ESSLCE_YEAR,
+                          UnitExamsWidgetProvider.ESSLCE_MONTH,
+                          UnitExamsWidgetProvider.ESSLCE_DAY));
 
-                  views.setTextViewText(R.id.tv_slim_days, daysLeft + "d");
+                  int currentDay = Math.max(1, Math.min(UnitExamsWidgetProvider.PLAN_TOTAL_DAYS,
+                          UnitExamsWidgetProvider.PLAN_TOTAL_DAYS - s1Days + 1));
+                  int percent = Math.round((currentDay * 100f) / UnitExamsWidgetProvider.PLAN_TOTAL_DAYS);
+
+                  views.setTextViewText(R.id.tv_slim_days, s1Days + "d");
+                  views.setTextViewText(R.id.tv_slim_title, s1Name + " · " + UnitExamsWidgetProvider.formatDualShort(s1[0], s1[1], s1[2]));
                   views.setTextViewText(R.id.tv_slim_sub,
-                          String.format(Locale.US, "%s · Plan %d%%", UnitExamsWidgetProvider.formatDualDate(now), percent));
+                          String.format(Locale.US, "ESSLCE %dd · %s · %d%%",
+                                  esslceDays,
+                                  UnitExamsWidgetProvider.formatDualShort(now.get(Calendar.YEAR), now.get(Calendar.MONTH), now.get(Calendar.DAY_OF_MONTH)),
+                                  percent));
 
+                  // Badge opens WidgetConfigActivity for 1-tap editing
+                  PendingIntent cfgPi = UnitExamsWidgetProvider.createConfigIntent(context, appWidgetId, 250);
+                  views.setOnClickPendingIntent(R.id.tv_slim_days, cfgPi);
+                  // Body opens app main hub
                   views.setOnClickPendingIntent(R.id.widget_slim_root,
                           UnitExamsWidgetProvider.createLaunchIntent(context, "", 200));
+                  // Quick icons open Notes & Exams
                   views.setOnClickPendingIntent(R.id.btn_slim_notes,
                           UnitExamsWidgetProvider.createLaunchIntent(context, "#notes", 201));
                   views.setOnClickPendingIntent(R.id.btn_slim_exams,
                           UnitExamsWidgetProvider.createLaunchIntent(context, "#exams", 202));
 
                   appWidgetManager.updateAppWidget(appWidgetId, views);
+              }}
+          }}
+          """
+
+          # 4. Write pure Android SDK WidgetConfigActivity (Fixed ESSLCE + 2 Editable Custom Slots)
+          config_java = f"""package {pkg};
+
+          import android.app.Activity;
+          import android.app.DatePickerDialog;
+          import android.appwidget.AppWidgetManager;
+          import android.content.Intent;
+          import android.graphics.Color;
+          import android.graphics.Typeface;
+          import android.graphics.drawable.GradientDrawable;
+          import android.os.Bundle;
+          import android.text.InputType;
+          import android.util.TypedValue;
+          import android.view.Gravity;
+          import android.view.View;
+          import android.view.ViewGroup;
+          import android.widget.Button;
+          import android.widget.CompoundButton;
+          import android.widget.EditText;
+          import android.widget.LinearLayout;
+          import android.widget.ScrollView;
+          import android.widget.Switch;
+          import android.widget.TextView;
+
+          import java.util.Calendar;
+
+          public class WidgetConfigActivity extends Activity {{
+
+              private int appWidgetId = AppWidgetManager.INVALID_APPWIDGET_ID;
+              private int s1Year, s1Month, s1Day;
+              private boolean s2Enabled;
+              private int s2Year, s2Month, s2Day;
+
+              private EditText etSlot1Name;
+              private TextView tvSlot1Date;
+              private Switch swSlot2;
+              private LinearLayout slot2Fields;
+              private EditText etSlot2Name;
+              private TextView tvSlot2Date;
+
+              @Override
+              protected void onCreate(Bundle savedInstanceState) {{
+                  super.onCreate(savedInstanceState);
+                  setResult(RESULT_CANCELED);
+
+                  Intent intent = getIntent();
+                  if (intent != null && intent.getExtras() != null) {{
+                      appWidgetId = intent.getExtras().getInt(
+                              AppWidgetManager.EXTRA_APPWIDGET_ID,
+                              AppWidgetManager.INVALID_APPWIDGET_ID
+                      );
+                  }}
+
+                  int[] d1 = UnitExamsWidgetProvider.getSlot1Date(this);
+                  s1Year = d1[0];
+                  s1Month = d1[1];
+                  s1Day = d1[2];
+
+                  s2Enabled = UnitExamsWidgetProvider.isSlot2Enabled(this);
+                  int[] d2 = UnitExamsWidgetProvider.getSlot2Date(this);
+                  s2Year = d2[0];
+                  s2Month = d2[1];
+                  s2Day = d2[2];
+
+                  setContentView(buildUi());
+                  refreshLabels();
+              }}
+
+              private int dp(int v) {{
+                  return (int) TypedValue.applyDimension(
+                          TypedValue.COMPLEX_UNIT_DIP, v, getResources().getDisplayMetrics());
+              }}
+
+              private GradientDrawable roundBox(int fillColor, int strokeColor, int strokeDp, int radiusDp) {{
+                  GradientDrawable gd = new GradientDrawable();
+                  gd.setShape(GradientDrawable.RECTANGLE);
+                  gd.setColor(fillColor);
+                  gd.setCornerRadius(dp(radiusDp));
+                  if (strokeDp > 0) {{
+                      gd.setStroke(dp(strokeDp), strokeColor);
+                  }}
+                  return gd;
+              }}
+
+              private EditText makeInput(String value, String hint) {{
+                  EditText et = new EditText(this);
+                  et.setText(value);
+                  et.setHint(hint);
+                  et.setHintTextColor(Color.parseColor("#66D6E0EA"));
+                  et.setTextColor(Color.parseColor("#FFF5EF"));
+                  et.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f);
+                  et.setSingleLine(true);
+                  et.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_WORDS);
+                  et.setBackground(roundBox(Color.parseColor("#1A0A121C"), Color.parseColor("#40FF9366"), 1, 10));
+                  et.setPadding(dp(12), dp(8), dp(12), dp(8));
+                  return et;
+              }}
+
+              private View buildUi() {{
+                  ScrollView scroll = new ScrollView(this);
+                  scroll.setFillViewport(true);
+                  scroll.setBackgroundColor(Color.parseColor("#070D15"));
+
+                  LinearLayout root = new LinearLayout(this);
+                  root.setOrientation(LinearLayout.VERTICAL);
+                  root.setGravity(Gravity.CENTER_VERTICAL);
+                  root.setPadding(dp(18), dp(24), dp(18), dp(24));
+                  scroll.addView(root);
+
+                  LinearLayout card = new LinearLayout(this);
+                  card.setOrientation(LinearLayout.VERTICAL);
+                  card.setBackground(roundBox(Color.parseColor("#0E1826"), Color.parseColor("#55FF9366"), 1, 24));
+                  card.setPadding(dp(18), dp(20), dp(18), dp(20));
+                  root.addView(card, new LinearLayout.LayoutParams(
+                          ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+                  TextView eyebrow = new TextView(this);
+                  eyebrow.setText("UNITEXAMS · SUNSET WIDGET");
+                  eyebrow.setTextColor(Color.parseColor("#FFAB78"));
+                  eyebrow.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10.5f);
+                  eyebrow.setTypeface(Typeface.DEFAULT_BOLD);
+                  card.addView(eyebrow);
+
+                  TextView title = new TextView(this);
+                  title.setText("Custom Countdowns");
+                  title.setTextColor(Color.parseColor("#FFF5EF"));
+                  title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 21);
+                  title.setTypeface(Typeface.DEFAULT_BOLD);
+                  title.setPadding(0, dp(4), 0, dp(4));
+                  card.addView(title);
+
+                  TextView sub = new TextView(this);
+                  sub.setText("National Exam stays fixed. Customize up to 2 exams below.");
+                  sub.setTextColor(Color.parseColor("#A8D6E0EA"));
+                  sub.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
+                  sub.setPadding(0, 0, 0, dp(14));
+                  card.addView(sub);
+
+                  // FIXED National Exam reference card
+                  LinearLayout fixedBox = new LinearLayout(this);
+                  fixedBox.setOrientation(LinearLayout.VERTICAL);
+                  fixedBox.setBackground(roundBox(Color.parseColor("#18152F3D"), Color.parseColor("#4476B8C8"), 1, 14));
+                  fixedBox.setPadding(dp(13), dp(10), dp(13), dp(10));
+                  TextView fixedLbl = new TextView(this);
+                  fixedLbl.setText("NATIONAL EXAM (ESSLCE 2019) · FIXED");
+                  fixedLbl.setTextColor(Color.parseColor("#8FD0DE"));
+                  fixedLbl.setTextSize(TypedValue.COMPLEX_UNIT_SP, 9.5f);
+                  fixedLbl.setTypeface(Typeface.DEFAULT_BOLD);
+                  fixedBox.addView(fixedLbl);
+                  TextView fixedVal = new TextView(this);
+                  int eLeft = Math.max(0, UnitExamsWidgetProvider.computeDaysTo(
+                          Calendar.getInstance(),
+                          UnitExamsWidgetProvider.ESSLCE_YEAR,
+                          UnitExamsWidgetProvider.ESSLCE_MONTH,
+                          UnitExamsWidgetProvider.ESSLCE_DAY));
+                  fixedVal.setText(UnitExamsWidgetProvider.formatDualFull(
+                          UnitExamsWidgetProvider.ESSLCE_YEAR,
+                          UnitExamsWidgetProvider.ESSLCE_MONTH,
+                          UnitExamsWidgetProvider.ESSLCE_DAY) + "  ·  " + eLeft + "d");
+                  fixedVal.setTextColor(Color.parseColor("#E6F4F7"));
+                  fixedVal.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
+                  fixedVal.setPadding(0, dp(3), 0, 0);
+                  fixedBox.addView(fixedVal);
+                  card.addView(fixedBox, new LinearLayout.LayoutParams(
+                          ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+                  // Editable Slot 1
+                  LinearLayout s1Box = new LinearLayout(this);
+                  s1Box.setOrientation(LinearLayout.VERTICAL);
+                  s1Box.setBackground(roundBox(Color.parseColor("#14FFFFFF"), Color.parseColor("#38FF9366"), 1, 14));
+                  s1Box.setPadding(dp(13), dp(11), dp(13), dp(11));
+                  LinearLayout.LayoutParams s1Lp = new LinearLayout.LayoutParams(
+                          ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                  s1Lp.topMargin = dp(12);
+                  TextView s1Lbl = new TextView(this);
+                  s1Lbl.setText("COUNTDOWN 1 (MAIN)");
+                  s1Lbl.setTextColor(Color.parseColor("#F58457"));
+                  s1Lbl.setTextSize(TypedValue.COMPLEX_UNIT_SP, 9.5f);
+                  s1Lbl.setTypeface(Typeface.DEFAULT_BOLD);
+                  s1Box.addView(s1Lbl);
+                  etSlot1Name = makeInput(UnitExamsWidgetProvider.getSlot1Name(this), "Exam name (e.g. Model Exam)");
+                  LinearLayout.LayoutParams inLp1 = new LinearLayout.LayoutParams(
+                          ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                  inLp1.topMargin = dp(6);
+                  s1Box.addView(etSlot1Name, inLp1);
+
+                  tvSlot1Date = new TextView(this);
+                  tvSlot1Date.setTextColor(Color.parseColor("#FFF5EF"));
+                  tvSlot1Date.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
+                  tvSlot1Date.setTypeface(Typeface.DEFAULT_BOLD);
+                  tvSlot1Date.setBackground(roundBox(Color.parseColor("#22E85D3F"), Color.parseColor("#55FF9366"), 1, 10));
+                  tvSlot1Date.setPadding(dp(12), dp(9), dp(12), dp(9));
+                  tvSlot1Date.setOnClickListener(new View.OnClickListener() {{
+                      @Override
+                      public void onClick(View v) {{
+                          openPicker(s1Year, s1Month, s1Day, true);
+                      }}
+                  }});
+                  LinearLayout.LayoutParams d1Lp = new LinearLayout.LayoutParams(
+                          ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                  d1Lp.topMargin = dp(8);
+                  s1Box.addView(tvSlot1Date, d1Lp);
+                  card.addView(s1Box, s1Lp);
+
+                  // Optional Editable Slot 2
+                  LinearLayout s2Box = new LinearLayout(this);
+                  s2Box.setOrientation(LinearLayout.VERTICAL);
+                  s2Box.setBackground(roundBox(Color.parseColor("#12FFFFFF"), Color.parseColor("#30FF9366"), 1, 14));
+                  s2Box.setPadding(dp(13), dp(11), dp(13), dp(11));
+                  LinearLayout.LayoutParams s2Lp = new LinearLayout.LayoutParams(
+                          ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                  s2Lp.topMargin = dp(10);
+
+                  swSlot2 = new Switch(this);
+                  swSlot2.setText("Show 2nd Custom Countdown");
+                  swSlot2.setTextColor(Color.parseColor("#FFF5EF"));
+                  swSlot2.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
+                  swSlot2.setTypeface(Typeface.DEFAULT_BOLD);
+                  swSlot2.setChecked(s2Enabled);
+                  s2Box.addView(swSlot2);
+
+                  slot2Fields = new LinearLayout(this);
+                  slot2Fields.setOrientation(LinearLayout.VERTICAL);
+                  slot2Fields.setVisibility(s2Enabled ? View.VISIBLE : View.GONE);
+                  etSlot2Name = makeInput(UnitExamsWidgetProvider.getSlot2Name(this), "Exam name (e.g. Mid Exam)");
+                  LinearLayout.LayoutParams inLp2 = new LinearLayout.LayoutParams(
+                          ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                  inLp2.topMargin = dp(8);
+                  slot2Fields.addView(etSlot2Name, inLp2);
+
+                  tvSlot2Date = new TextView(this);
+                  tvSlot2Date.setTextColor(Color.parseColor("#FFF5EF"));
+                  tvSlot2Date.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
+                  tvSlot2Date.setTypeface(Typeface.DEFAULT_BOLD);
+                  tvSlot2Date.setBackground(roundBox(Color.parseColor("#22E85D3F"), Color.parseColor("#55FF9366"), 1, 10));
+                  tvSlot2Date.setPadding(dp(12), dp(9), dp(12), dp(9));
+                  tvSlot2Date.setOnClickListener(new View.OnClickListener() {{
+                      @Override
+                      public void onClick(View v) {{
+                          openPicker(s2Year, s2Month, s2Day, false);
+                      }}
+                  }});
+                  LinearLayout.LayoutParams d2Lp = new LinearLayout.LayoutParams(
+                          ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                  d2Lp.topMargin = dp(8);
+                  slot2Fields.addView(tvSlot2Date, d2Lp);
+                  s2Box.addView(slot2Fields);
+
+                  swSlot2.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {{
+                      @Override
+                      public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {{
+                          s2Enabled = isChecked;
+                          slot2Fields.setVisibility(isChecked ? View.VISIBLE : View.GONE);
+                      }}
+                  }});
+                  card.addView(s2Box, s2Lp);
+
+                  // Save & Update Button
+                  Button btnSave = new Button(this);
+                  btnSave.setText("Save & Update Widget");
+                  btnSave.setAllCaps(false);
+                  btnSave.setTextColor(Color.WHITE);
+                  btnSave.setTypeface(Typeface.DEFAULT_BOLD);
+                  btnSave.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14.5f);
+                  GradientDrawable saveBg = new GradientDrawable(
+                          GradientDrawable.Orientation.TL_BR,
+                          new int[]{{ Color.parseColor("#E85D3F"), Color.parseColor("#F58457") }});
+                  saveBg.setCornerRadius(dp(14));
+                  btnSave.setBackground(saveBg);
+                  LinearLayout.LayoutParams saveLp = new LinearLayout.LayoutParams(
+                          ViewGroup.LayoutParams.MATCH_PARENT, dp(46));
+                  saveLp.topMargin = dp(18);
+                  btnSave.setOnClickListener(new View.OnClickListener() {{
+                      @Override
+                      public void onClick(View v) {{
+                          UnitExamsWidgetProvider.saveSlots(
+                                  WidgetConfigActivity.this,
+                                  etSlot1Name.getText().toString(), s1Year, s1Month, s1Day,
+                                  s2Enabled, etSlot2Name.getText().toString(), s2Year, s2Month, s2Day
+                          );
+                          UnitExamsWidgetProvider.updateAllWidgets(WidgetConfigActivity.this);
+                          if (appWidgetId != AppWidgetManager.INVALID_APPWIDGET_ID) {{
+                              Intent result = new Intent();
+                              result.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId);
+                              setResult(RESULT_OK, result);
+                          }} else {{
+                              setResult(RESULT_OK);
+                          }}
+                          finish();
+                      }}
+                  }});
+                  card.addView(btnSave, saveLp);
+
+                  // Reset Defaults Button
+                  Button btnReset = new Button(this);
+                  btnReset.setText("Reset Defaults (Model Exam · Jan 11, 2027)");
+                  btnReset.setAllCaps(false);
+                  btnReset.setTextColor(Color.parseColor("#FFAB78"));
+                  btnReset.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
+                  btnReset.setBackground(roundBox(Color.parseColor("#12FFFFFF"), Color.parseColor("#38FF9366"), 1, 14));
+                  LinearLayout.LayoutParams resetLp = new LinearLayout.LayoutParams(
+                          ViewGroup.LayoutParams.MATCH_PARENT, dp(40));
+                  resetLp.topMargin = dp(9);
+                  btnReset.setOnClickListener(new View.OnClickListener() {{
+                      @Override
+                      public void onClick(View v) {{
+                          etSlot1Name.setText(UnitExamsWidgetProvider.DEFAULT_SLOT1_NAME);
+                          s1Year = UnitExamsWidgetProvider.DEFAULT_SLOT1_YEAR;
+                          s1Month = UnitExamsWidgetProvider.DEFAULT_SLOT1_MONTH;
+                          s1Day = UnitExamsWidgetProvider.DEFAULT_SLOT1_DAY;
+                          s2Enabled = false;
+                          swSlot2.setChecked(false);
+                          etSlot2Name.setText(UnitExamsWidgetProvider.DEFAULT_SLOT2_NAME);
+                          s2Year = UnitExamsWidgetProvider.DEFAULT_SLOT2_YEAR;
+                          s2Month = UnitExamsWidgetProvider.DEFAULT_SLOT2_MONTH;
+                          s2Day = UnitExamsWidgetProvider.DEFAULT_SLOT2_DAY;
+                          slot2Fields.setVisibility(View.GONE);
+                          refreshLabels();
+                      }}
+                  }});
+                  card.addView(btnReset, resetLp);
+
+                  return scroll;
+              }}
+
+              private void openPicker(int year, int month0, int day, final boolean isSlot1) {{
+                  DatePickerDialog dlg = new DatePickerDialog(
+                          this,
+                          new DatePickerDialog.OnDateSetListener() {{
+                              @Override
+                              public void onDateSet(android.widget.DatePicker view, int y, int m, int d) {{
+                                  if (isSlot1) {{
+                                      s1Year = y;
+                                      s1Month = m;
+                                      s1Day = d;
+                                  }} else {{
+                                      s2Year = y;
+                                      s2Month = m;
+                                      s2Day = d;
+                                  }}
+                                  refreshLabels();
+                              }}
+                          }},
+                          year, month0, day
+                  );
+                  dlg.show();
+              }}
+
+              private void refreshLabels() {{
+                  Calendar now = Calendar.getInstance();
+                  int d1 = Math.max(0, UnitExamsWidgetProvider.computeDaysTo(now, s1Year, s1Month, s1Day));
+                  int d2 = Math.max(0, UnitExamsWidgetProvider.computeDaysTo(now, s2Year, s2Month, s2Day));
+                  tvSlot1Date.setText(UnitExamsWidgetProvider.formatDualFull(s1Year, s1Month, s1Day)
+                          + "  ·  " + d1 + "d  ✎");
+                  tvSlot2Date.setText(UnitExamsWidgetProvider.formatDualFull(s2Year, s2Month, s2Day)
+                          + "  ·  " + d2 + "d  ✎");
               }}
           }}
           """
@@ -312,27 +829,58 @@ jobs:
 
           write_clean(os.path.join(pkg_dir, "UnitExamsWidgetProvider.java"), hero_java)
           write_clean(os.path.join(pkg_dir, "UnitExamsSlimWidgetProvider.java"), slim_java)
+          write_clean(os.path.join(pkg_dir, "WidgetConfigActivity.java"), config_java)
 
-          # 4. Write Sunset Glass Drawables
+          # 5. Write Sunset Glass Drawables
           drawables = {
               "widget_bg_sunset.xml": """<?xml version="1.0" encoding="utf-8"?>
           <shape xmlns:android="http://schemas.android.com/apk/res/android"
               android:shape="rectangle">
-              <solid android:color="#B80A121C" />
+              <solid android:color="#BD0A121C" />
               <corners android:radius="24dp" />
               <stroke
                   android:width="1dp"
-                  android:color="#47FF9366" />
+                  android:color="#4DFF9366" />
           </shape>""",
 
               "widget_bg_sunset_pill.xml": """<?xml version="1.0" encoding="utf-8"?>
           <shape xmlns:android="http://schemas.android.com/apk/res/android"
               android:shape="rectangle">
-              <solid android:color="#B00A121C" />
+              <solid android:color="#B50A121C" />
               <corners android:radius="999dp" />
               <stroke
                   android:width="1dp"
-                  android:color="#47FF9366" />
+                  android:color="#4DFF9366" />
+          </shape>""",
+
+              "widget_stat_card_bg.xml": """<?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android"
+              android:shape="rectangle">
+              <solid android:color="#12FFFFFF" />
+              <corners android:radius="14dp" />
+              <stroke
+                  android:width="0.75dp"
+                  android:color="#2EFF9366" />
+          </shape>""",
+
+              "widget_stat_card_esslce_bg.xml": """<?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android"
+              android:shape="rectangle">
+              <solid android:color="#12152F3D" />
+              <corners android:radius="14dp" />
+              <stroke
+                  android:width="0.75dp"
+                  android:color="#3376B8C8" />
+          </shape>""",
+
+              "widget_slot2_bg.xml": """<?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android"
+              android:shape="rectangle">
+              <solid android:color="#14FFFFFF" />
+              <corners android:radius="10dp" />
+              <stroke
+                  android:width="0.75dp"
+                  android:color="#2BFFAB78" />
           </shape>""",
 
               "widget_pill_bg.xml": """<?xml version="1.0" encoding="utf-8"?>
@@ -451,7 +999,7 @@ jobs:
           for name, content in drawables.items():
               write_clean(os.path.join(res_root, "drawable", name), content)
 
-          # 5. Write 4x2 Hero & 4x1 Slim Layouts
+          # 6. Write 4x2 Hero Layout (Fixed ESSLCE + Editable Slot 1 + Optional Slot 2)
           hero_layout = """<?xml version="1.0" encoding="utf-8"?>
           <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
               android:id="@+id/widget_root"
@@ -459,11 +1007,12 @@ jobs:
               android:layout_height="match_parent"
               android:background="@drawable/widget_bg_sunset"
               android:orientation="vertical"
-              android:paddingLeft="16dp"
-              android:paddingTop="13dp"
-              android:paddingRight="16dp"
-              android:paddingBottom="13dp">
+              android:paddingLeft="14dp"
+              android:paddingTop="12dp"
+              android:paddingRight="14dp"
+              android:paddingBottom="12dp">
 
+              <!-- Header eyebrow + dual date -->
               <LinearLayout
                   android:layout_width="match_parent"
                   android:layout_height="wrap_content"
@@ -483,9 +1032,9 @@ jobs:
                       android:layout_weight="1"
                       android:fontFamily="sans-serif-medium"
                       android:letterSpacing="0.06"
-                      android:text="MODEL EXAM COUNTDOWN"
+                      android:text="UNITEXAMS · 2019 EC"
                       android:textColor="#FFAB78"
-                      android:textSize="10sp"
+                      android:textSize="9.5sp"
                       android:textStyle="bold" />
 
                   <TextView
@@ -498,76 +1047,185 @@ jobs:
                       android:paddingRight="8dp"
                       android:paddingBottom="2dp"
                       android:text="Dec 27 · ታህሳስ 18"
-                      android:textColor="#A8D6E0EA"
-                      android:textSize="10sp" />
+                      android:textColor="#B8D6E0EA"
+                      android:textSize="9.5sp" />
               </LinearLayout>
 
+              <!-- Side-by-side: Editable Slot 1 + Fixed ESSLCE National Exam -->
               <LinearLayout
                   android:layout_width="match_parent"
                   android:layout_height="wrap_content"
                   android:layout_marginTop="8dp"
-                  android:gravity="bottom"
                   android:orientation="horizontal">
 
+                  <!-- Slot 1 Card (Editable — tap to customize) -->
                   <LinearLayout
+                      android:id="@+id/card_model"
                       android:layout_width="0dp"
                       android:layout_height="wrap_content"
+                      android:layout_marginEnd="5dp"
                       android:layout_weight="1"
-                      android:orientation="horizontal">
+                      android:background="@drawable/widget_stat_card_bg"
+                      android:orientation="vertical"
+                      android:paddingLeft="10dp"
+                      android:paddingTop="7dp"
+                      android:paddingRight="10dp"
+                      android:paddingBottom="7dp">
 
                       <TextView
-                          android:id="@+id/tv_days_left"
+                          android:id="@+id/tv_model_title"
                           android:layout_width="wrap_content"
                           android:layout_height="wrap_content"
+                          android:ellipsize="end"
                           android:fontFamily="sans-serif-medium"
-                          android:includeFontPadding="false"
-                          android:text="--"
-                          android:textColor="#FFF5EF"
-                          android:textSize="34sp"
-                          android:textStyle="bold" />
-
-                      <TextView
-                          android:id="@+id/tv_days_unit"
-                          android:layout_width="wrap_content"
-                          android:layout_height="wrap_content"
-                          android:layout_marginStart="6dp"
-                          android:layout_marginBottom="4dp"
-                          android:fontFamily="sans-serif-medium"
-                          android:text="days left"
+                          android:maxLines="1"
+                          android:text="MODEL EXAM ✎"
                           android:textColor="#F58457"
-                          android:textSize="13sp"
+                          android:textSize="8.5sp"
                           android:textStyle="bold" />
+
+                      <LinearLayout
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"
+                          android:layout_marginTop="1dp"
+                          android:orientation="horizontal">
+
+                          <TextView
+                              android:id="@+id/tv_model_days"
+                              android:layout_width="wrap_content"
+                              android:layout_height="wrap_content"
+                              android:fontFamily="sans-serif-medium"
+                              android:includeFontPadding="false"
+                              android:text="15"
+                              android:textColor="#FFF5EF"
+                              android:textSize="26sp"
+                              android:textStyle="bold" />
+
+                          <TextView
+                              android:id="@+id/tv_model_unit"
+                              android:layout_width="wrap_content"
+                              android:layout_height="wrap_content"
+                              android:layout_marginStart="4dp"
+                              android:layout_marginBottom="3dp"
+                              android:text="days"
+                              android:textColor="#D9FFAB78"
+                              android:textSize="10.5sp"
+                              android:textStyle="bold" />
+                      </LinearLayout>
+
+                      <TextView
+                          android:id="@+id/tv_model_date_label"
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"
+                          android:text="Jan 11 · ጥር 3"
+                          android:textColor="#B0D6E0EA"
+                          android:textSize="9sp" />
                   </LinearLayout>
 
+                  <!-- Fixed National Exam (ESSLCE 2019) Card -->
                   <LinearLayout
-                      android:layout_width="wrap_content"
+                      android:id="@+id/card_esslce"
+                      android:layout_width="0dp"
                       android:layout_height="wrap_content"
-                      android:gravity="end"
+                      android:layout_marginStart="5dp"
+                      android:layout_weight="1"
+                      android:background="@drawable/widget_stat_card_esslce_bg"
                       android:orientation="vertical"
-                      android:paddingBottom="3dp">
+                      android:paddingLeft="10dp"
+                      android:paddingTop="7dp"
+                      android:paddingRight="10dp"
+                      android:paddingBottom="7dp">
 
                       <TextView
                           android:layout_width="wrap_content"
                           android:layout_height="wrap_content"
                           android:fontFamily="sans-serif-medium"
-                          android:text="Jan 11, 2027"
-                          android:textColor="#FFF5EF"
-                          android:textSize="13sp"
+                          android:text="ESSLCE NATIONAL"
+                          android:textColor="#8FD0DE"
+                          android:textSize="8.5sp"
                           android:textStyle="bold" />
 
-                      <TextView
+                      <LinearLayout
                           android:layout_width="wrap_content"
                           android:layout_height="wrap_content"
-                          android:text="ጥር 3, 2019 EC"
-                          android:textColor="#CCF5E6DC"
-                          android:textSize="10.5sp" />
+                          android:layout_marginTop="1dp"
+                          android:orientation="horizontal">
+
+                          <TextView
+                              android:id="@+id/tv_esslce_days"
+                              android:layout_width="wrap_content"
+                              android:layout_height="wrap_content"
+                              android:fontFamily="sans-serif-medium"
+                              android:includeFontPadding="false"
+                              android:text="176"
+                              android:textColor="#FFF5EF"
+                              android:textSize="26sp"
+                              android:textStyle="bold" />
+
+                          <TextView
+                              android:id="@+id/tv_esslce_unit"
+                              android:layout_width="wrap_content"
+                              android:layout_height="wrap_content"
+                              android:layout_marginStart="4dp"
+                              android:layout_marginBottom="3dp"
+                              android:text="days"
+                              android:textColor="#CC8FD0DE"
+                              android:textSize="10.5sp"
+                              android:textStyle="bold" />
+                      </LinearLayout>
+
+                      <TextView
+                          android:id="@+id/tv_esslce_date_label"
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"
+                          android:text="Jun 21 · ሰኔ 14"
+                          android:textColor="#B0D6E0EA"
+                          android:textSize="9sp" />
                   </LinearLayout>
               </LinearLayout>
 
+              <!-- Optional Slot 2 Row (hidden by default until toggled ON in config) -->
+              <LinearLayout
+                  android:id="@+id/row_slot2"
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:layout_marginTop="6dp"
+                  android:background="@drawable/widget_slot2_bg"
+                  android:gravity="center_vertical"
+                  android:orientation="horizontal"
+                  android:paddingLeft="10dp"
+                  android:paddingTop="5dp"
+                  android:paddingRight="10dp"
+                  android:paddingBottom="5dp"
+                  android:visibility="gone">
+
+                  <TextView
+                      android:id="@+id/tv_slot2_label"
+                      android:layout_width="0dp"
+                      android:layout_height="wrap_content"
+                      android:layout_weight="1"
+                      android:ellipsize="end"
+                      android:maxLines="1"
+                      android:text="Mid Exam · Mar 15 · መጋቢት 6"
+                      android:textColor="#E8D6E0EA"
+                      android:textSize="9.5sp" />
+
+                  <TextView
+                      android:id="@+id/tv_slot2_days"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:fontFamily="sans-serif-medium"
+                      android:text="78 days"
+                      android:textColor="#FFAB78"
+                      android:textSize="9.5sp"
+                      android:textStyle="bold" />
+              </LinearLayout>
+
+              <!-- 21-day study plan bar -->
               <LinearLayout
                   android:layout_width="match_parent"
                   android:layout_height="wrap_content"
-                  android:layout_marginTop="9dp"
+                  android:layout_marginTop="8dp"
                   android:orientation="vertical">
 
                   <LinearLayout
@@ -581,16 +1239,16 @@ jobs:
                           android:layout_weight="1"
                           android:text="21-day study plan"
                           android:textColor="#9ED6E0EA"
-                          android:textSize="10sp" />
+                          android:textSize="9.5sp" />
 
                       <TextView
                           android:id="@+id/tv_plan_progress_text"
                           android:layout_width="wrap_content"
                           android:layout_height="wrap_content"
                           android:fontFamily="sans-serif-medium"
-                          android:text="Day -- / 21"
+                          android:text="Day 7 / 21 · 33%"
                           android:textColor="#FFAB78"
-                          android:textSize="10sp"
+                          android:textSize="9.5sp"
                           android:textStyle="bold" />
                   </LinearLayout>
 
@@ -599,22 +1257,23 @@ jobs:
                       style="?android:attr/progressBarStyleHorizontal"
                       android:layout_width="match_parent"
                       android:layout_height="5dp"
-                      android:layout_marginTop="4dp"
+                      android:layout_marginTop="3dp"
                       android:max="100"
                       android:progress="33"
                       android:progressDrawable="@drawable/widget_progress_sunset" />
               </LinearLayout>
 
+              <!-- 3 Quick-Launch Glass Pills -->
               <LinearLayout
                   android:layout_width="match_parent"
                   android:layout_height="wrap_content"
-                  android:layout_marginTop="11dp"
+                  android:layout_marginTop="9dp"
                   android:orientation="horizontal">
 
                   <LinearLayout
                       android:id="@+id/btn_notes"
                       android:layout_width="0dp"
-                      android:layout_height="32dp"
+                      android:layout_height="30dp"
                       android:layout_marginEnd="6dp"
                       android:layout_weight="1"
                       android:background="@drawable/widget_pill_bg"
@@ -634,14 +1293,14 @@ jobs:
                           android:fontFamily="sans-serif-medium"
                           android:text="Notes"
                           android:textColor="#FFF5EF"
-                          android:textSize="11.5sp"
+                          android:textSize="11sp"
                           android:textStyle="bold" />
                   </LinearLayout>
 
                   <LinearLayout
                       android:id="@+id/btn_exams"
                       android:layout_width="0dp"
-                      android:layout_height="32dp"
+                      android:layout_height="30dp"
                       android:layout_marginEnd="6dp"
                       android:layout_weight="1"
                       android:background="@drawable/widget_pill_bg"
@@ -661,14 +1320,14 @@ jobs:
                           android:fontFamily="sans-serif-medium"
                           android:text="Exams"
                           android:textColor="#FFF5EF"
-                          android:textSize="11.5sp"
+                          android:textSize="11sp"
                           android:textStyle="bold" />
                   </LinearLayout>
 
                   <LinearLayout
                       android:id="@+id/btn_plan"
                       android:layout_width="0dp"
-                      android:layout_height="32dp"
+                      android:layout_height="30dp"
                       android:layout_weight="1"
                       android:background="@drawable/widget_pill_bg"
                       android:gravity="center"
@@ -687,7 +1346,7 @@ jobs:
                           android:fontFamily="sans-serif-medium"
                           android:text="Plan"
                           android:textColor="#FFF5EF"
-                          android:textSize="11.5sp"
+                          android:textSize="11sp"
                           android:textStyle="bold" />
                   </LinearLayout>
               </LinearLayout>
@@ -717,7 +1376,7 @@ jobs:
                   android:minWidth="46dp"
                   android:paddingLeft="11dp"
                   android:paddingRight="11dp"
-                  android:text="--d"
+                  android:text="15d"
                   android:textColor="#FFFFFF"
                   android:textSize="13sp"
                   android:textStyle="bold" />
@@ -731,12 +1390,13 @@ jobs:
                   android:orientation="vertical">
 
                   <TextView
+                      android:id="@+id/tv_slim_title"
                       android:layout_width="wrap_content"
                       android:layout_height="wrap_content"
                       android:ellipsize="end"
                       android:fontFamily="sans-serif-medium"
                       android:maxLines="1"
-                      android:text="Model Exam · Jan 11 (ጥር 3)"
+                      android:text="Model Exam · Jan 11 · ጥር 3"
                       android:textColor="#FFF5EF"
                       android:textSize="12sp"
                       android:textStyle="bold" />
@@ -747,9 +1407,9 @@ jobs:
                       android:layout_height="wrap_content"
                       android:ellipsize="end"
                       android:maxLines="1"
-                      android:text="Dec 27 · ታህሳስ 18"
-                      android:textColor="#9ED6E0EA"
-                      android:textSize="10sp" />
+                      android:text="ESSLCE 176d · Dec 27 · 33%"
+                      android:textColor="#A8D6E0EA"
+                      android:textSize="9.5sp" />
               </LinearLayout>
 
               <ImageView
@@ -776,11 +1436,12 @@ jobs:
           write_clean(os.path.join(res_root, "layout", "widget_unitexams.xml"), hero_layout)
           write_clean(os.path.join(res_root, "layout", "widget_unitexams_slim.xml"), slim_layout)
 
-          # 6. Write Widget Provider Info XMLs (Samsung One UI free resizing)
-          hero_info = """<?xml version="1.0" encoding="utf-8"?>
+          # Widget Info XMLs (reconfigurable + WidgetConfigActivity)
+          hero_info = f"""<?xml version="1.0" encoding="utf-8"?>
           <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+              android:configure="{pkg}.WidgetConfigActivity"
               android:initialLayout="@layout/widget_unitexams"
-              android:maxResizeHeight="360dp"
+              android:maxResizeHeight="380dp"
               android:maxResizeWidth="500dp"
               android:minHeight="110dp"
               android:minResizeHeight="90dp"
@@ -791,10 +1452,12 @@ jobs:
               android:targetCellHeight="2"
               android:targetCellWidth="4"
               android:updatePeriodMillis="1800000"
-              android:widgetCategory="home_screen" />"""
+              android:widgetCategory="home_screen"
+              android:widgetFeatures="reconfigurable" />"""
 
-          slim_info = """<?xml version="1.0" encoding="utf-8"?>
+          slim_info = f"""<?xml version="1.0" encoding="utf-8"?>
           <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+              android:configure="{pkg}.WidgetConfigActivity"
               android:initialLayout="@layout/widget_unitexams_slim"
               android:maxResizeHeight="96dp"
               android:maxResizeWidth="500dp"
@@ -807,16 +1470,46 @@ jobs:
               android:targetCellHeight="1"
               android:targetCellWidth="4"
               android:updatePeriodMillis="1800000"
-              android:widgetCategory="home_screen" />"""
+              android:widgetCategory="home_screen"
+              android:widgetFeatures="reconfigurable" />"""
 
           write_clean(os.path.join(res_root, "xml", "widget_unitexams_info.xml"), hero_info)
           write_clean(os.path.join(res_root, "xml", "widget_unitexams_slim_info.xml"), slim_info)
 
-          # 7. Inject <receiver> blocks into AndroidManifest.xml (idempotent)
+          legacy_layout = os.path.join(res_root, "layout", "widget_countdown.xml")
+          legacy_info = os.path.join(res_root, "xml", "countdown_widget_info.xml")
+          if os.path.exists(legacy_layout):
+              write_clean(legacy_layout, hero_layout)
+          if os.path.exists(legacy_info):
+              write_clean(legacy_info, hero_info)
+
+          # 7. Patch AndroidManifest.xml (disable legacy blank countdown widget, register Sunset receivers & WidgetConfigActivity)
           if manifest_txt and "</application>" in manifest_txt:
-              receivers = []
-              if "UnitExamsWidgetProvider" not in manifest_txt:
-                  receivers.append(f"""        <receiver
+              def disable_legacy(match):
+                  tag = match.group(0)
+                  if "UnitExamsWidgetProvider" in tag or "UnitExamsSlimWidgetProvider" in tag:
+                      return tag
+                  if "countdown_widget_info" in tag or "CountdownWidget" in tag:
+                      if "android:enabled=" in tag:
+                          return re.sub(r'android:enabled\s*=\s*["\']true["\']', 'android:enabled="false"', tag)
+                      return tag.replace("<receiver", '<receiver android:enabled="false"', 1)
+                  return tag
+
+              updated_manifest = re.sub(r'<receiver\b[\s\S]*?</receiver>', disable_legacy, manifest_txt)
+
+              additions = []
+              if "WidgetConfigActivity" not in updated_manifest:
+                  additions.append(f"""        <activity
+                      android:name="{pkg}.WidgetConfigActivity"
+                      android:exported="true"
+                      android:label="Custom Countdowns"
+                      android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
+                      <intent-filter>
+                          <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+                      </intent-filter>
+                  </activity>""")
+              if "UnitExamsWidgetProvider" not in updated_manifest:
+                  additions.append(f"""        <receiver
                       android:name="{pkg}.UnitExamsWidgetProvider"
                       android:exported="true"
                       android:label="UnitExams Sunset (4x2)">
@@ -831,8 +1524,8 @@ jobs:
                           android:name="android.appwidget.provider"
                           android:resource="@xml/widget_unitexams_info" />
                   </receiver>""")
-              if "UnitExamsSlimWidgetProvider" not in manifest_txt:
-                  receivers.append(f"""        <receiver
+              if "UnitExamsSlimWidgetProvider" not in updated_manifest:
+                  additions.append(f"""        <receiver
                       android:name="{pkg}.UnitExamsSlimWidgetProvider"
                       android:exported="true"
                       android:label="UnitExams Sunset Slim (4x1)">
@@ -846,17 +1539,16 @@ jobs:
                           android:name="android.appwidget.provider"
                           android:resource="@xml/widget_unitexams_slim_info" />
                   </receiver>""")
-              if receivers:
+              if additions:
                   cleaned = "\n\n".join(
                       "\n".join(ln[12:] if ln.startswith("            ") else ln for ln in blk.splitlines())
-                      for blk in receivers
+                      for blk in additions
                   )
-                  updated_manifest = manifest_txt.replace("</application>", cleaned + "\n    </application>", 1)
-                  with open(manifest_path, "w", encoding="utf-8") as mf:
-                      mf.write(updated_manifest)
-                  print(f"Injected {len(receivers)} widget receiver(s) into {manifest_path}")
-              else:
-                  print("Widget receivers already present in AndroidManifest.xml")
+                  updated_manifest = updated_manifest.replace("</application>", cleaned + "\n    </application>", 1)
+
+              with open(manifest_path, "w", encoding="utf-8") as mf:
+                  mf.write(updated_manifest)
+              print(f"Manifest updated (injected {len(additions)} component(s), legacy blank widget disabled if present)")
           else:
               print(f"WARNING: {manifest_path} not found or missing </application>")
           EOF
