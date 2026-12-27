@@ -1375,7 +1375,7 @@ header.ue-header { position: sticky !important; top: 0 !important; z-index: 50 !
 
 </style>
 <style id="ue-exam-mode-css">
-/* UnitExams Exam Mode + Countdown Timer Bar */
+/* UnitExams Exam Mode v3: ONE-Question-at-a-Time Focus UI + Timer */
 #ue-exam-bar {
   position: sticky;
   top: 0;
@@ -1384,142 +1384,131 @@ header.ue-header { position: sticky !important; top: 0 !important; z-index: 50 !
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 8px 12px;
+  gap: 6px 10px;
+  padding: 7px 12px;
   background: var(--surface, #161b22);
   color: var(--text, #f3f4f6);
   border-bottom: 1px solid var(--border, rgba(148, 163, 184, 0.25));
   font: 600 12.5px/1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
 }
 html[data-theme="light"] #ue-exam-bar,
 html[data-theme="paper"] #ue-exam-bar {
-  background: #ffffff;
-  color: #111827;
-  border-bottom-color: #d9e0e7;
+  background: #ffffff; color: #111827; border-bottom-color: #d9e0e7;
 }
 html[data-theme="oled"] #ue-exam-bar {
-  background: #0a0d11;
-  color: #f9fafb;
-  border-bottom-color: #1f2730;
+  background: #0a0d11; color: #f9fafb; border-bottom-color: #1f2730;
 }
 html[data-theme="sepia"] #ue-exam-bar {
-  background: #f5ecda;
-  color: #2c2218;
-  border-bottom-color: #d6c6a8;
+  background: #f5ecda; color: #2c2218; border-bottom-color: #d6c6a8;
 }
-.ue-eb-group {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-}
+.ue-eb-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .ue-eb-seg {
-  display: inline-flex;
-  border: 1px solid var(--border, rgba(148, 163, 184, 0.3));
-  border-radius: 999px;
-  padding: 2px;
-  gap: 2px;
+  display: inline-flex; border: 1px solid var(--border, rgba(148, 163, 184, 0.32));
+  border-radius: 999px; padding: 2px; gap: 2px;
 }
 .ue-eb-btn {
-  border: 1px solid var(--border, rgba(148, 163, 184, 0.3));
-  background: transparent;
-  color: inherit;
-  border-radius: 999px;
-  padding: 5px 10px;
-  font: 600 12px/1.1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  cursor: pointer;
-  white-space: nowrap;
+  border: 1px solid var(--border, rgba(148, 163, 184, 0.32));
+  background: transparent; color: inherit; border-radius: 999px;
+  padding: 5px 10px; font: 600 12px/1.1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  cursor: pointer; white-space: nowrap;
 }
-.ue-eb-seg .ue-eb-btn {
-  border-color: transparent;
-  padding: 5px 10px;
-}
+.ue-eb-seg .ue-eb-btn { border-color: transparent; padding: 5px 11px; }
+.ue-eb-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 .ue-eb-btn.active,
-.ue-eb-btn.ue-primary {
-  background: #10b981;
-  border-color: #10b981;
-  color: #ffffff;
-}
-.ue-eb-btn.ue-danger {
-  background: #ef4444;
-  border-color: #ef4444;
-  color: #ffffff;
-}
+.ue-eb-btn.ue-primary { background: #10b981; border-color: #10b981; color: #ffffff; }
 .ue-eb-timer {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  border: 1px solid rgba(16, 185, 129, 0.45);
-  background: rgba(16, 185, 129, 0.12);
-  color: #10b981;
-  font-variant-numeric: tabular-nums;
-  font-weight: 700;
+  display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px;
+  border-radius: 999px; border: 1px solid rgba(16, 185, 129, 0.48);
+  background: rgba(16, 185, 129, 0.12); color: #10b981;
+  font-variant-numeric: tabular-nums; font-weight: 700;
 }
 .ue-eb-timer.low {
-  border-color: rgba(239, 68, 68, 0.6);
-  background: rgba(239, 68, 68, 0.14);
-  color: #ef4444;
+  border-color: rgba(239, 68, 68, 0.65); background: rgba(239, 68, 68, 0.14); color: #ef4444;
 }
 .ue-eb-select {
-  border: 1px solid var(--border, rgba(148, 163, 184, 0.3));
-  background: transparent;
-  color: inherit;
-  border-radius: 999px;
-  padding: 4px 8px;
+  border: 1px solid var(--border, rgba(148, 163, 184, 0.32));
+  background: transparent; color: inherit; border-radius: 999px; padding: 4px 8px;
   font: 600 12px/1.1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
-.ue-eb-select option {
-  background: #1e2329;
-  color: #f3f4f6;
-}
+.ue-eb-select option { background: #1e2329; color: #f3f4f6; }
 html[data-theme="light"] .ue-eb-select option,
-html[data-theme="paper"] .ue-eb-select option {
-  background: #ffffff;
-  color: #111827;
+html[data-theme="paper"] .ue-eb-select option { background: #ffffff; color: #111827; }
+.ue-daily-pill {
+  font-size: 11px; padding: 3px 8px; border-radius: 999px;
+  background: rgba(59, 130, 246, 0.16); color: #3b82f6;
+  border: 1px solid rgba(59, 130, 246, 0.4);
 }
-#ue-exam-summary {
-  margin: 12px auto;
-  max-width: 960px;
-  padding: 14px 16px;
+/* Compact Prev / Q X / N / Next navigation bar directly under the active question */
+#ue-em-nav {
+  margin: 14px auto 28px;
+  max-width: 780px;
+  padding: 10px 14px;
   border-radius: 12px;
-  border: 1px solid #10b981;
-  background: rgba(16, 185, 129, 0.10);
+  border: 1px solid var(--border, rgba(148, 163, 184, 0.3));
+  background: var(--surface, #161b22);
   color: var(--text, #f3f4f6);
-  font: 600 13.5px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  font: 600 13px/1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+html[data-theme="light"] #ue-em-nav,
+html[data-theme="paper"] #ue-em-nav { background: #ffffff; color: #111827; border-color: #d9e0e7; }
+html[data-theme="oled"] #ue-em-nav { background: #0a0d11; color: #f9fafb; border-color: #1f2730; }
+html[data-theme="sepia"] #ue-em-nav { background: #f5ecda; color: #2c2218; border-color: #d6c6a8; }
+#ue-em-nav[hidden] { display: none !important; }
+.ue-em-progress {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center;
+}
+.ue-em-qpill {
+  font-size: 13.5px; font-weight: 800; color: #10b981; font-variant-numeric: tabular-nums;
+}
+.ue-em-anspill { font-size: 11px; color: var(--muted, var(--text-2, #9ca3af)); }
+/* Score summary banner after submit */
+#ue-exam-summary {
+  margin: 10px 12px; padding: 14px 16px; border-radius: 12px;
+  border: 1px solid #10b981; background: rgba(16, 185, 129, 0.11);
+  color: var(--text, #f3f4f6);
+  font: 600 13px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
 }
 html[data-theme="light"] #ue-exam-summary,
 html[data-theme="paper"] #ue-exam-summary { color: #111827; }
 html[data-theme="sepia"] #ue-exam-summary { color: #2c2218; }
 #ue-exam-summary[hidden] { display: none !important; }
-.ue-daily-pill {
-  font-size: 11px;
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: rgba(59, 130, 246, 0.16);
-  color: #3b82f6;
-  border: 1px solid rgba(59, 130, 246, 0.4);
+/* === ONE-QUESTION-AT-A-TIME FOCUS RULE IN EXAM MODE (BEFORE SUBMIT) === */
+html.ue-exam-mode:not(.ue-exam-submitted) .q-card {
+  display: none !important;
 }
-/* Exam Mode blindfold BEFORE submit */
+html.ue-exam-mode:not(.ue-exam-submitted) .q-card.ue-em-active {
+  display: block !important;
+}
+/* Hide Check / Show Solution & all reveals/traps while Exam Mode is running */
+html.ue-exam-mode:not(.ue-exam-submitted) .sol-bar,
+html.ue-exam-mode:not(.ue-exam-submitted) .sol-toggle,
+html.ue-exam-mode:not(.ue-exam-submitted) .sol-status,
+html.ue-exam-mode:not(.ue-exam-submitted) .sol-panel,
+html.ue-exam-mode:not(.ue-exam-submitted) .sol-head,
+html.ue-exam-mode:not(.ue-exam-submitted) .sol-body,
+html.ue-exam-mode:not(.ue-exam-submitted) .sol-box,
+html.ue-exam-mode:not(.ue-exam-submitted) .clear-hint,
+html.ue-exam-mode:not(.ue-exam-submitted) [data-toggle-sol],
+html.ue-exam-mode:not(.ue-exam-submitted) .q-actions .act-btn.primary,
 html.ue-exam-mode:not(.ue-exam-submitted) .answer-box,
 html.ue-exam-mode:not(.ue-exam-submitted) .ans-box,
 html.ue-exam-mode:not(.ue-exam-submitted) .ans-panel,
 html.ue-exam-mode:not(.ue-exam-submitted) .explanation,
 html.ue-exam-mode:not(.ue-exam-submitted) .exp-box,
 html.ue-exam-mode:not(.ue-exam-submitted) .solution,
-html.ue-exam-mode:not(.ue-exam-submitted) .sol-box,
 html.ue-exam-mode:not(.ue-exam-submitted) .trap-list,
 html.ue-exam-mode:not(.ue-exam-submitted) .trap-box,
-html.ue-exam-mode:not(.ue-exam-submitted) .done-btn {
+html.ue-exam-mode:not(.ue-exam-submitted) .done-btn,
+html.ue-exam-mode:not(.ue-exam-submitted) .pager-bar {
   display: none !important;
 }
+/* Neutralize right/wrong hints until Submit */
 html.ue-exam-mode:not(.ue-exam-submitted) .opt-btn.is-correct,
 html.ue-exam-mode:not(.ue-exam-submitted) .opt-btn.is-wrong,
 html.ue-exam-mode:not(.ue-exam-submitted) .opt-btn.correct,
@@ -1532,23 +1521,16 @@ html.ue-exam-mode .opt-btn.ue-picked {
   border: 2px solid #10b981 !important;
   background: rgba(16, 185, 129, 0.14) !important;
 }
-html.ue-exam-submitted .q-card.ue-correct {
-  border-color: #10b981 !important;
-}
-html.ue-exam-submitted .q-card.ue-wrong {
-  border-color: #ef4444 !important;
-}
-html.ue-exam-submitted .q-card.ue-unanswered {
-  border-color: #f59e0b !important;
-}
-html.ue-exam-submitted.ue-wrong-only .q-card.ue-correct {
-  display: none !important;
-}
-.ue-daily-hidden {
-  display: none !important;
-}
+/* Strict Daily Exam slice even AFTER submit so review shows only the N exam questions */
+.ue-daily-hidden { display: none !important; }
+html.ue-daily-active .pager-bar { display: none !important; }
+/* Review coloring after submit */
+html.ue-exam-submitted .q-card.ue-correct { border-color: #10b981 !important; }
+html.ue-exam-submitted .q-card.ue-wrong { border-color: #ef4444 !important; }
+html.ue-exam-submitted .q-card.ue-unanswered { border-color: #f59e0b !important; }
+html.ue-exam-submitted.ue-wrong-only .q-card.ue-correct { display: none !important; }
 @media print {
-  #ue-exam-bar, #ue-exam-summary { display: none !important; }
+  #ue-exam-bar, #ue-em-nav, #ue-exam-summary { display: none !important; }
 }
 </style>
 </head>
@@ -2052,20 +2034,22 @@ html.ue-exam-submitted.ue-wrong-only .q-card.ue-correct {
   } catch (e) {}
 
   var params = new URLSearchParams(window.location.search);
-  var urlMode = params.get('mode');
+  var urlMode = (params.get('mode') || '').toLowerCase();
   var dailyDate = params.get('daily') || '';
   var dailyCount = parseInt(params.get('count') || '0', 10) || 0;
   var urlTimerMin = parseInt(params.get('timer') || '0', 10) || 0;
 
-  var mode = (urlMode === 'exam') ? 'exam' : 'practice';
+  var mode = (urlMode === 'exam' || (dailyCount > 0 && urlMode !== 'practice')) ? 'exam' : 'practice';
   var submitted = false;
   var wrongOnly = false;
-  var selected = {}; // qid -> 'A'|'B'|'C'|'D'
-  var timerSec = (urlTimerMin > 0 ? urlTimerMin : 30) * 60;
+  var currentIndex = 0;
+  var selected = {};
+  var dailyIndices = null;
+  var timerSec = (urlTimerMin > 0 ? urlTimerMin : (dailyCount > 0 ? Math.round(dailyCount * 1.5) : 30)) * 60;
   var initialTimerSec = timerSec;
   var paused = false;
   var intervalId = null;
-  var startedAt = 0;
+  var origStatusHtml = null;
 
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
   function fmtTime(s) {
@@ -2073,11 +2057,81 @@ html.ue-exam-submitted.ue-wrong-only .q-card.ue-correct {
     return pad(Math.floor(s / 60)) + ':' + pad(s % 60);
   }
 
+  function makeRng(seedStr) {
+    if (!seedStr || seedStr === 'mix') return Math.random;
+    var h = 2166136261;
+    for (var i = 0; i < seedStr.length; i++) {
+      h ^= seedStr.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return function () {
+      h += 0x6D2B79F5;
+      var t = Math.imul(h ^ (h >>> 15), 1 | h);
+      t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function ensureDailyIndices(total) {
+    if (dailyCount <= 0 || total <= 0) { dailyIndices = null; return; }
+    if (dailyIndices && dailyIndices.total === total) return;
+    var k = Math.min(dailyCount, total);
+    var arr = [];
+    for (var i = 0; i < total; i++) arr.push(i);
+    var rng = makeRng((dailyDate || 'daily') + '|' + window.location.pathname);
+    for (var j = arr.length - 1; j > 0; j--) {
+      var r = Math.floor(rng() * (j + 1));
+      var tmp = arr[j]; arr[j] = arr[r]; arr[r] = tmp;
+    }
+    var chosen = {};
+    for (var c = 0; c < k; c++) chosen[arr[c]] = true;
+    dailyIndices = { total: total, count: k, map: chosen };
+  }
+
+  function getStatusTarget() {
+    return document.getElementById('matchSummary') ||
+      document.querySelector('.status-bar span') ||
+      document.querySelector('.status-bar');
+  }
+
+  function updateStatusText(shownCount) {
+    var el = getStatusTarget();
+    if (!el) return;
+    if (origStatusHtml === null) origStatusHtml = el.innerHTML;
+    if (dailyCount > 0 && mode === 'exam') {
+      el.innerHTML = 'Daily Exam: <strong>' + shownCount + '</strong> questions' +
+        (dailyDate && dailyDate !== 'mix' ? ' (' + dailyDate + ')' : ' (Random Mix)');
+    } else if (mode === 'exam') {
+      el.innerHTML = 'Exam Mode: <strong>' + shownCount + '</strong> questions (one at a time)';
+    } else if (origStatusHtml !== null) {
+      el.innerHTML = origStatusHtml;
+    }
+  }
+
+  function applyDailySlice() {
+    var all = Array.prototype.slice.call(document.querySelectorAll('.q-card'));
+    var activeDaily = (dailyCount > 0 && mode === 'exam');
+    document.documentElement.classList.toggle('ue-daily-active', activeDaily);
+    if (!activeDaily) {
+      for (var i = 0; i < all.length; i++) all[i].classList.remove('ue-daily-hidden');
+      updateStatusText(all.length);
+      return;
+    }
+    ensureDailyIndices(all.length);
+    var shown = 0;
+    for (var j = 0; j < all.length; j++) {
+      if (dailyIndices && dailyIndices.map[j]) {
+        all[j].classList.remove('ue-daily-hidden');
+        shown++;
+      } else {
+        all[j].classList.add('ue-daily-hidden');
+      }
+    }
+    updateStatusText(shown);
+  }
+
   function getCards() {
     var all = Array.prototype.slice.call(document.querySelectorAll('.q-card'));
-    if (dailyCount > 0 && mode === 'exam') {
-      return all.slice(0, dailyCount);
-    }
     return all.filter(function (c) { return !c.classList.contains('ue-daily-hidden'); });
   }
 
@@ -2101,26 +2155,15 @@ html.ue-exam-submitted.ue-wrong-only .q-card.ue-correct {
   function getCorrectAns(card) {
     var da = card.getAttribute('data-ans') || card.getAttribute('data-answer') || '';
     if (da && /^[A-D]$/i.test(da.trim())) return da.trim().toUpperCase();
-    var ab = card.querySelector('.answer-box, .ans-box, .ans-panel, .explanation');
+    var ab = card.querySelector('.sol-ans, .answer-box, .ans-box, .ans-panel, .explanation');
     if (ab) {
-      var m = (ab.textContent || '').match(/(?:Answer|Ans|Correct)\s*[:\-]\s*([A-D])\b/i);
+      var m = (ab.textContent || '').match(/(?:Answer|Ans|Correct)\s*(?:Answer)?\s*[:\-]\s*([A-D])\b/i);
       if (m) return m[1].toUpperCase();
     }
     return '';
   }
 
-  function applyDailySlice() {
-    var all = Array.prototype.slice.call(document.querySelectorAll('.q-card'));
-    for (var i = 0; i < all.length; i++) {
-      if (dailyCount > 0 && mode === 'exam' && i >= dailyCount) {
-        all[i].classList.add('ue-daily-hidden');
-      } else {
-        all[i].classList.remove('ue-daily-hidden');
-      }
-    }
-  }
-
-  // Build Study Bar
+  // Build Top Study Bar
   var bar = document.createElement('div');
   bar.id = 'ue-exam-bar';
   bar.setAttribute('role', 'region');
@@ -2131,10 +2174,9 @@ html.ue-exam-submitted.ue-wrong-only .q-card.ue-correct {
         '<button type="button" class="ue-eb-btn" id="uePracticeBtn">Practice</button>' +
         '<button type="button" class="ue-eb-btn" id="ueExamBtn">Exam Mode</button>' +
       '</div>' +
-      (dailyDate ? '<span class="ue-daily-pill">Daily · ' + dailyDate + (dailyCount ? ' (' + dailyCount + ' Qs)' : '') + '</span>' : '') +
+      (dailyCount > 0 ? '<span class="ue-daily-pill">' + (dailyDate === 'mix' ? 'Random Mix' : 'Daily') + ' · ' + dailyCount + ' Qs</span>' : '') +
     '</div>' +
     '<div class="ue-eb-group" id="ueExamControls">' +
-      '<span id="ueAnsweredCount">0 / 0</span>' +
       '<select id="ueTimerPreset" class="ue-eb-select" aria-label="Timer preset">' +
         '<option value="15">15m</option>' +
         '<option value="30">30m</option>' +
@@ -2142,14 +2184,27 @@ html.ue-exam-submitted.ue-wrong-only .q-card.ue-correct {
         '<option value="90">90m</option>' +
         '<option value="perq">1.5m/Q</option>' +
       '</select>' +
-      '<span class="ue-eb-timer" id="ueTimerDisplay">30:00</span>' +
+      '<span class="ue-eb-timer" id="ueTimerDisplay">15:00</span>' +
       '<button type="button" class="ue-eb-btn" id="uePauseBtn">Pause</button>' +
       '<button type="button" class="ue-eb-btn ue-primary" id="ueSubmitBtn">Submit</button>' +
     '</div>';
 
+  // Build Score Summary Card
   var summary = document.createElement('div');
   summary.id = 'ue-exam-summary';
   summary.hidden = true;
+
+  // Build One-Question-at-a-Time Nav Bar
+  var nav = document.createElement('div');
+  nav.id = 'ue-em-nav';
+  nav.hidden = true;
+  nav.innerHTML =
+    '<button type="button" class="ue-eb-btn" id="uePrevBtn">&larr; Prev</button>' +
+    '<div class="ue-em-progress">' +
+      '<span class="ue-em-qpill" id="ueQPill">Q 1 / 1</span>' +
+      '<span class="ue-em-anspill" id="ueAnsPill">Answered: 0</span>' +
+    '</div>' +
+    '<button type="button" class="ue-eb-btn ue-primary" id="ueNextBtn">Next &rarr;</button>';
 
   if (document.body.firstChild) {
     document.body.insertBefore(bar, document.body.firstChild);
@@ -2158,24 +2213,57 @@ html.ue-exam-submitted.ue-wrong-only .q-card.ue-correct {
     document.body.appendChild(bar);
     document.body.appendChild(summary);
   }
+  document.body.appendChild(nav);
 
   var practiceBtn = document.getElementById('uePracticeBtn');
   var examBtn = document.getElementById('ueExamBtn');
   var controls = document.getElementById('ueExamControls');
-  var ansCountEl = document.getElementById('ueAnsweredCount');
   var presetSel = document.getElementById('ueTimerPreset');
   var timerEl = document.getElementById('ueTimerDisplay');
   var pauseBtn = document.getElementById('uePauseBtn');
   var submitBtn = document.getElementById('ueSubmitBtn');
+  var prevBtn = document.getElementById('uePrevBtn');
+  var nextBtn = document.getElementById('ueNextBtn');
+  var qPill = document.getElementById('ueQPill');
+  var ansPill = document.getElementById('ueAnsPill');
 
-  function updateCount() {
-    var cards = getCards();
-    var answered = 0;
-    for (var i = 0; i < cards.length; i++) {
-      var qid = getQid(cards[i], i);
-      if (selected[qid]) answered++;
+  function showActiveQuestion() {
+    var all = Array.prototype.slice.call(document.querySelectorAll('.q-card'));
+    for (var i = 0; i < all.length; i++) all[i].classList.remove('ue-em-active');
+    if (mode !== 'exam' || submitted) {
+      nav.hidden = true;
+      return;
     }
-    ansCountEl.textContent = answered + ' / ' + cards.length;
+    var cards = getCards();
+    if (!cards.length) {
+      nav.hidden = true;
+      return;
+    }
+    if (currentIndex < 0) currentIndex = 0;
+    if (currentIndex >= cards.length) currentIndex = cards.length - 1;
+    var active = cards[currentIndex];
+    active.classList.add('ue-em-active');
+
+    // Place nav cleanly right after the active question card
+    if (active.parentNode && active.nextSibling !== nav) {
+      active.parentNode.insertBefore(nav, active.nextSibling);
+    }
+    nav.hidden = false;
+
+    var answered = 0;
+    for (var j = 0; j < cards.length; j++) {
+      if (selected[getQid(cards[j], j)]) answered++;
+    }
+    qPill.textContent = 'Q ' + (currentIndex + 1) + ' / ' + cards.length;
+    ansPill.textContent = 'Answered: ' + answered + ' / ' + cards.length;
+    prevBtn.disabled = (currentIndex === 0);
+    if (currentIndex === cards.length - 1) {
+      nextBtn.textContent = 'Submit Exam';
+      nextBtn.setAttribute('data-action', 'submit');
+    } else {
+      nextBtn.innerHTML = 'Next &rarr;';
+      nextBtn.setAttribute('data-action', 'next');
+    }
   }
 
   function renderTimer() {
@@ -2190,7 +2278,6 @@ html.ue-exam-submitted.ue-wrong-only .q-card.ue-correct {
   function startTimer() {
     stopTimer();
     if (mode !== 'exam' || submitted) return;
-    if (!startedAt) startedAt = Date.now();
     intervalId = setInterval(function () {
       if (paused || submitted || mode !== 'exam') return;
       timerSec--;
@@ -2206,6 +2293,7 @@ html.ue-exam-submitted.ue-wrong-only .q-card.ue-correct {
     mode = next;
     submitted = false;
     wrongOnly = false;
+    currentIndex = 0;
     summary.hidden = true;
     document.documentElement.classList.toggle('ue-exam-mode', mode === 'exam');
     document.documentElement.classList.remove('ue-exam-submitted', 'ue-wrong-only');
@@ -2213,10 +2301,10 @@ html.ue-exam-submitted.ue-wrong-only .q-card.ue-correct {
     examBtn.classList.toggle('active', mode === 'exam');
     controls.style.display = (mode === 'exam') ? 'flex' : 'none';
     applyDailySlice();
+    showActiveQuestion();
     if (mode === 'exam') {
       paused = false;
       pauseBtn.textContent = 'Pause';
-      updateCount();
       renderTimer();
       startTimer();
     } else {
@@ -2225,7 +2313,7 @@ html.ue-exam-submitted.ue-wrong-only .q-card.ue-correct {
   }
 
   function saveDailyResult(score, total, pct) {
-    if (!dailyDate) return;
+    if (!dailyDate || dailyDate === 'mix') return;
     try {
       var raw = localStorage.getItem(DAILY_KEY);
       var stats = raw ? JSON.parse(raw) : { streak: 0, lastDate: '', history: {} };
@@ -2241,9 +2329,7 @@ html.ue-exam-submitted.ue-wrong-only .q-card.ue-correct {
       if (!alreadyDone) {
         var prev = stats.lastDate;
         if (prev) {
-          var d1 = new Date(prev + 'T00:00:00');
-          var d2 = new Date(dailyDate + 'T00:00:00');
-          var diffDays = Math.round((d2 - d1) / 86400000);
+          var diffDays = Math.round((new Date(dailyDate + 'T00:00:00') - new Date(prev + 'T00:00:00')) / 86400000);
           stats.streak = (diffDays === 1) ? ((stats.streak || 0) + 1) : (diffDays === 0 ? (stats.streak || 1) : 1);
         } else {
           stats.streak = 1;
@@ -2259,24 +2345,29 @@ html.ue-exam-submitted.ue-wrong-only .q-card.ue-correct {
     submitted = true;
     stopTimer();
     document.documentElement.classList.add('ue-exam-submitted');
+    nav.hidden = true;
 
     var cards = getCards();
     var correct = 0;
+    var wrong = 0;
+    var skipped = 0;
     var graded = 0;
     for (var i = 0; i < cards.length; i++) {
       var c = cards[i];
       var qid = getQid(c, i);
       var pick = selected[qid] || '';
       var ans = getCorrectAns(c);
-      c.classList.remove('ue-correct', 'ue-wrong', 'ue-unanswered');
+      c.classList.remove('ue-correct', 'ue-wrong', 'ue-unanswered', 'ue-em-active');
       if (ans) {
         graded++;
         if (!pick) {
+          skipped++;
           c.classList.add('ue-unanswered');
         } else if (pick === ans) {
           correct++;
           c.classList.add('ue-correct');
         } else {
+          wrong++;
           c.classList.add('ue-wrong');
         }
       }
@@ -2289,23 +2380,30 @@ html.ue-exam-submitted.ue-wrong-only .q-card.ue-correct {
 
     summary.innerHTML =
       '<div>' +
-        '<strong>' + (autoSub ? 'Time Up · ' : '') + 'Exam Submitted</strong> — ' +
+        '<strong>' + (autoSub ? 'Time Up · ' : '') + 'Exam Complete</strong> — ' +
         'Score: <strong>' + correct + ' / ' + total + ' (' + pct + '%)</strong>' +
         ' &middot; Time: <strong>' + fmtTime(elapsed) + '</strong>' +
-        (dailyDate ? ' &middot; <span style="color:#10b981;">Daily Exam Saved!</span>' : '') +
+        ' &middot; Correct: <strong>' + correct + '</strong>' +
+        ' · Wrong: <strong>' + wrong + '</strong>' +
+        ' · Skipped: <strong>' + skipped + '</strong>' +
+        ((dailyDate && dailyDate !== 'mix') ? ' &middot; <span style="color:#10b981;">Saved!</span>' : '') +
       '</div>' +
       '<div class="ue-eb-group">' +
         '<button type="button" class="ue-eb-btn" id="ueWrongOnlyBtn">Review Wrong Only</button>' +
+        '<button type="button" class="ue-eb-btn" id="ueShowAllBtn">Show All</button>' +
         '<button type="button" class="ue-eb-btn ue-primary" id="ueRetakeBtn">Retake</button>' +
         '<a class="ue-eb-btn" href="../../index.html" style="text-decoration:none;">&larr; Hub</a>' +
       '</div>';
     summary.hidden = false;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
 
     document.getElementById('ueWrongOnlyBtn').addEventListener('click', function () {
-      wrongOnly = !wrongOnly;
-      document.documentElement.classList.toggle('ue-wrong-only', wrongOnly);
-      this.classList.toggle('active', wrongOnly);
-      this.textContent = wrongOnly ? 'Show All' : 'Review Wrong Only';
+      wrongOnly = true;
+      document.documentElement.classList.add('ue-wrong-only');
+    });
+    document.getElementById('ueShowAllBtn').addEventListener('click', function () {
+      wrongOnly = false;
+      document.documentElement.classList.remove('ue-wrong-only');
     });
     document.getElementById('ueRetakeBtn').addEventListener('click', function () {
       selected = {};
@@ -2318,6 +2416,22 @@ html.ue-exam-submitted.ue-wrong-only .q-card.ue-correct {
     });
   }
 
+  prevBtn.addEventListener('click', function () {
+    if (currentIndex > 0) {
+      currentIndex--;
+      showActiveQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  });
+  nextBtn.addEventListener('click', function () {
+    if (nextBtn.getAttribute('data-action') === 'submit') {
+      submitExam(false);
+    } else {
+      currentIndex++;
+      showActiveQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  });
   practiceBtn.addEventListener('click', function () { setMode('practice'); });
   examBtn.addEventListener('click', function () { setMode('exam'); });
   pauseBtn.addEventListener('click', function () {
@@ -2337,7 +2451,6 @@ html.ue-exam-submitted.ue-wrong-only .q-card.ue-correct {
     renderTimer();
   });
 
-  // Capture-phase option selection inside Exam Mode (prevents spoiling answers)
   document.addEventListener('click', function (e) {
     if (mode !== 'exam' || submitted) return;
     var btn = e.target && e.target.closest ? e.target.closest('.opt-btn') : null;
@@ -2350,8 +2463,8 @@ html.ue-exam-submitted.ue-wrong-only .q-card.ue-correct {
     e.stopPropagation();
     if (e.stopImmediatePropagation) e.stopImmediatePropagation();
 
-    var allCards = Array.prototype.slice.call(document.querySelectorAll('.q-card'));
-    var qid = getQid(card, allCards.indexOf(card));
+    var cards = getCards();
+    var qid = getQid(card, cards.indexOf(card));
     selected[qid] = key;
 
     var siblings = card.querySelectorAll('.opt-btn');
@@ -2359,18 +2472,31 @@ html.ue-exam-submitted.ue-wrong-only .q-card.ue-correct {
       siblings[i].classList.toggle('ue-picked', siblings[i] === btn);
       siblings[i].setAttribute('aria-pressed', siblings[i] === btn ? 'true' : 'false');
     }
-    updateCount();
+    showActiveQuestion();
   }, true);
 
-  if (urlTimerMin > 0) {
-    initialTimerSec = urlTimerMin * 60;
-    timerSec = initialTimerSec;
+  if (window.MutationObserver) {
+    var listEl = document.getElementById('cardsList');
+    if (listEl) {
+      var moTimer = null;
+      var mo = new MutationObserver(function () {
+        if (moTimer) clearTimeout(moTimer);
+        moTimer = setTimeout(function () {
+          if (mode === 'exam' && !submitted) {
+            applyDailySlice();
+            showActiveQuestion();
+          }
+        }, 60);
+      });
+      mo.observe(listEl, { childList: true });
+    }
   }
+
   setMode(mode);
   setTimeout(function () {
     applyDailySlice();
-    updateCount();
-  }, 450);
+    showActiveQuestion();
+  }, 350);
 })();
 </script>
 </body>
