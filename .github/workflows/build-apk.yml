@@ -193,6 +193,7 @@ jobs:
                   for (int id : manager.getAppWidgetIds(slimComp)) {{
                       UnitExamsSlimWidgetProvider.updateWidget(context, manager, id);
                   }}
+                  DailyExamReminderReceiver.scheduleAll(context);
               }}
 
               public static String getSlot1Name(Context context) {{
@@ -831,7 +832,185 @@ jobs:
           write_clean(os.path.join(pkg_dir, "UnitExamsSlimWidgetProvider.java"), slim_java)
           write_clean(os.path.join(pkg_dir, "WidgetConfigActivity.java"), config_java)
 
-          # Replace legacy disabled CountdownWidgetProvider.java so it never references removed R.id.tv_esslce_label
+          # Write DailyExamReminderReceiver.java (5 daily EAT reminders: 06:00, 17:00, 18:00, 19:00, 20:00)
+          reminder_action = f"{pkg}.ACTION_DAILY_EXAM_REMINDER"
+          reminder_java = f"""package {pkg};
+
+          import android.app.AlarmManager;
+          import android.app.Notification;
+          import android.app.NotificationChannel;
+          import android.app.NotificationManager;
+          import android.app.PendingIntent;
+          import android.content.BroadcastReceiver;
+          import android.content.Context;
+          import android.content.Intent;
+          import android.content.pm.PackageManager;
+          import android.os.Build;
+
+          import java.util.Calendar;
+          import java.util.TimeZone;
+
+          public class DailyExamReminderReceiver extends BroadcastReceiver {{
+
+              public static final String ACTION_REMIND = "{reminder_action}";
+              public static final String CHANNEL_ID = "unitexams_daily_exam";
+              public static final String EXTRA_SLOT_INDEX = "slot_index";
+
+              // 5 exact Ethiopian study times in Africa/Addis_Ababa (EAT, UTC+3):
+              // ጠዋት 12 (06:00), ቀን 11 (17:00), ምሽት 12 (18:00), ምሽት 1 (19:00), ምሽት 2 (20:00)
+              private static final int[] HOURS = {{ 6, 17, 18, 19, 20 }};
+              private static final String[] TIME_LABELS = {{
+                  "ጠዋት 12:00", "ቀን 11:00", "ምሽት 12:00", "ምሽት 1:00", "ምሽት 2:00"
+              }};
+
+              private static final int REQ_BASE = 4100;
+
+              @Override
+              public void onReceive(Context context, Intent intent) {{
+                  String action = intent != null ? intent.getAction() : null;
+                  if (Intent.ACTION_BOOT_COMPLETED.equals(action)
+                          || Intent.ACTION_MY_PACKAGE_REPLACED.equals(action)
+                          || Intent.ACTION_TIME_CHANGED.equals(action)
+                          || Intent.ACTION_TIMEZONE_CHANGED.equals(action)) {{
+                      scheduleAll(context);
+                      return;
+                  }}
+
+                  int slot = intent != null ? intent.getIntExtra(EXTRA_SLOT_INDEX, -1) : -1;
+                  if (slot >= 0 && slot < HOURS.length) {{
+                      showNotification(context, slot);
+                      scheduleSlot(context, slot, true);
+                  }} else {{
+                      scheduleAll(context);
+                  }}
+              }}
+
+              public static void scheduleAll(Context context) {{
+                  ensureChannel(context);
+                  for (int i = 0; i < HOURS.length; i++) {{
+                      scheduleSlot(context, i, false);
+                  }}
+              }}
+
+              private static void scheduleSlot(Context context, int slotIndex, boolean forceTomorrow) {{
+                  AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+                  if (am == null) return;
+
+                  TimeZone eat = TimeZone.getTimeZone("Africa/Addis_Ababa");
+                  Calendar now = Calendar.getInstance(eat);
+                  Calendar next = Calendar.getInstance(eat);
+                  next.set(Calendar.HOUR_OF_DAY, HOURS[slotIndex]);
+                  next.set(Calendar.MINUTE, 0);
+                  next.set(Calendar.SECOND, 0);
+                  next.set(Calendar.MILLISECOND, 0);
+
+                  if (forceTomorrow || !next.after(now)) {{
+                      next.add(Calendar.DAY_OF_MONTH, 1);
+                  }}
+
+                  Intent i = new Intent(context, DailyExamReminderReceiver.class);
+                  i.setAction(ACTION_REMIND);
+                  i.putExtra(EXTRA_SLOT_INDEX, slotIndex);
+                  PendingIntent pi = PendingIntent.getBroadcast(
+                          context,
+                          REQ_BASE + slotIndex,
+                          i,
+                          PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+                  );
+
+                  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {{
+                      am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, next.getTimeInMillis(), pi);
+                  }} else {{
+                      am.set(AlarmManager.RTC_WAKEUP, next.getTimeInMillis(), pi);
+                  }}
+              }}
+
+              private static void ensureChannel(Context context) {{
+                  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {{
+                      NotificationManager nm = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+                      if (nm == null) return;
+                      NotificationChannel ch = new NotificationChannel(
+                              CHANNEL_ID,
+                              "Daily Exam Reminders",
+                              NotificationManager.IMPORTANCE_DEFAULT
+                      );
+                      ch.setDescription("5 daily UnitExams reminders at 6 AM, 5 PM, 6 PM, 7 PM, and 8 PM EAT.");
+                      nm.createNotificationChannel(ch);
+                  }}
+              }}
+
+              private static void showNotification(Context context, int slotIndex) {{
+                  // Android 13+ runtime permission guard (no SecurityException crashes)
+                  if (Build.VERSION.SDK_INT >= 33) {{
+                      if (context.checkSelfPermission("android.permission.POST_NOTIFICATIONS")
+                              != PackageManager.PERMISSION_GRANTED) {{
+                          return;
+                      }}
+                  }}
+
+                  ensureChannel(context);
+                  NotificationManager nm = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+                  if (nm == null) return;
+
+                  Intent launch = context.getPackageManager().getLaunchIntentForPackage(context.getPackageName());
+                  if (launch == null) {{
+                      launch = new Intent(context, {launch_fallback});
+                  }}
+                  launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                  PendingIntent contentPi = PendingIntent.getActivity(
+                          context,
+                          REQ_BASE + 50 + slotIndex,
+                          launch,
+                          PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+                  );
+
+                  String title = "UnitExams · Daily Exam (10 ጥያቄ)";
+                  String body = "የዛሬውን 10 ጥያቄ ፈተና (15 ደቂቃ timer) ለመስራት ንካ! (" + TIME_LABELS[slotIndex] + ")";
+
+                  Notification.Builder nb = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
+                          ? new Notification.Builder(context, CHANNEL_ID)
+                          : new Notification.Builder(context);
+
+                  nb.setSmallIcon(android.R.drawable.ic_popup_reminder)
+                          .setContentTitle(title)
+                          .setContentText(body)
+                          .setAutoCancel(true)
+                          .setContentIntent(contentPi);
+
+                  nm.notify(REQ_BASE + slotIndex, nb.build());
+              }}
+          }}
+          """
+          write_clean(os.path.join(pkg_dir, "DailyExamReminderReceiver.java"), reminder_java)
+          print("Generated DailyExamReminderReceiver.java (5 EAT daily alarms)")
+
+          # Safely hook DailyExamReminderReceiver.scheduleAll(this) + Android 13+ permission request into MainActivity.java
+          if main_activity_fqcn:
+              ma_path = os.path.join(java_root, *main_activity_fqcn.split(".")) + ".java"
+              if os.path.exists(ma_path):
+                  with open(ma_path, "r", encoding="utf-8") as mf:
+                      ma_txt = mf.read()
+                  if "DailyExamReminderReceiver.scheduleAll" not in ma_txt:
+                      hook = (
+                          "\n        DailyExamReminderReceiver.scheduleAll(this);"
+                          "\n        if (android.os.Build.VERSION.SDK_INT >= 33 && "
+                          "checkSelfPermission(\"android.permission.POST_NOTIFICATIONS\") != "
+                          "android.content.pm.PackageManager.PERMISSION_GRANTED) {{"
+                          "\n            requestPermissions(new String[]{{\"android.permission.POST_NOTIFICATIONS\"}}, 901);"
+                          "\n        }}"
+                      )
+                      new_ma, count = re.subn(
+                          r'(super\.onCreate\s*\([^)]*\)\s*;)',
+                          r'\1' + hook.replace("{{", "{").replace("}}", "}"),
+                          ma_txt,
+                          count=1
+                      )
+                      if count == 1:
+                          with open(ma_path, "w", encoding="utf-8") as mf:
+                              mf.write(new_ma)
+                          print(f"Hooked reminder scheduler & permission prompt into {ma_path}")
+
+                    # Replace legacy disabled CountdownWidgetProvider.java so it never references removed R.id.tv_esslce_label
           for legacy_jf in glob.glob(os.path.join(java_root, "**", "CountdownWidgetProvider.java"), recursive=True):
               with open(legacy_jf, "r", encoding="utf-8") as lf:
                   ltxt = lf.read()
@@ -1507,6 +1686,15 @@ jobs:
               write_clean(legacy_info, hero_info)
 
           # 7. Patch AndroidManifest.xml (disable legacy blank countdown widget, register Sunset receivers & WidgetConfigActivity)
+          if manifest_txt and "<application" in manifest_txt:
+              perms = []
+              if "android.permission.POST_NOTIFICATIONS" not in manifest_txt:
+                  perms.append('    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />')
+              if "android.permission.RECEIVE_BOOT_COMPLETED" not in manifest_txt:
+                  perms.append('    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />')
+              if perms:
+                  manifest_txt = manifest_txt.replace("<application", "\n".join(perms) + "\n    <application", 1)
+
           if manifest_txt and "</application>" in manifest_txt:
               def disable_legacy(match):
                   tag = match.group(0)
@@ -1561,6 +1749,18 @@ jobs:
                       <meta-data
                           android:name="android.appwidget.provider"
                           android:resource="@xml/widget_unitexams_slim_info" />
+                  </receiver>""")
+              if "DailyExamReminderReceiver" not in updated_manifest:
+                  additions.append(f"""        <receiver
+                      android:name="{pkg}.DailyExamReminderReceiver"
+                      android:exported="true">
+                      <intent-filter>
+                          <action android:name="{reminder_action}" />
+                          <action android:name="android.intent.action.BOOT_COMPLETED" />
+                          <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                          <action android:name="android.intent.action.TIME_SET" />
+                          <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                      </intent-filter>
                   </receiver>""")
               if additions:
                   cleaned = "\n\n".join(
