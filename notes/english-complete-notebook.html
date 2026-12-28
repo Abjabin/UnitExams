@@ -771,6 +771,92 @@ html[data-theme="sepia"] .callout-purple .callout-title {
     grid-template-columns: 1fr;
   }
 }
+
+/* === Phase 1B Visual Diagrams & P2 Content Patch Styles === */
+.p1b-diagram {
+  margin: 18px 0 22px;
+  padding: 14px 16px 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.p1b-diagram svg {
+  display: block;
+  width: 100%;
+  max-width: 780px;
+  height: auto;
+  margin: 0 auto;
+  font-family: inherit;
+}
+.p1b-diagram .p1b-figcap {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.p1b-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  margin-right: 6px;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  vertical-align: middle;
+}
+.p1b-callout {
+  margin: 14px 0 18px;
+  padding: 12px 15px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--blue);
+  border-radius: 8px;
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+.p1b-callout h4 {
+  margin: 0 0 8px;
+  font-size: 0.96rem;
+  color: var(--text);
+}
+.p1b-callout ul, .p1b-callout ol {
+  margin: 6px 0 4px 18px;
+  padding: 0;
+}
+.p1b-callout li { margin: 4px 0; }
+.p1b-callout code {
+  background: var(--code-bg, var(--surface));
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 0.86em;
+}
+/* SVG semantic helper classes (theme-adaptive across charcoal/oled/paper/sepia) */
+.p1b-svg text { font-family: inherit; }
+.p1b-bg { fill: var(--surface); stroke: var(--border); stroke-width: 1.2; }
+.p1b-card { fill: var(--surface); stroke: var(--border); stroke-width: 1.2; rx: 8; }
+.p1b-card-acc { fill: var(--surface); stroke: var(--accent); stroke-width: 1.6; }
+.p1b-card-blue { fill: var(--surface); stroke: var(--blue); stroke-width: 1.6; }
+.p1b-card-amb { fill: var(--surface); stroke: var(--amber); stroke-width: 1.6; }
+.p1b-card-pur { fill: var(--surface); stroke: var(--purple); stroke-width: 1.6; }
+.p1b-card-red { fill: var(--surface); stroke: var(--danger); stroke-width: 1.6; }
+.p1b-t { fill: var(--text); }
+.p1b-m { fill: var(--muted); }
+.p1b-ln { stroke: var(--border); stroke-width: 1.5; fill: none; }
+.p1b-arr { stroke: var(--muted); stroke-width: 1.8; fill: none; }
+.p1b-acc { fill: var(--accent); }
+.p1b-blue { fill: var(--blue); }
+.p1b-amb { fill: var(--amber); }
+.p1b-pur { fill: var(--purple); }
+.p1b-red { fill: var(--danger); }
+
 </style>
 <style id="ue-unified-polish">
 /* === UnitExams Unified Polish across all 26 notebooks === */
@@ -1270,6 +1356,58 @@ html[data-theme="sepia"] #ue-dev-credit { color: #6c5b49; border-top-color: rgba
     </label>
   </div>
   <h3 class="step-title">09. Future Forms &amp; Time Clauses</h3>
+<figure class="p1b-diagram">
+<svg class="p1b-svg" viewBox="0 0 740 240" role="img" aria-label="English Tense Timeline Chart">
+  <rect x="6" y="6" width="728" height="228" rx="10" class="p1b-bg"/>
+  <text x="370" y="28" text-anchor="middle" font-size="13" font-weight="700" class="p1b-t">English Tense Timeline (Steps 06–09)</text>
+  <!-- Main time axis -->
+  <line x1="50" y1="122" x2="690" y2="122" stroke="var(--muted)" stroke-width="2.5"/>
+  <polygon points="690,116 704,122 690,128" fill="var(--muted)"/>
+  <line x1="370" y1="44" x2="370" y2="210" stroke="var(--danger)" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <text x="150" y="218" text-anchor="middle" font-size="11" font-weight="700" class="p1b-m">PAST</text>
+  <text x="370" y="224" text-anchor="middle" font-size="11" font-weight="700" fill="var(--danger)">NOW</text>
+  <text x="580" y="218" text-anchor="middle" font-size="11" font-weight="700" class="p1b-m">FUTURE</text>
+  <!-- Past Perfect -->
+  <circle cx="95" cy="122" r="6" fill="var(--purple)"/>
+  <line x1="95" y1="116" x2="95" y2="74" stroke="var(--purple)" stroke-width="1.4"/>
+  <rect x="26" y="42" width="138" height="32" rx="6" class="p1b-card-pur"/>
+  <text x="95" y="56" text-anchor="middle" font-size="10.5" font-weight="700" class="p1b-t">Past Perfect</text>
+  <text x="95" y="68" text-anchor="middle" font-size="9.5" class="p1b-m">had + V3 (earlier past)</text>
+  <!-- Past Simple / Cont -->
+  <circle cx="215" cy="122" r="6" fill="var(--blue)"/>
+  <rect x="172" y="138" width="128" height="44" rx="6" class="p1b-card-blue"/>
+  <text x="236" y="154" text-anchor="middle" font-size="10.5" font-weight="700" class="p1b-t">Past Simple / Cont.</text>
+  <text x="236" y="167" text-anchor="middle" font-size="9.3" class="p1b-m">V2 | was/were + V-ing</text>
+  <text x="236" y="177" text-anchor="middle" font-size="8.8" class="p1b-m">(finished past / interrupted)</text>
+  <!-- Present Perfect bridge -->
+  <path d="M 255 112 Q 312 88 366 112" fill="none" stroke="var(--accent)" stroke-width="2.2"/>
+  <rect x="215" y="42" width="150" height="38" rx="6" class="p1b-card-acc"/>
+  <text x="290" y="56" text-anchor="middle" font-size="10.5" font-weight="700" class="p1b-t">Present Perfect (Cont.)</text>
+  <text x="290" y="69" text-anchor="middle" font-size="9.2" class="p1b-m">has/have + V3 (been + V-ing)</text>
+  <line x1="305" y1="80" x2="305" y2="99" stroke="var(--accent)" stroke-width="1.3"/>
+  <!-- Present Simple / Cont -->
+  <circle cx="370" cy="122" r="7" fill="var(--danger)"/>
+  <rect x="314" y="138" width="126" height="44" rx="6" class="p1b-card-red"/>
+  <text x="377" y="154" text-anchor="middle" font-size="10.5" font-weight="700" class="p1b-t">Present Simple / Cont.</text>
+  <text x="377" y="167" text-anchor="middle" font-size="9.2" class="p1b-m">V1(s) | am/is/are + V-ing</text>
+  <text x="377" y="177" text-anchor="middle" font-size="8.8" class="p1b-m">(habits / right now)</text>
+  <!-- Future Simple / Cont -->
+  <circle cx="515" cy="122" r="6" fill="var(--amber)"/>
+  <rect x="454" y="138" width="136" height="44" rx="6" class="p1b-card-amb"/>
+  <text x="522" y="154" text-anchor="middle" font-size="10.5" font-weight="700" class="p1b-t">Future Simple / Cont.</text>
+  <text x="522" y="167" text-anchor="middle" font-size="9.2" class="p1b-m">will + V1 | be going to</text>
+  <text x="522" y="177" text-anchor="middle" font-size="8.8" class="p1b-m">will be + V-ing</text>
+  <!-- Future Perfect -->
+  <circle cx="635" cy="122" r="6" fill="var(--accent)"/>
+  <path d="M 374 112 Q 505 84 630 112" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5,3"/>
+  <rect x="546" y="42" width="166" height="38" rx="6" class="p1b-card-acc"/>
+  <text x="629" y="56" text-anchor="middle" font-size="10.5" font-weight="700" class="p1b-t">Future Perfect</text>
+  <text x="629" y="69" text-anchor="middle" font-size="9.2" class="p1b-m">will have + V3 (by + time)</text>
+  <line x1="635" y1="80" x2="635" y2="115" stroke="var(--accent)" stroke-width="1.3"/>
+</svg>
+<figcaption class="p1b-figcap"><span class="p1b-badge">P3 Visual</span>Complete tense timeline connecting Past, Present, and Future forms (Steps 06–09).</figcaption>
+</figure>
+
   <div class="why-box">
     <div class="why-label">Why This Rule Works</div>
     <p>English has no single "future verb ending," so speakers choose the future form based on <strong>when the decision was made</strong> and <strong>whether evidence is visible now</strong>. Even more importantly, English obeys a strict syntactic law inside time clauses: you NEVER put <em>will</em> or <em>would</em> right after conjunctions like <em>when, before, after, until, as soon as, by the time</em>.</p>
@@ -1409,6 +1547,54 @@ html[data-theme="sepia"] #ue-dev-credit { color: #6c5b49; border-top-color: rgba
     </label>
   </div>
   <h3 class="step-title">13. Five Wish &amp; Unreal Past Rules</h3>
+<figure class="p1b-diagram">
+<svg class="p1b-svg" viewBox="0 0 740 220" role="img" aria-label="Conditionals and Wish Comparison Map">
+  <rect x="6" y="6" width="728" height="208" rx="10" class="p1b-bg"/>
+  <text x="370" y="28" text-anchor="middle" font-size="13" font-weight="700" class="p1b-t">Conditionals (Types 0–3) &amp; Wish / Unreal Past Map</text>
+  <!-- Row 1: 4 Conditional Cards -->
+  <rect x="22" y="44" width="166" height="74" rx="8" class="p1b-card-acc"/>
+  <text x="105" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent)">Type 0 · Always True</text>
+  <text x="105" y="80" text-anchor="middle" font-size="10" class="p1b-t">If + Present Simple</text>
+  <text x="105" y="96" text-anchor="middle" font-size="10" class="p1b-m">→ Present Simple</text>
+  <text x="105" y="110" text-anchor="middle" font-size="9" class="p1b-m">(Facts, scientific laws)</text>
+
+  <rect x="200" y="44" width="166" height="74" rx="8" class="p1b-card-blue"/>
+  <text x="283" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="var(--blue)">Type 1 · Real Future</text>
+  <text x="283" y="80" text-anchor="middle" font-size="10" class="p1b-t">If + Present Simple</text>
+  <text x="283" y="96" text-anchor="middle" font-size="10" class="p1b-m">→ will / can / may + V1</text>
+  <text x="283" y="110" text-anchor="middle" font-size="9" class="p1b-m">(Likely condition)</text>
+
+  <rect x="378" y="44" width="166" height="74" rx="8" class="p1b-card-amb"/>
+  <text x="461" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="var(--amber)">Type 2 · Unreal Present</text>
+  <text x="461" y="80" text-anchor="middle" font-size="10" class="p1b-t">If + Past Simple (were)</text>
+  <text x="461" y="96" text-anchor="middle" font-size="10" class="p1b-m">→ would / could + V1</text>
+  <text x="461" y="110" text-anchor="middle" font-size="9" class="p1b-m">(Imaginary now / future)</text>
+
+  <rect x="556" y="44" width="162" height="74" rx="8" class="p1b-card-pur"/>
+  <text x="637" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="var(--purple)">Type 3 · Unreal Past</text>
+  <text x="637" y="80" text-anchor="middle" font-size="10" class="p1b-t">If + had + V3</text>
+  <text x="637" y="96" text-anchor="middle" font-size="10" class="p1b-m">→ would have + V3</text>
+  <text x="637" y="110" text-anchor="middle" font-size="9" class="p1b-m">(Past regret / impossible)</text>
+
+  <!-- Row 2: Wish Alignment -->
+  <line x1="22" y1="132" x2="718" y2="132" stroke="var(--border)" stroke-width="1"/>
+  <text x="370" y="150" text-anchor="middle" font-size="11" font-weight="700" class="p1b-t">Parallel Backshift Rule for "I wish / If only"</text>
+
+  <rect x="22" y="160" width="222" height="42" rx="7" class="p1b-card-amb"/>
+  <text x="133" y="177" text-anchor="middle" font-size="10" font-weight="700" class="p1b-t">Present Wish (now)</text>
+  <text x="133" y="192" text-anchor="middle" font-size="9.5" class="p1b-m">wish + Past Simple / were / could</text>
+
+  <rect x="259" y="160" width="222" height="42" rx="7" class="p1b-card-pur"/>
+  <text x="370" y="177" text-anchor="middle" font-size="10" font-weight="700" class="p1b-t">Past Regret (yesterday)</text>
+  <text x="370" y="192" text-anchor="middle" font-size="9.5" class="p1b-m">wish + had + V3 (mirrors Type 3)</text>
+
+  <rect x="496" y="160" width="222" height="42" rx="7" class="p1b-card-red"/>
+  <text x="607" y="177" text-anchor="middle" font-size="10" font-weight="700" class="p1b-t">Annoyance / Change</text>
+  <text x="607" y="192" text-anchor="middle" font-size="9.5" class="p1b-m">wish + would + V1 (other subject)</text>
+</svg>
+<figcaption class="p1b-figcap"><span class="p1b-badge">P3 Visual</span>Side-by-side comparison of Conditionals (Types 0–3) and parallel Wish backshift rules.</figcaption>
+</figure>
+
   <div class="why-box">
     <div class="why-label">Why This Rule Works</div>
     <p>Whenever English steps away from reality into wishes, regrets, overdue urgency, or pretend appearances, it uses the exact same <strong>unreal tense backshift</strong> as conditionals: present unreality steps back to <strong>Simple Past (V2 / were / could)</strong>, and past regret steps back to <strong>Past Perfect (had + V3)</strong>.</p>
@@ -1991,6 +2177,42 @@ html[data-theme="sepia"] #ue-dev-credit { color: #6c5b49; border-top-color: rgba
     </label>
   </div>
   <h3 class="step-title">30. Writing Genres, Letters, Memos, CV &amp; Reports</h3>
+<figure class="p1b-diagram">
+<svg class="p1b-svg" viewBox="0 0 740 250" role="img" aria-label="Formal vs Informal Letter Layout Wireframe">
+  <rect x="6" y="6" width="728" height="238" rx="10" class="p1b-bg"/>
+  <text x="370" y="28" text-anchor="middle" font-size="13" font-weight="700" class="p1b-t">Formal vs. Informal Letter Layout Wireframe (Step 30)</text>
+  <!-- Formal Letter -->
+  <rect x="24" y="42" width="334" height="190" rx="8" class="p1b-card-blue"/>
+  <text x="191" y="60" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--blue)">FORMAL LETTER (Official / Business)</text>
+  <rect x="216" y="68" width="128" height="22" rx="4" fill="var(--surface-2)" stroke="var(--border)"/>
+  <text x="280" y="83" text-anchor="middle" font-size="9.2" class="p1b-t">Sender Address + Date</text>
+  <rect x="38" y="96" width="150" height="24" rx="4" fill="var(--surface-2)" stroke="var(--blue)"/>
+  <text x="113" y="112" text-anchor="middle" font-size="9.2" class="p1b-t">Recipient Title &amp; Address</text>
+  <text x="40" y="136" font-size="9.5" font-weight="700" class="p1b-t">Dear Sir/Madam, / Dear Mr. [Name],</text>
+  <rect x="38" y="143" width="240" height="13" rx="3" fill="var(--surface-2)" stroke="var(--border)"/>
+  <text x="46" y="153" font-size="8.6" class="p1b-m">RE: Subject Line (concise, underlined/bold)</text>
+  <rect x="38" y="161" width="306" height="32" rx="3" fill="var(--surface-2)" stroke="var(--border)"/>
+  <text x="191" y="175" text-anchor="middle" font-size="9" class="p1b-m">Body: 1. Purpose · 2. Details · 3. Action requested</text>
+  <text x="191" y="187" text-anchor="middle" font-size="8.5" class="p1b-m">(No contractions, no slang)</text>
+  <text x="40" y="210" font-size="9.3" font-weight="700" class="p1b-t">Yours faithfully, (unknown) / Yours sincerely, (named)</text>
+  <text x="40" y="223" font-size="8.8" class="p1b-m">[Signature] · Full Name · Position</text>
+
+  <!-- Informal Letter -->
+  <rect x="382" y="42" width="334" height="190" rx="8" class="p1b-card-acc"/>
+  <text x="549" y="60" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent)">INFORMAL LETTER (Friends / Family)</text>
+  <rect x="574" y="68" width="128" height="22" rx="4" fill="var(--surface-2)" stroke="var(--border)"/>
+  <text x="638" y="83" text-anchor="middle" font-size="9.2" class="p1b-t">Sender Address + Date</text>
+  <text x="398" y="108" font-size="9.2" font-style="italic" class="p1b-m">(No recipient address or subject line)</text>
+  <text x="398" y="132" font-size="9.5" font-weight="700" class="p1b-t">Dear [First Name], / Hi [Name],</text>
+  <rect x="396" y="142" width="306" height="46" rx="3" fill="var(--surface-2)" stroke="var(--border)"/>
+  <text x="549" y="159" text-anchor="middle" font-size="9" class="p1b-m">Body: Warm greeting → News / Reason → Closing wish</text>
+  <text x="549" y="174" text-anchor="middle" font-size="8.5" class="p1b-m">(Contractions &amp; friendly tone allowed)</text>
+  <text x="398" y="206" font-size="9.3" font-weight="700" class="p1b-t">Best wishes, / Yours truly, / With love,</text>
+  <text x="398" y="220" font-size="8.8" class="p1b-m">[First Name only]</text>
+</svg>
+<figcaption class="p1b-figcap"><span class="p1b-badge">P3 Visual</span>Standard block layout comparison for Formal (official) vs. Informal (personal) letters.</figcaption>
+</figure>
+
   <div class="why-box">
     <div class="why-label">Why This Rule Works</div>
     <p>Writing items (<strong>181 classified questions</strong>!) test your ability to recognize a text's <strong>purpose, format rules, and proper sequence</strong>—from matching a formal letter's greeting to its exact closing, to identifying which section of a research report holds data or suggestions.</p>

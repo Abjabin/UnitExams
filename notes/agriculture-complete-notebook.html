@@ -553,6 +553,92 @@ body {
     font-size: 22px;
   }
 }
+
+/* === Phase 1B Visual Diagrams & P2 Content Patch Styles === */
+.p1b-diagram {
+  margin: 18px 0 22px;
+  padding: 14px 16px 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.p1b-diagram svg {
+  display: block;
+  width: 100%;
+  max-width: 780px;
+  height: auto;
+  margin: 0 auto;
+  font-family: inherit;
+}
+.p1b-diagram .p1b-figcap {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.p1b-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  margin-right: 6px;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  vertical-align: middle;
+}
+.p1b-callout {
+  margin: 14px 0 18px;
+  padding: 12px 15px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--blue);
+  border-radius: 8px;
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+.p1b-callout h4 {
+  margin: 0 0 8px;
+  font-size: 0.96rem;
+  color: var(--text);
+}
+.p1b-callout ul, .p1b-callout ol {
+  margin: 6px 0 4px 18px;
+  padding: 0;
+}
+.p1b-callout li { margin: 4px 0; }
+.p1b-callout code {
+  background: var(--code-bg, var(--surface));
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 0.86em;
+}
+/* SVG semantic helper classes (theme-adaptive across charcoal/oled/paper/sepia) */
+.p1b-svg text { font-family: inherit; }
+.p1b-bg { fill: var(--surface); stroke: var(--border); stroke-width: 1.2; }
+.p1b-card { fill: var(--surface); stroke: var(--border); stroke-width: 1.2; rx: 8; }
+.p1b-card-acc { fill: var(--surface); stroke: var(--accent); stroke-width: 1.6; }
+.p1b-card-blue { fill: var(--surface); stroke: var(--blue); stroke-width: 1.6; }
+.p1b-card-amb { fill: var(--surface); stroke: var(--amber); stroke-width: 1.6; }
+.p1b-card-pur { fill: var(--surface); stroke: var(--purple); stroke-width: 1.6; }
+.p1b-card-red { fill: var(--surface); stroke: var(--danger); stroke-width: 1.6; }
+.p1b-t { fill: var(--text); }
+.p1b-m { fill: var(--muted); }
+.p1b-ln { stroke: var(--border); stroke-width: 1.5; fill: none; }
+.p1b-arr { stroke: var(--muted); stroke-width: 1.8; fill: none; }
+.p1b-acc { fill: var(--accent); }
+.p1b-blue { fill: var(--blue); }
+.p1b-amb { fill: var(--amber); }
+.p1b-pur { fill: var(--purple); }
+.p1b-red { fill: var(--danger); }
+
 </style>
 <style id="ue-unified-polish">
 /* === UnitExams Unified Polish across all 26 notebooks === */
@@ -719,6 +805,32 @@ html[data-theme="oled"] #ue-dev-credit { color: #98a2b3; border-top-color: rgba(
 html[data-theme="paper"] #ue-dev-credit { color: #52606d; border-top-color: rgba(15, 23, 42, 0.12); }
 html[data-theme="sepia"] #ue-dev-credit { color: #6c5b49; border-top-color: rgba(44, 34, 24, 0.14); }
 </style>
+<style id="ue-svg-var-patch">
+:root, [data-theme="charcoal"] {
+  --surface-2: #262a33;
+  --blue: var(--ue-blue, #3b82f6);
+  --amber: var(--ue-amber, #f59e0b);
+  --purple: var(--ue-purple, #8b5cf6);
+}
+[data-theme="oled"] {
+  --surface-2: #161a22;
+  --blue: var(--ue-blue, #60a5fa);
+  --amber: var(--ue-amber, #fbbf24);
+  --purple: var(--ue-purple, #a78bfa);
+}
+[data-theme="paper"] {
+  --surface-2: #eef2f6;
+  --blue: #2563eb;
+  --amber: #d97706;
+  --purple: #7c3aed;
+}
+[data-theme="sepia"] {
+  --surface-2: #efe7d7;
+  --blue: #1d4ed8;
+  --amber: #b45309;
+  --purple: #6d28d9;
+}
+</style>
 </head>
 <body id="top">
   <header class="topbar">
@@ -863,7 +975,7 @@ html[data-theme="sepia"] #ue-dev-credit { color: #6c5b49; border-top-color: rgba
 </section>
 
 
-<section class="unit-section" id="unit-2" data-unit="2" data-search="unit 2 fruit crops production and management 2.1 key terms · 2.2 importance, problems &amp; potential · 2.3 classification · 2.4 propagation · 2.5 nursery · 2.6 orchard management · 2.7 harvest &amp; postharvest quality factors · 2.8 floriculture &amp; landscaping fruit crop orchard fruit set chilling requirement simple aggregate multiple climacteric non-climacteric cutting air layering grafting cleft wedge cambial rootstock scion nursery 2:1:1 spacing avocado mango papaya guava passion fruit drip sprinkler floriculture roses 2.1 key concepts &amp;amp; why fruit production matters a fruit crop is a perennial woody or herbaceous plant cultivated primarily for its edible mature ovary and associated floral tissues. three terms anchor this unit: fruit set (the transition of a pollinated flower ovary into a growing fruit), orchard (a deliberately laid-out plantation of fruit trees or shrubs managed for long-term harvest), and chilling requirement (the accumulated hours of cool temperature a temperate fruit tree such as apple needs to break dormancy and bloom evenly—the opposite of chilling injury, which damages tropical fruits below 10&amp;deg;c). because fruit trees live for decades, an early mistake in site choice, spacing, or rootstock selection locks in low yields for years. 2.2 importance, pr">
+<section class="unit-section" id="unit-2" data-unit="2" data-search="unit 2 fruit crops production and management 2.1 key terms · 2.2 importance, problems &amp; potential · 2.3 classification · 2.4 propagation · 2.5 nursery · 2.6 orchard management · 2.7 harvest &amp; postharvest quality factors · 2.8 floriculture &amp; landscaping fruit crop orchard fruit set chilling requirement simple aggregate multiple climacteric non-climacteric cutting air layering grafting cleft wedge cambial rootstock scion nursery 2:1:1 spacing avocado mango papaya guava passion fruit drip sprinkler floriculture roses 2.1 key concepts &amp; why fruit production matters a fruit crop is a perennial woody or herbaceous plant cultivated primarily for its edible mature ovary and associated floral tissues. three terms anchor this unit: fruit set (the transition of a pollinated flower ovary into a growing fruit), orchard (a deliberately laid-out plantation of fruit trees or shrubs managed for long-term harvest), and chilling requirement (the accumulated hours of cool temperature a temperate fruit tree such as apple needs to break dormancy and bloom evenly—the opposite of chilling injury, which damages tropical fruits below 10&amp;deg;c). because fruit trees live for decades, an early mistake in site choice, spacing, or rootstock selection locks in low yields for years. 2.2 importance, pr">
   <div class="unit-banner">
     <div class="unit-banner-top">
       <div class="unit-kicker">Unit 2</div>
@@ -903,6 +1015,55 @@ html[data-theme="sepia"] #ue-dev-credit { color: #6c5b49; border-top-color: rgba
 
 <div class="sub-block">
   <h3>2.4 Principles and Techniques of Fruit Propagation</h3>
+<figure class="p1b-diagram">
+<svg class="p1b-svg" viewBox="0 0 740 205" role="img" aria-label="Grafting and Air-Layering Propagation Steps">
+  <rect x="6" y="6" width="728" height="193" rx="10" class="p1b-bg"/>
+  <text x="370" y="26" text-anchor="middle" font-size="13" font-weight="700" class="p1b-t">Unit 2 · Fruit Propagation: Grafting vs. Air-Layering (pp. 40–42)</text>
+  <!-- Left: Grafting -->
+  <rect x="20" y="38" width="340" height="148" rx="8" class="p1b-card-acc"/>
+  <text x="190" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent)">Grafting (Scion + Rootstock)</text>
+  <rect x="34" y="72" width="70" height="44" rx="5" fill="var(--surface-2)" stroke="var(--accent)"/>
+  <text x="69" y="90" text-anchor="middle" font-size="9" font-weight="700" class="p1b-t">1. Select</text>
+  <text x="69" y="104" text-anchor="middle" font-size="8.2" class="p1b-m">Scion &amp; stock</text>
+  <text x="112" y="98" font-size="12" class="p1b-m">→</text>
+  <rect x="122" y="72" width="70" height="44" rx="5" fill="var(--surface-2)" stroke="var(--accent)"/>
+  <text x="157" y="90" text-anchor="middle" font-size="9" font-weight="700" class="p1b-t">2. Cut</text>
+  <text x="157" y="104" text-anchor="middle" font-size="8.2" class="p1b-m">Slanted/cleft</text>
+  <text x="200" y="98" font-size="12" class="p1b-m">→</text>
+  <rect x="210" y="72" width="66" height="44" rx="5" fill="var(--surface-2)" stroke="var(--accent)"/>
+  <text x="243" y="90" text-anchor="middle" font-size="9" font-weight="700" class="p1b-t">3. Align</text>
+  <text x="243" y="104" text-anchor="middle" font-size="8.2" class="p1b-m">Cambium!</text>
+  <text x="283" y="98" font-size="12" class="p1b-m">→</text>
+  <rect x="292" y="72" width="56" height="44" rx="5" fill="var(--surface-2)" stroke="var(--accent)"/>
+  <text x="320" y="90" text-anchor="middle" font-size="9" font-weight="700" class="p1b-t">4. Wrap</text>
+  <text x="320" y="104" text-anchor="middle" font-size="8.2" class="p1b-m">Tape/wax</text>
+  <text x="190" y="142" text-anchor="middle" font-size="9" class="p1b-t">Key Rule: Cambium layers of scion &amp; rootstock must touch.</text>
+  <text x="190" y="160" text-anchor="middle" font-size="8.6" class="p1b-m">Used for mango, avocado, citrus, apple (true-to-type)</text>
+
+  <!-- Right: Air-Layering -->
+  <rect x="380" y="38" width="340" height="148" rx="8" class="p1b-card-amb"/>
+  <text x="550" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="var(--amber)">Air-Layering (Marcotting)</text>
+  <rect x="394" y="72" width="70" height="44" rx="5" fill="var(--surface-2)" stroke="var(--amber)"/>
+  <text x="429" y="90" text-anchor="middle" font-size="9" font-weight="700" class="p1b-t">1. Girdle</text>
+  <text x="429" y="104" text-anchor="middle" font-size="8.2" class="p1b-m">Strip bark ring</text>
+  <text x="472" y="98" font-size="12" class="p1b-m">→</text>
+  <rect x="482" y="72" width="70" height="44" rx="5" fill="var(--surface-2)" stroke="var(--amber)"/>
+  <text x="517" y="90" text-anchor="middle" font-size="9" font-weight="700" class="p1b-t">2. Pack</text>
+  <text x="517" y="104" text-anchor="middle" font-size="8.2" class="p1b-m">Moist moss</text>
+  <text x="560" y="98" font-size="12" class="p1b-m">→</text>
+  <rect x="570" y="72" width="66" height="44" rx="5" fill="var(--surface-2)" stroke="var(--amber)"/>
+  <text x="603" y="90" text-anchor="middle" font-size="9" font-weight="700" class="p1b-t">3. Wrap</text>
+  <text x="603" y="104" text-anchor="middle" font-size="8.2" class="p1b-m">Polyethylene</text>
+  <text x="643" y="98" font-size="12" class="p1b-m">→</text>
+  <rect x="652" y="72" width="56" height="44" rx="5" fill="var(--surface-2)" stroke="var(--amber)"/>
+  <text x="680" y="90" text-anchor="middle" font-size="9" font-weight="700" class="p1b-t">4. Sever</text>
+  <text x="680" y="104" text-anchor="middle" font-size="8.2" class="p1b-m">After roots</text>
+  <text x="550" y="142" text-anchor="middle" font-size="9" class="p1b-t">Roots form while stem is still attached to parent plant.</text>
+  <text x="550" y="160" text-anchor="middle" font-size="8.6" class="p1b-m">Used for guava, litchi, lemon, ornamental woody plants</text>
+</svg>
+<figcaption class="p1b-figcap"><span class="p1b-badge">P3 Visual</span>Step-by-step fruit propagation via Grafting and Air-Layering (Unit 2, pp. 40–42).</figcaption>
+</figure>
+
   <p><strong>Sexual propagation</strong> uses true seed. It is cheap, produces deep taproots, and creates genetic diversity useful for breeding and hardy rootstocks—but seedlings are slow to bear (long juvenile period) and do not stay true-to-type because of cross-pollination. <strong>Asexual (vegetative) propagation</strong> clones exact parent genetics, shortens time to first harvest, and adapts plants to stressful soils.</p>
   <p>Key vegetative techniques include <strong>stem cuttings</strong> (15–30 cm woody or semi-hardwood segments rooted in moist media), <strong>air layering (marcotting)</strong> (ring-barking a branch on the mother plant, wrapping it in moist substrate until roots emerge), and <strong>grafting</strong> (such as <strong>cleft/wedge grafting</strong>), which joins a desired fruiting <strong>scion</strong> onto a vigorous, disease-resistant <strong>rootstock</strong>. The golden rule of grafting is tight, aligned <strong>cambial contact</strong> between rootstock and scion so vascular tissues fuse and conduct water and nutrients smoothly.</p>
 </div>
@@ -959,7 +1120,7 @@ html[data-theme="sepia"] #ue-dev-credit { color: #6c5b49; border-top-color: rgba
 </section>
 
 
-<section class="unit-section" id="unit-3" data-unit="3" data-search="unit 3 root and tuber crops production and management 3.1 definition &amp; terms · 3.2 classification · 3.3 importance · 3.4 prospects · 3.5 problems · 3.6 management · 3.7 harvest &amp; postharvest root tuber crop enset anchote ethiopian potato yam taro tania cassava potato sweet potato colocasia esculenta dioscorea late blight bacterial wilt insurance crop africa world production 3.1 botanical distinction: roots vs. tubers both root and tuber crops store starch underground, which is why they serve as caloric powerhouses for food security. botanically, however, they come from different plant organs: a root crop stores food in a thickened primary taproot or secondary/adventitious root (such as cassava , sweet potato , carrot , and anchote ), whereas a tuber crop stores food in an enlarged underground stem, rhizome, or corm bearing buds/&amp;ldquo;eyes&amp;rdquo; (such as irish potato , yam , taro/cocoyam , and tania ). this difference matters directly for propagation and harvesting. 3.2 classification: indigenous vs. exotic in ethiopia ethiopia is a major center of diversity for indigenous underground food crops that thrive with minimal ext">
+<section class="unit-section" id="unit-3" data-unit="3" data-search="unit 3 root and tuber crops production and management 3.1 definition &amp; terms · 3.2 classification · 3.3 importance · 3.4 prospects · 3.5 problems · 3.6 management · 3.7 harvest &amp; postharvest root tuber crop enset anchote ethiopian potato yam taro tania cassava potato sweet potato colocasia esculenta dioscorea late blight bacterial wilt insurance crop africa world production 3.1 botanical distinction: roots vs. tubers both root and tuber crops store starch underground, which is why they serve as caloric powerhouses for food security. botanically, however, they come from different plant organs: a root crop stores food in a thickened primary taproot or secondary/adventitious root (such as cassava , sweet potato , carrot , and anchote ), whereas a tuber crop stores food in an enlarged underground stem, rhizome, or corm bearing buds/&ldquo;eyes&rdquo; (such as irish potato , yam , taro/cocoyam , and tania ). this difference matters directly for propagation and harvesting. 3.2 classification: indigenous vs. exotic in ethiopia ethiopia is a major center of diversity for indigenous underground food crops that thrive with minimal ext">
   <div class="unit-banner">
     <div class="unit-banner-top">
       <div class="unit-kicker">Unit 3</div>
@@ -1070,6 +1231,74 @@ html[data-theme="sepia"] #ue-dev-credit { color: #6c5b49; border-top-color: rgba
 
 <div class="sub-block">
   <h3>4.4 Harvesting and Processing: Coffee &amp; Tea</h3>
+<figure class="p1b-diagram">
+<svg class="p1b-svg" aria-label="Coffee wet vs dry processing and tea processing chain" role="img" viewBox="0 0 740 210" xmlns="http://www.w3.org/2000/svg">
+<style>
+    .t-head { font: 700 12px -apple-system, sans-serif; fill: #10b981; }
+    .t-box { font: 600 10.5px -apple-system, sans-serif; fill: #e8eaed; }
+    .t-sub { font: 400 9.5px -apple-system, sans-serif; fill: #a3abb2; }
+    .bx { fill: #202325; stroke: #10b981; stroke-width: 1.4; rx: 7; }
+    .bx2 { fill: #202325; stroke: #4b5563; stroke-width: 1.2; rx: 7; }
+    .ar { stroke: #10b981; stroke-width: 1.6; fill: none; marker-end: url(#arrCT); }
+  </style>
+<defs>
+<marker id="arrCT" markerheight="7" markerwidth="7" orient="auto" refx="6" refy="3.5">
+<path d="M0,0 L7,3.5 L0,7 Z" fill="var(--accent)"></path>
+</marker>
+</defs>
+<text class="p1b-svg" x="12" y="18">Coffee Wet Processing (Washed)</text>
+<rect class="bx" height="44" width="110" x="12" y="28"></rect>
+<text class="t-box" text-anchor="middle" x="67" y="47">1. Pulping</text>
+<text class="t-sub" text-anchor="middle" x="67" y="61">Remove skin &amp; pulp</text>
+<line class="ar" x1="122" x2="144" y1="50" y2="50"></line>
+<rect class="bx" height="44" width="128" x="146" y="28"></rect>
+<text class="t-box" text-anchor="middle" x="210" y="47">2. Water Floatation</text>
+<text class="t-sub" text-anchor="middle" x="210" y="61">Heavy ripe sink</text>
+<line class="ar" x1="274" x2="296" y1="50" y2="50"></line>
+<rect class="bx" height="44" width="136" x="298" y="28"></rect>
+<text class="t-box" text-anchor="middle" x="366" y="47">3. Ferment (12–48 h)</text>
+<text class="t-sub" text-anchor="middle" x="366" y="61">Remove mucilage</text>
+<line class="ar" x1="434" x2="456" y1="50" y2="50"></line>
+<rect class="bx" height="44" width="124" x="458" y="28"></rect>
+<text class="t-box" text-anchor="middle" x="520" y="47">4. Dry to ~11%</text>
+<text class="t-sub" text-anchor="middle" x="520" y="61">Parchment coffee</text>
+<line class="ar" x1="582" x2="604" y1="50" y2="50"></line>
+<rect class="bx2" height="44" width="122" x="606" y="28"></rect>
+<text class="t-box" text-anchor="middle" x="667" y="47">5. Mill &amp; Export</text>
+<text class="t-sub" text-anchor="middle" x="667" y="61">Hull · Polish · Grade</text>
+<text class="t-head" x="12" y="100">Coffee Dry Processing (Unwashed)</text>
+<rect class="bx2" height="32" width="210" x="12" y="108"></rect>
+<text class="t-box" text-anchor="middle" x="117" y="128">Fresh cherries spread in sun (water-limited)</text>
+<line class="ar" x1="222" x2="254" y1="124" y2="124"></line>
+<rect class="bx2" height="32" width="225" x="256" y="108"></rect>
+<text class="t-box" text-anchor="middle" x="368" y="128">Hull entire dried husk (meso/mono/endocarp)</text>
+<line class="ar" x1="481" x2="513" y1="124" y2="124"></line>
+<rect class="bx2" height="32" width="213" x="515" y="108"></rect>
+<text class="t-box" text-anchor="middle" x="621" y="128">Green coffee → Roast (importing country)</text>
+<text class="t-head" x="12" y="160">Black Tea Processing Chain</text>
+<rect class="bx" height="34" width="118" x="12" y="168"></rect>
+<text class="t-box" text-anchor="middle" x="71" y="183">Pluck (morning)</text>
+<text class="t-sub" text-anchor="middle" x="71" y="195">2 leaves + 1 bud</text>
+<line class="ar" x1="130" x2="152" y1="185" y2="185"></line>
+<rect class="bx" height="34" width="132" x="154" y="168"></rect>
+<text class="t-box" text-anchor="middle" x="220" y="183">Withering (12–18 h)</text>
+<text class="t-sub" text-anchor="middle" x="220" y="195">80% → 68–70% H₂O</text>
+<line class="ar" x1="286" x2="308" y1="185" y2="185"></line>
+<rect class="bx" height="34" width="124" x="310" y="168"></rect>
+<text class="t-box" text-anchor="middle" x="372" y="183">Rolling / Shaping</text>
+<text class="t-sub" text-anchor="middle" x="372" y="195">Damage cell walls</text>
+<line class="ar" x1="434" x2="456" y1="185" y2="185"></line>
+<rect class="bx" height="34" width="128" x="458" y="168"></rect>
+<text class="t-box" text-anchor="middle" x="522" y="183">Ferment (2–3 h)</text>
+<text class="t-sub" text-anchor="middle" x="522" y="195">10 cm → copper-red</text>
+<line class="ar" x1="586" x2="608" y1="185" y2="185"></line>
+<rect class="bx" height="34" width="118" x="610" y="168"></rect>
+<text class="t-box" text-anchor="middle" x="669" y="183">Dry (20 min)</text>
+<text class="t-sub" text-anchor="middle" x="669" y="195">100–150°C → 2–3%</text>
+</svg>
+<figcaption class="p1b-figcap"><span class="p1b-badge">P1 Port</span>Coffee Wet (Washed) processing pipeline (ported from legacy agriculture.html).</figcaption>
+</figure>
+
   <div class="two-col">
     <div class="col-item">
       <div class="col-label">Coffee Processing (Dry vs. Wet)</div>
@@ -1133,6 +1362,47 @@ html[data-theme="sepia"] #ue-dev-credit { color: #6c5b49; border-top-color: rgba
   <div class="unit-body">
     <div class="sub-block">
   <h3>5.1 Plant Tissue Culture (Micropropagation)</h3>
+<figure class="p1b-diagram">
+<svg class="p1b-svg" aria-label="Plant tissue culture micropropagation workflow" role="img" viewBox="0 0 740 120" xmlns="http://www.w3.org/2000/svg">
+<style>
+    .tc-b { fill: #202325; stroke: #10b981; stroke-width: 1.4; rx: 8; }
+    .tc-t { font: 700 11px -apple-system, sans-serif; fill: #e8eaed; }
+    .tc-s { font: 400 9.5px -apple-system, sans-serif; fill: #a3abb2; }
+    .tc-a { stroke: #10b981; stroke-width: 1.6; fill: none; marker-end: url(#arrTC); }
+  </style>
+<defs>
+<marker id="arrTC" markerheight="7" markerwidth="7" orient="auto" refx="6" refy="3.5">
+<path d="M0,0 L7,3.5 L0,7 Z" fill="var(--accent)"></path>
+</marker>
+</defs>
+<rect class="p1b-svg" height="72" width="128" x="8" y="20"></rect>
+<text class="tc-t" text-anchor="middle" x="72" y="45">1. Explant Selection</text>
+<text class="tc-s" text-anchor="middle" x="72" y="61">Minute leaf, stem,</text>
+<text class="tc-s" text-anchor="middle" x="72" y="75">root, or protoplast</text>
+<line class="tc-a" x1="136" x2="156" y1="56" y2="56"></line>
+<rect class="tc-b" height="72" width="132" x="158" y="20"></rect>
+<text class="tc-t" text-anchor="middle" x="224" y="45">2. Aseptic Prep</text>
+<text class="tc-s" text-anchor="middle" x="224" y="61">Autoclave &amp; sterile</text>
+<text class="tc-s" text-anchor="middle" x="224" y="75">detergent/distilled wash</text>
+<line class="tc-a" x1="290" x2="310" y1="56" y2="56"></line>
+<rect class="tc-b" height="72" width="134" x="312" y="20"></rect>
+<text class="tc-t" text-anchor="middle" x="379" y="45">3. Shoot Induction</text>
+<text class="tc-s" text-anchor="middle" x="379" y="61">Cytokinins stimulate</text>
+<text class="tc-s" text-anchor="middle" x="379" y="75">shoot multiplication</text>
+<line class="tc-a" x1="446" x2="466" y1="56" y2="56"></line>
+<rect class="tc-b" height="72" width="128" x="468" y="20"></rect>
+<text class="tc-t" text-anchor="middle" x="532" y="45">4. Root Induction</text>
+<text class="tc-s" text-anchor="middle" x="532" y="61">Auxins stimulate</text>
+<text class="tc-s" text-anchor="middle" x="532" y="75">root development</text>
+<line class="tc-a" x1="596" x2="616" y1="56" y2="56"></line>
+<rect class="tc-b" height="72" width="114" x="618" y="20"></rect>
+<text class="tc-t" text-anchor="middle" x="675" y="45">5. Clone Out</text>
+<text class="tc-s" text-anchor="middle" x="675" y="61">Virus-free uniform</text>
+<text class="tc-s" text-anchor="middle" x="675" y="75">plantlets (clones)</text>
+</svg>
+<figcaption class="p1b-figcap"><span class="p1b-badge">P1 Port</span>Plant tissue culture / explant selection workflow (ported from legacy agriculture.html).</figcaption>
+</figure>
+
   <p><strong>Plant biotechnology</strong> applies biological tools—especially tissue culture and genetic engineering—to multiply clean planting material and improve crop traits far faster than traditional methods. <strong>Tissue culture (micropropagation)</strong> grows whole plants inside sterile glass vessels from tiny living fragments called <strong>explants</strong> (meristems, shoot tips, leaf disks, or single <strong>protoplasts</strong> stripped of cell walls). It works because of <strong>totipotency</strong>: the remarkable ability of a single living plant cell to regenerate into a complete, genetically identical plant when given nutrients, light, and hormones under strictly <strong>aseptic (germ-free) conditions</strong>.</p>
   <p>Two plant growth regulators steer organ formation inside the culture medium: higher <strong>auxin</strong> ratios stimulate <strong>root</strong> development, while higher <strong>cytokinin</strong> ratios trigger <strong>shoot</strong> multiplication. By cycling shoots onto fresh media, labs can turn one elite mother plant into thousands of uniform plantlets within months.</p>
 </div>
@@ -1182,7 +1452,7 @@ html[data-theme="sepia"] #ue-dev-credit { color: #6c5b49; border-top-color: rgba
 </section>
 
 
-<section class="unit-section" id="unit-6" data-unit="6" data-search="unit 6 beef cattle production and management 6.1 breeds &amp; selection · 6.2 feeds &amp; feeding · 6.3 housing · 6.4 major diseases &amp; parasites · 6.5 ethiopia beef output &amp; meat processing beef cattle boran brahman afrikander hereford angus charolais weaning yearling dressing percentage marbling rib-eye fat thickness roughage concentrate east-west gable roof rinderpest fmd rabies cbpp tuberculosis anthrax blackleg trypanosomiasis quanta botulinum 6.1 tropical vs. temperate breeds &amp;amp; selection traits beef cattle genetics fall cleanly into tropical ( bos indicus / zebu) breeds—adapted to heat, parasites, and fibrous dry forage—and temperate ( bos taurus ) breeds—bred for rapid growth and heavy muscling in cool climates. tropical beef breeds boran (southern ethiopia: 250–395 kg ; improved kenya boran: 500–850 kg ), brahman (india, humped heat/tick hardy: 800–1,000 kg ), and afrikander (south africa: 820–1,090 kg ). temperate beef breeds hereford (england, red with white face: ~1,200 kg ), angus (scotland, black, naturally polled/hornless: ~850 kg ), and charolais (france, creamy white, heavy muscled: ~1,100 kg ). farmers select bre">
+<section class="unit-section" id="unit-6" data-unit="6" data-search="unit 6 beef cattle production and management 6.1 breeds &amp; selection · 6.2 feeds &amp; feeding · 6.3 housing · 6.4 major diseases &amp; parasites · 6.5 ethiopia beef output &amp; meat processing beef cattle boran brahman afrikander hereford angus charolais weaning yearling dressing percentage marbling rib-eye fat thickness roughage concentrate east-west gable roof rinderpest fmd rabies cbpp tuberculosis anthrax blackleg trypanosomiasis quanta botulinum 6.1 tropical vs. temperate breeds &amp; selection traits beef cattle genetics fall cleanly into tropical ( bos indicus / zebu) breeds—adapted to heat, parasites, and fibrous dry forage—and temperate ( bos taurus ) breeds—bred for rapid growth and heavy muscling in cool climates. tropical beef breeds boran (southern ethiopia: 250–395 kg ; improved kenya boran: 500–850 kg ), brahman (india, humped heat/tick hardy: 800–1,000 kg ), and afrikander (south africa: 820–1,090 kg ). temperate beef breeds hereford (england, red with white face: ~1,200 kg ), angus (scotland, black, naturally polled/hornless: ~850 kg ), and charolais (france, creamy white, heavy muscled: ~1,100 kg ). farmers select bre">
   <div class="unit-banner">
     <div class="unit-banner-top">
       <div class="unit-kicker">Unit 6</div>
@@ -1260,7 +1530,7 @@ html[data-theme="sepia"] #ue-dev-credit { color: #6c5b49; border-top-color: rgba
 </section>
 
 
-<section class="unit-section" id="unit-7" data-unit="7" data-search="unit 7 sheep and goat production and management 7.1 breeds · 7.2 feeds &amp; feeding · 7.3 housing &amp; space · 7.4 diseases &amp; parasites · 7.5 meat &amp; milk production sheep goat menz afar adali arsi-bale awassi dorper boer anglo-nubian farm-africa stilted housing zero-grazing night shelter ccpp maedi-visna rift valley fever pox lamb growth energy protein efficiency aging meat lipase fat globules 7.1 indigenous and exotic sheep &amp;amp; goat breeds sheep and goats (&amp;ldquo;shoats&amp;rdquo;) act as ethiopia’s living savings account: small, fast-reproducing, drought-tolerant, and easy for women and youth to manage on marginal grazing land. ethiopia hosts roughly 14–15 indigenous sheep breeds alongside distinct goat populations and introduced exotic improvers. indigenous ethiopian breeds menz sheep: cool highland breed yielding coarse wool ( 1–1.6 kg, sheared twice yearly ) and up to 60% twinning . afar (adali) sheep: middle awash lowland breed, solid blond coat, wide fat tail hanging below the hocks. afar (adal/danakil) goat: arid-adapted, can be watered only every 3–4 days . arsi-bale goat: prolific highland/midland breed ( 30–42 kg ) known f">
+<section class="unit-section" id="unit-7" data-unit="7" data-search="unit 7 sheep and goat production and management 7.1 breeds · 7.2 feeds &amp; feeding · 7.3 housing &amp; space · 7.4 diseases &amp; parasites · 7.5 meat &amp; milk production sheep goat menz afar adali arsi-bale awassi dorper boer anglo-nubian farm-africa stilted housing zero-grazing night shelter ccpp maedi-visna rift valley fever pox lamb growth energy protein efficiency aging meat lipase fat globules 7.1 indigenous and exotic sheep &amp; goat breeds sheep and goats (&ldquo;shoats&rdquo;) act as ethiopia’s living savings account: small, fast-reproducing, drought-tolerant, and easy for women and youth to manage on marginal grazing land. ethiopia hosts roughly 14–15 indigenous sheep breeds alongside distinct goat populations and introduced exotic improvers. indigenous ethiopian breeds menz sheep: cool highland breed yielding coarse wool ( 1–1.6 kg, sheared twice yearly ) and up to 60% twinning . afar (adali) sheep: middle awash lowland breed, solid blond coat, wide fat tail hanging below the hocks. afar (adal/danakil) goat: arid-adapted, can be watered only every 3–4 days . arsi-bale goat: prolific highland/midland breed ( 30–42 kg ) known f">
   <div class="unit-banner">
     <div class="unit-banner-top">
       <div class="unit-kicker">Unit 7</div>
@@ -1341,7 +1611,7 @@ html[data-theme="sepia"] #ue-dev-credit { color: #6c5b49; border-top-color: rgba
 </section>
 
 
-<section class="unit-section" id="unit-8" data-unit="8" data-search="unit 8 camel production and management 8.1 species &amp; breeds · 8.2 feeds &amp; water · 8.3 housing · 8.4 diseases &amp; parasites · 8.5 meat &amp; milk production camel bactrianus dromedarius ferus trapdoor nostrils afar bikaneri somali ogaden borena anfi acacia salt bush 200 liters 20 minutes 20% dehydration kraal dressing percentage 170000 tonnes dhanaan ititu vitamin c 8.1 camel species, adaptations &amp;amp; ethiopian breeds often called the &amp;ldquo;ship of the desert,&amp;rdquo; the camel turns sparse arid scrub into high-value milk, meat, and transport where cattle cannot survive. three species exist globally: global camel species camelus dromedarius (1-humped hot-desert camel; trapdoor nostrils shut out blowing sand, broad padded feet prevent sinking; afar milk 2.01–12 l/day , bikaneri india 2.7 &amp;plusmn; 0.05 l/day ). camelus bactrianus (2-humped cold-desert camel, e.g., kalmyk, alashan). camelus ferus (wild bactrian camel—critically endangered, ~1,000 left ). 5 fao-recognized ethiopian breeds all ethiopian camels are dromedaries grouped into five recognized populations: somali">
+<section class="unit-section" id="unit-8" data-unit="8" data-search="unit 8 camel production and management 8.1 species &amp; breeds · 8.2 feeds &amp; water · 8.3 housing · 8.4 diseases &amp; parasites · 8.5 meat &amp; milk production camel bactrianus dromedarius ferus trapdoor nostrils afar bikaneri somali ogaden borena anfi acacia salt bush 200 liters 20 minutes 20% dehydration kraal dressing percentage 170000 tonnes dhanaan ititu vitamin c 8.1 camel species, adaptations &amp; ethiopian breeds often called the &ldquo;ship of the desert,&rdquo; the camel turns sparse arid scrub into high-value milk, meat, and transport where cattle cannot survive. three species exist globally: global camel species camelus dromedarius (1-humped hot-desert camel; trapdoor nostrils shut out blowing sand, broad padded feet prevent sinking; afar milk 2.01–12 l/day , bikaneri india 2.7 &amp;plusmn; 0.05 l/day ). camelus bactrianus (2-humped cold-desert camel, e.g., kalmyk, alashan). camelus ferus (wild bactrian camel—critically endangered, ~1,000 left ). 5 fao-recognized ethiopian breeds all ethiopian camels are dromedaries grouped into five recognized populations: somali">
   <div class="unit-banner">
     <div class="unit-banner-top">
       <div class="unit-kicker">Unit 8</div>
@@ -1407,7 +1677,7 @@ html[data-theme="sepia"] #ue-dev-credit { color: #6c5b49; border-top-color: rgba
 </section>
 
 
-<section class="unit-section" id="unit-9" data-unit="9" data-search="unit 9 poultry production and management 9.1 breeds &amp; types · 9.2 feeds &amp; nutrition · 9.3 housing · 9.4 incubation &amp; brooding · 9.5 layers · 9.6 broilers · 9.7 diseases &amp; economics poultry chicken chefe gebsima horro jarso kei naked neck netch tepi tikur tilili bovans brown white leghorn babcock fayoumi fcr 1.8 calorie protein ratio incubation 37.5 39 brooding layer nest perch light 16 hours all-in all-out breast blisters newcastle ibd coccidiosis salmonella tadesse 9.1 poultry categories, utility types &amp;amp; breeds poultry offers the fastest return on capital in livestock farming: short generation interval, low land requirement, high feed-to-food efficiency, and quick cash from eggs and meat. chickens split into 3 genetic categories ( pure breeds , commercial hybrids , and local ecotypes ) and 4 utility types ( egg/layer , meat/broiler , dual-purpose , and ornamental ). 10 ethiopian local ecotypes chefe, gebsima, horro, jarso, kei, naked neck, netch, tepi, tikur, and tilili —hardy scavengers adapted to local diseases and low-input backyard farming. key exotic / commercial breeds layers: bovans brown , white leghorn . broiler (meat): babcock . dual-purpose: fayoumi">
+<section class="unit-section" id="unit-9" data-unit="9" data-search="unit 9 poultry production and management 9.1 breeds &amp; types · 9.2 feeds &amp; nutrition · 9.3 housing · 9.4 incubation &amp; brooding · 9.5 layers · 9.6 broilers · 9.7 diseases &amp; economics poultry chicken chefe gebsima horro jarso kei naked neck netch tepi tikur tilili bovans brown white leghorn babcock fayoumi fcr 1.8 calorie protein ratio incubation 37.5 39 brooding layer nest perch light 16 hours all-in all-out breast blisters newcastle ibd coccidiosis salmonella tadesse 9.1 poultry categories, utility types &amp; breeds poultry offers the fastest return on capital in livestock farming: short generation interval, low land requirement, high feed-to-food efficiency, and quick cash from eggs and meat. chickens split into 3 genetic categories ( pure breeds , commercial hybrids , and local ecotypes ) and 4 utility types ( egg/layer , meat/broiler , dual-purpose , and ornamental ). 10 ethiopian local ecotypes chefe, gebsima, horro, jarso, kei, naked neck, netch, tepi, tikur, and tilili —hardy scavengers adapted to local diseases and low-input backyard farming. key exotic / commercial breeds layers: bovans brown , white leghorn . broiler (meat): babcock . dual-purpose: fayoumi">
   <div class="unit-banner">
     <div class="unit-banner-top">
       <div class="unit-kicker">Unit 9</div>
@@ -1486,7 +1756,7 @@ html[data-theme="sepia"] #ue-dev-credit { color: #6c5b49; border-top-color: rgba
 </section>
 
 
-<section class="unit-section" id="unit-10" data-unit="10" data-search="unit 10 fishery production and management 10.1 terms &amp; species · 10.2 anatomy · 10.3 feeds &amp; feeding · 10.4 culture techniques · 10.5 rearing management · 10.6 fishing methods · 10.7 handling &amp; processing · 10.8 diseases · 10.9 indigenous knowledge fishery aquaculture oreochromis niloticus qoroso tilapia lates niloticus nile perch clarias gariepinus ambaza barbus nech-asa cyprinidae gills operculum swim bladder ram suction monoculture polyculture gerd lake hawassa dissolved oxygen ph 25 c passive active gill net trawl seine ccvd mas quanta arba-minch 10.1 aquaculture &amp;amp; ethiopia’s fish biodiversity aquaculture is the controlled farming of aquatic organisms—fish, shellfish, and aquatic plants—under managed water and feeding conditions. ethiopia’s rivers and rift valley lakes harbor 153 indigenous and 10 exotic fish species across nilo-sudanic and east african highland faunas, including ~38 endemic species and 2 subspecies . four major families dominate ethiopian fisheries: cichlidae &amp;amp; centropomidae cichlidae: nile tilapia ( oreochromis niloticus , local &amp;ldquo;qoroso&amp;rdquo; —most popular farmed fish), tilapia zilli , tilapia galilaea . centropomidae: nile perch ( lates niloticus )—large carnivorous apex predator prized in commercial capture. claridae &amp;amp;">
+<section class="unit-section" id="unit-10" data-unit="10" data-search="unit 10 fishery production and management 10.1 terms &amp; species · 10.2 anatomy · 10.3 feeds &amp; feeding · 10.4 culture techniques · 10.5 rearing management · 10.6 fishing methods · 10.7 handling &amp; processing · 10.8 diseases · 10.9 indigenous knowledge fishery aquaculture oreochromis niloticus qoroso tilapia lates niloticus nile perch clarias gariepinus ambaza barbus nech-asa cyprinidae gills operculum swim bladder ram suction monoculture polyculture gerd lake hawassa dissolved oxygen ph 25 c passive active gill net trawl seine ccvd mas quanta arba-minch 10.1 aquaculture &amp; ethiopia’s fish biodiversity aquaculture is the controlled farming of aquatic organisms—fish, shellfish, and aquatic plants—under managed water and feeding conditions. ethiopia’s rivers and rift valley lakes harbor 153 indigenous and 10 exotic fish species across nilo-sudanic and east african highland faunas, including ~38 endemic species and 2 subspecies . four major families dominate ethiopian fisheries: cichlidae &amp; centropomidae cichlidae: nile tilapia ( oreochromis niloticus , local &ldquo;qoroso&rdquo; —most popular farmed fish), tilapia zilli , tilapia galilaea . centropomidae: nile perch ( lates niloticus )—large carnivorous apex predator prized in commercial capture. claridae &amp;">
   <div class="unit-banner">
     <div class="unit-banner-top">
       <div class="unit-kicker">Unit 10</div>
@@ -1516,6 +1786,56 @@ html[data-theme="sepia"] #ue-dev-credit { color: #6c5b49; border-top-color: rgba
 
 <div class="sub-block">
   <h3>10.2 Bony Fish Anatomy &amp; Feeding Strategies</h3>
+<figure class="p1b-diagram">
+<svg class="p1b-svg" aria-label="External and internal anatomy of a bony fish" role="img" viewBox="0 0 740 220" xmlns="http://www.w3.org/2000/svg">
+<style>
+    .f-body { fill: #263136; stroke: #10b981; stroke-width: 1.8; }
+    .f-fin { fill: #1b2a2e; stroke: #34d399; stroke-width: 1.3; }
+    .f-lbl { font: 600 10.5px -apple-system, sans-serif; fill: #e8eaed; }
+    .f-head { font: 700 12px -apple-system, sans-serif; fill: #10b981; }
+    .f-ln { stroke: #6b7280; stroke-width: 1; }
+  </style>
+<text class="p1b-svg" text-anchor="middle" x="180" y="20">External Anatomy (Fig. 10.3)</text>
+<path class="f-body" d="M55,112 C95,62 215,58 275,98 L315,72 L303,112 L315,152 L275,126 C215,166 95,162 55,112 Z"></path>
+<path class="f-fin" d="M128,73 L152,48 L195,66 Z"></path>
+<path class="f-fin" d="M200,68 L228,50 L254,84 Z"></path>
+<path class="f-fin" d="M205,152 L236,168 L254,136 Z"></path>
+<path class="f-fin" d="M122,126 L146,142 L134,122 Z"></path>
+<path class="f-fin" d="M148,144 L172,162 L162,140 Z"></path>
+<path d="M108,85 Q122,112 108,139" fill="none" stroke="var(--accent)" stroke-width="1.5"></path>
+<circle cx="80" cy="100" fill="var(--accent)" r="6"></circle>
+<circle cx="80" cy="100" fill="#111" r="2.5"></circle>
+<path d="M98,106 Q190,94 272,112" fill="none" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="1.1"></path>
+<text class="f-lbl" text-anchor="middle" x="148" y="42">Spiny Dorsal Fin</text>
+<text class="f-lbl" text-anchor="middle" x="234" y="42">Soft Dorsal Fin</text>
+<text class="f-lbl" text-anchor="middle" x="315" y="64">Caudal (Tail)</text>
+<text class="f-lbl" text-anchor="middle" x="292" y="170">Peduncle / Lateral line</text>
+<text class="f-lbl" text-anchor="middle" x="225" y="185">Anal Fin · Vent</text>
+<text class="f-lbl" text-anchor="middle" x="145" y="180">Pelvic &amp; Pectoral Fins</text>
+<text class="f-lbl" text-anchor="middle" x="64" y="66">Nares · Eye</text>
+<text class="f-lbl" text-anchor="middle" x="58" y="148">Mouth</text>
+<text class="f-lbl" text-anchor="middle" x="98" y="162">Operculum</text>
+<line stroke="#313639" stroke-dasharray="4 4" stroke-width="1" x1="365" x2="365" y1="20" y2="205"></line>
+<text class="f-head" text-anchor="middle" x="555" y="20">Key Internal Systems (Fig. 10.2)</text>
+<rect fill="#202325" height="48" rx="7" stroke="var(--accent)" stroke-width="1.2" width="165" x="385" y="34"></rect>
+<text class="f-lbl" fill="var(--accent)" text-anchor="middle" x="467" y="53">Nervous &amp; Sensory</text>
+<text class="f-lbl" text-anchor="middle" x="467" y="69">Brain · Olfactory bulb · Spinal cord</text>
+<rect fill="#202325" height="48" rx="7" stroke="var(--accent)" stroke-width="1.2" width="165" x="562" y="34"></rect>
+<text class="f-lbl" fill="var(--accent)" text-anchor="middle" x="644" y="53">Resp. &amp; Buoyancy</text>
+<text class="f-lbl" text-anchor="middle" x="644" y="69">5 pairs of Gills · Swim bladder</text>
+<rect fill="#202325" height="50" rx="7" stroke="#4b5563" stroke-width="1.2" width="342" x="385" y="94"></rect>
+<text class="f-lbl" fill="var(--accent)" text-anchor="middle" x="556" y="113">Digestive &amp; Accessory Organs</text>
+<text class="f-lbl" text-anchor="middle" x="556" y="130">Mouth → Pharynx → Stomach → Pyloric cecum → Intestine → Anus  |  Liver · Pancreas</text>
+<rect fill="#202325" height="48" rx="7" stroke="#4b5563" stroke-width="1.2" width="165" x="385" y="156"></rect>
+<text class="f-lbl" fill="var(--accent)" text-anchor="middle" x="467" y="175">Circulatory</text>
+<text class="f-lbl" text-anchor="middle" x="467" y="191">Heart · Dorsal aorta · Spleen</text>
+<rect fill="#202325" height="48" rx="7" stroke="#4b5563" stroke-width="1.2" width="165" x="562" y="156"></rect>
+<text class="f-lbl" fill="var(--accent)" text-anchor="middle" x="644" y="175">Excretory &amp; Reprod.</text>
+<text class="f-lbl" text-anchor="middle" x="644" y="191">Kidney · Ureter · Bladder · Ovary</text>
+</svg>
+<figcaption class="p1b-figcap"><span class="p1b-badge">P1 Port</span>Bony fish external anatomy, Fig. 10.3 (ported from legacy agriculture.html).</figcaption>
+</figure>
+
   <p>Typical bony fish breathe through <strong>5 pairs of gills</strong> protected by a bony flap called the <strong>operculum</strong>, maintain buoyancy using an internal gas-filled <strong>swim bladder</strong>, and protect their bodies with overlapping <strong>scales</strong> and fin <strong>rays</strong>. They capture food using three mechanical styles—<strong>ram feeding</strong> (swimming open-mouthed over prey), <strong>suction feeding</strong> (expanding the mouth cavity to pull prey in), and <strong>manipulating/biting</strong>—and occupy distinct trophic groups: <em>detritivores</em> (organic debris), <em>scavengers</em>, <em>plankton feeders</em>, and <em>herbivores</em>.</p>
 </div>
 
@@ -1557,7 +1877,7 @@ html[data-theme="sepia"] #ue-dev-credit { color: #6c5b49; border-top-color: rgba
 </section>
 
 
-<section class="unit-section" id="unit-11" data-unit="11" data-search="unit 11 apiculture (beekeeping) 11.1 introduction · 11.2 bee biology &amp; behavior · 11.3 colony types &amp; castes · 11.4 beekeeping systems · 11.5 colony &amp; queen rearing · 11.6 hive products · 11.7 diseases &amp; pests · 11.8 indigenous knowledge apiculture honey bee ethiopia 7000 melliferous 500000 tons beeswax pollination 0.815 billion cast queen worker droneapis mellifera adansanii jemenitica monticola litorea abyssinica langstroth 1851 top bar pheromone tej 85% chalk brood nosematosis amoeba dorylus wax moth sombo olea 11.1 ethiopia’s apiculture advantage &amp;amp; pollination value ethiopia holds one of africa’s richest beekeeping endowments: over 7,000 melliferous (nectar- and pollen-producing) plant species , bimodal rainfall enabling at least two honey harvests per year , 5 wild bee species , and over 2 million forest/crevice colonies . potential annual output reaches 500,000 tons of honey and 50,000 tons of beeswax . equally critical—yet often unnoticed by farmers—is pollination: out of ethiopia’s 53 significant cultivated crops, 33 (62.2%) depend on biological pollinators , generating roughly 0.815 billion in agricultural value ( 6.24% of agricultural gdp ). 11.2 bee biology, anatomy &amp;amp; behavior honey bees are social insects undergoing complete metamorphosis acros">
+<section class="unit-section" id="unit-11" data-unit="11" data-search="unit 11 apiculture (beekeeping) 11.1 introduction · 11.2 bee biology &amp; behavior · 11.3 colony types &amp; castes · 11.4 beekeeping systems · 11.5 colony &amp; queen rearing · 11.6 hive products · 11.7 diseases &amp; pests · 11.8 indigenous knowledge apiculture honey bee ethiopia 7000 melliferous 500000 tons beeswax pollination 0.815 billion cast queen worker droneapis mellifera adansanii jemenitica monticola litorea abyssinica langstroth 1851 top bar pheromone tej 85% chalk brood nosematosis amoeba dorylus wax moth sombo olea 11.1 ethiopia’s apiculture advantage &amp; pollination value ethiopia holds one of africa’s richest beekeeping endowments: over 7,000 melliferous (nectar- and pollen-producing) plant species , bimodal rainfall enabling at least two honey harvests per year , 5 wild bee species , and over 2 million forest/crevice colonies . potential annual output reaches 500,000 tons of honey and 50,000 tons of beeswax . equally critical—yet often unnoticed by farmers—is pollination: out of ethiopia’s 53 significant cultivated crops, 33 (62.2%) depend on biological pollinators , generating roughly 0.815 billion in agricultural value ( 6.24% of agricultural gdp ). 11.2 bee biology, anatomy &amp; behavior honey bees are social insects undergoing complete metamorphosis acros">
   <div class="unit-banner">
     <div class="unit-banner-top">
       <div class="unit-kicker">Unit 11</div>
@@ -1582,6 +1902,49 @@ html[data-theme="sepia"] #ue-dev-credit { color: #6c5b49; border-top-color: rgba
 
 <div class="sub-block">
   <h3>11.3 Five Ethiopian Honeybee Types &amp; Three Castes</h3>
+<figure class="p1b-diagram">
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="Honeybee Castes and Hive Structure" class="p1b-svg" role="img" viewBox="0 0 820 226">
+<rect class="p1b-bg" height="214" rx="10" width="808" x="6" y="6"></rect>
+<text class="p1b-t" font-size="13.5" font-weight="700" text-anchor="middle" x="410" y="28">Unit 11 · Honeybee Castes &amp; Modern Hive Structure (pp. 219–221)</text>
+<!-- 3 Castes -->
+<rect class="p1b-card-pur" height="162" rx="8" width="166" x="18" y="42"></rect>
+<text fill="var(--purple)" font-size="11.5" font-weight="700" text-anchor="middle" x="101" y="63">Queen (1 / hive)</text>
+<text class="p1b-t" font-size="9.8" text-anchor="middle" x="101" y="84">Fertile female (diploid)</text>
+<text class="p1b-m" font-size="9.6" text-anchor="middle" x="101" y="106">Largest abdomen</text>
+<text class="p1b-m" font-size="9.6" text-anchor="middle" x="101" y="128">Fed royal jelly</text>
+<text class="p1b-m" font-size="9.6" text-anchor="middle" x="101" y="150">Up to ~2,000 eggs/day</text>
+<text class="p1b-m" font-size="9.5" text-anchor="middle" x="101" y="176">Lifespan: 2–5 years</text>
+<rect class="p1b-card-amb" height="162" rx="8" width="174" x="196" y="42"></rect>
+<text fill="var(--amber)" font-size="11.5" font-weight="700" text-anchor="middle" x="283" y="63">Worker (98–99%)</text>
+<text class="p1b-t" font-size="9.8" text-anchor="middle" x="283" y="84">Sterile female (diploid)</text>
+<text class="p1b-m" font-size="9.6" text-anchor="middle" x="283" y="106">Smallest body</text>
+<text class="p1b-m" font-size="9.6" text-anchor="middle" x="283" y="128">Foraging, nursing, wax</text>
+<text class="p1b-m" font-size="9.6" text-anchor="middle" x="283" y="150">Guarding &amp; honey ripening</text>
+<text class="p1b-m" font-size="9.5" text-anchor="middle" x="283" y="176">Lifespan: ~6 wks (active)</text>
+<rect class="p1b-card-blue" height="162" rx="8" width="166" x="382" y="42"></rect>
+<text fill="var(--blue)" font-size="11.5" font-weight="700" text-anchor="middle" x="465" y="63">Drone (few hundred)</text>
+<text class="p1b-t" font-size="9.8" text-anchor="middle" x="465" y="84">Male (haploid, no sting)</text>
+<text class="p1b-m" font-size="9.6" text-anchor="middle" x="465" y="106">Broad eyes, stout body</text>
+<text class="p1b-m" font-size="9.6" text-anchor="middle" x="465" y="128">From unfertilized eggs</text>
+<text class="p1b-m" font-size="9.6" text-anchor="middle" x="465" y="150">Sole role: mate w/ queen</text>
+<text class="p1b-m" font-size="9.5" text-anchor="middle" x="465" y="176">Expelled in dearth</text>
+<!-- Modern Box Hive Stack -->
+<rect class="p1b-card" height="162" rx="8" width="242" x="560" y="42"></rect>
+<text class="p1b-t" font-size="11" font-weight="700" text-anchor="middle" x="681" y="61">Movable-Frame Hive Stack</text>
+<rect fill="var(--surface-2)" height="22" rx="3" stroke="var(--border)" width="206" x="578" y="70"></rect>
+<text class="p1b-t" font-size="9.6" text-anchor="middle" x="681" y="85">Outer / Inner Cover</text>
+<rect fill="color-mix(in srgb, var(--amber) 22%, transparent)" height="28" rx="3" stroke="var(--amber)" width="206" x="578" y="96"></rect>
+<text class="p1b-t" font-size="9.6" font-weight="700" text-anchor="middle" x="681" y="114">Honey Super (surplus honey)</text>
+<rect fill="var(--border)" height="18" rx="3" width="206" x="578" y="128"></rect>
+<text class="p1b-t" font-size="9.6" font-weight="700" text-anchor="middle" x="681" y="140">QUEEN EXCLUDER</text>
+<rect fill="color-mix(in srgb, var(--accent) 20%, transparent)" height="28" rx="3" stroke="var(--accent)" width="206" x="578" y="150"></rect>
+<text class="p1b-t" font-size="9.6" font-weight="700" text-anchor="middle" x="681" y="168">Brood Chamber (eggs/larvae)</text>
+<rect fill="var(--surface-2)" height="20" rx="3" stroke="var(--border)" width="206" x="578" y="182"></rect>
+<text class="p1b-m" font-size="9.5" text-anchor="middle" x="681" y="195">Bottom Board &amp; Entrance</text>
+</svg>
+<figcaption class="p1b-figcap"><span class="p1b-badge">P3 Visual</span>Honeybee castes (Queen, Worker, Drone) and movable-frame box hive structure (pp. 219–221).</figcaption>
+</figure>
+
   <p>Five distinct races occupy Ethiopia’s ecological zones: <strong><em>Apis mellifera adansanii</em></strong> (textbook spelling; standard taxonomy <em>adansonii</em>, south/west), <strong><em>A. m. jemenitica</em></strong> (eastern lowlands), <strong><em>A. m. monticola</em></strong> (SE mountains of Bale-Dinsho), <strong><em>A. m. litorea</em></strong> (southwest lowlands), and <strong><em>A. m. abyssinica</em></strong> (central, west, and southern highlands).</p>
   <div class="two-col">
     <div class="col-item">
@@ -1629,7 +1992,7 @@ html[data-theme="sepia"] #ue-dev-credit { color: #6c5b49; border-top-color: rgba
 </section>
 
 
-<section class="unit-section" id="unit-12" data-unit="12" data-search="unit 12 nursery and plantation technology 12.1 establishment &amp; management · 12.2 design &amp; layout · 12.3 producing plants from seeds · 12.4 plantation establishment &amp; management nursery site inspection square layout road 3-5 m seedbed 1m wide 5-10m long raised sunken seed depth 3 times thickness sterile potting mix 78 f 14-16 hours etiolation acclimation hardening off 12-18 months weed control fertility erosion nitrogen fixing 12.1 nursery establishment: site inspection &amp;amp; selection high-survival plantations start with high-quality, vigorous nursery seedlings raised using cost-effective, eco-friendly practices. before building a nursery, inspect nine key site factors: climate (temperature, rainfall, humidity, wind), soil (depth, moisture capacity, texture, ph, compaction, drainage), topography , existing vegetation , biotic threats (fire, livestock, wildlife, insects, diseases), supplementary water (ponds/lakes), distance from nursery to planting site, labor availability , and distance to markets . an ideal nursery site is open, level, well-drained , light/loose-textured, flood-free with reliable water, transport-accessible, and distant from pest/disease reservoirs. match species s">
+<section class="unit-section" id="unit-12" data-unit="12" data-search="unit 12 nursery and plantation technology 12.1 establishment &amp; management · 12.2 design &amp; layout · 12.3 producing plants from seeds · 12.4 plantation establishment &amp; management nursery site inspection square layout road 3-5 m seedbed 1m wide 5-10m long raised sunken seed depth 3 times thickness sterile potting mix 78 f 14-16 hours etiolation acclimation hardening off 12-18 months weed control fertility erosion nitrogen fixing 12.1 nursery establishment: site inspection &amp; selection high-survival plantations start with high-quality, vigorous nursery seedlings raised using cost-effective, eco-friendly practices. before building a nursery, inspect nine key site factors: climate (temperature, rainfall, humidity, wind), soil (depth, moisture capacity, texture, ph, compaction, drainage), topography , existing vegetation , biotic threats (fire, livestock, wildlife, insects, diseases), supplementary water (ponds/lakes), distance from nursery to planting site, labor availability , and distance to markets . an ideal nursery site is open, level, well-drained , light/loose-textured, flood-free with reliable water, transport-accessible, and distant from pest/disease reservoirs. match species s">
   <div class="unit-banner">
     <div class="unit-banner-top">
       <div class="unit-kicker">Unit 12</div>
@@ -1693,7 +2056,7 @@ html[data-theme="sepia"] #ue-dev-credit { color: #6c5b49; border-top-color: rgba
 </section>
 
 
-<section class="unit-section" id="unit-13" data-unit="13" data-search="unit 13 basics of agro-forestry systems and practices 13.1 definitions &amp; practices · 13.2 significance · 13.3 classification · 13.4 species &amp; management methods agroforestry home gardens multistory alley cropping hedgerow intercropping boundary planting living fence windbreak shelterbelt silvopastoral fodder agrisilvicultural agrosilvopastoral multipurpose trees mpt leucaena acacia casuarina calliandra pruning thinning pollarding 2 m lopping coppicing root pruning trenching 13.1 core definitions, practices &amp;amp; technologies agro-forestry is a collective land-use system where woody perennials (trees, shrubs, palms, bamboos) are deliberately integrated on the same land management unit as agricultural crops and/or animals—arranged either spatially (side-by-side) or sequentially over time. it blends agricultural and forestry technologies to rejuvenate marginal land and create diverse, productive, sustainable farms. core agroforestry practices home gardens (multistory): trees, shrubs, perennials (banana, enset, papaya, yam, coffee), and livestock around family homesteads. alley cropping / hedgerow intercropping: annual food crops planted in open &amp;ldquo;alleys&amp;rdquo; between wide rows of leguminous multipurpose trees/shrub">
+<section class="unit-section" id="unit-13" data-unit="13" data-search="unit 13 basics of agro-forestry systems and practices 13.1 definitions &amp; practices · 13.2 significance · 13.3 classification · 13.4 species &amp; management methods agroforestry home gardens multistory alley cropping hedgerow intercropping boundary planting living fence windbreak shelterbelt silvopastoral fodder agrisilvicultural agrosilvopastoral multipurpose trees mpt leucaena acacia casuarina calliandra pruning thinning pollarding 2 m lopping coppicing root pruning trenching 13.1 core definitions, practices &amp; technologies agro-forestry is a collective land-use system where woody perennials (trees, shrubs, palms, bamboos) are deliberately integrated on the same land management unit as agricultural crops and/or animals—arranged either spatially (side-by-side) or sequentially over time. it blends agricultural and forestry technologies to rejuvenate marginal land and create diverse, productive, sustainable farms. core agroforestry practices home gardens (multistory): trees, shrubs, perennials (banana, enset, papaya, yam, coffee), and livestock around family homesteads. alley cropping / hedgerow intercropping: annual food crops planted in open &ldquo;alleys&rdquo; between wide rows of leguminous multipurpose trees/shrub">
   <div class="unit-banner">
     <div class="unit-banner-top">
       <div class="unit-kicker">Unit 13</div>
@@ -1768,7 +2131,7 @@ html[data-theme="sepia"] #ue-dev-credit { color: #6c5b49; border-top-color: rgba
 </section>
 
 
-<section class="unit-section" id="unit-14" data-unit="14" data-search="unit 14 soil and water conservation 14.1 soil properties · 14.2 soil erosion · 14.3 causes · 14.4 negative impacts · 14.5 conservation practices · 14.6 need for swc · 14.7 indigenous knowledge soil properties sand silt clay 0.05 0.002 mm structure consistency bulk density cec ph erosion deforestation urbanization overgrazing tillage agrochemicals 90 tons acre biological physical agronomic conservation farming bench terrace tigray konso fanya-juu area closure 2-3 years 50% grass strip ridge 14.1 physical &amp;amp; chemical soil properties soil is a living mixture of minerals, organic matter, and organisms (plus water and air) that anchors plants and supplies nutrients and moisture. its physical properties include color, depth, porosity, stone content, texture —the proportion of sand (2 to 0.05 mm) , silt (0.05 to 0.002 mm) , and clay (&amp;lt;0.002 mm) — structure (aggregation of primary particles), consistency (resistance to deformation at different moistures), and bulk density (soil mass per unit volume). notice that sand and silt form the &amp;ldquo;inactive&amp;rdquo; matrix because they contribute almost nothing to nutrient/water retention compared with reactive clay and humus. key chemical properties are cation exchange capacity (cec) and soil reaction (ph">
+<section class="unit-section" id="unit-14" data-unit="14" data-search="unit 14 soil and water conservation 14.1 soil properties · 14.2 soil erosion · 14.3 causes · 14.4 negative impacts · 14.5 conservation practices · 14.6 need for swc · 14.7 indigenous knowledge soil properties sand silt clay 0.05 0.002 mm structure consistency bulk density cec ph erosion deforestation urbanization overgrazing tillage agrochemicals 90 tons acre biological physical agronomic conservation farming bench terrace tigray konso fanya-juu area closure 2-3 years 50% grass strip ridge 14.1 physical &amp; chemical soil properties soil is a living mixture of minerals, organic matter, and organisms (plus water and air) that anchors plants and supplies nutrients and moisture. its physical properties include color, depth, porosity, stone content, texture —the proportion of sand (2 to 0.05 mm) , silt (0.05 to 0.002 mm) , and clay (&lt;0.002 mm) — structure (aggregation of primary particles), consistency (resistance to deformation at different moistures), and bulk density (soil mass per unit volume). notice that sand and silt form the &ldquo;inactive&rdquo; matrix because they contribute almost nothing to nutrient/water retention compared with reactive clay and humus. key chemical properties are cation exchange capacity (cec) and soil reaction (ph">
   <div class="unit-banner">
     <div class="unit-banner-top">
       <div class="unit-kicker">Unit 14</div>
@@ -1783,6 +2146,41 @@ html[data-theme="sepia"] #ue-dev-credit { color: #6c5b49; border-top-color: rgba
   <div class="unit-body">
     <div class="sub-block">
   <h3>14.1 Physical &amp; Chemical Soil Properties</h3>
+<figure class="p1b-diagram">
+<svg class="p1b-svg" aria-label="Soil particle sizes and bench terrace vs fanya-juu cross-sections" role="img" viewBox="0 0 740 165" xmlns="http://www.w3.org/2000/svg">
+<style>
+    .s-hd { font: 700 11.5px -apple-system, sans-serif; fill: #10b981; }
+    .s-tx { font: 600 10px -apple-system, sans-serif; fill: #e8eaed; }
+    .s-sm { font: 400 9.5px -apple-system, sans-serif; fill: #a3abb2; }
+  </style>
+<text class="p1b-svg" text-anchor="middle" x="120" y="18">Soil Texture Particle Scale (14.1)</text>
+<circle cx="52" cy="74" fill="#263136" r="34" stroke="var(--accent)" stroke-width="1.5"></circle>
+<text class="s-tx" text-anchor="middle" x="52" y="72">Sand</text>
+<text class="s-sm" text-anchor="middle" x="52" y="85">2–0.05 mm</text>
+<circle cx="128" cy="74" fill="#263136" r="18" stroke="var(--accent)" stroke-width="1.4"></circle>
+<text class="s-tx" text-anchor="middle" x="128" y="108">Silt</text>
+<text class="s-sm" text-anchor="middle" x="128" y="121">0.05–0.002</text>
+<circle cx="188" cy="74" fill="var(--accent)" r="7"></circle>
+<text class="s-tx" text-anchor="middle" x="188" y="108">Clay</text>
+<text class="s-sm" text-anchor="middle" x="188" y="121">&lt;0.002 mm</text>
+<text class="s-sm" text-anchor="middle" x="115" y="146">Sand &amp; Silt = "inactive" matrix; Clay holds H₂O/nutrients</text>
+<line stroke="#313639" stroke-dasharray="4 4" x1="238" x2="238" y1="15" y2="152"></line>
+<text class="s-hd" text-anchor="middle" x="368" y="18">Bench Terrace (Konso / Tigray)</text>
+<path d="M262,126 L262,92 L322,92 L322,72 L384,72 L384,52 L446,52 L446,126 Z" fill="#202325" stroke="var(--accent)" stroke-width="1.6"></path>
+<text class="s-sm" text-anchor="middle" x="292" y="86">Flat step</text>
+<text class="s-sm" text-anchor="middle" x="353" y="66">Flat step</text>
+<text class="s-sm" text-anchor="middle" x="415" y="46">Cultivated</text>
+<text class="s-sm" text-anchor="middle" x="354" y="146">Slope converted to steps + steep risers</text>
+<line stroke="#313639" stroke-dasharray="4 4" x1="474" x2="474" y1="15" y2="152"></line>
+<text class="s-hd" text-anchor="middle" x="606" y="18">Fanya-Juu ("Throw Uphill")</text>
+<path d="M494,54 L568,78 L586,62 L606,88 L628,104 L650,94 L718,122 L718,132 L494,132 Z" fill="#202325" stroke="var(--accent)" stroke-width="1.6"></path>
+<text class="s-tx" text-anchor="middle" x="586" y="54">Embankment</text>
+<text class="s-sm" text-anchor="middle" x="628" y="118">Lower basin</text>
+<text class="s-sm" text-anchor="middle" x="606" y="146">Slows overland runoff &amp; traps soil</text>
+</svg>
+<figcaption class="p1b-figcap"><span class="p1b-badge">P1 Port</span>Soil texture particle-size scale: sand, silt, and clay (ported from legacy agriculture.html).</figcaption>
+</figure>
+
   <p>Soil is a living mixture of <strong>minerals, organic matter, and organisms</strong> (plus water and air) that anchors plants and supplies nutrients and moisture. Its <strong>physical properties</strong> include color, depth, porosity, stone content, <strong>texture</strong>—the proportion of <strong>sand (2 to 0.05 mm)</strong>, <strong>silt (0.05 to 0.002 mm)</strong>, and <strong>clay (&lt;0.002 mm)</strong>—<strong>structure</strong> (aggregation of primary particles), <strong>consistency</strong> (resistance to deformation at different moistures), and <strong>bulk density</strong> (soil mass per unit volume). Notice that <strong>sand and silt form the &ldquo;inactive&rdquo; matrix</strong> because they contribute almost nothing to nutrient/water retention compared with reactive clay and humus. Key <strong>chemical properties</strong> are <strong>cation exchange capacity (CEC)</strong> and <strong>soil reaction (pH)</strong>.</p>
 </div>
 
@@ -1794,6 +2192,34 @@ html[data-theme="sepia"] #ue-dev-credit { color: #6c5b49; border-top-color: rgba
 
 <div class="sub-block">
   <h3>14.5 Three Categories of Soil &amp; Water Conservation (SWC)</h3>
+<figure class="p1b-diagram">
+<svg class="p1b-svg" viewBox="0 0 740 190" role="img" aria-label="SWC Terraces and Contour Bunds Cross Section">
+  <rect x="6" y="6" width="728" height="178" rx="10" class="p1b-bg"/>
+  <text x="370" y="26" text-anchor="middle" font-size="13" font-weight="700" class="p1b-t">Unit 14 · SWC Physical Structures: Bench Terraces &amp; Contour Bunds (p. 261)</text>
+  <!-- Left: Bench Terrace -->
+  <rect x="20" y="38" width="340" height="134" rx="8" class="p1b-card"/>
+  <text x="190" y="55" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent)">Bench Terrace (Steep Slopes)</text>
+  <polyline points="38,76 112,76 126,108 214,108 228,140 342,140" fill="none" stroke="var(--accent)" stroke-width="3"/>
+  <polygon points="38,76 112,76 126,108 214,108 228,140 342,140 342,158 38,158" fill="color-mix(in srgb, var(--amber) 18%, transparent)"/>
+  <text x="75" y="70" text-anchor="middle" font-size="8.6" class="p1b-t">Flat bench</text>
+  <text x="170" y="102" text-anchor="middle" font-size="8.6" class="p1b-t">Crop strip</text>
+  <text x="130" y="96" font-size="8" class="p1b-m">Riser</text>
+  <text x="285" y="134" text-anchor="middle" font-size="8.6" class="p1b-t">Infiltration / runoff slowed</text>
+  <!-- Right: Soil/Stone Bund -->
+  <rect x="380" y="38" width="340" height="134" rx="8" class="p1b-card"/>
+  <text x="550" y="55" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--blue)">Contour Bund (Gentle–Moderate Slopes)</text>
+  <line x1="398" y1="84" x2="702" y2="146" stroke="var(--muted)" stroke-width="2"/>
+  <polygon points="480,101 495,82 512,85 524,110" fill="color-mix(in srgb, var(--blue) 35%, transparent)" stroke="var(--blue)" stroke-width="1.5"/>
+  <polygon points="598,125 613,106 630,109 642,134" fill="color-mix(in srgb, var(--blue) 35%, transparent)" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="454" y="88" text-anchor="middle" font-size="8.4" class="p1b-t">Runoff →</text>
+  <text x="504" y="76" text-anchor="middle" font-size="8.6" font-weight="700" fill="var(--blue)">Bund</text>
+  <text x="622" y="100" text-anchor="middle" font-size="8.6" font-weight="700" fill="var(--blue)">Bund</text>
+  <text x="558" y="108" text-anchor="middle" font-size="8" class="p1b-m">Trench traps</text>
+  <text x="558" y="118" text-anchor="middle" font-size="8" class="p1b-m">soil &amp; water</text>
+</svg>
+<figcaption class="p1b-figcap"><span class="p1b-badge">P3 Visual</span>Cross-section of bench terraces and contour bunds for Soil & Water Conservation (p. 261).</figcaption>
+</figure>
+
   <div class="two-col">
     <div class="col-item">
       <div class="col-label">Biological &amp; Agronomic Measures</div>
@@ -1833,7 +2259,7 @@ html[data-theme="sepia"] #ue-dev-credit { color: #6c5b49; border-top-color: rgba
 </section>
 
 
-<section class="unit-section" id="unit-15" data-unit="15" data-search="unit 15 gender and human nutrition 15.1 basic gender terminologies · 15.2 gender roles in food production &amp; consumption · 15.3 empowering women gender sex equity equality integration mainstreaming empowerment sensitivity responsive blindness women workforce 50% half nutrition dietary diversity 24 hours 15 days five domains agricultural production resources income leadership time allocation 15.1 essential gender terminologies clear distinctions among core gender terms underpin both agricultural policy and exam accuracy: core distinctions sex: biological and physiological differences between males and females. gender: socially, culturally, economically, and politically constructed roles and expectations—varies by culture and shifts over time. gender equity: fairness —compensating for historical/social disadvantages so everyone starts on a level field. gender equality: equal state —equal enjoyment of human rights, goods, opportunities, and resources. policy &amp;amp; program terms gender integration: factoring gender norms into program design/evaluation. gender mainstreaming: embedding equality across po">
+<section class="unit-section" id="unit-15" data-unit="15" data-search="unit 15 gender and human nutrition 15.1 basic gender terminologies · 15.2 gender roles in food production &amp; consumption · 15.3 empowering women gender sex equity equality integration mainstreaming empowerment sensitivity responsive blindness women workforce 50% half nutrition dietary diversity 24 hours 15 days five domains agricultural production resources income leadership time allocation 15.1 essential gender terminologies clear distinctions among core gender terms underpin both agricultural policy and exam accuracy: core distinctions sex: biological and physiological differences between males and females. gender: socially, culturally, economically, and politically constructed roles and expectations—varies by culture and shifts over time. gender equity: fairness —compensating for historical/social disadvantages so everyone starts on a level field. gender equality: equal state —equal enjoyment of human rights, goods, opportunities, and resources. policy &amp; program terms gender integration: factoring gender norms into program design/evaluation. gender mainstreaming: embedding equality across po">
   <div class="unit-banner">
     <div class="unit-banner-top">
       <div class="unit-kicker">Unit 15</div>
@@ -1893,7 +2319,7 @@ html[data-theme="sepia"] #ue-dev-credit { color: #6c5b49; border-top-color: rgba
 </section>
 
 
-<section class="unit-section" id="unit-16" data-unit="16" data-search="unit 16 safe food production and postharvest handling 16.1 food safety hazards · 16.2 contamination sources · 16.3 safety &amp; nutrition linkage · 16.4 indigenous knowledge &amp; storage food safety hazard biological chemical physical allergenic salmonella norovirus campylobacter e coli listeria clostridium perfringens mycotoxin pesticide natural toxin marine toxin glass metal underground pit gombissa gumbi kefo wood ash botanicals unshelled maize teff admixture ergo okkole gorfa woira khat kesie tosign tenadam 16.1 four primary categories of food safety hazards foodborne illness across the value chain stems from four hazard categories : biological, chemical, physical, and allergenic . biological hazards (pathogens) salmonella : eggs, poultry, meat, unpasteurized milk/juice, produce, spices, nuts. norovirus: produce, shellfish, ready-to-eat foods. campylobacter : raw/undercooked poultry, raw milk, bad water. e. coli : undercooked ground beef, unpasteurized milk/cheese, raw produce, water. listeria : deli meats, hot dogs, unpasteurized dairy. clostridium perfringens : beef, poultry, gravies. chemical &amp;amp; physical hazards chemical: mycotoxins (toxic fungal molds on crops), natural plant toxins, marine toxins (a">
+<section class="unit-section" id="unit-16" data-unit="16" data-search="unit 16 safe food production and postharvest handling 16.1 food safety hazards · 16.2 contamination sources · 16.3 safety &amp; nutrition linkage · 16.4 indigenous knowledge &amp; storage food safety hazard biological chemical physical allergenic salmonella norovirus campylobacter e coli listeria clostridium perfringens mycotoxin pesticide natural toxin marine toxin glass metal underground pit gombissa gumbi kefo wood ash botanicals unshelled maize teff admixture ergo okkole gorfa woira khat kesie tosign tenadam 16.1 four primary categories of food safety hazards foodborne illness across the value chain stems from four hazard categories : biological, chemical, physical, and allergenic . biological hazards (pathogens) salmonella : eggs, poultry, meat, unpasteurized milk/juice, produce, spices, nuts. norovirus: produce, shellfish, ready-to-eat foods. campylobacter : raw/undercooked poultry, raw milk, bad water. e. coli : undercooked ground beef, unpasteurized milk/cheese, raw produce, water. listeria : deli meats, hot dogs, unpasteurized dairy. clostridium perfringens : beef, poultry, gravies. chemical &amp; physical hazards chemical: mycotoxins (toxic fungal molds on crops), natural plant toxins, marine toxins (a">
   <div class="unit-banner">
     <div class="unit-banner-top">
       <div class="unit-kicker">Unit 16</div>
@@ -1962,7 +2388,7 @@ html[data-theme="sepia"] #ue-dev-credit { color: #6c5b49; border-top-color: rgba
 </section>
 
 
-<section class="unit-section" id="unit-17" data-unit="17" data-search="unit 17 application of ict in agriculture 17.1 roles of ict · 17.2 major applications &amp; digital tools · 17.3 challenges &amp; solutions ict information communication technology e-agriculture mobile phone ethio telecom 1.2 million 54.3 million 56.2 million ecx ethiopian commodity exchange icow kenya agrinet uganda esoko ai data science remote sensing gps technology capacity content intermediaries local languages 17.1 roles of ict &amp;amp; agricultural knowledge flow modern farming is increasingly knowledge-intensive . smallholders face weak market access, poor financial services, low capital, and slow information flows. information and communication technologies (ict) bridge those gaps by linking farmers, buyers, researchers, and extension agents faster and more affordably—delivering real-time market prices, weather forecasts, early warnings, mobile money/finance, and improved production practices. importantly, ict removes illiteracy as an excuse for excluding rural communities from advisory services (via voice calls, radio, video, and local-language audio). agricultural knowledge flows from two complementary engines: scientific research (universities and research institutes) and">
+<section class="unit-section" id="unit-17" data-unit="17" data-search="unit 17 application of ict in agriculture 17.1 roles of ict · 17.2 major applications &amp; digital tools · 17.3 challenges &amp; solutions ict information communication technology e-agriculture mobile phone ethio telecom 1.2 million 54.3 million 56.2 million ecx ethiopian commodity exchange icow kenya agrinet uganda esoko ai data science remote sensing gps technology capacity content intermediaries local languages 17.1 roles of ict &amp; agricultural knowledge flow modern farming is increasingly knowledge-intensive . smallholders face weak market access, poor financial services, low capital, and slow information flows. information and communication technologies (ict) bridge those gaps by linking farmers, buyers, researchers, and extension agents faster and more affordably—delivering real-time market prices, weather forecasts, early warnings, mobile money/finance, and improved production practices. importantly, ict removes illiteracy as an excuse for excluding rural communities from advisory services (via voice calls, radio, video, and local-language audio). agricultural knowledge flows from two complementary engines: scientific research (universities and research institutes) and">
   <div class="unit-banner">
     <div class="unit-banner-top">
       <div class="unit-kicker">Unit 17</div>
@@ -1977,6 +2403,72 @@ html[data-theme="sepia"] #ue-dev-credit { color: #6c5b49; border-top-color: rgba
   <div class="unit-body">
     <div class="sub-block">
   <h3>17.1 Roles of ICT &amp; Agricultural Knowledge Flow</h3>
+<figure class="p1b-diagram">
+<svg class="p1b-svg" aria-label="ICT applications along the agricultural value chain" role="img" viewBox="0 0 740 185" xmlns="http://www.w3.org/2000/svg">
+<style>
+    .i-hd { font: 700 10.5px -apple-system, sans-serif; fill: #34d399; }
+    .i-tx { font: 400 8.5px -apple-system, sans-serif; fill: #a3abb2; }
+    .i-st { font: 700 11.5px -apple-system, sans-serif; fill: #ffffff; }
+    .i-bx { fill: #202325; stroke: #374151; stroke-width: 1.1; rx: 6; }
+  </style>
+<rect class="p1b-svg" height="54" width="100" x="6" y="8"></rect>
+<text class="i-hd" text-anchor="middle" x="56" y="25">Finance</text>
+<text class="i-tx" text-anchor="middle" x="56" y="38">Mobile money</text>
+<text class="i-tx" text-anchor="middle" x="56" y="50">Credit risk</text>
+<rect class="i-bx" height="54" width="96" x="112" y="8"></rect>
+<text class="i-hd" text-anchor="middle" x="160" y="25">Insurance</text>
+<text class="i-tx" text-anchor="middle" x="160" y="38">Loss verify</text>
+<text class="i-tx" text-anchor="middle" x="160" y="50">Monitoring</text>
+<rect class="i-bx" height="54" width="106" x="214" y="8"></rect>
+<text class="i-hd" text-anchor="middle" x="267" y="25">Extension</text>
+<text class="i-tx" text-anchor="middle" x="267" y="38">Weather · Pest</text>
+<text class="i-tx" text-anchor="middle" x="267" y="50">Farm advice</text>
+<rect class="i-bx" height="54" width="102" x="326" y="8"></rect>
+<text class="i-hd" text-anchor="middle" x="377" y="25">Management</text>
+<text class="i-tx" text-anchor="middle" x="377" y="38">Precision ag</text>
+<text class="i-tx" text-anchor="middle" x="377" y="50">Farming 4.0</text>
+<rect class="i-bx" height="54" width="98" x="434" y="8"></rect>
+<text class="i-hd" text-anchor="middle" x="483" y="25">Fork-Field</text>
+<text class="i-tx" text-anchor="middle" x="483" y="38">Consumer</text>
+<text class="i-tx" text-anchor="middle" x="483" y="50">crowdfunding</text>
+<rect class="i-bx" height="54" width="96" x="538" y="8"></rect>
+<text class="i-hd" text-anchor="middle" x="586" y="25">Food Safety</text>
+<text class="i-tx" text-anchor="middle" x="586" y="38">Traceability</text>
+<text class="i-tx" text-anchor="middle" x="586" y="50">Certification</text>
+<rect class="i-bx" height="54" width="94" x="640" y="8"></rect>
+<text class="i-hd" text-anchor="middle" x="687" y="25">Nutrition</text>
+<text class="i-tx" text-anchor="middle" x="687" y="38">Dietary</text>
+<text class="i-tx" text-anchor="middle" x="687" y="50">education</text>
+<polygon fill="#047857" points="8,74 176,74 196,94 176,114 8,114"></polygon>
+<text class="i-st" text-anchor="middle" x="95" y="98">Service / Input</text>
+<polygon fill="var(--accent)" points="184,74 366,74 386,94 366,114 184,114 204,94"></polygon>
+<text class="i-st" text-anchor="middle" x="285" y="98">Farm Production</text>
+<polygon fill="var(--accent)" points="374,74 548,74 568,94 548,114 374,114 394,94"></polygon>
+<text class="i-st" text-anchor="middle" x="471" y="98">Marketing</text>
+<polygon fill="#065f46" points="556,74 732,74 732,114 556,114 576,94"></polygon>
+<text class="i-st" text-anchor="middle" x="648" y="98">Consumption</text>
+<rect class="i-bx" height="50" width="118" x="6" y="126"></rect>
+<text class="i-hd" text-anchor="middle" x="65" y="144">Machinery Rental</text>
+<text class="i-tx" text-anchor="middle" x="65" y="159">Tractor fleet mgmt</text>
+<rect class="i-bx" height="50" width="112" x="130" y="126"></rect>
+<text class="i-hd" text-anchor="middle" x="186" y="144">Land</text>
+<text class="i-tx" text-anchor="middle" x="186" y="159">Registry &amp; taxation</text>
+<rect class="i-bx" height="50" width="108" x="248" y="126"></rect>
+<text class="i-hd" text-anchor="middle" x="302" y="144">Labor</text>
+<text class="i-tx" text-anchor="middle" x="302" y="159">Pooling &amp; supervision</text>
+<rect class="i-bx" height="50" width="122" x="362" y="126"></rect>
+<text class="i-hd" text-anchor="middle" x="423" y="144">Market Info</text>
+<text class="i-tx" text-anchor="middle" x="423" y="159">Harvest pool · Prices</text>
+<rect class="i-bx" height="50" width="118" x="490" y="126"></rect>
+<text class="i-hd" text-anchor="middle" x="549" y="144">Governance</text>
+<text class="i-tx" text-anchor="middle" x="549" y="159">E-Gov &amp; monitoring</text>
+<rect class="i-bx" height="50" width="120" x="614" y="126"></rect>
+<text class="i-hd" text-anchor="middle" x="674" y="144">Research</text>
+<text class="i-tx" text-anchor="middle" x="674" y="159">Citizen science · Data</text>
+</svg>
+<figcaption class="p1b-figcap"><span class="p1b-badge">P1 Port</span>Agricultural ICT ecosystem across finance, extension, and monitoring (ported from legacy agriculture.html).</figcaption>
+</figure>
+
   <p>Modern farming is increasingly <strong>knowledge-intensive</strong>. Smallholders face weak market access, poor financial services, low capital, and slow information flows. <strong>Information and Communication Technologies (ICT)</strong> bridge those gaps by linking farmers, buyers, researchers, and extension agents faster and more affordably—delivering real-time market prices, weather forecasts, early warnings, mobile money/finance, and improved production practices.</p>
   <p>Importantly, ICT removes illiteracy as an excuse for excluding rural communities from advisory services (via voice calls, radio, video, and local-language audio). Agricultural knowledge flows from two complementary engines: <strong>scientific research</strong> (universities and research institutes) and <strong>indigenous knowledge</strong> (farmers and local institutions), disseminated via publications, computers, websites, TV, radio, exhibitions, and mobile phones.</p>
 </div>
