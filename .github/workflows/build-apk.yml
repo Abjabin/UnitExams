@@ -1375,6 +1375,8 @@ jobs:
                           wv = m_wv.group(1)
                           wv_patch = (
                               f"android.webkit.WebSettings _ueSettings = {wv}.getSettings();\n"
+                              f"        _ueSettings.setAllowFileAccess(true);\n"
+                              f"        _ueSettings.setAllowFileAccessFromFileURLs(true);\n"
                               f"        String _ueUa = _ueSettings.getUserAgentString();\n"
                               f"        if (_ueUa != null && !_ueUa.contains(\"UnitExamsAPK\")) {{\n"
                               f"            _ueSettings.setUserAgentString(_ueUa + \" UnitExamsAPK\");\n"
@@ -1409,7 +1411,7 @@ jobs:
                                   "            return;\n"
                                   "        }\n"
                                   "        _ueWebViewRef.evaluateJavascript(\n"
-                                  "            \"(function(){var tm=document.getElementById('themeMenu');if(tm&&tm.classList.contains('open')){tm.classList.remove('open');return 'CLOSED';}var dm=document.getElementById('ueDailyModal');if(dm&&dm.classList.contains('open')){dm.classList.remove('open');dm.setAttribute('aria-hidden','true');document.body.style.overflow='';return 'CLOSED';}var m=document.querySelector('.modal-backdrop.open,.modal.open,.sheet.open,.drawer.open,.overlay.open');if(m){m.classList.remove('open');return 'CLOSED';}var nb=document.getElementById('nbEditor');if(nb&&nb.classList.contains('open')){nb.classList.remove('open');return 'CLOSED';}var f=document.querySelector('[data-folder-panel]:not([hidden])');if(f){var b=f.querySelector('[data-close-folder]');if(b){b.click();return 'CLOSED';}}return 'NONE';})()\",\n"
+                                  "            \"(function(){var fm=document.getElementById('ueFontMenu')||document.getElementById('ueFontPop');if(fm&&fm.classList.contains('open')){fm.classList.remove('open');var fb=document.getElementById('ueFontBtn');if(fb)fb.setAttribute('aria-expanded','false');return 'CLOSED';}var tm=document.getElementById('themeMenu');if(tm&&tm.classList.contains('open')){tm.classList.remove('open');return 'CLOSED';}var dm=document.getElementById('ueDailyModal');if(dm&&dm.classList.contains('open')){dm.classList.remove('open');dm.setAttribute('aria-hidden','true');document.body.style.overflow='';return 'CLOSED';}var m=document.querySelector('.modal-backdrop.open,.modal.open,.sheet.open,.drawer.open,.overlay.open');if(m){m.classList.remove('open');return 'CLOSED';}var nb=document.getElementById('nbEditor');if(nb&&nb.classList.contains('open')){nb.classList.remove('open');return 'CLOSED';}var f=document.querySelector('[data-folder-panel]:not([hidden])');if(f){var b=f.querySelector('[data-close-folder]');if(b){b.click();return 'CLOSED';}}return 'NONE';})()\",\n"
                                   "            value -> {\n"
                                   "                if (value != null && value.contains(\"CLOSED\")) return;\n"
                                   "                if (_ueWebViewRef.canGoBack()) _ueWebViewRef.goBack();\n"
@@ -2199,8 +2201,41 @@ jobs:
           cp -r icons android/app/src/main/assets/www/
           cp -r exams android/app/src/main/assets/www/
           cp -r notes android/app/src/main/assets/www/
+          if [ -d fonts ]; then
+            cp -r fonts android/app/src/main/assets/www/
+          else
+            echo "ERROR: fonts/ directory missing in repo root!" >&2
+            exit 1
+          fi
+          FONT_COUNT=$(find android/app/src/main/assets/www/fonts -maxdepth 1 -name '*.woff2' | wc -l)
+          echo "Bundled woff2 font files in APK assets: $FONT_COUNT"
+          if [ "$FONT_COUNT" -lt 10 ]; then
+            echo "ERROR: Expected at least 10 .woff2 files in android/app/src/main/assets/www/fonts, found $FONT_COUNT" >&2
+            exit 1
+          fi
+          # Strip ?v=... query strings from .woff2 URLs inside APK assets so file:///android_asset/ WebView resolves every font cleanly
+          python3 - << 'PYFONT'
+          import glob, re
+          pat = re.compile(r"(url\(['\"]?(?:\./|\.\./|\.\./\.\./)fonts/[a-z0-9-]+\.woff2)\?[^'\")]+(['\"]?\))")
+          targets = ["android/app/src/main/assets/www/index.html"]
+          targets += glob.glob("android/app/src/main/assets/www/notes/*.html")
+          targets += glob.glob("android/app/src/main/assets/www/exams/**/*.html", recursive=True)
+          changed = 0
+          for tp in targets:
+              with open(tp, "r", encoding="utf-8") as f:
+                  s = f.read()
+              ns, n = pat.subn(r"\1\2", s)
+              if n:
+                  with open(tp, "w", encoding="utf-8") as f:
+                      f.write(ns)
+                  changed += n
+          print(f"Stripped query strings from {changed} .woff2 URL(s) in APK assets")
+          PYFONT
           if [ -f manifest.json ]; then
             cp manifest.json android/app/src/main/assets/www/
+          fi
+          if [ -f LICENSE ]; then
+            cp LICENSE android/app/src/main/assets/www/
           fi
 
       - name: Patch APK index.html to hide Install App and top offline card
