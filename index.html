@@ -7461,14 +7461,6 @@ html[data-ue-font] svg tspan {
 
   // 3. Subjects Tab Segmented Control: [20 Exams | 26 Notes]
   function setSubjSeg(seg) {
-    try {
-      if (window.history && window.history.replaceState) {
-        var targetHash = seg === 'notes' ? '#subjects-notes' : '#subjects-exams';
-        if (document.querySelector('[data-tab="subjects"].active') && window.location.hash !== targetHash) {
-          window.history.replaceState(null, '', targetHash);
-        }
-      }
-    } catch (e) {}
     var btns = document.querySelectorAll('[data-subj-seg]');
     for (var i = 0; i < btns.length; i++) {
       var active = btns[i].getAttribute('data-subj-seg') === seg;
@@ -7847,20 +7839,194 @@ html[data-ue-font] svg tspan {
   });
 })();
 </script>
-<script id="ue-backnav-hash-js">
+<script id="ue-history-nav-js">
 (function () {
-  document.addEventListener('click', function (e) {
-    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-    if (!a) return;
-    var href = a.getAttribute('href') || '';
-    try {
-      if (href.indexOf('./notes/') === 0 && window.history && window.history.replaceState) {
-        window.history.replaceState(null, '', '#subjects-notes');
-      } else if (href.indexOf('./exams/') === 0 && window.history && window.history.replaceState) {
-        window.history.replaceState(null, '', '#subjects-exams');
+  var _ueRestoring = false;
+
+  function currentTab() {
+    var nb = document.querySelector('.nav-btn.active');
+    var detailView = document.getElementById('view-detail');
+    if (detailView && detailView.classList.contains('active')) return 'detail';
+    return (nb && nb.getAttribute('data-tab')) || 'home';
+  }
+  function currentSubjSeg() {
+    var n = document.getElementById('ueSubjSegNotes');
+    return (n && n.classList.contains('active')) ? 'notes' : 'exams';
+  }
+  function currentFolder() {
+    var p = document.querySelector('[data-folder-panel]:not([hidden])');
+    if (!p || !p.id) return null;
+    return p.id.replace(/^ueFolder-/, '');
+  }
+  function getStateObj(tab, seg, folder) {
+    return {
+      ueNav: true,
+      tab: tab || 'home',
+      subjSeg: seg || 'exams',
+      folder: folder || null
+    };
+  }
+  function hashForState(st) {
+    if (st.tab === 'subjects') {
+      if (st.subjSeg === 'notes') {
+        return st.folder ? ('#subjects-notes-' + st.folder) : '#subjects-notes';
       }
-    } catch (err) {}
+      return '#subjects-exams';
+    }
+    if (st.tab === 'plan') return '#plan';
+    if (st.tab === 'notebook') return '#notebook';
+    if (st.tab === 'contact') return '#contact';
+    if (st.tab === 'home' || !st.tab) return '#home';
+    return window.location.hash || '#home';
+  }
+  function sameState(a, b) {
+    return !!a && !!b && a.tab === b.tab && a.subjSeg === b.subjSeg && (a.folder || null) === (b.folder || null);
+  }
+  function pushNav(st, replaceOnly) {
+    if (_ueRestoring || !window.history || !window.history.pushState) return;
+    var cur = window.history.state;
+    if (!replaceOnly && cur && cur.ueNav && sameState(cur, st)) return;
+    try {
+      var h = hashForState(st);
+      if (replaceOnly || (!cur || !cur.ueNav)) {
+        window.history.replaceState(st, '', h);
+      } else {
+        window.history.pushState(st, '', h);
+      }
+    } catch (e) {}
+  }
+
+  function applyState(st) {
+    if (!st) st = getStateObj('home', 'exams', null);
+    _ueRestoring = true;
+    try {
+      var tab = st.tab || 'home';
+      var navBtn = document.querySelector('.nav-btn[data-tab="' + (tab === 'detail' ? 'subjects' : tab) + '"]');
+      if (tab !== 'detail' && navBtn) navBtn.click();
+
+      if (tab === 'subjects') {
+        var segBtn = document.getElementById(st.subjSeg === 'notes' ? 'ueSubjSegNotes' : 'ueSubjSegExams');
+        if (segBtn && !segBtn.classList.contains('active')) segBtn.click();
+        var root = document.getElementById('ueNotesRoot');
+        var panels = document.querySelectorAll('[data-folder-panel]');
+        if (st.subjSeg === 'notes' && st.folder) {
+          var target = document.getElementById('ueFolder-' + st.folder);
+          if (root && target) {
+            root.hidden = true;
+            for (var i = 0; i < panels.length; i++) panels[i].hidden = (panels[i] !== target);
+          }
+        } else {
+          if (root) root.hidden = false;
+          for (var j = 0; j < panels.length; j++) panels[j].hidden = true;
+        }
+      }
+    } finally {
+      _ueRestoring = false;
+    }
+  }
+
+  function parseInitialState() {
+    var h = (window.location.hash || '').replace(/^#/, '').toLowerCase();
+    if (h.indexOf('subjects-notes-') === 0) {
+      return getStateObj('subjects', 'notes', h.slice('subjects-notes-'.length));
+    }
+    if (h === 'subjects-notes' || h === 'notes') return getStateObj('subjects', 'notes', null);
+    if (h === 'subjects-exams' || h === 'exams') return getStateObj('subjects', 'exams', null);
+    if (h === 'subjects') return getStateObj('subjects', currentSubjSeg(), null);
+    if (h === 'plan' || h === 'notebook' || h === 'contact') return getStateObj(h, 'exams', null);
+    return getStateObj(currentTab(), currentSubjSeg(), currentFolder());
+  }
+
+  // Close ONLY open overlay/modal/popover; return true if something was closed
+  window.__ueHandleBack = function () {
+    var fm = document.getElementById('ueFontMenu');
+    if (fm && fm.classList.contains('open')) {
+      fm.classList.remove('open');
+      var fb = document.getElementById('ueFontBtn');
+      if (fb) fb.setAttribute('aria-expanded', 'false');
+      return true;
+    }
+    var tm = document.getElementById('themeMenu');
+    if (tm && tm.classList.contains('open')) {
+      tm.classList.remove('open');
+      var tb = document.getElementById('themeBtn');
+      if (tb) tb.setAttribute('aria-expanded', 'false');
+      return true;
+    }
+    var dm = document.getElementById('ueDailyModal');
+    if (dm && dm.classList.contains('open')) {
+      dm.classList.remove('open');
+      dm.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      return true;
+    }
+    var m = document.querySelector('.modal-backdrop.open,.modal.open,.sheet.open,.drawer.open,.overlay.open');
+    if (m) {
+      m.classList.remove('open');
+      document.body.style.overflow = '';
+      return true;
+    }
+    var nb = document.getElementById('nbEditor');
+    if (nb && nb.classList.contains('open')) {
+      nb.classList.remove('open');
+      return true;
+    }
+    return false;
+  };
+
+  // Capture user forward navigation clicks cleanly in sequential order
+  document.addEventListener('click', function (e) {
+    if (_ueRestoring) return;
+    var el = e.target;
+    if (!el || !el.closest) return;
+
+    var nav = el.closest('.nav-btn[data-tab]');
+    if (nav) {
+      var tab = nav.getAttribute('data-tab');
+      setTimeout(function () {
+        pushNav(getStateObj(tab, currentSubjSeg(), tab === 'subjects' ? currentFolder() : null));
+      }, 0);
+      return;
+    }
+    var seg = el.closest('[data-subj-seg]');
+    if (seg) {
+      var sVal = seg.getAttribute('data-subj-seg');
+      setTimeout(function () {
+        pushNav(getStateObj('subjects', sVal, null));
+      }, 0);
+      return;
+    }
+    var openF = el.closest('[data-open-folder]');
+    if (openF) {
+      var fid = openF.getAttribute('data-open-folder');
+      setTimeout(function () {
+        pushNav(getStateObj('subjects', 'notes', fid));
+      }, 0);
+      return;
+    }
+    var closeF = el.closest('[data-close-folder]');
+    if (closeF) {
+      var cur = window.history && window.history.state;
+      if (cur && cur.ueNav && cur.folder) {
+        e.preventDefault();
+        e.stopPropagation();
+        window.history.back();
+      }
+      return;
+    }
   }, true);
+
+  window.addEventListener('popstate', function (e) {
+    var st = (e.state && e.state.ueNav) ? e.state : parseInitialState();
+    applyState(st);
+  });
+
+  // Seed initial history state cleanly on load (replaceState so Back from root exits!)
+  var initSt = parseInitialState();
+  pushNav(initSt, true);
+  if (initSt.tab === 'subjects' && initSt.folder) {
+    setTimeout(function () { applyState(initSt); }, 0);
+  }
 })();
 </script>
 </body>
