@@ -383,6 +383,92 @@ pre code { color: inherit; font-size: inherit; padding: 0; word-break: normal; w
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
 }
 .hidden { display: none !important; }
+
+/* === Phase 1B Visual Diagrams & P2 Content Patch Styles === */
+.p1b-diagram {
+  margin: 18px 0 22px;
+  padding: 14px 16px 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.p1b-diagram svg {
+  display: block;
+  width: 100%;
+  max-width: 780px;
+  height: auto;
+  margin: 0 auto;
+  font-family: inherit;
+}
+.p1b-diagram .p1b-figcap {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.p1b-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  margin-right: 6px;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  vertical-align: middle;
+}
+.p1b-callout {
+  margin: 14px 0 18px;
+  padding: 12px 15px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--blue);
+  border-radius: 8px;
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+.p1b-callout h4 {
+  margin: 0 0 8px;
+  font-size: 0.96rem;
+  color: var(--text);
+}
+.p1b-callout ul, .p1b-callout ol {
+  margin: 6px 0 4px 18px;
+  padding: 0;
+}
+.p1b-callout li { margin: 4px 0; }
+.p1b-callout code {
+  background: var(--code-bg, var(--surface));
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 0.86em;
+}
+/* SVG semantic helper classes (theme-adaptive across charcoal/oled/paper/sepia) */
+.p1b-svg text { font-family: inherit; }
+.p1b-bg { fill: var(--surface); stroke: var(--border); stroke-width: 1.2; }
+.p1b-card { fill: var(--surface); stroke: var(--border); stroke-width: 1.2; rx: 8; }
+.p1b-card-acc { fill: var(--surface); stroke: var(--accent); stroke-width: 1.6; }
+.p1b-card-blue { fill: var(--surface); stroke: var(--blue); stroke-width: 1.6; }
+.p1b-card-amb { fill: var(--surface); stroke: var(--amber); stroke-width: 1.6; }
+.p1b-card-pur { fill: var(--surface); stroke: var(--purple); stroke-width: 1.6; }
+.p1b-card-red { fill: var(--surface); stroke: var(--danger); stroke-width: 1.6; }
+.p1b-t { fill: var(--text); }
+.p1b-m { fill: var(--muted); }
+.p1b-ln { stroke: var(--border); stroke-width: 1.5; fill: none; }
+.p1b-arr { stroke: var(--muted); stroke-width: 1.8; fill: none; }
+.p1b-acc { fill: var(--accent); }
+.p1b-blue { fill: var(--blue); }
+.p1b-amb { fill: var(--amber); }
+.p1b-pur { fill: var(--purple); }
+.p1b-red { fill: var(--danger); }
+
 </style>
 <style id="ue-unified-polish">
 /* === UnitExams Unified Polish across all 26 notebooks === */
@@ -549,6 +635,60 @@ html[data-theme="oled"] #ue-dev-credit { color: #98a2b3; border-top-color: rgba(
 html[data-theme="paper"] #ue-dev-credit { color: #52606d; border-top-color: rgba(15, 23, 42, 0.12); }
 html[data-theme="sepia"] #ue-dev-credit { color: #6c5b49; border-top-color: rgba(44, 34, 24, 0.14); }
 </style>
+<style id="ue-svg-var-patch">
+:root, [data-theme="charcoal"] {
+  --bg-card: var(--surface, #1e2128);
+  --surface-2: #262b35;
+  --border: var(--rule, #2e3440);
+  --text: var(--ink, #eceff4);
+  --text-muted: var(--ink-muted, #9aa3b2);
+  --muted: var(--ink-muted, #9aa3b2);
+  --blue: var(--ue-blue, #60a5fa);
+  --amber: var(--ue-amber, #fbbf24);
+  --warn: #f59e0b;
+  --purple: var(--ue-purple, #a78bfa);
+  --danger: #f87171;
+}
+[data-theme="oled"] {
+  --bg-card: var(--surface, #0a0c0e);
+  --surface-2: #141820;
+  --border: var(--rule, #1f242c);
+  --text: var(--ink, #f3f5f8);
+  --text-muted: var(--ink-muted, #8f98a6);
+  --muted: var(--ink-muted, #8f98a6);
+  --blue: #60a5fa;
+  --amber: #fbbf24;
+  --warn: #fbbf24;
+  --purple: #a78bfa;
+  --danger: #f87171;
+}
+[data-theme="paper"] {
+  --bg-card: var(--surface, #f8fafc);
+  --surface-2: #eef2f6;
+  --border: var(--rule, #cbd5e1);
+  --text: var(--ink, #111827);
+  --text-muted: var(--ink-muted, #4b5563);
+  --muted: var(--ink-muted, #4b5563);
+  --blue: #2563eb;
+  --amber: #d97706;
+  --warn: #d97706;
+  --purple: #7c3aed;
+  --danger: #dc2626;
+}
+[data-theme="sepia"] {
+  --bg-card: var(--surface, #ede4d3);
+  --surface-2: #e3d7c1;
+  --border: var(--rule, #cbbba0);
+  --text: var(--ink, #2c2419);
+  --text-muted: var(--ink-muted, #615340);
+  --muted: var(--ink-muted, #615340);
+  --blue: #1d4ed8;
+  --amber: #b45309;
+  --warn: #b45309;
+  --purple: #6d28d9;
+  --danger: #b91c1c;
+}
+</style>
 </head>
 <body id="top">
   <header class="topbar">
@@ -603,6 +743,60 @@ html[data-theme="sepia"] #ue-dev-credit { color: #6c5b49; border-top-color: rgba
   <article class="topic" id="m1-t1-1" data-search="ux ui design user experience user interface differences wireframing prototyping usability accessibility visual design">
     <div class="topic-head">
       <h3>1.1 Understanding UX/UI Design</h3>
+<figure class="p1b-diagram">
+<svg class="p1b-svg" viewBox="0 0 700 185" role="img" aria-label="UX vs UI Design Comparison">
+  <rect x="6" y="6" width="688" height="173" rx="10" class="p1b-bg"/>
+  <text x="350" y="26" text-anchor="middle" font-size="13" font-weight="700" class="p1b-t">UX Design vs. UI Design (Fig. 1-1 / 1-2)</text>
+  <circle cx="260" cy="104" r="60" fill="color-mix(in srgb, var(--blue) 18%, transparent)" stroke="var(--blue)" stroke-width="2"/>
+  <circle cx="440" cy="104" r="60" fill="color-mix(in srgb, var(--accent) 18%, transparent)" stroke="var(--accent)" stroke-width="2"/>
+  <!-- Overlap zone hint -->
+  <text x="232" y="86" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--blue)">UX Design</text>
+  <text x="228" y="103" text-anchor="middle" font-size="9" class="p1b-t">User Research</text>
+  <text x="228" y="116" text-anchor="middle" font-size="9" class="p1b-t">IA &amp; Sitemaps</text>
+  <text x="228" y="129" text-anchor="middle" font-size="9" class="p1b-t">Wireframes · Flows</text>
+  <text x="468" y="86" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent)">UI Design</text>
+  <text x="472" y="103" text-anchor="middle" font-size="9" class="p1b-t">Color &amp; Typography</text>
+  <text x="472" y="116" text-anchor="middle" font-size="9" class="p1b-t">Buttons &amp; Icons</text>
+  <text x="472" y="129" text-anchor="middle" font-size="9" class="p1b-t">Visual Polish</text>
+  <text x="350" y="100" text-anchor="middle" font-size="9" font-weight="700" class="p1b-t">Shared</text>
+  <text x="350" y="114" text-anchor="middle" font-size="8.2" class="p1b-m">Usability</text>
+  <text x="350" y="125" text-anchor="middle" font-size="8.2" class="p1b-m">Prototyping</text>
+  <text x="150" y="166" text-anchor="middle" font-size="8.8" class="p1b-m">How the product works &amp; feels</text>
+  <text x="550" y="166" text-anchor="middle" font-size="8.8" class="p1b-m">How the product looks &amp; responds</text>
+</svg>
+<figcaption class="p1b-figcap"><span class="p1b-badge">P3 Visual</span>UX Design vs. UI Design scope and shared overlap (Fig. 1-1 / 1-2).</figcaption>
+</figure>
+
+<figure class="p1b-diagram">
+<svg class="p1b-svg" aria-label="Information Architecture Pipeline" role="img" viewBox="0 0 680 120" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arr1" markerheight="6" markerwidth="6" orient="auto" refx="8" refy="5" viewBox="0 0 10 10">
+<path d="M0 1L10 5L0 9z" fill="var(--accent)"></path>
+</marker>
+</defs>
+<rect fill="var(--bg-card)" height="62" rx="8" stroke="var(--accent)" stroke-width="1.5" width="110" x="8" y="24"></rect>
+<text fill="var(--text)" font-size="12" font-weight="700" text-anchor="middle" x="63" y="50">1. Sitemap</text>
+<text fill="var(--text-muted)" font-size="9.5" text-anchor="middle" x="63" y="68">Page hierarchy</text>
+<line marker-end="url(#arr1)" stroke="var(--accent)" stroke-width="1.8" x1="118" x2="142" y1="55" y2="55"></line>
+<rect fill="var(--bg-card)" height="62" rx="8" stroke="var(--accent)" stroke-width="1.5" width="110" x="146" y="24"></rect>
+<text fill="var(--text)" font-size="12" font-weight="700" text-anchor="middle" x="201" y="50">2. Wireframe</text>
+<text fill="var(--text-muted)" font-size="9.5" text-anchor="middle" x="201" y="68">Grayscale layout</text>
+<line marker-end="url(#arr1)" stroke="var(--accent)" stroke-width="1.8" x1="256" x2="280" y1="55" y2="55"></line>
+<rect fill="var(--bg-card)" height="62" rx="8" stroke="var(--accent)" stroke-width="1.5" width="110" x="284" y="24"></rect>
+<text fill="var(--text)" font-size="12" font-weight="700" text-anchor="middle" x="339" y="50">3. User Flow</text>
+<text fill="var(--text-muted)" font-size="9.5" text-anchor="middle" x="339" y="68">Step paths</text>
+<line marker-end="url(#arr1)" stroke="var(--accent)" stroke-width="1.8" x1="394" x2="418" y1="55" y2="55"></line>
+<rect fill="var(--bg-card)" height="62" rx="8" stroke="var(--accent)" stroke-width="1.5" width="110" x="422" y="24"></rect>
+<text fill="var(--text)" font-size="12" font-weight="700" text-anchor="middle" x="477" y="50">4. Mockup</text>
+<text fill="var(--text-muted)" font-size="9.5" text-anchor="middle" x="477" y="68">Static visuals</text>
+<line marker-end="url(#arr1)" stroke="var(--accent)" stroke-width="1.8" x1="532" x2="556" y1="55" y2="55"></line>
+<rect fill="var(--accent-soft)" height="62" rx="8" stroke="var(--accent)" stroke-width="1.8" width="112" x="560" y="24"></rect>
+<text fill="var(--accent)" font-size="12" font-weight="700" text-anchor="middle" x="616" y="50">5. Prototype</text>
+<text fill="var(--text)" font-size="9.5" text-anchor="middle" x="616" y="68">Clickable test</text>
+</svg>
+<figcaption class="p1b-figcap"><span class="p1b-badge">P1 Port</span>UX design pipeline: Sitemap → Wireframe → User Flow → Mockup (ported from legacy web-design.html).</figcaption>
+</figure>
+
       <label class="done-label"><input type="checkbox" class="done-cb" data-id="m1-t1-1"> Done</label>
     </div>
     <p>Every website you visit leaves you with two simultaneous impressions: how easy or frustrating it felt to accomplish your goal, and how polished and trustworthy it looked on screen. Professional web teams separate those two disciplines intentionally as <strong>User Experience (UX)</strong> and <strong>User Interface (UI)</strong> design so that websites are both genuinely useful and visually compelling.</p>
@@ -855,6 +1049,43 @@ ID: PG-04 | Title: Contact Us | Type: Info + Map   | Status: Approved</code></pr
   <article class="topic" id="m1-t3-2" data-search="sitemaps visual sitemap xml sitemap html sitemap hierarchy parent child pages navigation tree">
     <div class="topic-head">
       <h3>3.2 Creating Sitemaps</h3>
+<figure class="p1b-diagram">
+<svg class="p1b-svg" viewBox="0 0 700 185" role="img" aria-label="Website Sitemap Hierarchy Tree">
+  <rect x="6" y="6" width="688" height="173" rx="10" class="p1b-bg"/>
+  <text x="350" y="26" text-anchor="middle" font-size="13" font-weight="700" class="p1b-t">Hierarchical Sitemap Tree (Section 3.2)</text>
+  <!-- Level 0 -->
+  <rect x="290" y="40" width="120" height="30" rx="6" class="p1b-card-acc"/>
+  <text x="350" y="59" text-anchor="middle" font-size="10.5" font-weight="700" class="p1b-t">Home (index.html)</text>
+  <!-- Connectors to L1 -->
+  <line x1="350" y1="70" x2="350" y2="86" stroke="var(--muted)" stroke-width="1.5"/>
+  <line x1="115" y1="86" x2="585" y2="86" stroke="var(--muted)" stroke-width="1.5"/>
+  <line x1="115" y1="86" x2="115" y2="98" stroke="var(--muted)" stroke-width="1.5"/>
+  <line x1="272" y1="86" x2="272" y2="98" stroke="var(--muted)" stroke-width="1.5"/>
+  <line x1="428" y1="86" x2="428" y2="98" stroke="var(--muted)" stroke-width="1.5"/>
+  <line x1="585" y1="86" x2="585" y2="98" stroke="var(--muted)" stroke-width="1.5"/>
+  <!-- L1 Nodes -->
+  <rect x="60" y="98" width="110" height="28" rx="6" class="p1b-card-blue"/>
+  <text x="115" y="116" text-anchor="middle" font-size="10" font-weight="700" class="p1b-t">About Us</text>
+  <rect x="217" y="98" width="110" height="28" rx="6" class="p1b-card-blue"/>
+  <text x="272" y="116" text-anchor="middle" font-size="10" font-weight="700" class="p1b-t">Products / Courses</text>
+  <rect x="373" y="98" width="110" height="28" rx="6" class="p1b-card-blue"/>
+  <text x="428" y="116" text-anchor="middle" font-size="10" font-weight="700" class="p1b-t">Blog / News</text>
+  <rect x="530" y="98" width="110" height="28" rx="6" class="p1b-card-blue"/>
+  <text x="585" y="116" text-anchor="middle" font-size="10" font-weight="700" class="p1b-t">Contact</text>
+  <!-- L2 under Products -->
+  <line x1="272" y1="126" x2="272" y2="140" stroke="var(--muted)" stroke-width="1.3"/>
+  <line x1="205" y1="140" x2="340" y2="140" stroke="var(--muted)" stroke-width="1.3"/>
+  <line x1="205" y1="140" x2="205" y2="148" stroke="var(--muted)" stroke-width="1.3"/>
+  <line x1="340" y1="140" x2="340" y2="148" stroke="var(--muted)" stroke-width="1.3"/>
+  <rect x="155" y="148" width="100" height="22" rx="4" fill="var(--surface)" stroke="var(--border)"/>
+  <text x="205" y="162" text-anchor="middle" font-size="8.8" class="p1b-m">Category Page</text>
+  <rect x="290" y="148" width="100" height="22" rx="4" fill="var(--surface)" stroke="var(--border)"/>
+  <text x="340" y="162" text-anchor="middle" font-size="8.8" class="p1b-m">Item Detail</text>
+  <text x="585" y="162" text-anchor="middle" font-size="8.8" class="p1b-m">Goal: ≤ 3 clicks from Home</text>
+</svg>
+<figcaption class="p1b-figcap"><span class="p1b-badge">P3 Visual</span>Hierarchical website sitemap tree keeping core pages within 3 clicks.</figcaption>
+</figure>
+
       <label class="done-label"><input type="checkbox" class="done-cb" data-id="m1-t3-2"> Done</label>
     </div>
     <p>A <strong>sitemap</strong> is a visual tree diagram or structured file listing every page on a website and showing how parent pages connect to child sub-pages. Designers use <strong>visual sitemaps</strong> early in planning to align stakeholders on site scope, while developers publish <strong>HTML sitemaps</strong> (for human visitors) and <strong>XML sitemaps</strong> (<code>sitemap.xml</code>, for search engine crawlers such as Google).</p>
@@ -898,6 +1129,46 @@ ID: PG-04 | Title: Contact Us | Type: Info + Map   | Status: Approved</code></pr
   <article class="topic" id="m1-t3-3" data-search="wireframes low fidelity mid fidelity high fidelity layout blueprint sketch boxes placeholders annotations">
     <div class="topic-head">
       <h3>3.3 Creating Wireframes</h3>
+<figure class="p1b-diagram">
+<svg class="p1b-svg" viewBox="0 0 740 175" role="img" aria-label="Low-Fidelity Wireframe and User Flow Diagram">
+  <rect x="6" y="6" width="728" height="163" rx="10" class="p1b-bg"/>
+  <text x="370" y="26" text-anchor="middle" font-size="13" font-weight="700" class="p1b-t">Low-Fidelity Wireframe &amp; User Flow (Sections 3.3–3.4)</text>
+  <!-- Screen 1: Home -->
+  <rect x="28" y="42" width="170" height="114" rx="6" class="p1b-card"/>
+  <rect x="36" y="50" width="154" height="16" rx="3" fill="var(--surface-2)" stroke="var(--border)"/>
+  <text x="113" y="61" text-anchor="middle" font-size="8.5" class="p1b-m">Navbar · Logo · Login</text>
+  <rect x="36" y="72" width="154" height="38" rx="3" fill="var(--surface-2)" stroke="var(--border)"/>
+  <text x="113" y="94" text-anchor="middle" font-size="9" class="p1b-t">Hero + [CTA Button]</text>
+  <rect x="36" y="116" width="46" height="30" rx="2" fill="var(--surface-2)" stroke="var(--border)"/>
+  <rect x="90" y="116" width="46" height="30" rx="2" fill="var(--surface-2)" stroke="var(--border)"/>
+  <rect x="144" y="116" width="46" height="30" rx="2" fill="var(--surface-2)" stroke="var(--border)"/>
+  <text x="113" y="162" text-anchor="middle" font-size="8.5" class="p1b-m">1. Landing Screen</text>
+  <!-- Arrow -->
+  <line x1="198" y1="98" x2="262" y2="98" stroke="var(--blue)" stroke-width="2"/>
+  <polygon points="262,93 272,98 262,103" fill="var(--blue)"/>
+  <text x="234" y="90" text-anchor="middle" font-size="8.5" fill="var(--blue)">Clicks CTA</text>
+  <!-- Screen 2: Form -->
+  <rect x="274" y="42" width="170" height="114" rx="6" class="p1b-card"/>
+  <text x="359" y="60" text-anchor="middle" font-size="9" font-weight="700" class="p1b-t">2. Sign-Up Form</text>
+  <rect x="292" y="68" width="134" height="16" rx="3" fill="var(--surface-2)" stroke="var(--border)"/>
+  <rect x="292" y="90" width="134" height="16" rx="3" fill="var(--surface-2)" stroke="var(--border)"/>
+  <rect x="292" y="112" width="134" height="16" rx="3" fill="var(--surface-2)" stroke="var(--border)"/>
+  <rect x="318" y="134" width="82" height="16" rx="4" fill="color-mix(in srgb, var(--accent) 24%, transparent)" stroke="var(--accent)"/>
+  <text x="359" y="145" text-anchor="middle" font-size="8.2" font-weight="700" class="p1b-t">Submit</text>
+  <!-- Arrow -->
+  <line x1="444" y1="98" x2="508" y2="98" stroke="var(--accent)" stroke-width="2"/>
+  <polygon points="508,93 518,98 508,103" fill="var(--accent)"/>
+  <text x="480" y="90" text-anchor="middle" font-size="8.5" fill="var(--accent)">Valid input</text>
+  <!-- Screen 3: Confirmation -->
+  <rect x="520" y="42" width="192" height="114" rx="6" class="p1b-card-acc"/>
+  <circle cx="616" cy="84" r="18" fill="color-mix(in srgb, var(--accent) 20%, transparent)" stroke="var(--accent)" stroke-width="2"/>
+  <text x="616" y="89" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent)">✓</text>
+  <text x="616" y="120" text-anchor="middle" font-size="9.5" font-weight="700" class="p1b-t">3. Success / Dashboard</text>
+  <text x="616" y="136" text-anchor="middle" font-size="8.5" class="p1b-m">Goal completed</text>
+</svg>
+<figcaption class="p1b-figcap"><span class="p1b-badge">P3 Visual</span>Low-fidelity wireframe screens connected by a linear user-flow path (3.3–3.4).</figcaption>
+</figure>
+
       <label class="done-label"><input type="checkbox" class="done-cb" data-id="m1-t3-3"> Done</label>
     </div>
     <p>A <strong>wireframe</strong> is a stripped-down, grayscale blueprint showing <em>where</em> elements live on a screen (header, navigation, hero image box, headline, cards, buttons, footer) without distracting colors, fonts, or photos. Separating layout from visual styling lets teams debate structure quickly and revise cheaply before coding begins.</p>

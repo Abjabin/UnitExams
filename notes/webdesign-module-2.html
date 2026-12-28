@@ -383,6 +383,92 @@ pre code { color: inherit; font-size: inherit; padding: 0; word-break: normal; w
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
 }
 .hidden { display: none !important; }
+
+/* === Phase 1B Visual Diagrams & P2 Content Patch Styles === */
+.p1b-diagram {
+  margin: 18px 0 22px;
+  padding: 14px 16px 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.p1b-diagram svg {
+  display: block;
+  width: 100%;
+  max-width: 780px;
+  height: auto;
+  margin: 0 auto;
+  font-family: inherit;
+}
+.p1b-diagram .p1b-figcap {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.p1b-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  margin-right: 6px;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  vertical-align: middle;
+}
+.p1b-callout {
+  margin: 14px 0 18px;
+  padding: 12px 15px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--blue);
+  border-radius: 8px;
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+.p1b-callout h4 {
+  margin: 0 0 8px;
+  font-size: 0.96rem;
+  color: var(--text);
+}
+.p1b-callout ul, .p1b-callout ol {
+  margin: 6px 0 4px 18px;
+  padding: 0;
+}
+.p1b-callout li { margin: 4px 0; }
+.p1b-callout code {
+  background: var(--code-bg, var(--surface));
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 0.86em;
+}
+/* SVG semantic helper classes (theme-adaptive across charcoal/oled/paper/sepia) */
+.p1b-svg text { font-family: inherit; }
+.p1b-bg { fill: var(--surface); stroke: var(--border); stroke-width: 1.2; }
+.p1b-card { fill: var(--surface); stroke: var(--border); stroke-width: 1.2; rx: 8; }
+.p1b-card-acc { fill: var(--surface); stroke: var(--accent); stroke-width: 1.6; }
+.p1b-card-blue { fill: var(--surface); stroke: var(--blue); stroke-width: 1.6; }
+.p1b-card-amb { fill: var(--surface); stroke: var(--amber); stroke-width: 1.6; }
+.p1b-card-pur { fill: var(--surface); stroke: var(--purple); stroke-width: 1.6; }
+.p1b-card-red { fill: var(--surface); stroke: var(--danger); stroke-width: 1.6; }
+.p1b-t { fill: var(--text); }
+.p1b-m { fill: var(--muted); }
+.p1b-ln { stroke: var(--border); stroke-width: 1.5; fill: none; }
+.p1b-arr { stroke: var(--muted); stroke-width: 1.8; fill: none; }
+.p1b-acc { fill: var(--accent); }
+.p1b-blue { fill: var(--blue); }
+.p1b-amb { fill: var(--amber); }
+.p1b-pur { fill: var(--purple); }
+.p1b-red { fill: var(--danger); }
+
 </style>
 <style id="ue-unified-polish">
 /* === UnitExams Unified Polish across all 26 notebooks === */
@@ -548,6 +634,60 @@ html[data-theme="charcoal"] #ue-dev-credit { color: #a3adb8; border-top-color: r
 html[data-theme="oled"] #ue-dev-credit { color: #98a2b3; border-top-color: rgba(148, 163, 184, 0.16); }
 html[data-theme="paper"] #ue-dev-credit { color: #52606d; border-top-color: rgba(15, 23, 42, 0.12); }
 html[data-theme="sepia"] #ue-dev-credit { color: #6c5b49; border-top-color: rgba(44, 34, 24, 0.14); }
+</style>
+<style id="ue-svg-var-patch">
+:root, [data-theme="charcoal"] {
+  --bg-card: var(--surface, #1e2128);
+  --surface-2: #262b35;
+  --border: var(--rule, #2e3440);
+  --text: var(--ink, #eceff4);
+  --text-muted: var(--ink-muted, #9aa3b2);
+  --muted: var(--ink-muted, #9aa3b2);
+  --blue: var(--ue-blue, #60a5fa);
+  --amber: var(--ue-amber, #fbbf24);
+  --warn: #f59e0b;
+  --purple: var(--ue-purple, #a78bfa);
+  --danger: #f87171;
+}
+[data-theme="oled"] {
+  --bg-card: var(--surface, #0a0c0e);
+  --surface-2: #141820;
+  --border: var(--rule, #1f242c);
+  --text: var(--ink, #f3f5f8);
+  --text-muted: var(--ink-muted, #8f98a6);
+  --muted: var(--ink-muted, #8f98a6);
+  --blue: #60a5fa;
+  --amber: #fbbf24;
+  --warn: #fbbf24;
+  --purple: #a78bfa;
+  --danger: #f87171;
+}
+[data-theme="paper"] {
+  --bg-card: var(--surface, #f8fafc);
+  --surface-2: #eef2f6;
+  --border: var(--rule, #cbd5e1);
+  --text: var(--ink, #111827);
+  --text-muted: var(--ink-muted, #4b5563);
+  --muted: var(--ink-muted, #4b5563);
+  --blue: #2563eb;
+  --amber: #d97706;
+  --warn: #d97706;
+  --purple: #7c3aed;
+  --danger: #dc2626;
+}
+[data-theme="sepia"] {
+  --bg-card: var(--surface, #ede4d3);
+  --surface-2: #e3d7c1;
+  --border: var(--rule, #cbbba0);
+  --text: var(--ink, #2c2419);
+  --text-muted: var(--ink-muted, #615340);
+  --muted: var(--ink-muted, #615340);
+  --blue: #1d4ed8;
+  --amber: #b45309;
+  --warn: #b45309;
+  --purple: #6d28d9;
+  --danger: #b91c1c;
+}
 </style>
 </head>
 <body id="top">
@@ -969,6 +1109,100 @@ html[data-theme="sepia"] #ue-dev-credit { color: #6c5b49; border-top-color: rgba
   <article class="topic" id="t3-1" data-search="bootstrap layouts grid system 12 columns flexbox responsive breakpoints xs sm md lg xl xxl container container-fluid row col order offset margin utilities gutters gx gy g-0">
     <div class="topic-head">
       <h3>3.1 Bootstrap Layouts: Grid, Breakpoints, Containers, Columns &amp; Gutters</h3>
+<figure class="p1b-diagram">
+<svg class="p1b-svg" aria-label="Bootstrap 12 Column Grid" role="img" viewBox="0 0 600 92" xmlns="http://www.w3.org/2000/svg">
+<g font-size="9.5" font-weight="700" text-anchor="middle">
+<rect fill="var(--accent-soft)" height="24" rx="3" stroke="var(--accent)" width="44" x="6" y="8"></rect><text fill="var(--accent)" x="28" y="23">1</text>
+<rect fill="var(--accent-soft)" height="24" rx="3" stroke="var(--accent)" width="44" x="55" y="8"></rect><text fill="var(--accent)" x="77" y="23">2</text>
+<rect fill="var(--accent-soft)" height="24" rx="3" stroke="var(--accent)" width="44" x="104" y="8"></rect><text fill="var(--accent)" x="126" y="23">3</text>
+<rect fill="var(--accent-soft)" height="24" rx="3" stroke="var(--accent)" width="44" x="153" y="8"></rect><text fill="var(--accent)" x="175" y="23">4</text>
+<rect fill="var(--accent-soft)" height="24" rx="3" stroke="var(--accent)" width="44" x="202" y="8"></rect><text fill="var(--accent)" x="224" y="23">5</text>
+<rect fill="var(--accent-soft)" height="24" rx="3" stroke="var(--accent)" width="44" x="251" y="8"></rect><text fill="var(--accent)" x="273" y="23">6</text>
+<rect fill="var(--accent-soft)" height="24" rx="3" stroke="var(--accent)" width="44" x="300" y="8"></rect><text fill="var(--accent)" x="322" y="23">7</text>
+<rect fill="var(--accent-soft)" height="24" rx="3" stroke="var(--accent)" width="44" x="349" y="8"></rect><text fill="var(--accent)" x="371" y="23">8</text>
+<rect fill="var(--accent-soft)" height="24" rx="3" stroke="var(--accent)" width="44" x="398" y="8"></rect><text fill="var(--accent)" x="420" y="23">9</text>
+<rect fill="var(--accent-soft)" height="24" rx="3" stroke="var(--accent)" width="44" x="447" y="8"></rect><text fill="var(--accent)" x="469" y="23">10</text>
+<rect fill="var(--accent-soft)" height="24" rx="3" stroke="var(--accent)" width="44" x="496" y="8"></rect><text fill="var(--accent)" x="518" y="23">11</text>
+<rect fill="var(--accent-soft)" height="24" rx="3" stroke="var(--accent)" width="44" x="545" y="8"></rect><text fill="var(--accent)" x="567" y="23">12</text>
+<rect fill="var(--bg-card)" height="22" rx="3" stroke="var(--border)" width="191" x="6" y="42"></rect><text fill="var(--text)" x="101" y="56">col-md-4 (33%)</text>
+<rect fill="var(--bg-card)" height="22" rx="3" stroke="var(--border)" width="191" x="202" y="42"></rect><text fill="var(--text)" x="297" y="56">col-md-4 (33%)</text>
+<rect fill="var(--bg-card)" height="22" rx="3" stroke="var(--border)" width="191" x="398" y="42"></rect><text fill="var(--text)" x="493" y="56">col-md-4 (33%)</text>
+<rect fill="rgba(245,158,11,0.14)" height="18" rx="3" stroke="var(--warn)" width="289" x="6" y="70"></rect><text fill="var(--warn)" x="150" y="82">col-sm-6 (50%)</text>
+<rect fill="rgba(245,158,11,0.14)" height="18" rx="3" stroke="var(--warn)" width="289" x="300" y="70"></rect><text fill="var(--warn)" x="444" y="82">col-sm-6 (50%)</text>
+</g>
+</svg>
+<figcaption class="p1b-figcap"><span class="p1b-badge">P1 Port</span>Bootstrap 12-column responsive grid layout (ported from legacy web-design.html).</figcaption>
+</figure>
+
+<figure class="p1b-diagram">
+<svg class="p1b-svg" viewBox="0 0 740 165" role="img" aria-label="Bootstrap 5 Breakpoints and Grid Widths">
+  <rect x="6" y="6" width="728" height="153" rx="10" class="p1b-bg"/>
+  <text x="370" y="26" text-anchor="middle" font-size="13" font-weight="700" class="p1b-t">Bootstrap 5 Responsive Breakpoints (6 Tiers, Section 3.1)</text>
+  <!-- Bars proportional -->
+  <rect x="24" y="42" width="108" height="82" rx="6" class="p1b-card"/>
+  <text x="78" y="64" text-anchor="middle" font-size="11" font-weight="700" class="p1b-t">xs (default)</text>
+  <text x="78" y="82" text-anchor="middle" font-size="9.5" class="p1b-m">&lt; 576px</text>
+  <text x="78" y="100" text-anchor="middle" font-size="9" fill="var(--blue)">col-*</text>
+  <text x="78" y="114" text-anchor="middle" font-size="8.5" class="p1b-m">max: 100%</text>
+
+  <rect x="140" y="42" width="108" height="82" rx="6" class="p1b-card-blue"/>
+  <text x="194" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="var(--blue)">sm</text>
+  <text x="194" y="82" text-anchor="middle" font-size="9.5" class="p1b-m">≥ 576px</text>
+  <text x="194" y="100" text-anchor="middle" font-size="9" class="p1b-t">col-sm-*</text>
+  <text x="194" y="114" text-anchor="middle" font-size="8.5" class="p1b-m">max: 540px</text>
+
+  <rect x="256" y="42" width="108" height="82" rx="6" class="p1b-card-acc"/>
+  <text x="310" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent)">md</text>
+  <text x="310" y="82" text-anchor="middle" font-size="9.5" class="p1b-m">≥ 768px</text>
+  <text x="310" y="100" text-anchor="middle" font-size="9" class="p1b-t">col-md-*</text>
+  <text x="310" y="114" text-anchor="middle" font-size="8.5" class="p1b-m">max: 720px</text>
+
+  <rect x="372" y="42" width="108" height="82" rx="6" class="p1b-card-amb"/>
+  <text x="426" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="var(--amber)">lg</text>
+  <text x="426" y="82" text-anchor="middle" font-size="9.5" class="p1b-m">≥ 992px</text>
+  <text x="426" y="100" text-anchor="middle" font-size="9" class="p1b-t">col-lg-*</text>
+  <text x="426" y="114" text-anchor="middle" font-size="8.5" class="p1b-m">max: 960px</text>
+
+  <rect x="488" y="42" width="108" height="82" rx="6" class="p1b-card-pur"/>
+  <text x="542" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="var(--purple)">xl</text>
+  <text x="542" y="82" text-anchor="middle" font-size="9.5" class="p1b-m">≥ 1200px</text>
+  <text x="542" y="100" text-anchor="middle" font-size="9" class="p1b-t">col-xl-*</text>
+  <text x="542" y="114" text-anchor="middle" font-size="8.5" class="p1b-m">max: 1140px</text>
+
+  <rect x="604" y="42" width="112" height="82" rx="6" class="p1b-card-red"/>
+  <text x="660" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="var(--danger)">xxl</text>
+  <text x="660" y="82" text-anchor="middle" font-size="9.5" class="p1b-m">≥ 1400px</text>
+  <text x="660" y="100" text-anchor="middle" font-size="9" class="p1b-t">col-xxl-*</text>
+  <text x="660" y="114" text-anchor="middle" font-size="8.5" class="p1b-m">max: 1320px</text>
+
+  <text x="370" y="144" text-anchor="middle" font-size="9.5" class="p1b-m">Mobile-first rule: smaller breakpoint styles scale upward until overridden at a wider tier.</text>
+</svg>
+<figcaption class="p1b-figcap"><span class="p1b-badge">P3 Visual</span>Bootstrap 5 six-tier responsive breakpoints and container max-widths.</figcaption>
+</figure>
+
+<figure class="p1b-diagram">
+<svg class="p1b-svg" viewBox="0 0 740 148" role="img" aria-label="Bootstrap Container Width Comparison">
+  <rect x="6" y="6" width="728" height="136" rx="10" class="p1b-bg"/>
+  <text x="370" y="25" text-anchor="middle" font-size="12.5" font-weight="700" class="p1b-t">Container Types: .container vs. .container-fluid vs. Responsive</text>
+  <text x="28" y="54" font-size="10" font-weight="700" class="p1b-t">.container</text>
+  <rect x="190" y="40" width="520" height="20" rx="4" fill="var(--surface)" stroke="var(--border)"/>
+  <rect x="275" y="42" width="350" height="16" rx="3" fill="color-mix(in srgb, var(--blue) 28%, transparent)" stroke="var(--blue)"/>
+  <text x="450" y="53" text-anchor="middle" font-size="8.6" class="p1b-t">Fixed max-width at each breakpoint (centered)</text>
+
+  <text x="28" y="84" font-size="10" font-weight="700" class="p1b-t">.container-md</text>
+  <rect x="190" y="70" width="520" height="20" rx="4" fill="var(--surface)" stroke="var(--border)"/>
+  <rect x="192" y="72" width="220" height="16" rx="3" fill="color-mix(in srgb, var(--amber) 28%, transparent)" stroke="var(--amber)"/>
+  <rect x="416" y="72" width="292" height="16" rx="3" fill="color-mix(in srgb, var(--blue) 22%, transparent)" stroke="var(--blue)"/>
+  <text x="302" y="83" text-anchor="middle" font-size="8.2" class="p1b-t">100% (&lt; md)</text>
+  <text x="562" y="83" text-anchor="middle" font-size="8.2" class="p1b-t">Fixed max-width (≥ md)</text>
+
+  <text x="28" y="114" font-size="10" font-weight="700" class="p1b-t">.container-fluid</text>
+  <rect x="190" y="100" width="520" height="20" rx="4" fill="color-mix(in srgb, var(--accent) 26%, transparent)" stroke="var(--accent)"/>
+  <text x="450" y="113" text-anchor="middle" font-size="8.6" font-weight="700" class="p1b-t">Always 100% width across every viewport size</text>
+</svg>
+<figcaption class="p1b-figcap"><span class="p1b-badge">P3 Visual</span>Comparison of .container, .container-md, and .container-fluid widths.</figcaption>
+</figure>
+
       <label class="done-label"><input type="checkbox" class="done-cb" data-id="t3-1"> Done</label>
     </div>
     <p>Every Bootstrap page layout follows one strict three-level hierarchy: <strong>Container &rarr; Row &rarr; Column &rarr; Your Content</strong>. Under the hood, Bootstrap&rsquo;s grid system is built entirely on <strong>CSS Flexbox</strong>. A <code>.row</code> acts as a flex container (<code>display: flex; flex-wrap: wrap;</code>), and its direct children (<code>.col-*</code>) act as flex items dividing the horizontal space into <strong>12 equal virtual tracks</strong>.</p>
@@ -1256,6 +1490,75 @@ html[data-theme="sepia"] #ue-dev-credit { color: #6c5b49; border-top-color: rgba
   <article class="topic" id="t3-5" data-search="customizing bootstrap styles custom css override specificity stylesheet order custom.css sass themes css variables btn-primary navbar card">
     <div class="topic-head">
       <h3>3.5 Customizing Bootstrap Styles with Custom CSS</h3>
+<figure class="p1b-diagram">
+<svg class="p1b-svg" aria-label="CSS Box Model Diagram" role="img" viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg">
+<rect fill="rgba(245,158,11,0.12)" height="200" rx="8" stroke="var(--warn)" stroke-dasharray="6,4" stroke-width="1.8" width="560" x="20" y="10"></rect>
+<text fill="var(--warn)" font-size="11" font-weight="700" x="34" y="30">MARGIN (outside space, transparent)</text>
+<rect fill="rgba(16,185,129,0.10)" height="148" rx="6" stroke="var(--accent)" stroke-width="2.4" width="460" x="70" y="42"></rect>
+<text fill="var(--accent)" font-size="11" font-weight="700" x="84" y="60">BORDER (visible frame around padding &amp; content)</text>
+<rect fill="var(--bg-card)" height="100" rx="5" stroke="var(--text-muted)" stroke-dasharray="4,3" stroke-width="1.2" width="360" x="120" y="72"></rect>
+<text fill="var(--text-muted)" font-size="10.5" font-weight="700" x="134" y="90">PADDING (inner cushion, shares element bg)</text>
+<rect fill="var(--accent-soft)" height="52" rx="4" stroke="var(--accent)" stroke-width="1.5" width="250" x="175" y="102"></rect>
+<text fill="var(--text)" font-size="12" font-weight="700" text-anchor="middle" x="300" y="126">CONTENT</text>
+<text fill="var(--text-muted)" font-size="9.5" text-anchor="middle" x="300" y="143">width × height (box-sizing: border-box!)</text>
+</svg>
+<figcaption class="p1b-figcap"><span class="p1b-badge">P1 Port</span>CSS Box Model: Margin, Border, Padding, and Content (ported from legacy web-design.html).</figcaption>
+</figure>
+
+<figure class="p1b-diagram">
+<svg class="p1b-svg" aria-label="CSS Flexbox Main and Cross Axes" role="img" viewBox="0 0 600 130" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrFlex" markerheight="6" markerwidth="6" orient="auto" refx="8" refy="5" viewBox="0 0 10 10">
+<path d="M0 1L10 5L0 9z" fill="var(--accent)"></path>
+</marker>
+</defs>
+<rect fill="var(--bg-card)" height="84" rx="8" stroke="var(--border)" stroke-width="1.6" width="540" x="30" y="20"></rect>
+<rect fill="var(--accent-soft)" height="48" rx="6" stroke="var(--accent)" stroke-width="1.4" width="130" x="64" y="38"></rect>
+<text fill="var(--text)" font-size="11.5" font-weight="700" text-anchor="middle" x="129" y="66">Item 1</text>
+<rect fill="var(--accent-soft)" height="48" rx="6" stroke="var(--accent)" stroke-width="1.4" width="130" x="218" y="38"></rect>
+<text fill="var(--text)" font-size="11.5" font-weight="700" text-anchor="middle" x="283" y="66">Item 2</text>
+<rect fill="var(--accent-soft)" height="48" rx="6" stroke="var(--accent)" stroke-width="1.4" width="130" x="372" y="38"></rect>
+<text fill="var(--text)" font-size="11.5" font-weight="700" text-anchor="middle" x="437" y="66">Item 3</text>
+<line marker-end="url(#arrFlex)" stroke="var(--accent)" stroke-width="2" x1="40" x2="550" y1="116" y2="116"></line>
+<text fill="var(--accent)" font-size="10.5" font-weight="700" text-anchor="middle" x="295" y="128">Main Axis (justify-content) →</text>
+<line stroke="var(--warn)" stroke-width="2" x1="16" x2="16" y1="22" y2="100"></line>
+<text fill="var(--warn)" font-size="9" font-weight="700" text-anchor="end" transform="rotate(-90 14 62)" x="14" y="62">Cross (align-items)</text>
+</svg>
+<figcaption class="p1b-figcap"><span class="p1b-badge">P1 Port</span>Flexbox Main Axis vs. Cross Axis orientation (ported from legacy web-design.html).</figcaption>
+</figure>
+
+<figure class="p1b-diagram">
+<svg class="p1b-svg" viewBox="0 0 740 160" role="img" aria-label="Bootstrap Flex Justification Alignment">
+  <rect x="6" y="6" width="728" height="148" rx="10" class="p1b-bg"/>
+  <text x="370" y="25" text-anchor="middle" font-size="12.5" font-weight="700" class="p1b-t">Flexbox justify-content-* Horizontal Alignment (Bootstrap Utilities)</text>
+  <!-- row 1 -->
+  <text x="26" y="55" font-size="9.5" class="p1b-t">justify-content-start</text>
+  <rect x="210" y="40" width="500" height="22" rx="4" fill="var(--surface)" stroke="var(--border)"/>
+  <rect x="216" y="44" width="44" height="14" rx="3" fill="var(--blue)"/>
+  <rect x="266" y="44" width="44" height="14" rx="3" fill="var(--blue)"/>
+  <rect x="316" y="44" width="44" height="14" rx="3" fill="var(--blue)"/>
+  <!-- row 2 -->
+  <text x="26" y="83" font-size="9.5" class="p1b-t">justify-content-center</text>
+  <rect x="210" y="68" width="500" height="22" rx="4" fill="var(--surface)" stroke="var(--border)"/>
+  <rect x="388" y="72" width="44" height="14" rx="3" fill="var(--accent)"/>
+  <rect x="438" y="72" width="44" height="14" rx="3" fill="var(--accent)"/>
+  <rect x="488" y="72" width="44" height="14" rx="3" fill="var(--accent)"/>
+  <!-- row 3 -->
+  <text x="26" y="111" font-size="9.5" class="p1b-t">justify-content-between</text>
+  <rect x="210" y="96" width="500" height="22" rx="4" fill="var(--surface)" stroke="var(--border)"/>
+  <rect x="216" y="100" width="44" height="14" rx="3" fill="var(--amber)"/>
+  <rect x="438" y="100" width="44" height="14" rx="3" fill="var(--amber)"/>
+  <rect x="660" y="100" width="44" height="14" rx="3" fill="var(--amber)"/>
+  <!-- row 4 -->
+  <text x="26" y="139" font-size="9.5" class="p1b-t">justify-content-evenly</text>
+  <rect x="210" y="124" width="500" height="22" rx="4" fill="var(--surface)" stroke="var(--border)"/>
+  <rect x="302" y="128" width="44" height="14" rx="3" fill="var(--purple)"/>
+  <rect x="438" y="128" width="44" height="14" rx="3" fill="var(--purple)"/>
+  <rect x="574" y="128" width="44" height="14" rx="3" fill="var(--purple)"/>
+</svg>
+<figcaption class="p1b-figcap"><span class="p1b-badge">P3 Visual</span>Bootstrap Flexbox justify-content-* alignment utilities.</figcaption>
+</figure>
+
       <label class="done-label"><input type="checkbox" class="done-cb" data-id="t3-5"> Done</label>
     </div>
     <p>One drawback from Unit 1 is that default Bootstrap sites start to look identical &mdash; every site uses the same bright blue <code>.btn-primary</code> and light grey navbar. Customizing Bootstrap lets you keep its rock-solid responsive grid and JavaScript behavior while giving your project a unique brand identity.</p>

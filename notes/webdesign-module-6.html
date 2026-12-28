@@ -383,6 +383,92 @@ pre code { color: inherit; font-size: inherit; padding: 0; word-break: normal; w
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
 }
 .hidden { display: none !important; }
+
+/* === Phase 1B Visual Diagrams & P2 Content Patch Styles === */
+.p1b-diagram {
+  margin: 18px 0 22px;
+  padding: 14px 16px 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.p1b-diagram svg {
+  display: block;
+  width: 100%;
+  max-width: 780px;
+  height: auto;
+  margin: 0 auto;
+  font-family: inherit;
+}
+.p1b-diagram .p1b-figcap {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.p1b-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  margin-right: 6px;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  vertical-align: middle;
+}
+.p1b-callout {
+  margin: 14px 0 18px;
+  padding: 12px 15px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--blue);
+  border-radius: 8px;
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+.p1b-callout h4 {
+  margin: 0 0 8px;
+  font-size: 0.96rem;
+  color: var(--text);
+}
+.p1b-callout ul, .p1b-callout ol {
+  margin: 6px 0 4px 18px;
+  padding: 0;
+}
+.p1b-callout li { margin: 4px 0; }
+.p1b-callout code {
+  background: var(--code-bg, var(--surface));
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 0.86em;
+}
+/* SVG semantic helper classes (theme-adaptive across charcoal/oled/paper/sepia) */
+.p1b-svg text { font-family: inherit; }
+.p1b-bg { fill: var(--surface); stroke: var(--border); stroke-width: 1.2; }
+.p1b-card { fill: var(--surface); stroke: var(--border); stroke-width: 1.2; rx: 8; }
+.p1b-card-acc { fill: var(--surface); stroke: var(--accent); stroke-width: 1.6; }
+.p1b-card-blue { fill: var(--surface); stroke: var(--blue); stroke-width: 1.6; }
+.p1b-card-amb { fill: var(--surface); stroke: var(--amber); stroke-width: 1.6; }
+.p1b-card-pur { fill: var(--surface); stroke: var(--purple); stroke-width: 1.6; }
+.p1b-card-red { fill: var(--surface); stroke: var(--danger); stroke-width: 1.6; }
+.p1b-t { fill: var(--text); }
+.p1b-m { fill: var(--muted); }
+.p1b-ln { stroke: var(--border); stroke-width: 1.5; fill: none; }
+.p1b-arr { stroke: var(--muted); stroke-width: 1.8; fill: none; }
+.p1b-acc { fill: var(--accent); }
+.p1b-blue { fill: var(--blue); }
+.p1b-amb { fill: var(--amber); }
+.p1b-pur { fill: var(--purple); }
+.p1b-red { fill: var(--danger); }
+
 </style>
 <style id="ue-unified-polish">
 /* === UnitExams Unified Polish across all 26 notebooks === */
@@ -549,6 +635,60 @@ html[data-theme="oled"] #ue-dev-credit { color: #98a2b3; border-top-color: rgba(
 html[data-theme="paper"] #ue-dev-credit { color: #52606d; border-top-color: rgba(15, 23, 42, 0.12); }
 html[data-theme="sepia"] #ue-dev-credit { color: #6c5b49; border-top-color: rgba(44, 34, 24, 0.14); }
 </style>
+<style id="ue-svg-var-patch">
+:root, [data-theme="charcoal"] {
+  --bg-card: var(--surface, #1e2128);
+  --surface-2: #262b35;
+  --border: var(--rule, #2e3440);
+  --text: var(--ink, #eceff4);
+  --text-muted: var(--ink-muted, #9aa3b2);
+  --muted: var(--ink-muted, #9aa3b2);
+  --blue: var(--ue-blue, #60a5fa);
+  --amber: var(--ue-amber, #fbbf24);
+  --warn: #f59e0b;
+  --purple: var(--ue-purple, #a78bfa);
+  --danger: #f87171;
+}
+[data-theme="oled"] {
+  --bg-card: var(--surface, #0a0c0e);
+  --surface-2: #141820;
+  --border: var(--rule, #1f242c);
+  --text: var(--ink, #f3f5f8);
+  --text-muted: var(--ink-muted, #8f98a6);
+  --muted: var(--ink-muted, #8f98a6);
+  --blue: #60a5fa;
+  --amber: #fbbf24;
+  --warn: #fbbf24;
+  --purple: #a78bfa;
+  --danger: #f87171;
+}
+[data-theme="paper"] {
+  --bg-card: var(--surface, #f8fafc);
+  --surface-2: #eef2f6;
+  --border: var(--rule, #cbd5e1);
+  --text: var(--ink, #111827);
+  --text-muted: var(--ink-muted, #4b5563);
+  --muted: var(--ink-muted, #4b5563);
+  --blue: #2563eb;
+  --amber: #d97706;
+  --warn: #d97706;
+  --purple: #7c3aed;
+  --danger: #dc2626;
+}
+[data-theme="sepia"] {
+  --bg-card: var(--surface, #ede4d3);
+  --surface-2: #e3d7c1;
+  --border: var(--rule, #cbbba0);
+  --text: var(--ink, #2c2419);
+  --text-muted: var(--ink-muted, #615340);
+  --muted: var(--ink-muted, #615340);
+  --blue: #1d4ed8;
+  --amber: #b45309;
+  --warn: #b45309;
+  --purple: #6d28d9;
+  --danger: #b91c1c;
+}
+</style>
 </head>
 <body id="top">
   <header class="topbar">
@@ -603,6 +743,25 @@ html[data-theme="sepia"] #ue-dev-credit { color: #6c5b49; border-top-color: rgba
   <article class="topic" id="m6-t1-1" data-search="entrepreneurship entrepreneur personal efforts rewards mindset competencies risk innovation web design freelance agency">
     <div class="topic-head">
       <h3>1.1&ndash;1.4 Meaning, Rewards, Mindset &amp; Entrepreneurial Competencies</h3>
+<figure class="p1b-diagram">
+<svg class="p1b-svg" viewBox="0 0 680 225" role="img" aria-label="Figure 1.1 Entrepreneurship Venn Diagram">
+  <rect x="6" y="6" width="668" height="213" rx="10" class="p1b-bg"/>
+  <text x="340" y="26" text-anchor="middle" font-size="13" font-weight="700" class="p1b-t">Figure 1.1 · Entrepreneurship Venn Diagram (PDF p. 492)</text>
+  <circle cx="290" cy="100" r="56" fill="color-mix(in srgb, var(--blue) 18%, transparent)" stroke="var(--blue)" stroke-width="2"/>
+  <circle cx="390" cy="100" r="56" fill="color-mix(in srgb, var(--accent) 18%, transparent)" stroke="var(--accent)" stroke-width="2"/>
+  <circle cx="340" cy="150" r="56" fill="color-mix(in srgb, var(--amber) 18%, transparent)" stroke="var(--amber)" stroke-width="2"/>
+  <text x="260" y="88" text-anchor="middle" font-size="10" font-weight="700" fill="var(--blue)">Entrepreneur</text>
+  <text x="260" y="101" text-anchor="middle" font-size="8.4" class="p1b-m">(The Person)</text>
+  <text x="420" y="88" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent)">Entrepreneurship</text>
+  <text x="420" y="101" text-anchor="middle" font-size="8.4" class="p1b-m">(The Process)</text>
+  <text x="340" y="183" text-anchor="middle" font-size="10" font-weight="700" fill="var(--amber)">Enterprise</text>
+  <text x="340" y="195" text-anchor="middle" font-size="8.4" class="p1b-m">(The Venture)</text>
+  <text x="340" y="118" text-anchor="middle" font-size="8.8" font-weight="700" class="p1b-t">Value</text>
+  <text x="340" y="129" text-anchor="middle" font-size="8.2" class="p1b-t">Creation</text>
+</svg>
+<figcaption class="p1b-figcap"><span class="p1b-badge">P3 Visual</span>Figure 1.1 — Entrepreneurship Venn Diagram: Entrepreneur, Entrepreneurship, Enterprise (PDF p. 492).</figcaption>
+</figure>
+
       <label class="done-label"><input type="checkbox" class="done-cb" data-id="m6-t1-1"> Done</label>
     </div>
     <p><strong>Entrepreneurship</strong> is the process of spotting a real-world problem or opportunity, organizing resources (skills, time, technology, capital), taking calculated risks, and creating a sustainable venture that delivers value to customers. An <strong>entrepreneur</strong> is the person who initiates, manages, and bears the risk and reward of that venture.</p>
@@ -662,6 +821,42 @@ Total Quote    : 9,500 ETB  (plus optional 800 ETB/mo maintenance)</code></pre>
   <article class="topic" id="m6-t2-1" data-search="business ideas opportunities target market marketing mix 4ps product price place promotion business location competitive analysis">
     <div class="topic-head">
       <h3>2.1&ndash;2.3 Business Ideas, Target Market (4Ps) &amp; Business Location</h3>
+<figure class="p1b-diagram">
+<svg class="p1b-svg" viewBox="0 0 740 198" role="img" aria-label="4Ps Marketing Mix and SWOT Analysis Card">
+  <rect x="6" y="6" width="728" height="186" rx="10" class="p1b-bg"/>
+  <text x="370" y="26" text-anchor="middle" font-size="13" font-weight="700" class="p1b-t">4Ps Marketing Mix &amp; SWOT Matrix (Unit 2.1–2.3)</text>
+  <!-- Left: 4Ps -->
+  <text x="184" y="47" text-anchor="middle" font-size="11" font-weight="700" fill="var(--blue)">Marketing Mix (4Ps)</text>
+  <rect x="24" y="56" width="152" height="56" rx="6" class="p1b-card-blue"/>
+  <text x="100" y="76" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--blue)">Product</text>
+  <text x="100" y="93" text-anchor="middle" font-size="8.5" class="p1b-m">Quality, features, design</text>
+  <rect x="186" y="56" width="152" height="56" rx="6" class="p1b-card-acc"/>
+  <text x="262" y="76" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent)">Price</text>
+  <text x="262" y="93" text-anchor="middle" font-size="8.5" class="p1b-m">Cost, discounts, value</text>
+  <rect x="24" y="120" width="152" height="56" rx="6" class="p1b-card-amb"/>
+  <text x="100" y="140" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--amber)">Place</text>
+  <text x="100" y="157" text-anchor="middle" font-size="8.5" class="p1b-m">Location, channels, delivery</text>
+  <rect x="186" y="120" width="152" height="56" rx="6" class="p1b-card-pur"/>
+  <text x="262" y="140" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--purple)">Promotion</text>
+  <text x="262" y="157" text-anchor="middle" font-size="8.5" class="p1b-m">Ads, branding, social</text>
+  <!-- Right: SWOT -->
+  <text x="556" y="47" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent)">SWOT Matrix</text>
+  <rect x="396" y="56" width="154" height="56" rx="6" class="p1b-card-acc"/>
+  <text x="473" y="76" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent)">S · Strengths</text>
+  <text x="473" y="93" text-anchor="middle" font-size="8.4" class="p1b-m">Internal · Helpful</text>
+  <rect x="560" y="56" width="154" height="56" rx="6" class="p1b-card-amb"/>
+  <text x="637" y="76" text-anchor="middle" font-size="10" font-weight="700" fill="var(--amber)">W · Weaknesses</text>
+  <text x="637" y="93" text-anchor="middle" font-size="8.4" class="p1b-m">Internal · Harmful</text>
+  <rect x="396" y="120" width="154" height="56" rx="6" class="p1b-card-blue"/>
+  <text x="473" y="140" text-anchor="middle" font-size="10" font-weight="700" fill="var(--blue)">O · Opportunities</text>
+  <text x="473" y="157" text-anchor="middle" font-size="8.4" class="p1b-m">External · Helpful</text>
+  <rect x="560" y="120" width="154" height="56" rx="6" class="p1b-card-red"/>
+  <text x="637" y="140" text-anchor="middle" font-size="10" font-weight="700" fill="var(--danger)">T · Threats</text>
+  <text x="637" y="157" text-anchor="middle" font-size="8.4" class="p1b-m">External · Harmful</text>
+</svg>
+<figcaption class="p1b-figcap"><span class="p1b-badge">P3 Visual</span>4Ps Marketing Mix paired with the SWOT internal/external analysis matrix.</figcaption>
+</figure>
+
       <label class="done-label"><input type="checkbox" class="done-cb" data-id="m6-t2-1"> Done</label>
     </div>
     <p>A <strong>business idea</strong> is a rough concept for a product or service; a <strong>business opportunity</strong> is an idea proven to have real paying customers, manageable competition, sufficient resources, and profit potential. Good sources include personal skills, hobbies, complaints about existing services, local market gaps, and global trends adapted locally.</p>

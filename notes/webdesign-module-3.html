@@ -383,6 +383,92 @@ pre code { color: inherit; font-size: inherit; padding: 0; word-break: normal; w
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
 }
 .hidden { display: none !important; }
+
+/* === Phase 1B Visual Diagrams & P2 Content Patch Styles === */
+.p1b-diagram {
+  margin: 18px 0 22px;
+  padding: 14px 16px 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.p1b-diagram svg {
+  display: block;
+  width: 100%;
+  max-width: 780px;
+  height: auto;
+  margin: 0 auto;
+  font-family: inherit;
+}
+.p1b-diagram .p1b-figcap {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.p1b-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  margin-right: 6px;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  vertical-align: middle;
+}
+.p1b-callout {
+  margin: 14px 0 18px;
+  padding: 12px 15px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--blue);
+  border-radius: 8px;
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+.p1b-callout h4 {
+  margin: 0 0 8px;
+  font-size: 0.96rem;
+  color: var(--text);
+}
+.p1b-callout ul, .p1b-callout ol {
+  margin: 6px 0 4px 18px;
+  padding: 0;
+}
+.p1b-callout li { margin: 4px 0; }
+.p1b-callout code {
+  background: var(--code-bg, var(--surface));
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 0.86em;
+}
+/* SVG semantic helper classes (theme-adaptive across charcoal/oled/paper/sepia) */
+.p1b-svg text { font-family: inherit; }
+.p1b-bg { fill: var(--surface); stroke: var(--border); stroke-width: 1.2; }
+.p1b-card { fill: var(--surface); stroke: var(--border); stroke-width: 1.2; rx: 8; }
+.p1b-card-acc { fill: var(--surface); stroke: var(--accent); stroke-width: 1.6; }
+.p1b-card-blue { fill: var(--surface); stroke: var(--blue); stroke-width: 1.6; }
+.p1b-card-amb { fill: var(--surface); stroke: var(--amber); stroke-width: 1.6; }
+.p1b-card-pur { fill: var(--surface); stroke: var(--purple); stroke-width: 1.6; }
+.p1b-card-red { fill: var(--surface); stroke: var(--danger); stroke-width: 1.6; }
+.p1b-t { fill: var(--text); }
+.p1b-m { fill: var(--muted); }
+.p1b-ln { stroke: var(--border); stroke-width: 1.5; fill: none; }
+.p1b-arr { stroke: var(--muted); stroke-width: 1.8; fill: none; }
+.p1b-acc { fill: var(--accent); }
+.p1b-blue { fill: var(--blue); }
+.p1b-amb { fill: var(--amber); }
+.p1b-pur { fill: var(--purple); }
+.p1b-red { fill: var(--danger); }
+
 </style>
 <style id="ue-unified-polish">
 /* === UnitExams Unified Polish across all 26 notebooks === */
@@ -549,6 +635,60 @@ html[data-theme="oled"] #ue-dev-credit { color: #98a2b3; border-top-color: rgba(
 html[data-theme="paper"] #ue-dev-credit { color: #52606d; border-top-color: rgba(15, 23, 42, 0.12); }
 html[data-theme="sepia"] #ue-dev-credit { color: #6c5b49; border-top-color: rgba(44, 34, 24, 0.14); }
 </style>
+<style id="ue-svg-var-patch">
+:root, [data-theme="charcoal"] {
+  --bg-card: var(--surface, #1e2128);
+  --surface-2: #262b35;
+  --border: var(--rule, #2e3440);
+  --text: var(--ink, #eceff4);
+  --text-muted: var(--ink-muted, #9aa3b2);
+  --muted: var(--ink-muted, #9aa3b2);
+  --blue: var(--ue-blue, #60a5fa);
+  --amber: var(--ue-amber, #fbbf24);
+  --warn: #f59e0b;
+  --purple: var(--ue-purple, #a78bfa);
+  --danger: #f87171;
+}
+[data-theme="oled"] {
+  --bg-card: var(--surface, #0a0c0e);
+  --surface-2: #141820;
+  --border: var(--rule, #1f242c);
+  --text: var(--ink, #f3f5f8);
+  --text-muted: var(--ink-muted, #8f98a6);
+  --muted: var(--ink-muted, #8f98a6);
+  --blue: #60a5fa;
+  --amber: #fbbf24;
+  --warn: #fbbf24;
+  --purple: #a78bfa;
+  --danger: #f87171;
+}
+[data-theme="paper"] {
+  --bg-card: var(--surface, #f8fafc);
+  --surface-2: #eef2f6;
+  --border: var(--rule, #cbd5e1);
+  --text: var(--ink, #111827);
+  --text-muted: var(--ink-muted, #4b5563);
+  --muted: var(--ink-muted, #4b5563);
+  --blue: #2563eb;
+  --amber: #d97706;
+  --warn: #d97706;
+  --purple: #7c3aed;
+  --danger: #dc2626;
+}
+[data-theme="sepia"] {
+  --bg-card: var(--surface, #ede4d3);
+  --surface-2: #e3d7c1;
+  --border: var(--rule, #cbbba0);
+  --text: var(--ink, #2c2419);
+  --text-muted: var(--ink-muted, #615340);
+  --muted: var(--ink-muted, #615340);
+  --blue: #1d4ed8;
+  --amber: #b45309;
+  --warn: #b45309;
+  --purple: #6d28d9;
+  --danger: #b91c1c;
+}
+</style>
 </head>
 <body id="top">
   <header class="topbar">
@@ -696,6 +836,71 @@ html[data-theme="sepia"] #ue-dev-credit { color: #6c5b49; border-top-color: rgba
       <label class="done-label"><input type="checkbox" class="done-cb" data-id="m3-t2-1"> Done</label>
     </div>
     <p><strong>Adobe Dreamweaver CC 2021</strong> (module references v21.4.0.15620 for Windows) is a hybrid web authoring IDE combining visual editing, modern code completion, Bootstrap integration, and built-in FTP publishing. When launched, the <strong>Home Screen</strong> lets you create a new document (HTML, CSS, JS, Bootstrap) or open recent site folders.</p>
+    <figure class="p1b-diagram">
+<svg xmlns="http://www.w3.org/2000/svg" class="p1b-svg" viewBox="0 0 740 310" role="img" aria-label="Adobe Dreamweaver CC Workspace Layout">
+  <rect x="6" y="6" width="728" height="298" rx="10" class="p1b-bg"/>
+  <text x="370" y="27" text-anchor="middle" font-size="13" font-weight="700" class="p1b-t">Adobe Dreamweaver CC Workspace Layout (Fig. 2-11)</text>
+
+  <!-- Application Bar -->
+  <rect x="22" y="38" width="696" height="28" rx="6" fill="color-mix(in srgb, var(--blue) 14%, var(--surface))" stroke="var(--blue)" stroke-width="1.3"/>
+  <text x="34" y="56" font-size="10.5" font-weight="700" class="p1b-blue">Menu Bar</text>
+  <text x="115" y="56" font-size="10" class="p1b-m">File &#183; Edit &#183; View &#183; Insert &#183; Modify &#183; Site &#183; Help</text>
+  <rect x="520" y="43" width="186" height="18" rx="4" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
+  <text x="613" y="55" text-anchor="middle" font-size="9.5" font-weight="600" class="p1b-t">Workspace: Standard / Developer</text>
+
+  <!-- Document Toolbar (Code | Split | Live) -->
+  <rect x="22" y="72" width="496" height="26" rx="5" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2"/>
+  <text x="34" y="88" font-size="9.5" font-weight="700" class="p1b-m">index.html</text>
+  <rect x="195" y="76" width="62" height="18" rx="4" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1"/>
+  <text x="226" y="88" text-anchor="middle" font-size="9.5" font-weight="600" class="p1b-t">Code</text>
+  <rect x="262" y="76" width="62" height="18" rx="4" fill="color-mix(in srgb, var(--accent) 20%, var(--surface))" stroke="var(--accent)" stroke-width="1.3"/>
+  <text x="293" y="88" text-anchor="middle" font-size="9.5" font-weight="700" class="p1b-acc">Split</text>
+  <rect x="329" y="76" width="62" height="18" rx="4" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1"/>
+  <text x="360" y="88" text-anchor="middle" font-size="9.5" font-weight="600" class="p1b-t">Live</text>
+  <text x="454" y="88" text-anchor="middle" font-size="9" class="p1b-m">Viewport Size</text>
+
+  <!-- Main Document Split View -->
+  <rect x="22" y="104" width="496" height="130" rx="6" class="p1b-card"/>
+  <!-- Top half: Live View -->
+  <rect x="30" y="112" width="480" height="54" rx="4" fill="color-mix(in srgb, var(--accent) 8%, var(--surface))" stroke="var(--border)" stroke-width="1"/>
+  <text x="42" y="128" font-size="10" font-weight="700" class="p1b-acc">Live / Design View (Visual Preview)</text>
+  <rect x="42" y="135" width="456" height="22" rx="3" fill="var(--surface)" stroke="var(--border)" stroke-width="0.9"/>
+  <text x="54" y="150" font-size="9.5" class="p1b-m">[Navbar] &#160;&#160; [Hero Heading] &#160;&#160; [CTA Button] &#160;&#160; &#8212; interactive DOM preview</text>
+
+  <!-- Divider -->
+  <line x1="30" y1="171" x2="510" y2="171" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+  <!-- Bottom half: Code View -->
+  <rect x="30" y="176" width="480" height="50" rx="4" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1"/>
+  <text x="42" y="191" font-size="10" font-weight="700" class="p1b-blue">Code View (HTML / CSS / JS Editor)</text>
+  <text x="42" y="206" font-size="9.5" font-family="monospace" class="p1b-t">&lt;section class="hero"&gt; &lt;h1&gt;Hello World&lt;/h1&gt; &lt;/section&gt;</text>
+  <text x="42" y="219" font-size="9" class="p1b-m">Syntax highlighting &#183; Emmet shortcuts &#183; Real-time error hints</text>
+
+  <!-- Properties Inspector (Bottom Left) -->
+  <rect x="22" y="242" width="496" height="48" rx="6" fill="color-mix(in srgb, var(--amber) 10%, var(--surface))" stroke="var(--amber)" stroke-width="1.4"/>
+  <text x="36" y="261" font-size="10.5" font-weight="700" class="p1b-amb">Properties Inspector (Window &#8594; Properties)</text>
+  <text x="36" y="278" font-size="9.5" class="p1b-m">Format (H1&#8211;H6, P) &#183; Class / ID &#183; Link URL &#183; Target &#183; Image Src / Alt &#183; Dimensions</text>
+
+  <!-- Right Panel Dock -->
+  <rect x="526" y="72" width="192" height="72" rx="6" class="p1b-card-pur"/>
+  <text x="622" y="90" text-anchor="middle" font-size="10.5" font-weight="700" class="p1b-pur">Files Panel</text>
+  <text x="538" y="107" font-size="9.5" class="p1b-t">&#128193; local-site/</text>
+  <text x="550" y="121" font-size="9" class="p1b-m">&#9500; index.html &#183; style.css</text>
+  <text x="550" y="135" font-size="9" class="p1b-m">&#9492; js/ &#183; images/ (FTP Sync)</text>
+
+  <rect x="526" y="152" width="192" height="64" rx="6" class="p1b-card-blue"/>
+  <text x="622" y="170" text-anchor="middle" font-size="10.5" font-weight="700" class="p1b-blue">CSS Designer Panel</text>
+  <text x="538" y="187" font-size="9.5" class="p1b-m">Sources &#183; @Media Queries</text>
+  <text x="538" y="202" font-size="9.5" class="p1b-m">Selectors &#183; Box / Layout Props</text>
+
+  <rect x="526" y="224" width="192" height="66" rx="6" class="p1b-card-acc"/>
+  <text x="622" y="242" text-anchor="middle" font-size="10.5" font-weight="700" class="p1b-acc">Insert Panel</text>
+  <text x="538" y="259" font-size="9.5" class="p1b-m">HTML Elements &#183; Forms</text>
+  <text x="538" y="274" font-size="9.5" class="p1b-m">Bootstrap Components &#183; Media</text>
+</svg>
+<figcaption class="p1b-figcap">Figure 3.1 &#8212; Adobe Dreamweaver CC workspace layout showing Code/Split/Live views, Properties Inspector, Files panel, CSS Designer, and Insert panel.</figcaption>
+</figure>
+
     <p>Its workspace centers on four synchronized panels: the <strong>Document Window</strong> (switchable among <em>Code</em>, <em>Split</em>, <em>Design</em>, and <em>Live</em> views), the <strong>Files Panel</strong> (site folder tree and remote server sync), the <strong>Insert Panel</strong> (one-click HTML/Bootstrap elements), and the <strong>Properties Inspector</strong> (quick edits for selected element attributes).</p>
 
     <div class="callout worked">
@@ -766,6 +971,64 @@ html[data-theme="sepia"] #ue-dev-credit { color: #6c5b49; border-top-color: rgba
       <label class="done-label"><input type="checkbox" class="done-cb" data-id="m3-t2-4"> Done</label>
     </div>
     <p>Dreamweaver CC includes built-in <strong>Bootstrap templates and components</strong> inside the Insert Panel. When you create a new document using <em>Starter Templates &rarr; Bootstrap</em> (or switch Insert Panel to <em>Bootstrap Components</em>), Dreamweaver automatically scaffolds the Bootstrap CSS/JS assets and inserts containers, responsive grids, navbars, carousels, cards, and modals with visual dialog prompts.</p>
+    <figure class="p1b-diagram">
+<svg xmlns="http://www.w3.org/2000/svg" class="p1b-svg" viewBox="0 0 740 165" role="img" aria-label="HTML, CSS, Bootstrap, and JavaScript Authoring Workflow in Dreamweaver">
+  <defs>
+    <marker id="m3arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--muted)"/>
+    </marker>
+  </defs>
+  <rect x="6" y="6" width="728" height="153" rx="10" class="p1b-bg"/>
+  <text x="370" y="27" text-anchor="middle" font-size="13" font-weight="700" class="p1b-t">Dreamweaver Authoring Workflow: Structure &#8594; Style &#8594; Interactivity</text>
+
+  <!-- Step 1: HTML -->
+  <rect x="24" y="46" width="122" height="82" rx="8" class="p1b-card-amb"/>
+  <text x="85" y="65" text-anchor="middle" font-size="9.5" font-weight="700" class="p1b-amb">1. HTML5</text>
+  <text x="85" y="82" text-anchor="middle" font-size="10.5" font-weight="700" class="p1b-t">Structure</text>
+  <text x="85" y="99" text-anchor="middle" font-size="8.8" class="p1b-m">Semantic tags,</text>
+  <text x="85" y="112" text-anchor="middle" font-size="8.8" class="p1b-m">forms &amp; media</text>
+
+  <line x1="146" y1="87" x2="164" y2="87" class="p1b-arr" marker-end="url(#m3arr1)"/>
+
+  <!-- Step 2: CSS -->
+  <rect x="166" y="46" width="122" height="82" rx="8" class="p1b-card-blue"/>
+  <text x="227" y="65" text-anchor="middle" font-size="9.5" font-weight="700" class="p1b-blue">2. CSS3</text>
+  <text x="227" y="82" text-anchor="middle" font-size="10.5" font-weight="700" class="p1b-t">Styling</text>
+  <text x="227" y="99" text-anchor="middle" font-size="8.8" class="p1b-m">CSS Designer,</text>
+  <text x="227" y="112" text-anchor="middle" font-size="8.8" class="p1b-m">colors &amp; @media</text>
+
+  <line x1="288" y1="87" x2="306" y2="87" class="p1b-arr" marker-end="url(#m3arr1)"/>
+
+  <!-- Step 3: Bootstrap -->
+  <rect x="308" y="46" width="124" height="82" rx="8" class="p1b-card-pur"/>
+  <text x="370" y="65" text-anchor="middle" font-size="9.5" font-weight="700" class="p1b-pur">3. Bootstrap</text>
+  <text x="370" y="82" text-anchor="middle" font-size="10.5" font-weight="700" class="p1b-t">Layout Grid</text>
+  <text x="370" y="99" text-anchor="middle" font-size="8.8" class="p1b-m">Insert Panel</text>
+  <text x="370" y="112" text-anchor="middle" font-size="8.8" class="p1b-m">navbars &amp; cards</text>
+
+  <line x1="432" y1="87" x2="450" y2="87" class="p1b-arr" marker-end="url(#m3arr1)"/>
+
+  <!-- Step 4: JS -->
+  <rect x="452" y="46" width="122" height="82" rx="8" class="p1b-card-acc"/>
+  <text x="513" y="65" text-anchor="middle" font-size="9.5" font-weight="700" class="p1b-acc">4. JavaScript</text>
+  <text x="513" y="82" text-anchor="middle" font-size="10.5" font-weight="700" class="p1b-t">Behavior</text>
+  <text x="513" y="99" text-anchor="middle" font-size="8.8" class="p1b-m">Events, DOM</text>
+  <text x="513" y="112" text-anchor="middle" font-size="8.8" class="p1b-m">&amp; validation</text>
+
+  <line x1="574" y1="87" x2="592" y2="87" class="p1b-arr" marker-end="url(#m3arr1)"/>
+
+  <!-- Step 5: Live View -->
+  <rect x="594" y="46" width="122" height="82" rx="8" fill="color-mix(in srgb, var(--accent) 12%, var(--surface))" stroke="var(--accent)" stroke-width="1.6"/>
+  <text x="655" y="65" text-anchor="middle" font-size="9.5" font-weight="700" class="p1b-acc">5. Live View</text>
+  <text x="655" y="82" text-anchor="middle" font-size="10.5" font-weight="700" class="p1b-t">Inspection</text>
+  <text x="655" y="99" text-anchor="middle" font-size="8.8" class="p1b-m">Mobile / Tablet</text>
+  <text x="655" y="112" text-anchor="middle" font-size="8.8" class="p1b-m">&amp; Desktop test</text>
+
+  <text x="370" y="146" text-anchor="middle" font-size="9.5" class="p1b-m">Real-time Split View sync keeps Code edits and Visual preview aligned at every step.</text>
+</svg>
+<figcaption class="p1b-figcap">Figure 3.2 &#8212; End-to-end page authoring pipeline combining HTML5, CSS3, Bootstrap components, JavaScript, and Live View inspection.</figcaption>
+</figure>
+
     <p>For interactive client-side logic beyond Bootstrap&rsquo;s built-in widgets, create a JavaScript file (<em>File &rarr; New &rarr; JavaScript</em>, saved as <code>js/script.js</code>) and link it just before closing <code>&lt;/body&gt;</code> with <code>&lt;script src="js/script.js"&gt;&lt;/script&gt;</code>.</p>
 
     <div class="callout worked">
@@ -845,6 +1108,61 @@ html[data-theme="sepia"] #ue-dev-credit { color: #6c5b49; border-top-color: rgba
       <label class="done-label"><input type="checkbox" class="done-cb" data-id="m3-t3-2"> Done</label>
     </div>
     <p>Once testing passes, <strong>publishing</strong> copies your local site files to a live web server so anyone with an internet connection can visit your domain. Inside Dreamweaver&rsquo;s <em>Site &rarr; Manage Sites &rarr; Servers</em> panel, configure your remote host credentials: server name, connection protocol (prefer encrypted <strong>SFTP</strong> over plain FTP whenever supported), host address, username, password, and remote root folder (commonly <code>public_html/</code>).</p>
+    <figure class="p1b-diagram">
+<svg xmlns="http://www.w3.org/2000/svg" class="p1b-svg" viewBox="0 0 740 190" role="img" aria-label="Testing, Debugging, and FTP/SFTP Publishing Pipeline">
+  <defs>
+    <marker id="m3arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--muted)"/>
+    </marker>
+    <marker id="m3arrAcc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"/>
+    </marker>
+  </defs>
+  <rect x="6" y="6" width="728" height="178" rx="10" class="p1b-bg"/>
+  <text x="370" y="27" text-anchor="middle" font-size="13" font-weight="700" class="p1b-t">Testing, Debugging &amp; FTP / SFTP Publishing Pipeline</text>
+
+  <!-- Node 1: Local Root -->
+  <rect x="24" y="48" width="146" height="86" rx="8" class="p1b-card-blue"/>
+  <text x="97" y="68" text-anchor="middle" font-size="10.5" font-weight="700" class="p1b-blue">1. Local Root Folder</text>
+  <text x="97" y="86" text-anchor="middle" font-size="9.2" class="p1b-t">index.html &#183; style.css</text>
+  <text x="97" y="101" text-anchor="middle" font-size="9.2" class="p1b-m">js/ &#183; images/ &#183; assets/</text>
+  <text x="97" y="118" text-anchor="middle" font-size="8.6" class="p1b-m">(Relative paths checked)</text>
+
+  <line x1="170" y1="91" x2="196" y2="91" class="p1b-arr" marker-end="url(#m3arr2)"/>
+
+  <!-- Node 2: Preview & Validate -->
+  <rect x="198" y="48" width="152" height="86" rx="8" class="p1b-card-amb"/>
+  <text x="274" y="68" text-anchor="middle" font-size="10.5" font-weight="700" class="p1b-amb">2. Test &amp; Debug</text>
+  <text x="274" y="86" text-anchor="middle" font-size="9.2" class="p1b-t">Browser Preview (F12)</text>
+  <text x="274" y="101" text-anchor="middle" font-size="9.2" class="p1b-m">Link Checker &#183; W3C</text>
+  <text x="274" y="118" text-anchor="middle" font-size="8.6" class="p1b-m">Fix HTML / CSS / JS bugs</text>
+
+  <line x1="350" y1="91" x2="376" y2="91" class="p1b-arr" marker-end="url(#m3arrAcc)"/>
+
+  <!-- Node 3: FTP / SFTP Transfer -->
+  <rect x="378" y="48" width="160" height="86" rx="8" class="p1b-card-pur"/>
+  <text x="458" y="68" text-anchor="middle" font-size="10.5" font-weight="700" class="p1b-pur">3. FTP / SFTP Upload</text>
+  <text x="458" y="86" text-anchor="middle" font-size="9.2" class="p1b-t">Site &#8594; Manage Servers</text>
+  <text x="458" y="101" text-anchor="middle" font-size="9.2" class="p1b-m">FTP: Port 21 (plain)</text>
+  <text x="458" y="118" text-anchor="middle" font-size="9" font-weight="700" class="p1b-acc">SFTP: Port 22 (SSH) &#10003;</text>
+
+  <line x1="538" y1="91" x2="564" y2="91" class="p1b-arr" marker-end="url(#m3arrAcc)"/>
+
+  <!-- Node 4: Live Web Server -->
+  <rect x="566" y="48" width="150" height="86" rx="8" fill="color-mix(in srgb, var(--accent) 12%, var(--surface))" stroke="var(--accent)" stroke-width="1.6"/>
+  <text x="641" y="68" text-anchor="middle" font-size="10.5" font-weight="700" class="p1b-acc">4. Live Web Server</text>
+  <text x="641" y="86" text-anchor="middle" font-size="9.2" class="p1b-t">public_html / htdocs</text>
+  <text x="641" y="101" text-anchor="middle" font-size="9.2" class="p1b-m">https://yourdomain.com</text>
+  <text x="641" y="118" text-anchor="middle" font-size="8.6" class="p1b-m">Publicly accessible</text>
+
+  <!-- Sync / Pull-back bar -->
+  <path d="M 641 134 L 641 156 L 97 156 L 97 136" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#m3arr2)"/>
+  <rect x="278" y="146" width="184" height="19" rx="9" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
+  <text x="370" y="159" text-anchor="middle" font-size="8.8" font-weight="600" class="p1b-m">Put (Upload) &#8644; Get / Synchronize</text>
+</svg>
+<figcaption class="p1b-figcap">Figure 3.3 &#8212; Deployment workflow from local project folder through browser validation and encrypted SFTP/FTP transfer to the live web server.</figcaption>
+</figure>
+
     <p>Use the Files Panel&rsquo;s <strong>Put</strong> arrow (upload local &rarr; remote) to publish your site, <strong>Get</strong> arrow (download remote &rarr; local) to retrieve backups, and verify your live URL in a fresh browser window.</p>
 
     <div class="callout worked">
