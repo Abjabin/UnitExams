@@ -1,7 +1,7 @@
 /* © 2026 Abebe Endalamaw (Joab). All Rights Reserved. */
-/* UnitExams Service Worker v27 (Offline Handwriting Font Switcher + Tasks on Home + Copyright & Anti-Copy + 26 Unified Notebooks) */
-const SHELL_CACHE = 'unitexams-shell-v27';
-const FONTS_CACHE = 'unitexams-fonts-v1';
+/* UnitExams Service Worker v28 (Offline Handwriting Font Switcher + Tasks on Home + Copyright & Anti-Copy + 26 Unified Notebooks) */
+const SHELL_CACHE = 'unitexams-shell-v28';
+const FONTS_CACHE = 'unitexams-fonts-v2';
 const EXAMS_CACHE = 'unitexams-exams-v5';
 
 const SHELL_ASSETS = [
@@ -124,9 +124,10 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       caches.open(FONTS_CACHE).then((cache) =>
         cache.match(req, { ignoreSearch: true }).then((cached) => {
-          if (cached) return cached;
+          if (cached && cached.status === 200 && !/text\/html/i.test(cached.headers.get('content-type') || '')) return cached;
           return fetch(req).then((response) => {
-            if (response && response.status === 200 && response.type === 'basic') {
+            const ct = (response && response.headers && response.headers.get('content-type')) || '';
+            if (response && response.status === 200 && response.type === 'basic' && (!ct || /font|octet-stream/i.test(ct))) {
               cache.put(cacheKey, response.clone());
             }
             return response;

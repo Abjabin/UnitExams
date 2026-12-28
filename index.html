@@ -3363,16 +3363,16 @@ html.ue-privacy-blur #uePrivacyShield {
 })();
 </script>
 <style id="ue-font-switcher-css">
-@font-face { font-family: 'Patrick Hand'; src: url('./fonts/patrick-hand.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: 'Kalam'; src: url('./fonts/kalam.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: 'UE Shantell Sans'; src: url('./fonts/shantell-sans.woff2') format('woff2'); font-weight: 300 800; font-style: normal; font-display: swap; }
-@font-face { font-family: 'UE Playpen Sans'; src: url('./fonts/playpen-sans.woff2') format('woff2'); font-weight: 100 800; font-style: normal; font-display: swap; }
-@font-face { font-family: 'UE Comic Neue'; src: url('./fonts/comic-neue.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: 'UE Mali'; src: url('./fonts/mali.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: 'UE Caveat'; src: url('./fonts/caveat.woff2') format('woff2'); font-weight: 400 700; font-style: normal; font-display: swap; }
-@font-face { font-family: 'UE Handlee'; src: url('./fonts/handlee.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: 'UE Shadows Into Light'; src: url('./fonts/shadows-into-light.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: 'UE Sriracha'; src: url('./fonts/sriracha.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Patrick Hand'; src: url('./fonts/patrick-hand.woff2?v=2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Kalam'; src: url('./fonts/kalam.woff2?v=2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'UE Shantell Sans'; src: url('./fonts/shantell-sans.woff2?v=2') format('woff2'); font-weight: 300 800; font-style: normal; font-display: swap; }
+@font-face { font-family: 'UE Playpen Sans'; src: url('./fonts/playpen-sans.woff2?v=2') format('woff2'); font-weight: 100 800; font-style: normal; font-display: swap; }
+@font-face { font-family: 'UE Comic Neue'; src: url('./fonts/comic-neue.woff2?v=2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'UE Mali'; src: url('./fonts/mali.woff2?v=2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'UE Caveat'; src: url('./fonts/caveat.woff2?v=2') format('woff2'); font-weight: 400 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'UE Handlee'; src: url('./fonts/handlee.woff2?v=2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'UE Shadows Into Light'; src: url('./fonts/shadows-into-light.woff2?v=2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'UE Sriracha'; src: url('./fonts/sriracha.woff2?v=2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
 html[data-ue-font="patrick-hand"] { --ue-sel-font: 'Patrick Hand', 'Noto Sans Ethiopic', cursive, system-ui, sans-serif; --ue-sel-lh: 1.56; }
 html[data-ue-font="kalam"] { --ue-sel-font: 'Kalam', 'Noto Sans Ethiopic', cursive, system-ui, sans-serif; --ue-sel-lh: 1.56; }
 html[data-ue-font="shantell-sans"] { --ue-sel-font: 'UE Shantell Sans', 'Noto Sans Ethiopic', cursive, system-ui, sans-serif; --ue-sel-lh: 1.56; }
@@ -5971,7 +5971,19 @@ html[data-ue-font] svg tspan {
       const h = (window.location.hash || '').replace(/^#/, '').toLowerCase();
       if (h === 'notebook') showTab('notebook');
       else if (h === 'plan') showTab('plan');
-      else if (h === 'subjects') showTab('subjects');
+      else if (h === 'subjects-notes' || h === 'notes') {
+        showTab('subjects');
+        setTimeout(function () {
+          var b = document.getElementById('ueSubjSegNotes');
+          if (b) b.click();
+        }, 0);
+      } else if (h === 'subjects-exams' || h === 'exams') {
+        showTab('subjects');
+        setTimeout(function () {
+          var b = document.getElementById('ueSubjSegExams');
+          if (b) b.click();
+        }, 0);
+      } else if (h === 'subjects') showTab('subjects');
       else if (h === 'contact') showTab('contact');
     }
     window.addEventListener('hashchange', handleHashRoute);
@@ -7449,6 +7461,14 @@ html[data-ue-font] svg tspan {
 
   // 3. Subjects Tab Segmented Control: [20 Exams | 26 Notes]
   function setSubjSeg(seg) {
+    try {
+      if (window.history && window.history.replaceState) {
+        var targetHash = seg === 'notes' ? '#subjects-notes' : '#subjects-exams';
+        if (document.querySelector('[data-tab="subjects"].active') && window.location.hash !== targetHash) {
+          window.history.replaceState(null, '', targetHash);
+        }
+      }
+    } catch (e) {}
     var btns = document.querySelectorAll('[data-subj-seg]');
     for (var i = 0; i < btns.length; i++) {
       var active = btns[i].getAttribute('data-subj-seg') === seg;
@@ -7825,6 +7845,22 @@ html[data-ue-font] svg tspan {
   window.addEventListener('storage', function (e) {
     if (e.key === KEY) applyFont(getCurrent());
   });
+})();
+</script>
+<script id="ue-backnav-hash-js">
+(function () {
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    try {
+      if (href.indexOf('./notes/') === 0 && window.history && window.history.replaceState) {
+        window.history.replaceState(null, '', '#subjects-notes');
+      } else if (href.indexOf('./exams/') === 0 && window.history && window.history.replaceState) {
+        window.history.replaceState(null, '', '#subjects-exams');
+      }
+    } catch (err) {}
+  }, true);
 })();
 </script>
 </body>
