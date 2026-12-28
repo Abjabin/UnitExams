@@ -3112,11 +3112,50 @@ html.ue-privacy-blur #uePrivacyShield {
 /* Grouped Subject Folders (Subjects -> Notes) */
 .ue-folder-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
 @media (min-width: 540px) {
-  .ue-folder-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .ue-folder-grid { gap: 12px; }
+}
+.ue-folder-card.ue-tile-v25 {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  min-height: 98px;
+  padding: 13px 13px 12px;
+  gap: 10px;
+}
+.ue-folder-card.ue-tile-v25 .ue-tile-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ue-folder-card.ue-tile-v25 .ue-folder-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+.ue-folder-card.ue-tile-v25 .ue-folder-info {
+  width: 100%;
+  gap: 2px;
+}
+.ue-folder-card.ue-tile-v25 .ue-folder-title {
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.22;
+}
+.ue-folder-card.ue-tile-v25 .ue-folder-count {
+  font-size: 0.74rem;
+  line-height: 1.25;
+}
+.ue-folder-card.ue-span-full {
+  grid-column: 1 / -1;
+  min-height: 64px;
+  flex-direction: row;
+  align-items: center;
+  padding: 12px 14px;
 }
 .ue-folder-card {
   appearance: none;
@@ -3696,111 +3735,130 @@ html.ue-privacy-blur #uePrivacyShield {
       </div>
 
       <div id="ueSubjExamsPanel" class="ue-seg-panel active" role="tabpanel" aria-labelledby="ueSubjSegExams">
-        <div class="ue-subj-quick-wrap">
+        <div class="search-box" style="margin-top:0;margin-bottom:14px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input id="searchInput" type="search" placeholder="Search grade or subject..." autocomplete="off" />
+        </div>
+        <div class="ue-subj-quick-wrap" id="ueExamFoldersWrap">
           <div class="section-label" style="margin-top:0;">
             <h2>Subject Folders</h2>
             <span>6 Subjects</span>
           </div>
           <div class="subject-grid" id="subjectGrid"></div>
         </div>
-        <div class="ue-exams-all-label section-label" style="margin-top:22px;"><h2>All Exam Apps</h2><span>20 apps · 7,347 Qs</span></div>
-
-        
-      <div class="search-box">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
-        <input id="searchInput" type="search" placeholder="Search grade or subject (e.g. Grade 12, Biology)…" autocomplete="off" />
-      </div>
-      <div class="chips" id="subjectChips" role="tablist"></div>
-      <div class="accordion-list" id="accordionList"></div>
-      <div id="emptyState" class="empty-state">No exams match your search. Try clearing the filter.</div>
-    
-        
+        <div id="ueExamSearchResults" hidden>
+          <div class="ue-exams-all-label section-label" style="margin-top:4px;"><h2>Matching Exams</h2><span id="ueExamMatchCount">0 apps</span></div>
+          <div class="chips" id="subjectChips" role="tablist"></div>
+          <div class="accordion-list" id="accordionList"></div>
+          <div id="emptyState" class="empty-state">No exams match your search. Try clearing the filter.</div>
+        </div>
       </div>
 
       <div id="ueSubjNotesPanel" class="ue-seg-panel" role="tabpanel" aria-labelledby="ueSubjSegNotes">
         <div class="notes-section" id="shortNotesSection" aria-label="Grouped Subject Study Notes">
         <div class="ue-notes-root" id="ueNotesRoot">
           <div class="section-label" style="margin-top:0;">
-            <h2>Short Notes</h2>
-            <span>9 folders · 26 notebooks</span>
+            <h2>Core ESSLCE</h2>
+            <span>6 subjects · 18 notebooks</span>
           </div>
           <div class="ue-folder-grid">
-            
-          <button type="button" class="ue-folder-card" data-open-folder="webdesign" aria-label="Open Web Design &amp; Development folder (6 modules)">
-            <span class="ue-folder-icon tone-web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
-            <span class="ue-folder-info">
-              <span class="ue-folder-title">Web Design &amp; Development</span>
-              <span class="ue-folder-count">6 modules</span>
-            </span>
-            <span class="ue-folder-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
-          </button>
-          <button type="button" class="ue-folder-card" data-open-folder="biology" aria-label="Open Biology folder (4 notebooks)">
-            <span class="ue-folder-icon tone-bio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
-            <span class="ue-folder-info">
-              <span class="ue-folder-title">Biology</span>
-              <span class="ue-folder-count">4 notebooks</span>
-            </span>
-            <span class="ue-folder-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
-          </button>
-          <button type="button" class="ue-folder-card" data-open-folder="chemistry" aria-label="Open Chemistry folder (4 notebooks)">
-            <span class="ue-folder-icon tone-chem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
-            <span class="ue-folder-info">
-              <span class="ue-folder-title">Chemistry</span>
-              <span class="ue-folder-count">4 notebooks</span>
-            </span>
-            <span class="ue-folder-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
-          </button>
-          <button type="button" class="ue-folder-card" data-open-folder="physics" aria-label="Open Physics folder (4 notebooks)">
-            <span class="ue-folder-icon tone-phys"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
-            <span class="ue-folder-info">
-              <span class="ue-folder-title">Physics</span>
-              <span class="ue-folder-count">4 notebooks</span>
-            </span>
-            <span class="ue-folder-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
-          </button>
-          <button type="button" class="ue-folder-card" data-open-folder="mathematics" aria-label="Open Mathematics folder (4 notebooks)">
-            <span class="ue-folder-icon tone-math"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
-            <span class="ue-folder-info">
-              <span class="ue-folder-title">Mathematics</span>
-              <span class="ue-folder-count">4 notebooks</span>
-            </span>
-            <span class="ue-folder-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
-          </button>
-          <a class="ue-folder-card" href="./notes/english-complete-notebook.html" aria-label="Open English (Complete 30-Step Notebook)">
-            <span class="ue-folder-icon tone-eng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>
-            <span class="ue-folder-info">
-              <span class="ue-folder-title">English</span>
-              <span class="ue-folder-count">Complete 30-Step Notebook · 1 notebook</span>
-            </span>
-            <span class="ue-folder-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
-          </a>
-          <a class="ue-folder-card" href="./notes/sat-complete-notebook.html" aria-label="Open SAT (Complete 30-Step Notebook)">
-            <span class="ue-folder-icon tone-sat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>
-            <span class="ue-folder-info">
-              <span class="ue-folder-title">SAT</span>
-              <span class="ue-folder-count">Complete 30-Step Notebook · 1 notebook</span>
-            </span>
-            <span class="ue-folder-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
-          </a>
-          <a class="ue-folder-card" href="./notes/agriculture-complete-notebook.html" aria-label="Open Agriculture (Grade 12 (17 Units))">
-            <span class="ue-folder-icon tone-agri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>
-            <span class="ue-folder-info">
-              <span class="ue-folder-title">Agriculture</span>
-              <span class="ue-folder-count">Grade 12 (17 Units) · 1 notebook</span>
-            </span>
-            <span class="ue-folder-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
-          </a>
-          <a class="ue-folder-card" href="./notes/it-complete-notebook.html" aria-label="Open IT (Grade 12 (6 Units))">
-            <span class="ue-folder-icon tone-it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>
-            <span class="ue-folder-info">
-              <span class="ue-folder-title">IT</span>
-              <span class="ue-folder-count">Grade 12 (6 Units) · 1 notebook</span>
-            </span>
-            <span class="ue-folder-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
-          </a>
+            <button type="button" class="ue-folder-card ue-tile-v25" data-open-folder="mathematics" aria-label="Open Mathematics folder (G9–G12 · 4 notebooks)">
+              <span class="ue-tile-top">
+                <span class="ue-folder-icon tone-math"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+                <span class="ue-folder-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+              </span>
+              <span class="ue-folder-info">
+                <span class="ue-folder-title">Mathematics</span>
+                <span class="ue-folder-count">G9–G12 · 4 notebooks</span>
+              </span>
+            </button>
+            <button type="button" class="ue-folder-card ue-tile-v25" data-open-folder="physics" aria-label="Open Physics folder (G9–G12 · 4 notebooks)">
+              <span class="ue-tile-top">
+                <span class="ue-folder-icon tone-phys"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+                <span class="ue-folder-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+              </span>
+              <span class="ue-folder-info">
+                <span class="ue-folder-title">Physics</span>
+                <span class="ue-folder-count">G9–G12 · 4 notebooks</span>
+              </span>
+            </button>
+            <button type="button" class="ue-folder-card ue-tile-v25" data-open-folder="chemistry" aria-label="Open Chemistry folder (G9–G12 · 4 notebooks)">
+              <span class="ue-tile-top">
+                <span class="ue-folder-icon tone-chem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+                <span class="ue-folder-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+              </span>
+              <span class="ue-folder-info">
+                <span class="ue-folder-title">Chemistry</span>
+                <span class="ue-folder-count">G9–G12 · 4 notebooks</span>
+              </span>
+            </button>
+            <button type="button" class="ue-folder-card ue-tile-v25" data-open-folder="biology" aria-label="Open Biology folder (G9–G12 · 4 notebooks)">
+              <span class="ue-tile-top">
+                <span class="ue-folder-icon tone-bio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+                <span class="ue-folder-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+              </span>
+              <span class="ue-folder-info">
+                <span class="ue-folder-title">Biology</span>
+                <span class="ue-folder-count">G9–G12 · 4 notebooks</span>
+              </span>
+            </button>
+            <a class="ue-folder-card ue-tile-v25" href="./notes/sat-complete-notebook.html" aria-label="Open SAT (30 steps)">
+              <span class="ue-tile-top">
+                <span class="ue-folder-icon tone-sat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>
+                <span class="ue-folder-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+              </span>
+              <span class="ue-folder-info">
+                <span class="ue-folder-title">SAT</span>
+                <span class="ue-folder-count">30 steps</span>
+              </span>
+            </a>
+            <a class="ue-folder-card ue-tile-v25" href="./notes/english-complete-notebook.html" aria-label="Open English (30 steps)">
+              <span class="ue-tile-top">
+                <span class="ue-folder-icon tone-eng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>
+                <span class="ue-folder-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+              </span>
+              <span class="ue-folder-info">
+                <span class="ue-folder-title">English</span>
+                <span class="ue-folder-count">30 steps</span>
+              </span>
+            </a>
+          </div>
+
+          <div class="section-label" style="margin-top:20px;">
+            <h2>School &amp; Technical</h2>
+            <span>3 subjects · 8 notebooks</span>
+          </div>
+          <div class="ue-folder-grid">
+            <a class="ue-folder-card ue-tile-v25" href="./notes/agriculture-complete-notebook.html" aria-label="Open Agriculture (G12 · 17 units)">
+              <span class="ue-tile-top">
+                <span class="ue-folder-icon tone-agri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>
+                <span class="ue-folder-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+              </span>
+              <span class="ue-folder-info">
+                <span class="ue-folder-title">Agriculture</span>
+                <span class="ue-folder-count">G12 · 17 units</span>
+              </span>
+            </a>
+            <a class="ue-folder-card ue-tile-v25" href="./notes/it-complete-notebook.html" aria-label="Open IT (G12 · 6 units)">
+              <span class="ue-tile-top">
+                <span class="ue-folder-icon tone-it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>
+                <span class="ue-folder-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+              </span>
+              <span class="ue-folder-info">
+                <span class="ue-folder-title">IT</span>
+                <span class="ue-folder-count">G12 · 6 units</span>
+              </span>
+            </a>
+            <button type="button" class="ue-folder-card ue-span-full" data-open-folder="webdesign" aria-label="Open Web Design &amp; Development folder (6 modules)">
+              <span class="ue-folder-icon tone-web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+              <span class="ue-folder-info">
+                <span class="ue-folder-title">Web Design &amp; Development</span>
+                <span class="ue-folder-count">6 modules</span>
+              </span>
+              <span class="ue-folder-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+            </button>
           </div>
         </div>
-        
         <div class="ue-folder-detail" id="ueFolder-webdesign" data-folder-panel="webdesign" hidden>
           <button type="button" class="ue-folder-back" data-close-folder="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
@@ -6550,6 +6608,18 @@ html.ue-privacy-blur #uePrivacyShield {
 
     function renderAccordions() {
       const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const isFiltering = Boolean(q) || activeFilterSlug !== 'all';
+      const foldersWrap = document.getElementById('ueExamFoldersWrap');
+      const resultsWrap = document.getElementById('ueExamSearchResults');
+      if (foldersWrap) foldersWrap.hidden = isFiltering;
+      if (resultsWrap) resultsWrap.hidden = !isFiltering;
+      const list = document.getElementById('accordionList');
+      if (!isFiltering) {
+        if (list) list.innerHTML = '';
+        const es = document.getElementById('emptyState');
+        if (es) es.style.display = 'none';
+        return;
+      }
       let html = '';
       let visibleCount = 0;
       SUBJECTS.forEach(subj => {
@@ -6576,7 +6646,8 @@ html.ue-privacy-blur #uePrivacyShield {
           </div>
         `;
       });
-      const list = document.getElementById('accordionList');
+      const matchEl = document.getElementById('ueExamMatchCount');
+      if (matchEl) matchEl.textContent = visibleCount + ' app' + (visibleCount === 1 ? '' : 's');
       list.innerHTML = html;
       document.getElementById('emptyState').style.display = visibleCount === 0 ? 'block' : 'none';
       list.querySelectorAll('.acc-trigger').forEach(trig => {

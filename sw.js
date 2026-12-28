@@ -1,6 +1,6 @@
 /* © 2026 Abebe Endalamaw (Joab). All Rights Reserved. */
-/* UnitExams Service Worker v23 (Tasks on Home + Copyright & Anti-Copy) (Install Guard + Student Tasks Planner) (One-Question Exam Mode + Daily Exam 10 Qs) (Restored Original Hub + 26 Unified Notebooks) */
-const SHELL_CACHE = 'unitexams-shell-v23';
+/* UnitExams Service Worker v25 (Tasks on Home + Copyright & Anti-Copy) (Install Guard + Student Tasks Planner) (One-Question Exam Mode + Daily Exam 10 Qs) (Restored Original Hub + 26 Unified Notebooks) */
+const SHELL_CACHE = 'unitexams-shell-v25';
 const EXAMS_CACHE = 'unitexams-exams-v5';
 
 const SHELL_ASSETS = [
