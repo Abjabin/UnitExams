@@ -1151,16 +1151,16 @@ html.ue-exam-submitted.ue-wrong-only .q-card.ue-correct { display: none !importa
 })();
 </script>
 <style id="ue-font-switcher-css">
-@font-face { font-family: 'UE Patrick Hand'; src: url('../../fonts/patrick-hand.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: 'UE Kalam'; src: url('../../fonts/kalam.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: 'UE Shantell Sans'; src: url('../../fonts/shantell-sans.woff2') format('woff2'); font-weight: 300 800; font-style: normal; font-display: swap; }
-@font-face { font-family: 'UE Playpen Sans'; src: url('../../fonts/playpen-sans.woff2') format('woff2'); font-weight: 100 800; font-style: normal; font-display: swap; }
-@font-face { font-family: 'UE Comic Neue'; src: url('../../fonts/comic-neue.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: 'UE Mali'; src: url('../../fonts/mali.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: 'UE Caveat'; src: url('../../fonts/caveat.woff2') format('woff2'); font-weight: 400 700; font-style: normal; font-display: swap; }
-@font-face { font-family: 'UE Handlee'; src: url('../../fonts/handlee.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: 'UE Shadows Into Light'; src: url('../../fonts/shadows-into-light.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: 'UE Sriracha'; src: url('../../fonts/sriracha.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'UE Patrick Hand'; src: url('../../fonts/patrick-hand.woff2?v=2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'UE Kalam'; src: url('../../fonts/kalam.woff2?v=2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'UE Shantell Sans'; src: url('../../fonts/shantell-sans.woff2?v=2') format('woff2'); font-weight: 300 800; font-style: normal; font-display: swap; }
+@font-face { font-family: 'UE Playpen Sans'; src: url('../../fonts/playpen-sans.woff2?v=2') format('woff2'); font-weight: 100 800; font-style: normal; font-display: swap; }
+@font-face { font-family: 'UE Comic Neue'; src: url('../../fonts/comic-neue.woff2?v=2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'UE Mali'; src: url('../../fonts/mali.woff2?v=2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'UE Caveat'; src: url('../../fonts/caveat.woff2?v=2') format('woff2'); font-weight: 400 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'UE Handlee'; src: url('../../fonts/handlee.woff2?v=2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'UE Shadows Into Light'; src: url('../../fonts/shadows-into-light.woff2?v=2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'UE Sriracha'; src: url('../../fonts/sriracha.woff2?v=2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
 html[data-ue-font="patrick-hand"] { --ue-sel-font: 'UE Patrick Hand', cursive, sans-serif; --ue-sel-lh: 1.62; }
 html[data-ue-font="kalam"] { --ue-sel-font: 'UE Kalam', cursive, sans-serif; --ue-sel-lh: 1.62; }
 html[data-ue-font="shantell-sans"] { --ue-sel-font: 'UE Shantell Sans', cursive, sans-serif; --ue-sel-lh: 1.60; }
@@ -1401,7 +1401,7 @@ html[data-ue-font] svg tspan {
 <header class="ue-header" role="banner">
   <div class="ue-hdr-wrap">
     <div class="ue-hdr-top">
-      <a class="ue-hdr-btn ue-hdr-hub" href="../../index.html" aria-label="Back to UnitExams Hub">‹ Hub</a>
+      <a class="ue-hdr-btn ue-hdr-hub" href="../../index.html#subjects-exams" aria-label="Back to UnitExams Hub">‹ Hub</a>
       <h1 class="ue-hdr-title">SAT Quant</h1>
       <div class="ue-hdr-right">
         <a class="ue-hdr-btn" href="../../index.html#notebook" aria-label="Open Review Notes Notebook">Notes</a>
@@ -4510,7 +4510,7 @@ html[data-ue-font] svg tspan {
         '<button type="button" class="ue-eb-btn" id="ueWrongOnlyBtn">Review Wrong Only</button>' +
         '<button type="button" class="ue-eb-btn" id="ueShowAllBtn">Show All</button>' +
         '<button type="button" class="ue-eb-btn ue-primary" id="ueRetakeBtn">Retake</button>' +
-        '<a class="ue-eb-btn" href="../../index.html" style="text-decoration:none;">&larr; Hub</a>' +
+        '<a class="ue-eb-btn" href="../../index.html#subjects-exams" style="text-decoration:none;">&larr; Hub</a>' +
       '</div>';
     summary.hidden = false;
     window.scrollTo({ top: 0, behavior: 'smooth' });
