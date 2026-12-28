@@ -1375,8 +1375,18 @@ jobs:
                           wv = m_wv.group(1)
                           wv_patch = (
                               f"android.webkit.WebSettings _ueSettings = {wv}.getSettings();\n"
+                              f"        _ueSettings.setJavaScriptEnabled(true);\n"
+                              f"        _ueSettings.setDomStorageEnabled(true);\n"
                               f"        _ueSettings.setAllowFileAccess(true);\n"
                               f"        _ueSettings.setAllowFileAccessFromFileURLs(true);\n"
+                              f"        try {{\n"
+                              f"            int _ueVc = getPackageManager().getPackageInfo(getPackageName(), 0).versionCode;\n"
+                              f"            android.content.SharedPreferences _ueCachePrefs = getSharedPreferences(\"unitexams_prefs\", 0);\n"
+                              f"            if (_ueCachePrefs.getInt(\"last_cache_vc\", -1) != _ueVc) {{\n"
+                              f"                {wv}.clearCache(true);\n"
+                              f"                _ueCachePrefs.edit().putInt(\"last_cache_vc\", _ueVc).apply();\n"
+                              f"            }}\n"
+                              f"        }} catch (Exception _ueIgnored) {{}}\n"
                               f"        String _ueUa = _ueSettings.getUserAgentString();\n"
                               f"        if (_ueUa != null && !_ueUa.contains(\"UnitExamsAPK\")) {{\n"
                               f"            _ueSettings.setUserAgentString(_ueUa + \" UnitExamsAPK\");\n"
@@ -2193,6 +2203,26 @@ jobs:
               print(f"WARNING: {manifest_path} not found or missing </application>")
           EOF
 
+      - name: Bump APK versionCode and versionName for fresh font release
+        run: |
+          python3 - << 'PYVER'
+          import os, re
+          for gf in ("android/app/build.gradle", "android/app/build.gradle.kts"):
+              if not os.path.exists(gf):
+                  continue
+              s = open(gf, "r", encoding="utf-8").read()
+              def bump_vc(m):
+                  return m.group(1) + str(int(m.group(2)) + 1)
+              ns = re.sub(r"(versionCode\s*=\s*|versionCode\s+)(\d+)", bump_vc, s, count=1)
+              def bump_vn(m):
+                  v = m.group(2)
+                  return m.group(1) + (v if "fonts" in v else v + ".fonts1") + m.group(3)
+              ns = re.sub(r'(versionName\s*=\s*"|versionName\s+")([^"]+)(")', bump_vn, ns, count=1)
+              if ns != s:
+                  open(gf, "w", encoding="utf-8").write(ns)
+                  print(f"Bumped versionCode/versionName in {gf}")
+          PYVER
+
       - name: Copy web app assets from repo root into Android assets
         run: |
           mkdir -p android/app/src/main/assets/www
@@ -2213,23 +2243,64 @@ jobs:
             echo "ERROR: Expected at least 10 .woff2 files in android/app/src/main/assets/www/fonts, found $FONT_COUNT" >&2
             exit 1
           fi
-          # Strip ?v=... query strings from .woff2 URLs inside APK assets so file:///android_asset/ WebView resolves every font cleanly
+          # Inline ALL 10 .woff2 fonts as data:font/woff2;base64,... inside every APK HTML so WebView NEVER fails on file:// CORS, paths, or cache
           python3 - << 'PYFONT'
-          import glob, re
-          pat = re.compile(r"(url\(['\"]?(?:\./|\.\./|\.\./\.\./)fonts/[a-z0-9-]+\.woff2)\?[^'\")]+(['\"]?\))")
+          import base64, glob, os, re, sys
+          font_dir = "fonts"
+          b64_map = {}
+          for fp in sorted(glob.glob(os.path.join(font_dir, "*.woff2"))):
+              data = open(fp, "rb").read()
+              if data[:4] != b"wOF2":
+                  print(f"ERROR: Invalid woff2 header in {fp}: {data[:4]!r}", file=sys.stderr)
+                  sys.exit(1)
+              b64_map[os.path.basename(fp).lower()] = "data:font/woff2;base64," + base64.b64encode(data).decode("ascii")
+          if len(b64_map) < 10:
+              print(f"ERROR: Expected at least 10 valid .woff2 fonts, got {len(b64_map)}", file=sys.stderr)
+              sys.exit(1)
+          print(f"Loaded {len(b64_map)} valid wOF2 fonts for base64 inlining")
+
+          pat = re.compile(
+              r"url\(\s*['\"]?(?:\./|\.\./|\.\./\.\./)?fonts/([a-z0-9._-]+\.woff2)(?:\?[^'\")\s]*)?['\"]?\s*\)",
+              re.IGNORECASE
+          )
+          def repl(m):
+              fn = m.group(1).lower()
+              if fn not in b64_map:
+                  raise KeyError(f"Referenced font missing from fonts/: {fn}")
+              return 'url("' + b64_map[fn] + '")'
+
+          idx_count = 0
+          notes_count = 0
+          exams_count = 0
+          rem_rel = []
+
           targets = ["android/app/src/main/assets/www/index.html"]
-          targets += glob.glob("android/app/src/main/assets/www/notes/*.html")
-          targets += glob.glob("android/app/src/main/assets/www/exams/**/*.html", recursive=True)
-          changed = 0
+          targets += sorted(glob.glob("android/app/src/main/assets/www/notes/*.html"))
+          targets += sorted(glob.glob("android/app/src/main/assets/www/exams/**/*.html", recursive=True))
+
           for tp in targets:
               with open(tp, "r", encoding="utf-8") as f:
                   s = f.read()
-              ns, n = pat.subn(r"\1\2", s)
+              ns, n = pat.subn(repl, s)
               if n:
                   with open(tp, "w", encoding="utf-8") as f:
                       f.write(ns)
-                  changed += n
-          print(f"Stripped query strings from {changed} .woff2 URL(s) in APK assets")
+              if tp.endswith("/www/index.html"):
+                  idx_count += n
+              elif "/www/notes/" in tp:
+                  notes_count += n
+              else:
+                  exams_count += n
+              # Verify ZERO remaining relative .woff2 URLs inside @font-face rules
+              for ff in re.findall(r"@font-face\s*\{[^}]*\}", ns, re.S | re.I):
+                  if re.search(r"url\(\s*['\"]?(?!data:)[^'\")\s]*\.woff2", ff, re.I):
+                      rem_rel.append((tp, ff[:160]))
+
+          print(f"Inlined base64 font URLs: index.html={idx_count}, notes={notes_count}, exams={exams_count}, total={idx_count + notes_count + exams_count}")
+          if rem_rel:
+              print(f"ERROR: Remaining relative .woff2 URLs in @font-face: {rem_rel[:5]}", file=sys.stderr)
+              sys.exit(1)
+          print("Verified: 0 remaining relative .woff2 URLs in @font-face across all APK HTML files!")
           PYFONT
           if [ -f manifest.json ]; then
             cp manifest.json android/app/src/main/assets/www/
