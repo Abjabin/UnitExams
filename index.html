@@ -3351,6 +3351,158 @@ html.ue-privacy-blur #uePrivacyShield {
 }
 </style>
 
+<script id="ue-font-boot">
+(function(){
+  try{
+    var f = localStorage.getItem('ue_reading_font');
+    var valid = ['default','patrick-hand','kalam','shantell-sans','playpen-sans','comic-neue','mali','caveat','handlee','shadows-into-light','sriracha','clean-sans'];
+    if (f && valid.indexOf(f) !== -1 && f !== 'default') {
+      document.documentElement.setAttribute('data-ue-font', f);
+    }
+  }catch(e){}
+})();
+</script>
+<style id="ue-font-switcher-css">
+@font-face { font-family: 'Patrick Hand'; src: url('./fonts/patrick-hand.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Kalam'; src: url('./fonts/kalam.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'UE Shantell Sans'; src: url('./fonts/shantell-sans.woff2') format('woff2'); font-weight: 300 800; font-style: normal; font-display: swap; }
+@font-face { font-family: 'UE Playpen Sans'; src: url('./fonts/playpen-sans.woff2') format('woff2'); font-weight: 100 800; font-style: normal; font-display: swap; }
+@font-face { font-family: 'UE Comic Neue'; src: url('./fonts/comic-neue.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'UE Mali'; src: url('./fonts/mali.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'UE Caveat'; src: url('./fonts/caveat.woff2') format('woff2'); font-weight: 400 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'UE Handlee'; src: url('./fonts/handlee.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'UE Shadows Into Light'; src: url('./fonts/shadows-into-light.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'UE Sriracha'; src: url('./fonts/sriracha.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+html[data-ue-font="patrick-hand"] { --ue-sel-font: 'Patrick Hand', cursive, sans-serif; --ue-sel-lh: 1.64; }
+html[data-ue-font="kalam"] { --ue-sel-font: 'Kalam', cursive, sans-serif; --ue-sel-lh: 1.64; }
+html[data-ue-font="shantell-sans"] { --ue-sel-font: 'UE Shantell Sans', cursive, sans-serif; --ue-sel-lh: 1.62; }
+html[data-ue-font="playpen-sans"] { --ue-sel-font: 'UE Playpen Sans', cursive, sans-serif; --ue-sel-lh: 1.66; }
+html[data-ue-font="comic-neue"] { --ue-sel-font: 'UE Comic Neue', cursive, sans-serif; --ue-sel-lh: 1.62; }
+html[data-ue-font="mali"] { --ue-sel-font: 'UE Mali', cursive, sans-serif; --ue-sel-lh: 1.66; }
+html[data-ue-font="caveat"] { --ue-sel-font: 'UE Caveat', cursive, sans-serif; --ue-sel-lh: 1.68; }
+html[data-ue-font="handlee"] { --ue-sel-font: 'UE Handlee', cursive, sans-serif; --ue-sel-lh: 1.66; }
+html[data-ue-font="shadows-into-light"] { --ue-sel-font: 'UE Shadows Into Light', cursive, sans-serif; --ue-sel-lh: 1.70; }
+html[data-ue-font="sriracha"] { --ue-sel-font: 'UE Sriracha', cursive, sans-serif; --ue-sel-lh: 1.68; }
+html[data-ue-font="clean-sans"] { --ue-sel-font: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; --ue-sel-lh: 1.62; }
+
+.ue-font-wrap { position: relative; }
+.ue-font-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--ue-hairline, var(--border));
+  background: var(--ue-card-bg, var(--surface));
+  color: var(--text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  box-shadow: var(--ue-subtle-shadow, none);
+  transition: border-color .15s ease, background .15s ease;
+}
+.ue-font-trigger:hover,
+.ue-font-trigger[aria-expanded="true"] { border-color: var(--accent); }
+.ue-font-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  width: min(268px, calc(100vw - 24px));
+  max-height: min(68vh, 430px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 6px;
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 92;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+}
+.ue-font-menu.open { display: flex; }
+.ue-font-menu-head {
+  padding: 4px 10px 6px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 2px;
+}
+.ue-font-opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+.ue-font-opt:hover { background: var(--surface-2); }
+.ue-font-opt.active {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-text);
+}
+.ue-font-opt-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.ue-font-opt-name {
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.22;
+}
+.ue-font-opt-sub {
+  font-size: 0.68rem;
+  color: var(--muted);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+.ue-font-opt-check {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--accent);
+  opacity: 0;
+  flex-shrink: 0;
+}
+.ue-font-opt.active .ue-font-opt-check { opacity: 1; }
+
+/* Apply chosen font to Review Notes Notebook in Hub (never overriding formula/code/UI chrome!) */
+html[data-ue-font]:not([data-ue-font="default"]) .nb-note-title,
+html[data-ue-font]:not([data-ue-font="default"]) .nb-note-preview,
+html[data-ue-font]:not([data-ue-font="default"]) .nb-preview,
+html[data-ue-font]:not([data-ue-font="default"]) .nb-preview h4,
+html[data-ue-font]:not([data-ue-font="default"]) .nb-preview h5,
+html[data-ue-font]:not([data-ue-font="default"]) .nb-preview p,
+html[data-ue-font]:not([data-ue-font="default"]) .nb-preview li {
+  font-family: var(--ue-sel-font);
+  line-height: var(--ue-sel-lh, 1.62);
+}
+html[data-ue-font] .nb-formula-box,
+html[data-ue-font] .nb-formula-box * {
+  font-family: "Cambria Math", "STIX Two Math", Georgia, serif;
+}
+html[data-ue-font] .nb-textarea,
+html[data-ue-font] code,
+html[data-ue-font] pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+</style>
 </head>
 <body>
   <header class="app-header">
@@ -3364,6 +3516,10 @@ html.ue-privacy-blur #uePrivacyShield {
       </div>
       <div class="header-actions">
         <button id="installBtn" class="btn btn-install" type="button">Install</button>
+        <div class="ue-font-wrap">
+          <button id="ueFontBtn" class="ue-font-trigger" type="button" aria-label="Choose reading font" aria-expanded="false" aria-haspopup="menu" title="Reading font">Aa</button>
+          <div class="ue-font-menu" id="ueFontMenu" role="menu" aria-label="Reading fonts"></div>
+        </div>
         <div class="theme-wrap">
           <button id="themeBtn" class="theme-trigger" type="button" aria-label="Choose reading theme" aria-expanded="false" aria-haspopup="menu">
             <span class="theme-swatch-dot" id="themeDot" style="background:#0b0d10;"></span>
@@ -7526,5 +7682,99 @@ html.ue-privacy-blur #uePrivacyShield {
 })();
 </script>
 
+<script id="ue-font-js">
+(function () {
+  var KEY = 'ue_reading_font';
+  var FONTS = [
+  { id: 'default', label: 'Default', sub: 'Patrick + Kalam', preview: "'Patrick Hand', 'Kalam', cursive, sans-serif" },
+  { id: 'patrick-hand', label: 'Patrick Hand', sub: 'Clean notebook', preview: "'Patrick Hand', cursive, sans-serif" },
+  { id: 'kalam', label: 'Kalam', sub: 'Warm marker', preview: "'Kalam', cursive, sans-serif" },
+  { id: 'shantell-sans', label: 'Shantell Sans', sub: 'Friendly print', preview: "'UE Shantell Sans', cursive, sans-serif" },
+  { id: 'playpen-sans', label: 'Playpen Sans', sub: 'Playful neat', preview: "'UE Playpen Sans', cursive, sans-serif" },
+  { id: 'comic-neue', label: 'Comic Neue', sub: 'Rounded easy', preview: "'UE Comic Neue', cursive, sans-serif" },
+  { id: 'mali', label: 'Mali', sub: 'Soft cursive', preview: "'UE Mali', cursive, sans-serif" },
+  { id: 'caveat', label: 'Caveat', sub: 'Flowing pen', preview: "'UE Caveat', cursive, sans-serif" },
+  { id: 'handlee', label: 'Handlee', sub: 'Casual script', preview: "'UE Handlee', cursive, sans-serif" },
+  { id: 'shadows-into-light', label: 'Shadows Into Light', sub: 'Airy tall pen', preview: "'UE Shadows Into Light', cursive, sans-serif" },
+  { id: 'sriracha', label: 'Sriracha', sub: 'Bold marker pen', preview: "'UE Sriracha', cursive, sans-serif" },
+  { id: 'clean-sans', label: 'Clean Sans', sub: 'System sans-serif', preview: "system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" }
+];
+  function getCurrent() {
+    try {
+      var v = localStorage.getItem(KEY);
+      for (var i = 0; i < FONTS.length; i++) {
+        if (FONTS[i].id === v) return v;
+      }
+    } catch (e) {}
+    return 'default';
+  }
+  function applyFont(id) {
+    if (id === 'default') {
+      document.documentElement.removeAttribute('data-ue-font');
+    } else {
+      document.documentElement.setAttribute('data-ue-font', id);
+    }
+    try { localStorage.setItem(KEY, id); } catch (e) {}
+    var menu = document.getElementById('ueFontMenu');
+    if (menu) {
+      var opts = menu.querySelectorAll('.ue-font-opt');
+      for (var i = 0; i < opts.length; i++) {
+        var active = opts[i].getAttribute('data-ue-font-opt') === id;
+        opts[i].classList.toggle('active', active);
+        opts[i].setAttribute('aria-checked', active ? 'true' : 'false');
+      }
+    }
+  }
+  var btn = document.getElementById('ueFontBtn');
+  var menu = document.getElementById('ueFontMenu');
+  if (!btn || !menu) return;
+  var cur = getCurrent();
+  var html = '<div class="ue-font-menu-head">Reading Font · Notes &amp; Notebook</div>';
+  for (var i = 0; i < FONTS.length; i++) {
+    var f = FONTS[i];
+    var act = f.id === cur;
+    html += '<button type="button" class="ue-font-opt' + (act ? ' active' : '') + '" role="menuitemradio" aria-checked="' + (act ? 'true' : 'false') + '" data-ue-font-opt="' + f.id + '">' +
+      '<span class="ue-font-opt-main">' +
+      '<span class="ue-font-opt-name" style="font-family:' + f.preview.replace(/"/g, '&quot;') + '">' + f.label + '</span>' +
+      '<span class="ue-font-opt-sub">' + f.sub + '</span>' +
+      '</span><span class="ue-font-opt-check" aria-hidden="true"></span></button>';
+  }
+  menu.innerHTML = html;
+  menu.addEventListener('click', function (e) {
+    var opt = e.target.closest('.ue-font-opt');
+    if (!opt) return;
+    applyFont(opt.getAttribute('data-ue-font-opt'));
+    menu.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false');
+  });
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var tm = document.getElementById('themeMenu');
+    var tb = document.getElementById('themeBtn');
+    if (tm && tm.classList.contains('open')) {
+      tm.classList.remove('open');
+      if (tb) tb.setAttribute('aria-expanded', 'false');
+    }
+    var open = !menu.classList.contains('open');
+    menu.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.addEventListener('click', function (e) {
+    if (menu.classList.contains('open') && !menu.contains(e.target) && e.target !== btn) {
+      menu.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && menu.classList.contains('open')) {
+      menu.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+  });
+  window.addEventListener('storage', function (e) {
+    if (e.key === KEY) applyFont(getCurrent());
+  });
+})();
+</script>
 </body>
 </html>

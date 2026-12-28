@@ -1,6 +1,7 @@
 /* © 2026 Abebe Endalamaw (Joab). All Rights Reserved. */
-/* UnitExams Service Worker v25 (Tasks on Home + Copyright & Anti-Copy) (Install Guard + Student Tasks Planner) (One-Question Exam Mode + Daily Exam 10 Qs) (Restored Original Hub + 26 Unified Notebooks) */
-const SHELL_CACHE = 'unitexams-shell-v25';
+/* UnitExams Service Worker v26 (Offline Handwriting Font Switcher + Tasks on Home + Copyright & Anti-Copy + 26 Unified Notebooks) */
+const SHELL_CACHE = 'unitexams-shell-v26';
+const FONTS_CACHE = 'unitexams-fonts-v1';
 const EXAMS_CACHE = 'unitexams-exams-v5';
 
 const SHELL_ASSETS = [
@@ -12,6 +13,19 @@ const SHELL_ASSETS = [
   './icons/icon-512.png',
   './icons/maskable-512.png',
   './icons/apple-touch-icon.png'
+];
+
+const FONT_FILES = [
+  './fonts/caveat.woff2',
+  './fonts/comic-neue.woff2',
+  './fonts/handlee.woff2',
+  './fonts/kalam.woff2',
+  './fonts/mali.woff2',
+  './fonts/patrick-hand.woff2',
+  './fonts/playpen-sans.woff2',
+  './fonts/shadows-into-light.woff2',
+  './fonts/shantell-sans.woff2',
+  './fonts/sriracha.woff2'
 ];
 
 const NOTE_FILES = [
@@ -68,9 +82,10 @@ const EXAM_FILES = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(SHELL_CACHE)
-      .then((cache) => cache.addAll(SHELL_ASSETS))
-      .then(() => self.skipWaiting())
+    Promise.all([
+      caches.open(SHELL_CACHE).then((cache) => cache.addAll(SHELL_ASSETS)),
+      caches.open(FONTS_CACHE).then((cache) => cache.addAll(FONT_FILES))
+    ]).then(() => self.skipWaiting())
   );
 });
 
@@ -79,7 +94,7 @@ self.addEventListener('activate', (event) => {
     caches.keys()
       .then((keys) => Promise.all(
         keys
-          .filter((k) => k !== SHELL_CACHE && k !== EXAMS_CACHE)
+          .filter((k) => k !== SHELL_CACHE && k !== FONTS_CACHE && k !== EXAMS_CACHE)
           .map((k) => caches.delete(k))
       ))
       .then(() => self.clients.claim())
@@ -99,9 +114,28 @@ self.addEventListener('fetch', (event) => {
     ? './' + url.pathname.slice(scopePath.length)
     : null;
 
+  const isFont = relPath !== null && relPath.startsWith('./fonts/');
   const isExam = relPath !== null && relPath.startsWith('./exams/');
-  const targetCache = isExam ? EXAMS_CACHE : SHELL_CACHE;
+  const targetCache = isFont ? FONTS_CACHE : (isExam ? EXAMS_CACHE : SHELL_CACHE);
   const cacheKey = (isExam && url.search) ? (url.origin + url.pathname) : req;
+
+  // Fonts are immutable versioned assets — pure cache-first with network fallback.
+  if (isFont) {
+    event.respondWith(
+      caches.open(FONTS_CACHE).then((cache) =>
+        cache.match(req, { ignoreSearch: true }).then((cached) => {
+          if (cached) return cached;
+          return fetch(req).then((response) => {
+            if (response && response.status === 200 && response.type === 'basic') {
+              cache.put(cacheKey, response.clone());
+            }
+            return response;
+          });
+        })
+      )
+    );
+    return;
+  }
 
   // Always network-first for navigations so Hub & exam/note updates land immediately,
   // while storing exams in EXAMS_CACHE so shell cache bumps never wipe cached exams.
