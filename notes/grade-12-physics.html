@@ -1989,6 +1989,59 @@ M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
       <div class="sub-title-wrap">
         <span class="sub-code">2.3</span>
         <h3 class="sub-title">Rotational Dynamics</h3>
+<figure class="phase1-svg-fig" style="margin:18px auto;padding:12px 14px;background:#ffffff;color:#1e293b;border:1px solid #cbd5e1;border-radius:10px;max-width:780px;box-shadow:0 1px 3px rgba(0,0,0,0.06);">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 282" width="100%" style="display:block;height:auto;max-width:750px;margin:0 auto;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;" role="img" aria-label="Common Moments of Inertia (I = c·MR² or c·ML²)">
+<rect width="100%" height="100%" fill="#ffffff" rx="6"/>
+
+        <text x="380" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Moments of Inertia of Common Rigid Bodies</text>
+        <!-- Rod (center) -->
+        <g transform="translate(18,46)">
+          <rect x="0" y="0" width="174" height="218" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+          <text x="87" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e40af">Thin Rod (Center)</text>
+          <line x1="87" y1="38" x2="87" y2="146" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,2"/>
+          <rect x="26" y="88" width="122" height="12" rx="4" fill="#3b82f6" stroke="#1e3a8a" stroke-width="1.5"/>
+          <text x="87" y="136" text-anchor="middle" font-size="10" fill="#475569">Axis through CM</text>
+          <text x="87" y="172" text-anchor="middle" font-size="14" font-weight="700" fill="#1e40af">I = 1/12 ML²</text>
+          <text x="87" y="196" text-anchor="middle" font-size="10" fill="#475569">(End axis: 1/3 ML²)</text>
+        </g>
+        <!-- Thin Hoop -->
+        <g transform="translate(202,46)">
+          <rect x="0" y="0" width="174" height="218" rx="10" fill="#fef3c7" stroke="#fcd34d"/>
+          <text x="87" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">Thin Hoop / Ring</text>
+          <circle cx="87" cy="94" r="42" fill="none" stroke="#d97706" stroke-width="9"/>
+          <circle cx="87" cy="94" r="3.5" fill="#dc2626"/>
+          <line x1="87" y1="94" x2="124" y2="94" stroke="#0f172a" stroke-width="1.5"/><text x="108" y="88" font-size="10" font-weight="700">R</text>
+          <text x="87" y="150" text-anchor="middle" font-size="10" fill="#475569">All mass at radius R</text>
+          <text x="87" y="172" text-anchor="middle" font-size="14" font-weight="700" fill="#92400e">I = MR²</text>
+          <text x="87" y="196" text-anchor="middle" font-size="10" fill="#475569">Largest coeff. (1.0)</text>
+        </g>
+        <!-- Solid Disk -->
+        <g transform="translate(386,46)">
+          <rect x="0" y="0" width="174" height="218" rx="10" fill="#ecfdf5" stroke="#6ee7b7"/>
+          <text x="87" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#047857">Solid Disk / Cylinder</text>
+          <circle cx="87" cy="94" r="42" fill="#6ee7b7" stroke="#047857" stroke-width="2.5"/>
+          <circle cx="87" cy="94" r="3.5" fill="#dc2626"/>
+          <line x1="87" y1="94" x2="128" y2="94" stroke="#0f172a" stroke-width="1.5"/><text x="108" y="88" font-size="10" font-weight="700">R</text>
+          <text x="87" y="150" text-anchor="middle" font-size="10" fill="#475569">Central axis</text>
+          <text x="87" y="172" text-anchor="middle" font-size="14" font-weight="700" fill="#047857">I = 1/2 MR²</text>
+          <text x="87" y="196" text-anchor="middle" font-size="10" fill="#475569">Coeff. = 0.50</text>
+        </g>
+        <!-- Solid Sphere -->
+        <g transform="translate(570,46)">
+          <rect x="0" y="0" width="174" height="218" rx="10" fill="#faf5ff" stroke="#d8b4fe"/>
+          <text x="87" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#6b21a8">Solid Sphere</text>
+          <circle cx="87" cy="94" r="42" fill="#d8b4fe" stroke="#6b21a8" stroke-width="2.5"/>
+          <ellipse cx="87" cy="94" rx="42" ry="12" fill="none" stroke="#6b21a8" stroke-width="1.2" stroke-dasharray="3,2"/>
+          <line x1="87" y1="44" x2="87" y2="144" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,2"/>
+          <text x="87" y="150" text-anchor="middle" font-size="10" fill="#475569">Diameter axis</text>
+          <text x="87" y="172" text-anchor="middle" font-size="14" font-weight="700" fill="#6b21a8">I = 2/5 MR²</text>
+          <text x="87" y="196" text-anchor="middle" font-size="10" fill="#475569">(Hollow shell: 2/3 MR²)</text>
+        </g>
+        
+</svg>
+<figcaption style="margin-top:8px;font-size:12.5px;line-height:1.45;color:#334155;text-align:center;"><strong>Common Moments of Inertia (I = c·MR² or c·ML²):</strong> Objects with mass concentrated farther from the axis of rotation have a larger moment of inertia and resist angular acceleration more strongly.</figcaption>
+</figure>
+
       </div>
       <button class="done-toggle" type="button" data-id="2.3">Mark read</button>
     </div>
@@ -2851,6 +2904,55 @@ c-16-25.333-24-45-24-59z"/></svg></span></span></span></span></span></span></spa
       <div class="sub-title-wrap">
         <span class="sub-code">4.5</span>
         <h3 class="sub-title">Faraday's Law of Electromagnetic Induction</h3>
+<figure class="phase1-svg-fig" style="margin:18px auto;padding:12px 14px;background:#ffffff;color:#1e293b;border:1px solid #cbd5e1;border-radius:10px;max-width:780px;box-shadow:0 1px 3px rgba(0,0,0,0.06);">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 282" width="100%" style="display:block;height:auto;max-width:750px;margin:0 auto;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;" role="img" aria-label="Lenz's Law: Induced Current Opposes the Change in Magnetic Flux">
+<rect width="100%" height="100%" fill="#ffffff" rx="6"/>
+
+        <text x="380" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Lenz's Law: Coil &amp; Moving Magnet</text>
+        <!-- Pushing N in -->
+        <g transform="translate(20,46)">
+          <rect x="0" y="0" width="350" height="218" rx="10" fill="#fef2f2" stroke="#fca5a5"/>
+          <text x="175" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c">1. Magnet Pushed IN (Flux ↑)</text>
+          <!-- Magnet -->
+          <rect x="30" y="84" width="46" height="34" fill="#3b82f6" stroke="#1e3a8a"/><text x="53" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">S</text>
+          <rect x="76" y="84" width="46" height="34" fill="#ef4444" stroke="#991b1b"/><text x="99" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">N</text>
+          <!-- Motion arrow -->
+          <line x1="128" y1="101" x2="162" y2="101" stroke="#0f172a" stroke-width="2.5"/><polygon points="166,101 157,96 157,106" fill="#0f172a"/>
+          <text x="145" y="92" text-anchor="middle" font-size="10" font-weight="700">v →</text>
+          <!-- Coil -->
+          <ellipse cx="204" cy="101" rx="16" ry="44" fill="none" stroke="#b45309" stroke-width="3"/>
+          <ellipse cx="228" cy="101" rx="16" ry="44" fill="none" stroke="#b45309" stroke-width="3"/>
+          <ellipse cx="252" cy="101" rx="16" ry="44" fill="none" stroke="#b45309" stroke-width="3"/>
+          <!-- Induced pole label -->
+          <circle cx="192" cy="158" r="14" fill="#fee2e2" stroke="#dc2626"/><text x="192" y="162" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">N</text>
+          <text x="275" y="162" font-size="10.5" font-weight="700" fill="#b91c1c">Repels magnet!</text>
+          <text x="175" y="196" text-anchor="middle" font-size="11" fill="#334155">Induced face becomes <tspan font-weight="700" fill="#dc2626">N-pole</tspan> (opposes approach)</text>
+        </g>
+
+        <!-- Pulling N out -->
+        <g transform="translate(390,46)">
+          <rect x="0" y="0" width="350" height="218" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+          <text x="175" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">2. Magnet Pulled OUT (Flux ↓)</text>
+          <!-- Magnet -->
+          <rect x="30" y="84" width="46" height="34" fill="#3b82f6" stroke="#1e3a8a"/><text x="53" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">S</text>
+          <rect x="76" y="84" width="46" height="34" fill="#ef4444" stroke="#991b1b"/><text x="99" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">N</text>
+          <!-- Motion arrow -->
+          <line x1="162" y1="101" x2="128" y2="101" stroke="#0f172a" stroke-width="2.5"/><polygon points="124,101 133,96 133,106" fill="#0f172a"/>
+          <text x="145" y="92" text-anchor="middle" font-size="10" font-weight="700">← v</text>
+          <!-- Coil -->
+          <ellipse cx="204" cy="101" rx="16" ry="44" fill="none" stroke="#b45309" stroke-width="3"/>
+          <ellipse cx="228" cy="101" rx="16" ry="44" fill="none" stroke="#b45309" stroke-width="3"/>
+          <ellipse cx="252" cy="101" rx="16" ry="44" fill="none" stroke="#b45309" stroke-width="3"/>
+          <!-- Induced pole label -->
+          <circle cx="192" cy="158" r="14" fill="#dbeafe" stroke="#1d4ed8"/><text x="192" y="162" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">S</text>
+          <text x="275" y="162" font-size="10.5" font-weight="700" fill="#1d4ed8">Attracts magnet!</text>
+          <text x="175" y="196" text-anchor="middle" font-size="11" fill="#334155">Induced face becomes <tspan font-weight="700" fill="#1d4ed8">S-pole</tspan> (opposes retreat)</text>
+        </g>
+        
+</svg>
+<figcaption style="margin-top:8px;font-size:12.5px;line-height:1.45;color:#334155;text-align:center;"><strong>Lenz's Law: Induced Current Opposes the Change in Magnetic Flux:</strong> Pushing the N-pole toward the coil induces an N-pole face to repel it; pulling it away induces an S-pole face to attract it (ε = −N dΦ/dt).</figcaption>
+</figure>
+
       </div>
       <button class="done-toggle" type="button" data-id="4.5">Mark read</button>
     </div>
@@ -3061,6 +3163,56 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
       <div class="sub-title-wrap">
         <span class="sub-code">5.2</span>
         <h3 class="sub-title">Diodes and Their Functions</h3>
+<figure class="phase1-svg-fig" style="margin:18px auto;padding:12px 14px;background:#ffffff;color:#1e293b;border:1px solid #cbd5e1;border-radius:10px;max-width:780px;box-shadow:0 1px 3px rgba(0,0,0,0.06);">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 286" width="100%" style="display:block;height:auto;max-width:750px;margin:0 auto;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;" role="img" aria-label="P–N Junction Diode: Forward Bias vs. Reverse Bias">
+<rect width="100%" height="100%" fill="#ffffff" rx="6"/>
+
+        <text x="380" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">P–N Junction Depletion Region</text>
+        <!-- Forward Bias -->
+        <g transform="translate(20,46)">
+          <rect x="0" y="0" width="350" height="222" rx="10" fill="#ecfdf5" stroke="#6ee7b7"/>
+          <text x="175" y="22" text-anchor="middle" font-size="13.5" font-weight="700" fill="#047857">Forward Bias (Current Flows)</text>
+          <!-- P & N blocks -->
+          <rect x="34" y="64" width="128" height="72" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.8"/>
+          <rect x="162" y="64" width="26" height="72" fill="#e2e8f0" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3,2"/>
+          <rect x="188" y="64" width="128" height="72" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
+          <text x="98" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">P-type (+ holes)</text>
+          <text x="252" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">N-type (− e⁻)</text>
+          <text x="175" y="152" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">Narrow depletion zone</text>
+          <!-- Push arrows -->
+          <line x1="68" y1="112" x2="144" y2="112" stroke="#047857" stroke-width="2.2"/><polygon points="148,112 139,107 139,117" fill="#047857"/>
+          <line x1="282" y1="112" x2="206" y2="112" stroke="#047857" stroke-width="2.2"/><polygon points="202,112 211,107 211,117" fill="#047857"/>
+          <!-- Battery polarity -->
+          <text x="34" y="182" font-size="11.5" font-weight="700" fill="#b91c1c">(+) Terminal → P</text>
+          <text x="218" y="182" font-size="11.5" font-weight="700" fill="#1d4ed8">(−) Terminal → N</text>
+          <text x="175" y="206" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">Barrier lowered (~0.7 V for Si) → ON</text>
+        </g>
+
+        <!-- Reverse Bias -->
+        <g transform="translate(390,46)">
+          <rect x="0" y="0" width="350" height="222" rx="10" fill="#fef2f2" stroke="#fca5a5"/>
+          <text x="175" y="22" text-anchor="middle" font-size="13.5" font-weight="700" fill="#b91c1c">Reverse Bias (Current Blocked)</text>
+          <!-- P & N blocks with wide depletion -->
+          <rect x="34" y="64" width="90" height="72" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.8"/>
+          <rect x="124" y="64" width="102" height="72" fill="#e2e8f0" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4,2"/>
+          <rect x="226" y="64" width="90" height="72" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
+          <text x="79" y="88" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">P-type</text>
+          <text x="175" y="102" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">WIDE</text>
+          <text x="175" y="116" text-anchor="middle" font-size="10" fill="#475569">depletion zone</text>
+          <text x="271" y="88" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e40af">N-type</text>
+          <!-- Pull-away arrows -->
+          <line x1="112" y1="112" x2="54" y2="112" stroke="#dc2626" stroke-width="2.2"/><polygon points="50,112 59,107 59,117" fill="#dc2626"/>
+          <line x1="238" y1="112" x2="296" y2="112" stroke="#dc2626" stroke-width="2.2"/><polygon points="300,112 291,107 291,117" fill="#dc2626"/>
+          <!-- Battery polarity -->
+          <text x="34" y="182" font-size="11.5" font-weight="700" fill="#1d4ed8">(−) Terminal → P</text>
+          <text x="218" y="182" font-size="11.5" font-weight="700" fill="#b91c1c">(+) Terminal → N</text>
+          <text x="175" y="206" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">Barrier widened → OFF (no flow)</text>
+        </g>
+        
+</svg>
+<figcaption style="margin-top:8px;font-size:12.5px;line-height:1.45;color:#334155;text-align:center;"><strong>P–N Junction Diode: Forward Bias vs. Reverse Bias:</strong> Forward bias narrows the depletion region so current flows freely; reverse bias widens the depletion region and blocks current (except tiny leakage).</figcaption>
+</figure>
+
       </div>
       <button class="done-toggle" type="button" data-id="5.2">Mark read</button>
     </div>
@@ -3102,6 +3254,57 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
       <div class="sub-title-wrap">
         <span class="sub-code">5.3</span>
         <h3 class="sub-title">Rectification</h3>
+<figure class="phase1-svg-fig" style="margin:18px auto;padding:12px 14px;background:#ffffff;color:#1e293b;border:1px solid #cbd5e1;border-radius:10px;max-width:780px;box-shadow:0 1px 3px rgba(0,0,0,0.06);">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 268" width="100%" style="display:block;height:auto;max-width:750px;margin:0 auto;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;" role="img" aria-label="Full-Wave Bridge Rectifier Circuit &amp; Waveform">
+<rect width="100%" height="100%" fill="#ffffff" rx="6"/>
+
+        <text x="380" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Full-Wave Bridge Rectifier</text>
+        <!-- AC Source -->
+        <circle cx="72" cy="144" r="24" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+        <path d="M56,144 Q64,128 72,144 T88,144" fill="none" stroke="#1d4ed8" stroke-width="2.2"/>
+        <text x="72" y="184" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e40af">AC Input</text>
+        <!-- Bridge diamond nodes: Top(270,58), Bottom(270,230), Left(178,144), Right(362,144) -->
+        <polyline points="96,144 178,144" stroke="#0f172a" stroke-width="2" fill="none"/>
+        <polyline points="72,120 72,42 362,42 362,144" stroke="#0f172a" stroke-width="1.8" fill="none"/>
+        <!-- Diamond edges -->
+        <line x1="178" y1="144" x2="270" y2="58" stroke="#0f172a" stroke-width="2"/>
+        <line x1="270" y1="58" x2="362" y2="144" stroke="#0f172a" stroke-width="2"/>
+        <line x1="178" y1="144" x2="270" y2="230" stroke="#0f172a" stroke-width="2"/>
+        <line x1="270" y1="230" x2="362" y2="144" stroke="#0f172a" stroke-width="2"/>
+        <!-- Diode triangles D1-D4 -->
+        <polygon points="215,98 232,84 234,102" fill="#047857" stroke="#065f46"/>
+        <text x="206" y="88" font-size="10.5" font-weight="700" fill="#047857">D₁</text>
+        <polygon points="325,98 308,84 306,102" fill="#047857" stroke="#065f46"/>
+        <text x="330" y="88" font-size="10.5" font-weight="700" fill="#047857">D₂</text>
+        <polygon points="215,190 232,204 234,186" fill="#dc2626" stroke="#991b1b"/>
+        <text x="206" y="206" font-size="10.5" font-weight="700" fill="#dc2626">D₃</text>
+        <polygon points="325,190 308,204 306,186" fill="#dc2626" stroke="#991b1b"/>
+        <text x="330" y="206" font-size="10.5" font-weight="700" fill="#dc2626">D₄</text>
+        <!-- Load Resistor R_L -->
+        <line x1="270" y1="58" x2="452" y2="58" stroke="#0f172a" stroke-width="2"/>
+        <line x1="270" y1="230" x2="452" y2="230" stroke="#0f172a" stroke-width="2"/>
+        <line x1="452" y1="58" x2="452" y2="108" stroke="#0f172a" stroke-width="2"/>
+        <rect x="438" y="108" width="28" height="72" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+        <text x="452" y="148" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">R_L</text>
+        <line x1="452" y1="180" x2="452" y2="230" stroke="#0f172a" stroke-width="2"/>
+        <text x="452" y="248" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">DC Output</text>
+        <!-- Output waveform box -->
+        <rect x="510" y="54" width="228" height="176" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+        <text x="624" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Input vs. Output Waveforms</text>
+        <!-- AC wave -->
+        <text x="524" y="100" font-size="9.5" fill="#1d4ed8">AC In:</text>
+        <line x1="524" y1="120" x2="720" y2="120" stroke="#94a3b8" stroke-width="1"/>
+        <path d="M524,120 Q548,88 572,120 T620,120 T668,120 T716,120" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+        <!-- DC pulsating wave -->
+        <text x="524" y="160" font-size="9.5" fill="#047857">Pulsating DC Out:</text>
+        <line x1="524" y1="202" x2="720" y2="202" stroke="#94a3b8" stroke-width="1"/>
+        <path d="M524,202 Q548,166 572,202 Q596,166 620,202 Q644,166 668,202 Q692,166 716,202" fill="none" stroke="#047857" stroke-width="2.4"/>
+        <text x="624" y="220" text-anchor="middle" font-size="9.5" fill="#475569">Add capacitor in parallel to smooth</text>
+        
+</svg>
+<figcaption style="margin-top:8px;font-size:12.5px;line-height:1.45;color:#334155;text-align:center;"><strong>Full-Wave Bridge Rectifier Circuit &amp; Waveform:</strong> Four diodes (D₁–D₄) steer both positive and negative AC half-cycles through the load resistor R_L in the same direction, producing pulsating DC.</figcaption>
+</figure>
+
       </div>
       <button class="done-toggle" type="button" data-id="5.3">Mark read</button>
     </div>

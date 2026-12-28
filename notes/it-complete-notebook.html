@@ -615,6 +615,92 @@ code.inline {
 .hidden {
   display: none !important;
 }
+
+/* === Phase 1B Visual Diagrams & P2 Content Patch Styles === */
+.p1b-diagram {
+  margin: 18px 0 22px;
+  padding: 14px 16px 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.p1b-diagram svg {
+  display: block;
+  width: 100%;
+  max-width: 780px;
+  height: auto;
+  margin: 0 auto;
+  font-family: inherit;
+}
+.p1b-diagram .p1b-figcap {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.p1b-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  margin-right: 6px;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  vertical-align: middle;
+}
+.p1b-callout {
+  margin: 14px 0 18px;
+  padding: 12px 15px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--blue);
+  border-radius: 8px;
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+.p1b-callout h4 {
+  margin: 0 0 8px;
+  font-size: 0.96rem;
+  color: var(--text);
+}
+.p1b-callout ul, .p1b-callout ol {
+  margin: 6px 0 4px 18px;
+  padding: 0;
+}
+.p1b-callout li { margin: 4px 0; }
+.p1b-callout code {
+  background: var(--code-bg, var(--surface));
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 0.86em;
+}
+/* SVG semantic helper classes (theme-adaptive across charcoal/oled/paper/sepia) */
+.p1b-svg text { font-family: inherit; }
+.p1b-bg { fill: var(--surface); stroke: var(--border); stroke-width: 1.2; }
+.p1b-card { fill: var(--surface); stroke: var(--border); stroke-width: 1.2; rx: 8; }
+.p1b-card-acc { fill: var(--surface); stroke: var(--accent); stroke-width: 1.6; }
+.p1b-card-blue { fill: var(--surface); stroke: var(--blue); stroke-width: 1.6; }
+.p1b-card-amb { fill: var(--surface); stroke: var(--amber); stroke-width: 1.6; }
+.p1b-card-pur { fill: var(--surface); stroke: var(--purple); stroke-width: 1.6; }
+.p1b-card-red { fill: var(--surface); stroke: var(--danger); stroke-width: 1.6; }
+.p1b-t { fill: var(--text); }
+.p1b-m { fill: var(--muted); }
+.p1b-ln { stroke: var(--border); stroke-width: 1.5; fill: none; }
+.p1b-arr { stroke: var(--muted); stroke-width: 1.8; fill: none; }
+.p1b-acc { fill: var(--accent); }
+.p1b-blue { fill: var(--blue); }
+.p1b-amb { fill: var(--amber); }
+.p1b-pur { fill: var(--purple); }
+.p1b-red { fill: var(--danger); }
+
 </style>
 <style id="ue-unified-polish">
 /* === UnitExams Unified Polish across all 26 notebooks === */
@@ -899,6 +985,28 @@ html[data-theme="sepia"] #ue-dev-credit { color: #6c5b49; border-top-color: rgba
 
   <div class="sub-block" data-search="collaboration digital technologies people collaborative tools device communication project management notetaking data visualization">
     <h3 class="sub-heading">1.4 Collaboration Through Digital Technologies</h3>
+<figure class="p1b-diagram">
+<svg class="p1b-svg" aria-label="Digital Collaboration Triangle: People, Collaborative Tools, and Devices" role="img" viewBox="0 0 600 185">
+<rect fill="none" height="185" width="600" x="0" y="0"></rect>
+<line stroke="currentColor" stroke-dasharray="5 4" stroke-opacity="0.35" stroke-width="2" x1="300" x2="120" y1="36" y2="145"></line>
+<line stroke="currentColor" stroke-dasharray="5 4" stroke-opacity="0.35" stroke-width="2" x1="300" x2="480" y1="36" y2="145"></line>
+<line stroke="currentColor" stroke-dasharray="5 4" stroke-opacity="0.35" stroke-width="2" x1="120" x2="480" y1="145" y2="145"></line>
+<rect fill="var(--accent)" fill-opacity="0.16" height="48" rx="10" stroke="var(--accent)" stroke-width="2" width="180" x="210" y="12"></rect>
+<text fill="currentColor" font-size="14" font-weight="700" text-anchor="middle" x="300" y="34">1. People</text>
+<text fill="currentColor" font-size="11" opacity="0.8" text-anchor="middle" x="300" y="51">Workflows &amp; Communication</text>
+<rect fill="var(--accent)" fill-opacity="0.12" height="52" rx="10" stroke="var(--accent)" stroke-width="1.8" width="192" x="24" y="120"></rect>
+<text fill="currentColor" font-size="14" font-weight="700" text-anchor="middle" x="120" y="143">2. Collaborative Tools</text>
+<text fill="currentColor" font-size="11" opacity="0.8" text-anchor="middle" x="120" y="160">Chat · Files · PM · Viz · Notes</text>
+<rect fill="var(--accent)" fill-opacity="0.12" height="52" rx="10" stroke="var(--accent)" stroke-width="1.8" width="192" x="384" y="120"></rect>
+<text fill="currentColor" font-size="14" font-weight="700" text-anchor="middle" x="480" y="143">3. Devices</text>
+<text fill="currentColor" font-size="11" opacity="0.8" text-anchor="middle" x="480" y="160">Smartphones · Tablets · Laptops</text>
+<circle cx="300" cy="112" fill="none" r="24" stroke="var(--accent)" stroke-dasharray="3 3" stroke-width="1.5"></circle>
+<text fill="var(--accent)" font-size="10" font-weight="700" text-anchor="middle" x="300" y="110">Digital</text>
+<text fill="var(--accent)" font-size="10" font-weight="700" text-anchor="middle" x="300" y="122">Synergy</text>
+</svg>
+<figcaption class="p1b-figcap"><span class="p1b-badge">P1 Port</span>Digital collaboration components: people, tools, and workflows (ported from legacy it.html).</figcaption>
+</figure>
+
     <p>Digital collaboration allows students, teachers, engineers, and businesses to work together on the same task even when separated by cities or continents. Rather than emailing attachments back and forth endlessly, teams share living workspaces where everyone sees updates immediately.</p>
     <h4 class="micro-heading">1.4.1 Components of Digital Collaboration</h4>
     <p>Effective digital collaboration always rests on three tightly linked components:</p>
@@ -949,6 +1057,34 @@ html[data-theme="sepia"] #ue-dev-credit { color: #6c5b49; border-top-color: rgba
 
   <div class="sub-block" data-search="big data bigdata 5vs volume variety velocity veracity value benefits applications challenges">
     <h3 class="sub-heading">2.1 Big Data</h3>
+<figure class="p1b-diagram">
+<svg class="p1b-svg" aria-label="The 5 Vs of Big Data" role="img" viewBox="0 0 600 120">
+<g font-family="system-ui, sans-serif">
+<rect fill="var(--accent)" fill-opacity="0.14" height="86" rx="10" stroke="var(--accent)" stroke-width="1.8" width="108" x="8" y="16"></rect>
+<text fill="var(--accent)" font-size="14" font-weight="800" text-anchor="middle" x="62" y="42">Volume</text>
+<text fill="currentColor" font-size="11" text-anchor="middle" x="62" y="64">Massive scale</text>
+<text fill="currentColor" font-size="10.5" opacity="0.75" text-anchor="middle" x="62" y="80">generated daily</text>
+<rect fill="var(--accent)" fill-opacity="0.14" height="86" rx="10" stroke="var(--accent)" stroke-width="1.8" width="108" x="127" y="16"></rect>
+<text fill="var(--accent)" font-size="14" font-weight="800" text-anchor="middle" x="181" y="42">Variety</text>
+<text fill="currentColor" font-size="11" text-anchor="middle" x="181" y="64">Structured, semi,</text>
+<text fill="currentColor" font-size="10.5" opacity="0.75" text-anchor="middle" x="181" y="80">unstructured</text>
+<rect fill="var(--accent)" fill-opacity="0.14" height="86" rx="10" stroke="var(--accent)" stroke-width="1.8" width="108" x="246" y="16"></rect>
+<text fill="var(--accent)" font-size="14" font-weight="800" text-anchor="middle" x="300" y="42">Velocity</text>
+<text fill="currentColor" font-size="11" text-anchor="middle" x="300" y="64">Speed of creation</text>
+<text fill="currentColor" font-size="10.5" opacity="0.75" text-anchor="middle" x="300" y="80">in real time</text>
+<rect fill="var(--accent)" fill-opacity="0.14" height="86" rx="10" stroke="var(--accent)" stroke-width="1.8" width="108" x="365" y="16"></rect>
+<text fill="var(--accent)" font-size="14" font-weight="800" text-anchor="middle" x="419" y="42">Veracity</text>
+<text fill="currentColor" font-size="11" text-anchor="middle" x="419" y="64">Reliability &amp;</text>
+<text fill="currentColor" font-size="10.5" opacity="0.75" text-anchor="middle" x="419" y="80">trustworthiness</text>
+<rect fill="var(--accent)" fill-opacity="0.22" height="86" rx="10" stroke="var(--accent)" stroke-width="2" width="108" x="484" y="16"></rect>
+<text fill="var(--accent)" font-size="14" font-weight="800" text-anchor="middle" x="538" y="42">Value</text>
+<text fill="currentColor" font-size="11" text-anchor="middle" x="538" y="64">Actionable insights</text>
+<text fill="currentColor" font-size="10.5" opacity="0.75" text-anchor="middle" x="538" y="80">worth storing</text>
+</g>
+</svg>
+<figcaption class="p1b-figcap"><span class="p1b-badge">P1 Port</span>Big Data 5Vs framework (ported from legacy it.html).</figcaption>
+</figure>
+
     <p>Every minute, billions of phones, bank transactions, social media posts, hospital monitors, and weather satellites generate datasets so gigantic and fast-moving that ordinary spreadsheet software or a single desktop database cannot store, search, or analyze them efficiently. <strong>Big data</strong> refers to these massive, complex collections of structured, semi-structured, and unstructured data that require specialized distributed tools and analytics to turn raw noise into useful decisions.</p>
 
     <h4 class="micro-heading">2.1.1 The 5Vs of Big Data</h4>
@@ -1014,6 +1150,35 @@ html[data-theme="sepia"] #ue-dev-credit { color: #6c5b49; border-top-color: rgba
 
   <div class="sub-block" data-search="iot internet of things sensors connectivity data processing user interface smart home smart city connected health">
     <h3 class="sub-heading">2.4 Internet of Things (IoT)</h3>
+<figure class="p1b-diagram">
+<svg class="p1b-svg" aria-label="4-Component IoT and Fog-to-Cloud Architecture" role="img" viewBox="0 0 600 130">
+<rect fill="var(--accent)" fill-opacity="0.14" height="72" rx="10" stroke="var(--accent)" stroke-width="1.8" width="124" x="8" y="24"></rect>
+<text fill="var(--accent)" font-size="12.5" font-weight="700" text-anchor="middle" x="70" y="50">1. Sensors</text>
+<text fill="currentColor" font-size="10.5" text-anchor="middle" x="70" y="68">Temp, smoke, GPS,</text>
+<text fill="currentColor" font-size="10.5" text-anchor="middle" x="70" y="82">humidity, motion</text>
+<polygon fill="var(--accent)" points="138,56 154,60 138,64"></polygon>
+<line stroke="var(--accent)" stroke-width="2" x1="132" x2="146" y1="60" y2="60"></line>
+<rect fill="var(--accent)" fill-opacity="0.14" height="72" rx="10" stroke="var(--accent)" stroke-width="1.8" width="124" x="158" y="24"></rect>
+<text fill="var(--accent)" font-size="12.5" font-weight="700" text-anchor="middle" x="220" y="50">2. Connectivity</text>
+<text fill="currentColor" font-size="10.5" text-anchor="middle" x="220" y="68">Wi-Fi, Bluetooth,</text>
+<text fill="currentColor" font-size="10.5" text-anchor="middle" x="220" y="82">Cellular, Ethernet</text>
+<polygon fill="var(--accent)" points="288,56 304,60 288,64"></polygon>
+<line stroke="var(--accent)" stroke-width="2" x1="282" x2="296" y1="60" y2="60"></line>
+<rect fill="var(--accent)" fill-opacity="0.18" height="72" rx="10" stroke="var(--accent)" stroke-width="1.8" width="128" x="308" y="24"></rect>
+<text fill="var(--accent)" font-size="12.5" font-weight="700" text-anchor="middle" x="372" y="50">3. Data Process</text>
+<text fill="currentColor" font-size="10.5" text-anchor="middle" x="372" y="68">Fog / Cloud logic,</text>
+<text fill="currentColor" font-size="10.5" text-anchor="middle" x="372" y="82">AI / computer vision</text>
+<polygon fill="var(--accent)" points="442,56 458,60 442,64"></polygon>
+<line stroke="var(--accent)" stroke-width="2" x1="436" x2="450" y1="60" y2="60"></line>
+<rect fill="var(--accent)" fill-opacity="0.22" height="72" rx="10" stroke="var(--accent)" stroke-width="2" width="130" x="462" y="24"></rect>
+<text fill="var(--accent)" font-size="12.5" font-weight="700" text-anchor="middle" x="527" y="50">4. User Interface</text>
+<text fill="currentColor" font-size="10.5" text-anchor="middle" x="527" y="68">Alerts, mobile app,</text>
+<text fill="currentColor" font-size="10.5" text-anchor="middle" x="527" y="82">auto rules/actions</text>
+<text fill="currentColor" font-size="10.5" opacity="0.75" text-anchor="middle" x="300" y="118">Edge / Fog nodes sit between Sensors (1) and Central Cloud (3) to cut latency.</text>
+</svg>
+<figcaption class="p1b-figcap"><span class="p1b-badge">P1 Port</span>IoT 4-layer architecture from sensors to application (ported from legacy it.html).</figcaption>
+</figure>
+
     <p>The <strong>Internet of Things (IoT)</strong> connects everyday physical objects—thermostats, streetlights, soil sensors, wristwatches, vehicles, and appliances—to the Internet so they can sense their surroundings, exchange data automatically, and act without constant human typing.</p>
 
     <h4 class="micro-heading">2.4.1 Advantages &amp; 2.4.2 How Does IoT Work? (Four Core Components)</h4>
@@ -1062,6 +1227,30 @@ html[data-theme="sepia"] #ue-dev-credit { color: #6c5b49; border-top-color: rgba
 
   <div class="sub-block" data-search="rdbms relational database table field column attribute record row tuple primary key foreign key data types ms access">
     <h3 class="sub-heading">3.1 Overview of Relational Database Management Systems (RDBMS)</h3>
+<figure class="p1b-diagram">
+<svg class="p1b-svg" aria-label="Relational Database Primary Key to Foreign Key One-to-Many Schema" role="img" viewBox="0 0 600 165">
+<rect fill="var(--accent)" fill-opacity="0.1" height="122" rx="8" stroke="var(--accent)" stroke-width="1.8" width="175" x="14" y="18"></rect>
+<rect fill="var(--accent)" fill-opacity="0.26" height="28" rx="8" width="175" x="14" y="18"></rect>
+<text fill="currentColor" font-size="12.5" font-weight="700" text-anchor="middle" x="101" y="37">DEPARTMENT</text>
+<text fill="var(--accent)" font-size="11.5" font-weight="700" x="26" y="66">PK  D_Number CHAR(10)</text>
+<text fill="currentColor" font-size="11.5" x="26" y="88">    D_Name TEXT(20)</text>
+<text fill="currentColor" font-size="11.5" x="26" y="110">    D_Location TEXT</text>
+<line stroke="var(--accent)" stroke-width="2.2" x1="189" x2="295" y1="62" y2="62"></line>
+<text fill="var(--accent)" font-size="13" font-weight="800" x="202" y="54">1</text>
+<text fill="var(--accent)" font-size="16" font-weight="800" x="275" y="54">∞</text>
+<text fill="currentColor" font-size="10.5" opacity="0.8" text-anchor="middle" x="242" y="79">1-to-many</text>
+<rect fill="var(--accent)" fill-opacity="0.08" height="140" rx="8" stroke="var(--accent)" stroke-width="1.8" width="290" x="295" y="12"></rect>
+<rect fill="var(--accent)" fill-opacity="0.22" height="28" rx="8" width="290" x="295" y="12"></rect>
+<text fill="currentColor" font-size="12.5" font-weight="700" text-anchor="middle" x="440" y="31">COURSE</text>
+<text fill="var(--accent)" font-size="11.5" font-weight="700" x="309" y="61">FK  C_Department CHAR(10) REFERENCES DEPT</text>
+<text fill="var(--accent)" font-size="11.5" font-weight="700" x="309" y="82">PK  C_Code CHAR(20)</text>
+<text fill="currentColor" font-size="11.5" x="309" y="103">    C_Name TEXT(20)</text>
+<text fill="currentColor" font-size="11.5" x="309" y="122">    C_Description TEXT</text>
+<text fill="currentColor" font-size="11.5" x="309" y="141">    Contact_Hr INT</text>
+</svg>
+<figcaption class="p1b-figcap"><span class="p1b-badge">P1 Port</span>RDBMS ER relationship: DEPARTMENT (1) to COURSE (∞) (ported from legacy it.html).</figcaption>
+</figure>
+
     <p>A <strong>Database Management System (DBMS)</strong> is general-purpose software that lets users define, construct, manipulate, and share structured databases securely while cutting down <strong>data redundancy</strong> (unnecessary repetition) and protecting <strong>data integrity</strong> (accuracy and consistency). In a <strong>Relational DBMS (RDBMS)</strong>—such as Microsoft Access, MySQL, Oracle, PostgreSQL, or SQL Server—data is organized into related two-dimensional tables.</p>
     <div class="rule-entry"><span class="rule-term">Field (Column / Attribute):</span> A single category of data stored for every item in a table, such as <code class="inline">S_Fname</code> or <code class="inline">Salary</code>. Every value in a column shares the same <strong>data type</strong>.</div>
     <div class="rule-entry"><span class="rule-term">Record (Row / Tuple):</span> One complete entry in a table representing a single real-world entity, such as all details belonging to one student.</div>
@@ -1198,6 +1387,30 @@ WHERE COURSE.Course_id = CourseOffering.Course_code
 
   <div class="sub-block" data-search="xml extensible markup language declaration dtd doctype pcdata root element tag attribute comment tree structure">
     <h3 class="sub-heading">4.1 Introduction to XML</h3>
+<figure class="p1b-diagram">
+<svg class="p1b-svg" aria-label="XML Upside-Down Tree Structure" role="img" viewBox="0 0 600 170">
+<rect fill="var(--accent)" fill-opacity="0.24" height="32" rx="7" stroke="var(--accent)" stroke-width="2" width="116" x="242" y="10"></rect>
+<text fill="currentColor" font-size="12" font-weight="700" text-anchor="middle" x="300" y="31">&lt;College&gt; (root)</text>
+<line stroke="currentColor" stroke-opacity="0.4" stroke-width="1.8" x1="275" x2="170" y1="42" y2="68"></line>
+<line stroke="currentColor" stroke-opacity="0.4" stroke-width="1.8" x1="325" x2="430" y1="42" y2="68"></line>
+<rect fill="var(--accent)" fill-opacity="0.14" height="30" rx="7" stroke="var(--accent)" stroke-width="1.6" width="148" x="96" y="68"></rect>
+<text fill="currentColor" font-size="11.5" font-weight="700" text-anchor="middle" x="170" y="88">&lt;Department&gt; ICT</text>
+<rect fill="var(--accent)" fill-opacity="0.14" height="30" rx="7" stroke="var(--accent)" stroke-width="1.6" width="148" x="356" y="68"></rect>
+<text fill="currentColor" font-size="11.5" font-weight="700" text-anchor="middle" x="430" y="88">&lt;Department&gt; Chem</text>
+<line stroke="currentColor" stroke-opacity="0.4" stroke-width="1.5" x1="125" x2="80" y1="98" y2="128"></line>
+<line stroke="currentColor" stroke-opacity="0.4" stroke-width="1.5" x1="170" x2="170" y1="98" y2="128"></line>
+<line stroke="currentColor" stroke-opacity="0.4" stroke-width="1.5" x1="215" x2="260" y1="98" y2="128"></line>
+<rect fill="none" height="28" rx="6" stroke="var(--accent)" stroke-width="1.4" width="108" x="26" y="128"></rect>
+<text fill="currentColor" font-size="11" text-anchor="middle" x="80" y="147">&lt;Name&gt; / &lt;dNumber&gt;</text>
+<rect fill="none" height="28" rx="6" stroke="var(--accent)" stroke-width="1.4" width="90" x="142" y="128"></rect>
+<text fill="currentColor" font-size="11" text-anchor="middle" x="187" y="147">&lt;Course&gt;</text>
+<rect fill="none" height="28" rx="6" stroke="var(--accent)" stroke-width="1.4" width="76" x="240" y="128"></rect>
+<text fill="currentColor" font-size="11" text-anchor="middle" x="278" y="147">&lt;Student&gt;</text>
+<text fill="currentColor" font-size="11" opacity="0.75" text-anchor="middle" x="430" y="146">sub-elements: Course, Teacher, Student</text>
+</svg>
+<figcaption class="p1b-figcap"><span class="p1b-badge">P1 Port</span>XML document tree hierarchy (ported from legacy it.html).</figcaption>
+</figure>
+
     <p>A <strong>markup language</strong> uses tags surrounded by angle brackets (<code class="inline">&lt;</code> and <code class="inline">&gt;</code>) to give structure and meaning to text inside a document. <strong>XML (Extensible Markup Language)</strong> is an open, standard format designed to <strong>store and transport data</strong> cleanly between different computers, operating systems, and applications—regardless of hardware or programming language. Unlike HTML, XML has no fixed list of predefined tags; you invent descriptive tags that match your actual data (like <code class="inline">&lt;student&gt;</code>, <code class="inline">&lt;kebele&gt;</code>, or <code class="inline">&lt;price&gt;</code>).</p>
 
     <h4 class="micro-heading">4.1.1 Elements (Parts) of an XML Document</h4>
@@ -1340,6 +1553,51 @@ WHERE COURSE.Course_id = CourseOffering.Course_code
 
   <div class="sub-block" data-search="network troubleshooting basic problems cable connectivity out of reach configuration software traffic overload local outside 7 steps">
     <h3 class="sub-heading">5.4 Network Troubleshooting &amp; Command-Line Tools</h3>
+<div class="p1b-callout">
+  <h4>5.4.1 Basic Network Problems (Textbook pp. 152–153 &amp; Diagnostic Checks)</h4>
+  <p>The Grade 12 IT textbook identifies two headline symptoms — <strong>slow data transmission</strong> and <strong>no connection at all</strong> — driven by six core fault categories, alongside practical IP/DNS checks:</p>
+  <ul>
+    <li><strong>Cable Problem (Fig. 5.15):</strong> Faulty, shorted, bent, loosely seated, or physically damaged twisted-pair/patch cables. Check link LEDs, swap with a known-good patch cord, and test continuity with a cable tester.</li>
+    <li><strong>Connectivity Problem (Fig. 5.16):</strong> A NIC port, switch port, or network interface is physically down, disabled, or faulty. Re-seat connectors and confirm the port status indicator illuminates.</li>
+    <li><strong>Out-of-Reach Issue:</strong> A wireless host is too far from the access point (AP) or blocked by concrete/metal obstacles causing high attenuation or dropped association.</li>
+    <li><strong>Configuration Issue:</strong> Wrong IP address, subnet mask, default gateway, routing entry, or VLAN assignment preventing hosts from reaching their destination.</li>
+    <li><strong>IP Conflict / Duplicate IP Check:</strong> Two hosts assigned the same IPv4 address produce intermittent drops or OS conflict alerts. Run <code>ipconfig /all</code> (Windows) or <code>ip a</code> (Linux) to inspect addresses, then release/renew DHCP leases via <code>ipconfig /release</code> and <code>ipconfig /renew</code>.</li>
+    <li><strong>DNS &amp; Slow-Network Causes:</strong> If IP ping works (e.g., <code>ping 8.8.8.8</code>) but domain names fail, test DNS with <code>nslookup</code> and flush stale cache entries (<code>ipconfig /flushdns</code>). For sluggish performance, rule out duplex mismatch, high broadcast/multicast noise, failing cables, or upstream congestion.</li>
+    <li><strong>Software Issue:</strong> Driver bugs, firewall blocks, or protocol/version mismatches interrupting IP packet transmission across the stack.</li>
+    <li><strong>Traffic Overload:</strong> An over-utilized link exceeding its carrying capacity, creating packet loss and latency spikes during peak demand.</li>
+  </ul>
+</div>
+
+<figure class="p1b-diagram">
+<svg class="p1b-svg" aria-label="7-Step Network Troubleshooting Process" role="img" viewBox="0 0 600 112">
+<g font-family="system-ui, sans-serif" font-size="10.2" font-weight="700" text-anchor="middle">
+<rect fill="var(--accent)" fill-opacity="0.16" height="50" rx="8" stroke="var(--accent)" stroke-width="1.6" width="76" x="4" y="28"></rect>
+<text fill="var(--accent)" x="42" y="50">1. Identify</text><text fill="currentColor" font-weight="400" x="42" y="64">Problem</text>
+<line stroke="var(--accent)" stroke-width="1.8" x1="80" x2="90" y1="53" y2="53"></line>
+<rect fill="var(--accent)" fill-opacity="0.16" height="50" rx="8" stroke="var(--accent)" stroke-width="1.6" width="76" x="90" y="28"></rect>
+<text fill="var(--accent)" x="128" y="50">2. Develop</text><text fill="currentColor" font-weight="400" x="128" y="64">Scenario</text>
+<line stroke="var(--accent)" stroke-width="1.8" x1="166" x2="176" y1="53" y2="53"></line>
+<rect fill="var(--accent)" fill-opacity="0.16" height="50" rx="8" stroke="var(--accent)" stroke-width="1.6" width="76" x="176" y="28"></rect>
+<text fill="var(--accent)" x="214" y="50">3. Test</text><text fill="currentColor" font-weight="400" x="214" y="64">Scenario</text>
+<line stroke="var(--accent)" stroke-width="1.8" x1="252" x2="262" y1="53" y2="53"></line>
+<rect fill="var(--accent)" fill-opacity="0.16" height="50" rx="8" stroke="var(--accent)" stroke-width="1.6" width="76" x="262" y="28"></rect>
+<text fill="var(--accent)" x="300" y="50">4. Plan of</text><text fill="currentColor" font-weight="400" x="300" y="64">Action</text>
+<line stroke="var(--accent)" stroke-width="1.8" x1="338" x2="348" y1="53" y2="53"></line>
+<rect fill="var(--accent)" fill-opacity="0.16" height="50" rx="8" stroke="var(--accent)" stroke-width="1.6" width="76" x="348" y="28"></rect>
+<text fill="var(--accent)" x="386" y="50">5. Imple-</text><text fill="currentColor" font-weight="400" x="386" y="64">ment Fix</text>
+<line stroke="var(--accent)" stroke-width="1.8" x1="424" x2="434" y1="53" y2="53"></line>
+<rect fill="var(--accent)" fill-opacity="0.16" height="50" rx="8" stroke="var(--accent)" stroke-width="1.6" width="76" x="434" y="28"></rect>
+<text fill="var(--accent)" x="472" y="50">6. Verify</text><text fill="currentColor" font-weight="400" x="472" y="64">System</text>
+<line stroke="var(--accent)" stroke-width="1.8" x1="510" x2="520" y1="53" y2="53"></line>
+<rect fill="var(--accent)" fill-opacity="0.24" height="50" rx="8" stroke="var(--accent)" stroke-width="2" width="76" x="520" y="28"></rect>
+<text fill="var(--accent)" x="558" y="50">7. Docu-</text><text fill="currentColor" font-weight="400" x="558" y="64">ment</text>
+<path d="M 214 78 L 214 96 L 128 96 L 128 79" fill="none" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="1.4"></path>
+<text fill="currentColor" font-size="9.5" opacity="0.8" x="171" y="108">If scenario fails, return to Step 2</text>
+</g>
+</svg>
+<figcaption class="p1b-figcap"><span class="p1b-badge">P1 Port</span>7-step network troubleshooting methodology (ported from legacy it.html).</figcaption>
+</figure>
+
     <p>A computer network links two or more devices to share resources (printers, scanners), exchange files, and communicate. <strong>Network troubleshooting</strong> detects, minimizes, and resolves faults across six common problem types (<strong>5.4.1 Basic Network Problems</strong>): <strong>Cable problems</strong> (damaged, shorted, or disconnected cables), <strong>Connectivity problems</strong> (faulty port or interface), <strong>Out-of-reach issues</strong> (wireless device too far from access point or blocked by obstacles), <strong>Configuration issues</strong> (wrong IP/routing settings), <strong>Software issues</strong> (version mismatch or compatibility interrupting IP packets), and <strong>Traffic overload</strong> (link carrying more data than its capacity).</p>
     <h4 class="micro-heading">5.4.2 Basic Network Troubleshooting Steps (7 Repeatable Steps)</h4>
     <p>First distinguish whether the fault sits inside your <strong>local network</strong> (which you control and can fix) or an <strong>outside network</strong> (managed by your ISP or external provider). Then follow this logical sequence:</p>
@@ -1367,6 +1625,14 @@ netstat                  # Displays active network connections &amp; running por
 
   <div class="sub-block" data-search="network maintenance tools hardware wire crimper cable tester punch down tool tone generator multimeter">
     <h3 class="sub-heading">5.5 Hardware Network Maintenance Tools</h3>
+<div class="p1b-callout">
+  <h4>Step-by-Step Procedure Notes: Wire Crimper &amp; Punch-Down Tool (p. 159)</h4>
+  <ol>
+    <li><strong>Wire Crimping Procedure (RJ-45 / T568B):</strong> Strip ~2–3 cm of outer UTP jacket without nicking inner insulation → untwist and arrange the 8 conductors in T568B order (<code>WO, O, WG, B, WB, G, WBr, Br</code>) → trim ends squarely so ~1.2 cm remains exposed → slide fully into the RJ-45 plug with the jacket inside the strain-relief collar → insert into the crimper die and squeeze firmly until the locking pins pierce every conductor → verify all 8 pins with a cable tester.</li>
+    <li><strong>Punch-Down Procedure (Patch Panel / Keystone Block):</strong> Strip ~2.5 cm of UTP jacket → keep twists as close to the termination slot as possible (&lt; 1.3 cm untwisted) → align each conductor with its color-coded IDC slot → orient the punch-down tool blade so the <em>cut</em> side faces outward toward the excess wire tail → press straight down firmly until the tool clicks/impacts, seating the wire and shearing the excess tail cleanly → test end-to-end continuity from patch panel to wall jack.</li>
+  </ol>
+</div>
+
     <div class="rule-entry"><span class="rule-term">Wire Crimper (Cable Crimper):</span> Attaches media connectors (such as RJ-45 plugs) onto the ends of network cables when making or repairing patch cords.</div>
     <div class="rule-entry"><span class="rule-term">Cable Tester (Line Tester):</span> Sends a test signal down a cable to verify every internal wire transmits properly and identify breaks or miswiring.</div>
     <div class="rule-entry"><span class="rule-term">Punch-Down Tool:</span> Used inside a wiring closet to seat individual twisted-pair wires firmly into a patch panel or punch-down block.</div>
@@ -1504,6 +1770,31 @@ while count &lt; 5:
 
   <div class="sub-block" data-search="comments hash idle alt 3 alt 4 comment out uncomment python interpreter bytecode pyc pvm debugging breakpoint go step over">
     <h3 class="sub-heading">6.2 Comments, 6.3 Python Interpreter &amp; 6.4 Testing and Debugging</h3>
+<figure class="p1b-diagram">
+<svg class="p1b-svg" aria-label="Python Interpreter Pipeline: .py to .pyc to PVM to Output" role="img" viewBox="0 0 600 105">
+<rect fill="var(--accent)" fill-opacity="0.14" height="58" rx="9" stroke="var(--accent)" stroke-width="1.8" width="128" x="12" y="22"></rect>
+<text fill="var(--accent)" font-size="12.5" font-weight="700" text-anchor="middle" x="76" y="47">Source Code</text>
+<text fill="currentColor" font-size="11" text-anchor="middle" x="76" y="65"><code>script.py</code></text>
+<line stroke="var(--accent)" stroke-width="2.2" x1="140" x2="178" y1="51" y2="51"></line>
+<polygon fill="var(--accent)" points="175,46 185,51 175,56"></polygon>
+<text fill="currentColor" font-size="9.5" opacity="0.8" text-anchor="middle" x="160" y="41">compile</text>
+<rect fill="var(--accent)" fill-opacity="0.18" height="58" rx="9" stroke="var(--accent)" stroke-width="1.8" width="132" x="186" y="22"></rect>
+<text fill="var(--accent)" font-size="12.5" font-weight="700" text-anchor="middle" x="252" y="47">Bytecode</text>
+<text fill="currentColor" font-size="11" text-anchor="middle" x="252" y="65"><code>script.pyc</code></text>
+<line stroke="var(--accent)" stroke-width="2.2" x1="318" x2="356" y1="51" y2="51"></line>
+<polygon fill="var(--accent)" points="353,46 363,51 353,56"></polygon>
+<text fill="currentColor" font-size="9.5" opacity="0.8" text-anchor="middle" x="339" y="41">load</text>
+<rect fill="var(--accent)" fill-opacity="0.22" height="58" rx="9" stroke="var(--accent)" stroke-width="2" width="126" x="364" y="22"></rect>
+<text fill="var(--accent)" font-size="12.5" font-weight="700" text-anchor="middle" x="427" y="47">PVM Runtime</text>
+<text fill="currentColor" font-size="10.5" text-anchor="middle" x="427" y="65">Python Virtual Machine</text>
+<line stroke="var(--accent)" stroke-width="2.2" x1="490" x2="520" y1="51" y2="51"></line>
+<polygon fill="var(--accent)" points="517,46 527,51 517,56"></polygon>
+<rect fill="var(--accent)" fill-opacity="0.28" height="58" rx="9" stroke="var(--accent)" stroke-width="2" width="60" x="528" y="22"></rect>
+<text fill="currentColor" font-size="11.5" font-weight="700" text-anchor="middle" x="558" y="55">Output</text>
+</svg>
+<figcaption class="p1b-figcap"><span class="p1b-badge">P1 Port</span>Python interpreter pipeline: script.py → bytecode (.pyc) → PVM (ported from legacy it.html).</figcaption>
+</figure>
+
     <p><strong>Comments</strong> are human-readable explanations ignored completely by the Python interpreter. Start any comment line with the hash symbol (<strong><code class="inline">#</code></strong>). Developers also temporarily &ldquo;comment out&rdquo; lines to isolate errors during testing. Inside Python <strong>IDLE</strong>, select lines and use <em>Format &rarr; Comment Out Region</em> (<strong><code class="inline">Alt + 3</code></strong>) or <em>Uncomment Region</em> (<strong><code class="inline">Alt + 4</code></strong>).</p>
     <p><strong>How the Python Interpreter Works:</strong> Although Python is described as an interpreted language, it uses a smart two-step pipeline across interpreters such as CPython, IDLE, Jython, PyPy, and IronPython. First, your human-readable source code (<strong><code class="inline">.py</code></strong>) is translated (compiled) into intermediate <strong>bytecode</strong> (stored in a <strong><code class="inline">.pyc</code></strong> file). Next, the <strong>Python Virtual Machine (PVM)</strong> reads and executes that bytecode instruction by instruction on your computer.</p>
     <p><strong>Testing &amp; Debugging in IDLE:</strong> A <strong>bug</strong> is an unexpected problem in your program (which can be a syntax error, runtime error like <code class="inline">TypeError</code> or division by zero, or logic error—not only syntax errors!). Turn on IDLE's debugger via <em>Debug &rarr; Debugger</em> (you will see <code class="inline">[DEBUG ON]</code> before <code class="inline">&gt;&gt;&gt;</code>). Right-click any suspect line and choose <em>Set Breakpoint</em> (highlights yellow) so execution pauses there. Inside the Debug Control window, inspect variable values using three buttons: <strong>Go</strong> (runs normally until the next breakpoint or input prompt), <strong>Step</strong> (steps into every internal command line by line), and <strong>Over</strong> (executes the current line completely and moves to the next without diving inside helper calls).</p>
