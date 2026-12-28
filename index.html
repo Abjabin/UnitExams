@@ -3373,17 +3373,17 @@ html.ue-privacy-blur #uePrivacyShield {
 @font-face { font-family: 'UE Handlee'; src: url('./fonts/handlee.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: 'UE Shadows Into Light'; src: url('./fonts/shadows-into-light.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: 'UE Sriracha'; src: url('./fonts/sriracha.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
-html[data-ue-font="patrick-hand"] { --ue-sel-font: 'Patrick Hand', cursive, sans-serif; --ue-sel-lh: 1.64; }
-html[data-ue-font="kalam"] { --ue-sel-font: 'Kalam', cursive, sans-serif; --ue-sel-lh: 1.64; }
-html[data-ue-font="shantell-sans"] { --ue-sel-font: 'UE Shantell Sans', cursive, sans-serif; --ue-sel-lh: 1.62; }
-html[data-ue-font="playpen-sans"] { --ue-sel-font: 'UE Playpen Sans', cursive, sans-serif; --ue-sel-lh: 1.66; }
-html[data-ue-font="comic-neue"] { --ue-sel-font: 'UE Comic Neue', cursive, sans-serif; --ue-sel-lh: 1.62; }
-html[data-ue-font="mali"] { --ue-sel-font: 'UE Mali', cursive, sans-serif; --ue-sel-lh: 1.66; }
-html[data-ue-font="caveat"] { --ue-sel-font: 'UE Caveat', cursive, sans-serif; --ue-sel-lh: 1.68; }
-html[data-ue-font="handlee"] { --ue-sel-font: 'UE Handlee', cursive, sans-serif; --ue-sel-lh: 1.66; }
-html[data-ue-font="shadows-into-light"] { --ue-sel-font: 'UE Shadows Into Light', cursive, sans-serif; --ue-sel-lh: 1.70; }
-html[data-ue-font="sriracha"] { --ue-sel-font: 'UE Sriracha', cursive, sans-serif; --ue-sel-lh: 1.68; }
-html[data-ue-font="clean-sans"] { --ue-sel-font: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; --ue-sel-lh: 1.62; }
+html[data-ue-font="patrick-hand"] { --ue-sel-font: 'Patrick Hand', 'Noto Sans Ethiopic', cursive, system-ui, sans-serif; --ue-sel-lh: 1.56; }
+html[data-ue-font="kalam"] { --ue-sel-font: 'Kalam', 'Noto Sans Ethiopic', cursive, system-ui, sans-serif; --ue-sel-lh: 1.56; }
+html[data-ue-font="shantell-sans"] { --ue-sel-font: 'UE Shantell Sans', 'Noto Sans Ethiopic', cursive, system-ui, sans-serif; --ue-sel-lh: 1.56; }
+html[data-ue-font="playpen-sans"] { --ue-sel-font: 'UE Playpen Sans', 'Noto Sans Ethiopic', cursive, system-ui, sans-serif; --ue-sel-lh: 1.58; }
+html[data-ue-font="comic-neue"] { --ue-sel-font: 'UE Comic Neue', 'Noto Sans Ethiopic', cursive, system-ui, sans-serif; --ue-sel-lh: 1.56; }
+html[data-ue-font="mali"] { --ue-sel-font: 'UE Mali', 'Noto Sans Ethiopic', cursive, system-ui, sans-serif; --ue-sel-lh: 1.58; }
+html[data-ue-font="caveat"] { --ue-sel-font: 'UE Caveat', 'Noto Sans Ethiopic', cursive, system-ui, sans-serif; --ue-sel-lh: 1.58; }
+html[data-ue-font="handlee"] { --ue-sel-font: 'UE Handlee', 'Noto Sans Ethiopic', cursive, system-ui, sans-serif; --ue-sel-lh: 1.58; }
+html[data-ue-font="shadows-into-light"] { --ue-sel-font: 'UE Shadows Into Light', 'Noto Sans Ethiopic', cursive, system-ui, sans-serif; --ue-sel-lh: 1.60; }
+html[data-ue-font="sriracha"] { --ue-sel-font: 'UE Sriracha', 'Noto Sans Ethiopic', cursive, system-ui, sans-serif; --ue-sel-lh: 1.58; }
+html[data-ue-font="clean-sans"] { --ue-sel-font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Ethiopic', Arial, sans-serif; --ue-sel-lh: 1.52; }
 
 .ue-font-wrap { position: relative; }
 .ue-font-trigger {
@@ -3482,25 +3482,76 @@ html[data-ue-font="clean-sans"] { --ue-sel-font: system-ui, -apple-system, 'Sego
 }
 .ue-font-opt.active .ue-font-opt-check { opacity: 1; }
 
-/* Apply chosen font to Review Notes Notebook in Hub (never overriding formula/code/UI chrome!) */
-html[data-ue-font]:not([data-ue-font="default"]) .nb-note-title,
-html[data-ue-font]:not([data-ue-font="default"]) .nb-note-preview,
-html[data-ue-font]:not([data-ue-font="default"]) .nb-preview,
-html[data-ue-font]:not([data-ue-font="default"]) .nb-preview h4,
-html[data-ue-font]:not([data-ue-font="default"]) .nb-preview h5,
+/* Apply chosen font across ALL Hub pages (Home, Plan, Notebook, Subjects, Contact, Modals, Bottom Nav) */
+html[data-ue-font]:not([data-ue-font="default"]) body,
+html[data-ue-font]:not([data-ue-font="default"]) h1,
+html[data-ue-font]:not([data-ue-font="default"]) h2,
+html[data-ue-font]:not([data-ue-font="default"]) h3,
+html[data-ue-font]:not([data-ue-font="default"]) h4,
+html[data-ue-font]:not([data-ue-font="default"]) h5,
+html[data-ue-font]:not([data-ue-font="default"]) h6,
+html[data-ue-font]:not([data-ue-font="default"]) p,
+html[data-ue-font]:not([data-ue-font="default"]) span,
+html[data-ue-font]:not([data-ue-font="default"]) div,
+html[data-ue-font]:not([data-ue-font="default"]) a,
+html[data-ue-font]:not([data-ue-font="default"]) button,
+html[data-ue-font]:not([data-ue-font="default"]) input,
+html[data-ue-font]:not([data-ue-font="default"]) select,
+html[data-ue-font]:not([data-ue-font="default"]) textarea,
+html[data-ue-font]:not([data-ue-font="default"]) label,
+html[data-ue-font]:not([data-ue-font="default"]) li,
+html[data-ue-font]:not([data-ue-font="default"]) td,
+html[data-ue-font]:not([data-ue-font="default"]) th,
+html[data-ue-font]:not([data-ue-font="default"]) .bottom-nav,
+html[data-ue-font]:not([data-ue-font="default"]) .bottom-nav *,
+html[data-ue-font]:not([data-ue-font="default"]) .modal,
+html[data-ue-font]:not([data-ue-font="default"]) .modal *,
+html[data-ue-font]:not([data-ue-font="default"]) .countdown,
+html[data-ue-font]:not([data-ue-font="default"]) .countdown * {
+  font-family: var(--ue-sel-font) !important;
+}
 html[data-ue-font]:not([data-ue-font="default"]) .nb-preview p,
 html[data-ue-font]:not([data-ue-font="default"]) .nb-preview li {
-  font-family: var(--ue-sel-font);
-  line-height: var(--ue-sel-lh, 1.62);
+  line-height: var(--ue-sel-lh, 1.58);
 }
+/* Keep tabular numerals on countdown digits so ticking timers never jitter */
+html[data-ue-font] .countdown,
+html[data-ue-font] .ue-cd-main,
+html[data-ue-font] .ue-hero-num {
+  font-variant-numeric: tabular-nums;
+}
+/* Essential non-prose exceptions: math, code, raw notebook editor, font picker labels & previews, SVG */
+html[data-ue-font] .katex,
+html[data-ue-font] .katex *,
+html[data-ue-font] math,
+html[data-ue-font] math *,
 html[data-ue-font] .nb-formula-box,
-html[data-ue-font] .nb-formula-box * {
-  font-family: "Cambria Math", "STIX Two Math", Georgia, serif;
+html[data-ue-font] .nb-formula-box *,
+html[data-ue-font] .sym-key:not(.fmt) {
+  font-family: "Cambria Math", "STIX Two Math", Georgia, serif !important;
 }
-html[data-ue-font] .nb-textarea,
 html[data-ue-font] code,
-html[data-ue-font] pre {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+html[data-ue-font] pre,
+html[data-ue-font] pre *,
+html[data-ue-font] kbd,
+html[data-ue-font] samp,
+html[data-ue-font] .mono,
+html[data-ue-font] .nb-code,
+html[data-ue-font] .nb-textarea {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+}
+html[data-ue-font] .ue-font-trigger,
+html[data-ue-font] .ue-font-menu-head,
+html[data-ue-font] .ue-font-opt-sub {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif !important;
+}
+html[data-ue-font] .ue-font-opt-name {
+  font-family: var(--ue-opt-preview, inherit) !important;
+}
+html[data-ue-font] svg,
+html[data-ue-font] svg text,
+html[data-ue-font] svg tspan {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif !important;
 }
 </style>
 </head>
@@ -7729,13 +7780,13 @@ html[data-ue-font] pre {
   var menu = document.getElementById('ueFontMenu');
   if (!btn || !menu) return;
   var cur = getCurrent();
-  var html = '<div class="ue-font-menu-head">Reading Font · Notes &amp; Notebook</div>';
+  var html = '<div class="ue-font-menu-head">Reading Font · All Pages</div>';
   for (var i = 0; i < FONTS.length; i++) {
     var f = FONTS[i];
     var act = f.id === cur;
     html += '<button type="button" class="ue-font-opt' + (act ? ' active' : '') + '" role="menuitemradio" aria-checked="' + (act ? 'true' : 'false') + '" data-ue-font-opt="' + f.id + '">' +
       '<span class="ue-font-opt-main">' +
-      '<span class="ue-font-opt-name" style="font-family:' + f.preview.replace(/"/g, '&quot;') + '">' + f.label + '</span>' +
+      '<span class="ue-font-opt-name" style="--ue-opt-preview:' + f.preview.replace(/"/g, '&quot;') + '">' + f.label + '</span>' +
       '<span class="ue-font-opt-sub">' + f.sub + '</span>' +
       '</span><span class="ue-font-opt-check" aria-hidden="true"></span></button>';
   }
