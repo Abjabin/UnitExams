@@ -3107,6 +3107,211 @@ html.ue-privacy-blur #uePrivacyShield {
 }
 </style>
 
+
+<style id="ue-v23-folders-css">
+/* Grouped Subject Folders (Subjects -> Notes) */
+.ue-folder-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+@media (min-width: 540px) {
+  .ue-folder-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+}
+.ue-folder-card {
+  appearance: none;
+  -webkit-appearance: none;
+  text-decoration: none;
+  width: 100%;
+  min-height: 64px;
+  padding: 13px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--ue-hairline);
+  background: var(--ue-card-bg);
+  color: var(--text);
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  box-shadow: var(--ue-subtle-shadow);
+  transition: transform .13s ease, border-color .15s ease, background .15s ease;
+}
+.ue-folder-card:hover {
+  border-color: var(--ue-hairline-strong);
+  background: var(--ue-card-bg-2);
+}
+.ue-folder-card:active {
+  transform: scale(0.985);
+}
+.ue-folder-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid var(--ue-hairline);
+}
+.ue-folder-icon svg { width: 19px; height: 19px; }
+.tone-web  { background: rgba(14, 165, 233, 0.12); color: #38bdf8; border-color: rgba(14, 165, 233, 0.25); }
+.tone-bio  { background: rgba(16, 185, 129, 0.12); color: #34d399; border-color: rgba(16, 185, 129, 0.25); }
+.tone-chem { background: rgba(168, 85, 247, 0.12); color: #c084fc; border-color: rgba(168, 85, 247, 0.25); }
+.tone-phys { background: rgba(59, 130, 246, 0.12); color: #60a5fa; border-color: rgba(59, 130, 246, 0.25); }
+.tone-math { background: rgba(245, 158, 11, 0.12); color: #fbbf24; border-color: rgba(245, 158, 11, 0.25); }
+.tone-eng  { background: rgba(244, 63, 94, 0.11); color: #fb7185; border-color: rgba(244, 63, 94, 0.22); }
+.tone-sat  { background: rgba(99, 102, 241, 0.12); color: #818cf8; border-color: rgba(99, 102, 241, 0.25); }
+.tone-agri { background: rgba(132, 204, 22, 0.12); color: #a3e635; border-color: rgba(132, 204, 22, 0.25); }
+.tone-it   { background: rgba(20, 184, 166, 0.12); color: #2dd4bf; border-color: rgba(20, 184, 166, 0.25); }
+
+[data-theme="light"] .tone-web,  [data-theme="sepia"] .tone-web  { color: #0369a1; }
+[data-theme="light"] .tone-bio,  [data-theme="sepia"] .tone-bio  { color: #047857; }
+[data-theme="light"] .tone-chem, [data-theme="sepia"] .tone-chem { color: #7e22ce; }
+[data-theme="light"] .tone-phys, [data-theme="sepia"] .tone-phys { color: #1d4ed8; }
+[data-theme="light"] .tone-math, [data-theme="sepia"] .tone-math { color: #b45309; }
+[data-theme="light"] .tone-eng,  [data-theme="sepia"] .tone-eng  { color: #be123c; }
+[data-theme="light"] .tone-sat,  [data-theme="sepia"] .tone-sat  { color: #4338ca; }
+[data-theme="light"] .tone-agri, [data-theme="sepia"] .tone-agri { color: #4d7c0f; }
+[data-theme="light"] .tone-it,   [data-theme="sepia"] .tone-it   { color: #0f766e; }
+
+.ue-folder-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+.ue-folder-title {
+  font-size: 0.92rem;
+  font-weight: 650;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+.ue-folder-count {
+  font-size: 0.76rem;
+  color: var(--text-2);
+}
+.ue-folder-chev {
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.ue-folder-chev svg { width: 17px; height: 17px; }
+
+/* Folder Drill-Down Panel */
+.ue-folder-detail {
+  animation: ueFadeIn .18s ease;
+}
+.ue-folder-back {
+  appearance: none;
+  border: 1px solid var(--ue-hairline);
+  background: var(--ue-card-bg);
+  color: var(--text-2);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+  transition: background .14s ease, color .14s ease, border-color .14s ease;
+}
+.ue-folder-back:hover {
+  background: var(--ue-card-bg-2);
+  color: var(--text);
+  border-color: var(--ue-hairline-strong);
+}
+.ue-folder-back svg { width: 16px; height: 16px; }
+
+.ue-folder-detail-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 4px 2px;
+}
+.ue-folder-detail-head h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.ue-folder-detail-head p {
+  margin: 2px 0 0;
+  font-size: 0.78rem;
+  color: var(--text-2);
+}
+
+.ue-fitem-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.ue-fitem {
+  text-decoration: none;
+  min-height: 58px;
+  padding: 12px 14px;
+  border-radius: 15px;
+  border: 1px solid var(--ue-hairline);
+  background: var(--ue-card-bg);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: var(--ue-subtle-shadow);
+  transition: transform .12s ease, border-color .15s ease, background .15s ease;
+}
+.ue-fitem:hover {
+  background: var(--ue-card-bg-2);
+  border-color: var(--ue-hairline-strong);
+}
+.ue-fitem:active {
+  transform: scale(0.988);
+}
+.ue-fitem-badge {
+  min-width: 42px;
+  height: 36px;
+  padding: 0 8px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border: 1px solid var(--ue-hairline);
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+.ue-fitem-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+.ue-fitem-title {
+  font-size: 0.9rem;
+  font-weight: 650;
+  color: var(--text);
+}
+.ue-fitem-sub {
+  font-size: 0.75rem;
+  color: var(--text-2);
+}
+
+/* Final Touch Target & Accessibility Polish (>=44px) */
+.ue-seg-btn, .nav-btn, .ue-tbtn, .ue-tfilter-btn, .btn-install, .theme-trigger {
+  min-height: 44px;
+}
+</style>
+
 </head>
 <body>
   <header class="app-header">
@@ -3491,6 +3696,15 @@ html.ue-privacy-blur #uePrivacyShield {
       </div>
 
       <div id="ueSubjExamsPanel" class="ue-seg-panel active" role="tabpanel" aria-labelledby="ueSubjSegExams">
+        <div class="ue-subj-quick-wrap">
+          <div class="section-label" style="margin-top:0;">
+            <h2>Subject Folders</h2>
+            <span>6 Subjects</span>
+          </div>
+          <div class="subject-grid" id="subjectGrid"></div>
+        </div>
+        <div class="ue-exams-all-label section-label" style="margin-top:22px;"><h2>All Exam Apps</h2><span>20 apps · 7,347 Qs</span></div>
+
         
       <div class="search-box">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
@@ -3500,342 +3714,348 @@ html.ue-privacy-blur #uePrivacyShield {
       <div class="accordion-list" id="accordionList"></div>
       <div id="emptyState" class="empty-state">No exams match your search. Try clearing the filter.</div>
     
-        <div class="ue-subj-quick-wrap">
-          <div class="section-label" style="margin-top:20px;">
-            <h2>Browse by Subject</h2>
-            <span>6 Subjects</span>
-          </div>
-          <div class="subject-grid" id="subjectGrid"></div>
-        </div>
+        
       </div>
 
       <div id="ueSubjNotesPanel" class="ue-seg-panel" role="tabpanel" aria-labelledby="ueSubjSegNotes">
-        <div class="notes-section" id="shortNotesSection" aria-label="Deep Short Notes">
-        <div class="section-label">
-          <h2>Short Notes</h2>
-          <span>26 notebooks · offline</span>
+        <div class="notes-section" id="shortNotesSection" aria-label="Grouped Subject Study Notes">
+        <div class="ue-notes-root" id="ueNotesRoot">
+          <div class="section-label" style="margin-top:0;">
+            <h2>Short Notes</h2>
+            <span>9 folders · 26 notebooks</span>
+          </div>
+          <div class="ue-folder-grid">
+            
+          <button type="button" class="ue-folder-card" data-open-folder="webdesign" aria-label="Open Web Design &amp; Development folder (6 modules)">
+            <span class="ue-folder-icon tone-web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+            <span class="ue-folder-info">
+              <span class="ue-folder-title">Web Design &amp; Development</span>
+              <span class="ue-folder-count">6 modules</span>
+            </span>
+            <span class="ue-folder-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+          </button>
+          <button type="button" class="ue-folder-card" data-open-folder="biology" aria-label="Open Biology folder (4 notebooks)">
+            <span class="ue-folder-icon tone-bio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+            <span class="ue-folder-info">
+              <span class="ue-folder-title">Biology</span>
+              <span class="ue-folder-count">4 notebooks</span>
+            </span>
+            <span class="ue-folder-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+          </button>
+          <button type="button" class="ue-folder-card" data-open-folder="chemistry" aria-label="Open Chemistry folder (4 notebooks)">
+            <span class="ue-folder-icon tone-chem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+            <span class="ue-folder-info">
+              <span class="ue-folder-title">Chemistry</span>
+              <span class="ue-folder-count">4 notebooks</span>
+            </span>
+            <span class="ue-folder-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+          </button>
+          <button type="button" class="ue-folder-card" data-open-folder="physics" aria-label="Open Physics folder (4 notebooks)">
+            <span class="ue-folder-icon tone-phys"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+            <span class="ue-folder-info">
+              <span class="ue-folder-title">Physics</span>
+              <span class="ue-folder-count">4 notebooks</span>
+            </span>
+            <span class="ue-folder-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+          </button>
+          <button type="button" class="ue-folder-card" data-open-folder="mathematics" aria-label="Open Mathematics folder (4 notebooks)">
+            <span class="ue-folder-icon tone-math"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+            <span class="ue-folder-info">
+              <span class="ue-folder-title">Mathematics</span>
+              <span class="ue-folder-count">4 notebooks</span>
+            </span>
+            <span class="ue-folder-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+          </button>
+          <a class="ue-folder-card" href="./notes/english-complete-notebook.html" aria-label="Open English (Complete 30-Step Notebook)">
+            <span class="ue-folder-icon tone-eng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>
+            <span class="ue-folder-info">
+              <span class="ue-folder-title">English</span>
+              <span class="ue-folder-count">Complete 30-Step Notebook · 1 notebook</span>
+            </span>
+            <span class="ue-folder-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+          </a>
+          <a class="ue-folder-card" href="./notes/sat-complete-notebook.html" aria-label="Open SAT (Complete 30-Step Notebook)">
+            <span class="ue-folder-icon tone-sat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>
+            <span class="ue-folder-info">
+              <span class="ue-folder-title">SAT</span>
+              <span class="ue-folder-count">Complete 30-Step Notebook · 1 notebook</span>
+            </span>
+            <span class="ue-folder-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+          </a>
+          <a class="ue-folder-card" href="./notes/agriculture-complete-notebook.html" aria-label="Open Agriculture (Grade 12 (17 Units))">
+            <span class="ue-folder-icon tone-agri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>
+            <span class="ue-folder-info">
+              <span class="ue-folder-title">Agriculture</span>
+              <span class="ue-folder-count">Grade 12 (17 Units) · 1 notebook</span>
+            </span>
+            <span class="ue-folder-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+          </a>
+          <a class="ue-folder-card" href="./notes/it-complete-notebook.html" aria-label="Open IT (Grade 12 (6 Units))">
+            <span class="ue-folder-icon tone-it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>
+            <span class="ue-folder-info">
+              <span class="ue-folder-title">IT</span>
+              <span class="ue-folder-count">Grade 12 (6 Units) · 1 notebook</span>
+            </span>
+            <span class="ue-folder-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+          </a>
+          </div>
         </div>
-
-        <div class="notes-group-label">
-          <span>Biology</span>
-          <span class="notes-group-count">4 notebooks</span>
+        
+        <div class="ue-folder-detail" id="ueFolder-webdesign" data-folder-panel="webdesign" hidden>
+          <button type="button" class="ue-folder-back" data-close-folder="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+            <span>All Subject Folders</span>
+          </button>
+          <div class="ue-folder-detail-head">
+            <span class="ue-folder-icon tone-web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+            <div>
+              <h3>Web Design &amp; Development</h3>
+              <p>6 modules · Offline ready</p>
+            </div>
+          </div>
+          <div class="ue-fitem-list">
+            
+            <a class="ue-fitem" href="./notes/webdesign-module-1.html">
+              <span class="ue-fitem-badge tone-web">M1</span>
+              <span class="ue-fitem-body">
+                <span class="ue-fitem-title">Module I</span>
+                <span class="ue-fitem-sub">HTML Foundations &amp; Structure</span>
+              </span>
+              <span class="ue-folder-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+            </a>
+            <a class="ue-fitem" href="./notes/webdesign-module-2.html">
+              <span class="ue-fitem-badge tone-web">M2</span>
+              <span class="ue-fitem-body">
+                <span class="ue-fitem-title">Module II</span>
+                <span class="ue-fitem-sub">CSS Styling &amp; Layout</span>
+              </span>
+              <span class="ue-folder-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+            </a>
+            <a class="ue-fitem" href="./notes/webdesign-module-3.html">
+              <span class="ue-fitem-badge tone-web">M3</span>
+              <span class="ue-fitem-body">
+                <span class="ue-fitem-title">Module III</span>
+                <span class="ue-fitem-sub">Responsive Design &amp; Flexbox/Grid</span>
+              </span>
+              <span class="ue-folder-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+            </a>
+            <a class="ue-fitem" href="./notes/webdesign-module-4.html">
+              <span class="ue-fitem-badge tone-web">M4</span>
+              <span class="ue-fitem-body">
+                <span class="ue-fitem-title">Module IV</span>
+                <span class="ue-fitem-sub">JavaScript Essentials &amp; DOM</span>
+              </span>
+              <span class="ue-folder-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+            </a>
+            <a class="ue-fitem" href="./notes/webdesign-module-5.html">
+              <span class="ue-fitem-badge tone-web">M5</span>
+              <span class="ue-fitem-body">
+                <span class="ue-fitem-title">Module V</span>
+                <span class="ue-fitem-sub">Forms, Validation &amp; Accessibility</span>
+              </span>
+              <span class="ue-folder-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+            </a>
+            <a class="ue-fitem" href="./notes/webdesign-module-6.html">
+              <span class="ue-fitem-badge tone-web">M6</span>
+              <span class="ue-fitem-body">
+                <span class="ue-fitem-title">Module VI</span>
+                <span class="ue-fitem-sub">Deployment &amp; Web Projects</span>
+              </span>
+              <span class="ue-folder-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+            </a>
+          </div>
         </div>
-        <div class="notes-grid">
-          <a class="note-tile" href="./notes/grade-9-biology.html">
-            <div class="note-tile-top">
-              <span class="note-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
-              <span class="note-badge">G9 →</span>
-            </div>
+        <div class="ue-folder-detail" id="ueFolder-biology" data-folder-panel="biology" hidden>
+          <button type="button" class="ue-folder-back" data-close-folder="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+            <span>All Subject Folders</span>
+          </button>
+          <div class="ue-folder-detail-head">
+            <span class="ue-folder-icon tone-bio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
             <div>
-              <h3>Biology Grade 9</h3>
-              <p>Complete notebook</p>
+              <h3>Biology</h3>
+              <p>4 notebooks · Offline ready</p>
             </div>
-          </a>
-
-          <a class="note-tile" href="./notes/grade-10-biology.html">
-            <div class="note-tile-top">
-              <span class="note-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
-              <span class="note-badge">G10 →</span>
-            </div>
-            <div>
-              <h3>Biology Grade 10</h3>
-              <p>Complete notebook</p>
-            </div>
-          </a>
-
-          <a class="note-tile" href="./notes/grade-11-biology.html">
-            <div class="note-tile-top">
-              <span class="note-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
-              <span class="note-badge">G11 →</span>
-            </div>
-            <div>
-              <h3>Biology Grade 11</h3>
-              <p>Complete notebook</p>
-            </div>
-          </a>
-
-          <a class="note-tile" href="./notes/grade-12-biology.html">
-            <div class="note-tile-top">
-              <span class="note-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
-              <span class="note-badge">G12 →</span>
-            </div>
-            <div>
-              <h3>Biology Grade 12</h3>
-              <p>Complete notebook</p>
-            </div>
-          </a>
+          </div>
+          <div class="ue-fitem-list">
+            
+            <a class="ue-fitem" href="./notes/grade-9-biology.html">
+              <span class="ue-fitem-badge tone-bio">G9</span>
+              <span class="ue-fitem-body">
+                <span class="ue-fitem-title">Grade 9 Biology</span>
+                <span class="ue-fitem-sub">Complete offline study notebook</span>
+              </span>
+              <span class="ue-folder-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+            </a>
+            <a class="ue-fitem" href="./notes/grade-10-biology.html">
+              <span class="ue-fitem-badge tone-bio">G10</span>
+              <span class="ue-fitem-body">
+                <span class="ue-fitem-title">Grade 10 Biology</span>
+                <span class="ue-fitem-sub">Complete offline study notebook</span>
+              </span>
+              <span class="ue-folder-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+            </a>
+            <a class="ue-fitem" href="./notes/grade-11-biology.html">
+              <span class="ue-fitem-badge tone-bio">G11</span>
+              <span class="ue-fitem-body">
+                <span class="ue-fitem-title">Grade 11 Biology</span>
+                <span class="ue-fitem-sub">Complete offline study notebook</span>
+              </span>
+              <span class="ue-folder-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+            </a>
+            <a class="ue-fitem" href="./notes/grade-12-biology.html">
+              <span class="ue-fitem-badge tone-bio">G12</span>
+              <span class="ue-fitem-body">
+                <span class="ue-fitem-title">Grade 12 Biology</span>
+                <span class="ue-fitem-sub">Complete offline study notebook</span>
+              </span>
+              <span class="ue-folder-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+            </a>
+          </div>
         </div>
-        <div class="notes-group-label">
-          <span>Chemistry</span>
-          <span class="notes-group-count">4 notebooks</span>
+        <div class="ue-folder-detail" id="ueFolder-chemistry" data-folder-panel="chemistry" hidden>
+          <button type="button" class="ue-folder-back" data-close-folder="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+            <span>All Subject Folders</span>
+          </button>
+          <div class="ue-folder-detail-head">
+            <span class="ue-folder-icon tone-chem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+            <div>
+              <h3>Chemistry</h3>
+              <p>4 notebooks · Offline ready</p>
+            </div>
+          </div>
+          <div class="ue-fitem-list">
+            
+            <a class="ue-fitem" href="./notes/grade-9-chemistry.html">
+              <span class="ue-fitem-badge tone-chem">G9</span>
+              <span class="ue-fitem-body">
+                <span class="ue-fitem-title">Grade 9 Chemistry</span>
+                <span class="ue-fitem-sub">Complete offline study notebook</span>
+              </span>
+              <span class="ue-folder-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+            </a>
+            <a class="ue-fitem" href="./notes/grade-10-chemistry.html">
+              <span class="ue-fitem-badge tone-chem">G10</span>
+              <span class="ue-fitem-body">
+                <span class="ue-fitem-title">Grade 10 Chemistry</span>
+                <span class="ue-fitem-sub">Complete offline study notebook</span>
+              </span>
+              <span class="ue-folder-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+            </a>
+            <a class="ue-fitem" href="./notes/grade-11-chemistry.html">
+              <span class="ue-fitem-badge tone-chem">G11</span>
+              <span class="ue-fitem-body">
+                <span class="ue-fitem-title">Grade 11 Chemistry</span>
+                <span class="ue-fitem-sub">Complete offline study notebook</span>
+              </span>
+              <span class="ue-folder-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+            </a>
+            <a class="ue-fitem" href="./notes/grade-12-chemistry.html">
+              <span class="ue-fitem-badge tone-chem">G12</span>
+              <span class="ue-fitem-body">
+                <span class="ue-fitem-title">Grade 12 Chemistry</span>
+                <span class="ue-fitem-sub">Complete offline study notebook</span>
+              </span>
+              <span class="ue-folder-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+            </a>
+          </div>
         </div>
-        <div class="notes-grid">
-          <a class="note-tile" href="./notes/grade-9-chemistry.html">
-            <div class="note-tile-top">
-              <span class="note-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3"/><path d="M7.5 15h9"/></svg></span>
-              <span class="note-badge">G9 →</span>
-            </div>
+        <div class="ue-folder-detail" id="ueFolder-physics" data-folder-panel="physics" hidden>
+          <button type="button" class="ue-folder-back" data-close-folder="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+            <span>All Subject Folders</span>
+          </button>
+          <div class="ue-folder-detail-head">
+            <span class="ue-folder-icon tone-phys"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
             <div>
-              <h3>Chemistry Grade 9</h3>
-              <p>Complete notebook</p>
+              <h3>Physics</h3>
+              <p>4 notebooks · Offline ready</p>
             </div>
-          </a>
-
-          <a class="note-tile" href="./notes/grade-10-chemistry.html">
-            <div class="note-tile-top">
-              <span class="note-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3"/><path d="M7.5 15h9"/></svg></span>
-              <span class="note-badge">G10 →</span>
-            </div>
-            <div>
-              <h3>Chemistry Grade 10</h3>
-              <p>Complete notebook</p>
-            </div>
-          </a>
-
-          <a class="note-tile" href="./notes/grade-11-chemistry.html">
-            <div class="note-tile-top">
-              <span class="note-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3"/><path d="M7.5 15h9"/></svg></span>
-              <span class="note-badge">G11 →</span>
-            </div>
-            <div>
-              <h3>Chemistry Grade 11</h3>
-              <p>Complete notebook</p>
-            </div>
-          </a>
-
-          <a class="note-tile" href="./notes/grade-12-chemistry.html">
-            <div class="note-tile-top">
-              <span class="note-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3"/><path d="M7.5 15h9"/></svg></span>
-              <span class="note-badge">G12 →</span>
-            </div>
-            <div>
-              <h3>Chemistry Grade 12</h3>
-              <p>Complete notebook</p>
-            </div>
-          </a>
+          </div>
+          <div class="ue-fitem-list">
+            
+            <a class="ue-fitem" href="./notes/grade-9-physics.html">
+              <span class="ue-fitem-badge tone-phys">G9</span>
+              <span class="ue-fitem-body">
+                <span class="ue-fitem-title">Grade 9 Physics</span>
+                <span class="ue-fitem-sub">Complete offline study notebook</span>
+              </span>
+              <span class="ue-folder-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+            </a>
+            <a class="ue-fitem" href="./notes/grade-10-physics.html">
+              <span class="ue-fitem-badge tone-phys">G10</span>
+              <span class="ue-fitem-body">
+                <span class="ue-fitem-title">Grade 10 Physics</span>
+                <span class="ue-fitem-sub">Complete offline study notebook</span>
+              </span>
+              <span class="ue-folder-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+            </a>
+            <a class="ue-fitem" href="./notes/grade-11-physics.html">
+              <span class="ue-fitem-badge tone-phys">G11</span>
+              <span class="ue-fitem-body">
+                <span class="ue-fitem-title">Grade 11 Physics</span>
+                <span class="ue-fitem-sub">Complete offline study notebook</span>
+              </span>
+              <span class="ue-folder-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+            </a>
+            <a class="ue-fitem" href="./notes/grade-12-physics.html">
+              <span class="ue-fitem-badge tone-phys">G12</span>
+              <span class="ue-fitem-body">
+                <span class="ue-fitem-title">Grade 12 Physics</span>
+                <span class="ue-fitem-sub">Complete offline study notebook</span>
+              </span>
+              <span class="ue-folder-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+            </a>
+          </div>
         </div>
-        <div class="notes-group-label">
-          <span>Mathematics</span>
-          <span class="notes-group-count">4 notebooks</span>
-        </div>
-        <div class="notes-grid">
-          <a class="note-tile" href="./notes/grade-9-mathematics.html">
-            <div class="note-tile-top">
-              <span class="note-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4H6l6 8-6 8h12"/></svg></span>
-              <span class="note-badge">G9 →</span>
-            </div>
+        <div class="ue-folder-detail" id="ueFolder-mathematics" data-folder-panel="mathematics" hidden>
+          <button type="button" class="ue-folder-back" data-close-folder="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+            <span>All Subject Folders</span>
+          </button>
+          <div class="ue-folder-detail-head">
+            <span class="ue-folder-icon tone-math"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
             <div>
-              <h3>Mathematics Grade 9</h3>
-              <p>Complete notebook</p>
+              <h3>Mathematics</h3>
+              <p>4 notebooks · Offline ready</p>
             </div>
-          </a>
-
-          <a class="note-tile" href="./notes/grade-10-mathematics.html">
-            <div class="note-tile-top">
-              <span class="note-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4H6l6 8-6 8h12"/></svg></span>
-              <span class="note-badge">G10 →</span>
-            </div>
-            <div>
-              <h3>Mathematics Grade 10</h3>
-              <p>Complete notebook</p>
-            </div>
-          </a>
-
-          <a class="note-tile" href="./notes/grade-11-mathematics.html">
-            <div class="note-tile-top">
-              <span class="note-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4H6l6 8-6 8h12"/></svg></span>
-              <span class="note-badge">G11 →</span>
-            </div>
-            <div>
-              <h3>Mathematics Grade 11</h3>
-              <p>Complete notebook</p>
-            </div>
-          </a>
-
-          <a class="note-tile" href="./notes/grade-12-mathematics.html">
-            <div class="note-tile-top">
-              <span class="note-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4H6l6 8-6 8h12"/></svg></span>
-              <span class="note-badge">G12 →</span>
-            </div>
-            <div>
-              <h3>Mathematics Grade 12</h3>
-              <p>Complete notebook</p>
-            </div>
-          </a>
-        </div>
-        <div class="notes-group-label">
-          <span>Physics</span>
-          <span class="notes-group-count">4 notebooks</span>
-        </div>
-        <div class="notes-grid">
-          <a class="note-tile" href="./notes/grade-9-physics.html">
-            <div class="note-tile-top">
-              <span class="note-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.5"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg></span>
-              <span class="note-badge">G9 →</span>
-            </div>
-            <div>
-              <h3>Physics Grade 9</h3>
-              <p>Complete notebook</p>
-            </div>
-          </a>
-
-          <a class="note-tile" href="./notes/grade-10-physics.html">
-            <div class="note-tile-top">
-              <span class="note-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.5"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg></span>
-              <span class="note-badge">G10 →</span>
-            </div>
-            <div>
-              <h3>Physics Grade 10</h3>
-              <p>Complete notebook</p>
-            </div>
-          </a>
-
-          <a class="note-tile" href="./notes/grade-11-physics.html">
-            <div class="note-tile-top">
-              <span class="note-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.5"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg></span>
-              <span class="note-badge">G11 →</span>
-            </div>
-            <div>
-              <h3>Physics Grade 11</h3>
-              <p>Complete notebook</p>
-            </div>
-          </a>
-
-          <a class="note-tile" href="./notes/grade-12-physics.html">
-            <div class="note-tile-top">
-              <span class="note-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.5"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg></span>
-              <span class="note-badge">G12 →</span>
-            </div>
-            <div>
-              <h3>Physics Grade 12</h3>
-              <p>Complete notebook</p>
-            </div>
-          </a>
-        </div>
-        <div class="notes-group-label">
-          <span>English &amp; SAT</span>
-          <span class="notes-group-count">2 notebooks</span>
-        </div>
-        <div class="notes-grid">
-          <a class="note-tile" href="./notes/english-complete-notebook.html">
-            <div class="note-tile-top">
-              <span class="note-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
-              <span class="note-badge">Read →</span>
-            </div>
-            <div>
-              <h3>English</h3>
-              <p>Complete notebook · 563/563</p>
-            </div>
-          </a>
-
-          <a class="note-tile" href="./notes/sat-complete-notebook.html">
-            <div class="note-tile-top">
-              <span class="note-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg></span>
-              <span class="note-badge">Read →</span>
-            </div>
-            <div>
-              <h3>SAT / Aptitude</h3>
-              <p>Complete audited notebook</p>
-            </div>
-          </a>
-        </div>
-        <div class="notes-group-label">
-          <span>School-Average Subjects</span>
-          <span class="notes-group-count">2 notebooks</span>
-        </div>
-        <div class="notes-grid">
-          <a class="note-tile" href="./notes/agriculture-complete-notebook.html">
-            <div class="note-tile-top">
-              <span class="note-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V10"/><path d="M12 14c-4.5 0-7-2.5-7-6 3.5 0 7 2 7 6Z"/><path d="M12 11c4.5 0 7-2.5 7-6-3.5 0-7 2-7 6Z"/></svg></span>
-              <span class="note-badge">G12 →</span>
-            </div>
-            <div>
-              <h3>Agriculture</h3>
-              <p>17 units · Grade 12</p>
-            </div>
-          </a>
-
-          <a class="note-tile" href="./notes/it-complete-notebook.html">
-            <div class="note-tile-top">
-              <span class="note-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
-              <span class="note-badge">G12 →</span>
-            </div>
-            <div>
-              <h3>IT</h3>
-              <p>6 units · Grade 12</p>
-            </div>
-          </a>
-        </div>
-        <div class="notes-group-label">
-          <span>Web Design &amp; Development</span>
-          <span class="notes-group-count">6 modules</span>
-        </div>
-        <div class="notes-grid">
-          <a class="note-tile" href="./notes/webdesign-module-1.html">
-            <div class="note-tile-top">
-              <span class="note-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
-              <span class="note-badge">M1 →</span>
-            </div>
-            <div>
-              <h3>Web Design Module I</h3>
-              <p>Module notebook</p>
-            </div>
-          </a>
-
-          <a class="note-tile" href="./notes/webdesign-module-2.html">
-            <div class="note-tile-top">
-              <span class="note-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
-              <span class="note-badge">M2 →</span>
-            </div>
-            <div>
-              <h3>Web Design Module II</h3>
-              <p>Module notebook</p>
-            </div>
-          </a>
-
-          <a class="note-tile" href="./notes/webdesign-module-3.html">
-            <div class="note-tile-top">
-              <span class="note-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
-              <span class="note-badge">M3 →</span>
-            </div>
-            <div>
-              <h3>Web Design Module III</h3>
-              <p>Module notebook</p>
-            </div>
-          </a>
-
-          <a class="note-tile" href="./notes/webdesign-module-4.html">
-            <div class="note-tile-top">
-              <span class="note-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
-              <span class="note-badge">M4 →</span>
-            </div>
-            <div>
-              <h3>Web Design Module IV</h3>
-              <p>Module notebook</p>
-            </div>
-          </a>
-
-          <a class="note-tile" href="./notes/webdesign-module-5.html">
-            <div class="note-tile-top">
-              <span class="note-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
-              <span class="note-badge">M5 →</span>
-            </div>
-            <div>
-              <h3>Web Design Module V</h3>
-              <p>Module notebook</p>
-            </div>
-          </a>
-
-          <a class="note-tile" href="./notes/webdesign-module-6.html">
-            <div class="note-tile-top">
-              <span class="note-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
-              <span class="note-badge">M6 →</span>
-            </div>
-            <div>
-              <h3>Web Design Module VI</h3>
-              <p>Module notebook</p>
-            </div>
-          </a>
+          </div>
+          <div class="ue-fitem-list">
+            
+            <a class="ue-fitem" href="./notes/grade-9-mathematics.html">
+              <span class="ue-fitem-badge tone-math">G9</span>
+              <span class="ue-fitem-body">
+                <span class="ue-fitem-title">Grade 9 Mathematics</span>
+                <span class="ue-fitem-sub">Complete offline study notebook</span>
+              </span>
+              <span class="ue-folder-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+            </a>
+            <a class="ue-fitem" href="./notes/grade-10-mathematics.html">
+              <span class="ue-fitem-badge tone-math">G10</span>
+              <span class="ue-fitem-body">
+                <span class="ue-fitem-title">Grade 10 Mathematics</span>
+                <span class="ue-fitem-sub">Complete offline study notebook</span>
+              </span>
+              <span class="ue-folder-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+            </a>
+            <a class="ue-fitem" href="./notes/grade-11-mathematics.html">
+              <span class="ue-fitem-badge tone-math">G11</span>
+              <span class="ue-fitem-body">
+                <span class="ue-fitem-title">Grade 11 Mathematics</span>
+                <span class="ue-fitem-sub">Complete offline study notebook</span>
+              </span>
+              <span class="ue-folder-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+            </a>
+            <a class="ue-fitem" href="./notes/grade-12-mathematics.html">
+              <span class="ue-fitem-badge tone-math">G12</span>
+              <span class="ue-fitem-body">
+                <span class="ue-fitem-title">Grade 12 Mathematics</span>
+                <span class="ue-fitem-sub">Complete offline study notebook</span>
+              </span>
+              <span class="ue-folder-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></span>
+            </a>
+          </div>
         </div>
       </div>
       </div>
@@ -6514,6 +6734,9 @@ html.ue-privacy-blur #uePrivacyShield {
     var st = loadStats();
     streakEl.textContent = 'Streak: ' + (st.streak || 0) + 'd';
     var rec = (st.history && st.history[today]) ? st.history[today] : null;
+    try {
+      window.UnitExamsNative?.syncDailyExamState?.(JSON.stringify({ date: today, done: !!rec }));
+    } catch (e) {}
     if (rec) {
       statusEl.textContent = 'Completed today' + (rec.total ? (' — ' + rec.score + '/' + rec.total + ' (' + rec.pct + '%)') : ' ✓');
       markBtn.textContent = 'Completed ✓';
@@ -6606,7 +6829,7 @@ html.ue-privacy-blur #uePrivacyShield {
 
   function syncNative() {
     try {
-      window.UnitExamsNative && window.UnitExamsNative.syncTasks(JSON.stringify(tasks));
+      window.UnitExamsNative?.syncTasks?.(JSON.stringify(tasks));
     } catch (e) {}
   }
 
@@ -6913,9 +7136,7 @@ html.ue-privacy-blur #uePrivacyShield {
       if (e.target === dailyModal) closeDailyModal();
     });
   }
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && dailyModal && dailyModal.classList.contains('open')) closeDailyModal();
-  });
+  // Escape closing is handled centrally by ue-v23-escape-js (prevents double-close).
 
   // 2. Plan Tab Segmented Control: [21-Day Plan | Homework & Tasks]
   function setPlanSeg(seg) {
@@ -7147,6 +7368,90 @@ html.ue-privacy-blur #uePrivacyShield {
   orderInstallCards();
   var installBtn = document.getElementById('installBtn');
   if (installBtn) installBtn.addEventListener('click', orderInstallCards);
+})();
+</script>
+
+
+<script id="ue-v23-folders-js">
+(function () {
+  var root = document.getElementById('ueNotesRoot');
+  var panels = document.querySelectorAll('[data-folder-panel]');
+
+  function closeAllFolders() {
+    for (var i = 0; i < panels.length; i++) {
+      panels[i].hidden = true;
+    }
+    if (root) root.hidden = false;
+  }
+
+  function openFolder(id) {
+    if (!root) return;
+    var target = document.getElementById('ueFolder-' + id);
+    if (!target) return;
+    root.hidden = true;
+    for (var i = 0; i < panels.length; i++) {
+      panels[i].hidden = panels[i] !== target;
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.addEventListener('click', function (e) {
+    var openBtn = e.target.closest('[data-open-folder]');
+    if (openBtn) {
+      openFolder(openBtn.getAttribute('data-open-folder'));
+      return;
+    }
+    var backBtn = e.target.closest('[data-close-folder]');
+    if (backBtn) {
+      closeAllFolders();
+      return;
+    }
+    // Reset to folder root when clicking the "26 Notes" tab button
+    if (e.target.closest('#ueSubjSegNotes')) {
+      closeAllFolders();
+    }
+  });
+})();
+</script>
+
+
+<script id="ue-v23-escape-js">
+(function () {
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    // 1. Theme dropdown menu
+    var tm = document.getElementById('themeMenu');
+    if (tm && tm.classList.contains('open')) {
+      tm.classList.remove('open');
+      return;
+    }
+    // 2. Daily Exam bottom sheet (already handled by ue-daily-exam-js too)
+    var dm = document.getElementById('ueDailyModal');
+    if (dm && dm.classList.contains('open')) {
+      dm.classList.remove('open');
+      dm.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      return;
+    }
+    // 3. Standard modals (.modal-backdrop.open)
+    var openModal = document.querySelector('.modal-backdrop.open');
+    if (openModal) {
+      openModal.classList.remove('open');
+      return;
+    }
+    // 4. Notebook Editor overlay
+    var nb = document.getElementById('nbEditor');
+    if (nb && nb.classList.contains('open')) {
+      nb.classList.remove('open');
+      return;
+    }
+    // 5. Open Note Subject Folder drill-down
+    var openFolder = document.querySelector('[data-folder-panel]:not([hidden])');
+    if (openFolder) {
+      var backBtn = openFolder.querySelector('[data-close-folder]');
+      if (backBtn) backBtn.click();
+    }
+  });
 })();
 </script>
 

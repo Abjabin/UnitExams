@@ -1,12 +1,13 @@
 /* © 2026 Abebe Endalamaw (Joab). All Rights Reserved. */
-/* UnitExams Service Worker v18 (Tasks on Home + Copyright & Anti-Copy) (Install Guard + Student Tasks Planner) (One-Question Exam Mode + Daily Exam 10 Qs) (Restored Original Hub + 26 Unified Notebooks) */
-const SHELL_CACHE = 'unitexams-shell-v22';
+/* UnitExams Service Worker v23 (Tasks on Home + Copyright & Anti-Copy) (Install Guard + Student Tasks Planner) (One-Question Exam Mode + Daily Exam 10 Qs) (Restored Original Hub + 26 Unified Notebooks) */
+const SHELL_CACHE = 'unitexams-shell-v23';
 const EXAMS_CACHE = 'unitexams-exams-v5';
 
 const SHELL_ASSETS = [
   './',
   './index.html',
   './manifest.json',
+  './LICENSE',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/maskable-512.png',
@@ -88,6 +89,7 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
+  if (req.headers.get('range')) return;
 
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
@@ -97,13 +99,18 @@ self.addEventListener('fetch', (event) => {
     ? './' + url.pathname.slice(scopePath.length)
     : null;
 
-  // Always network-first for index.html / root so Hub updates land immediately
+  const isExam = relPath !== null && relPath.startsWith('./exams/');
+  const targetCache = isExam ? EXAMS_CACHE : SHELL_CACHE;
+  const cacheKey = (isExam && url.search) ? (url.origin + url.pathname) : req;
+
+  // Always network-first for navigations so Hub & exam/note updates land immediately,
+  // while storing exams in EXAMS_CACHE so shell cache bumps never wipe cached exams.
   if (req.mode === 'navigate' || relPath === './' || relPath === './index.html') {
     event.respondWith(
       fetch(req).then((response) => {
-        if (response && response.ok && response.type === 'basic') {
+        if (response && response.status === 200 && response.type === 'basic') {
           const copy = response.clone();
-          caches.open(SHELL_CACHE).then((cache) => cache.put(req, copy));
+          caches.open(targetCache).then((cache) => cache.put(cacheKey, copy));
         }
         return response;
       }).catch(() => caches.match(req, { ignoreSearch: true }).then((c) => c || caches.match('./index.html')))
@@ -111,15 +118,12 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  const isExam = relPath !== null && relPath.startsWith('./exams/');
-  const targetCache = isExam ? EXAMS_CACHE : SHELL_CACHE;
-
   event.respondWith(
     caches.match(req, { ignoreSearch: true }).then((cached) => {
       const fetchPromise = fetch(req).then((response) => {
-        if (response && response.ok && response.type === 'basic') {
+        if (response && response.status === 200 && response.type === 'basic') {
           const copy = response.clone();
-          caches.open(targetCache).then((cache) => cache.put(req, copy));
+          caches.open(targetCache).then((cache) => cache.put(cacheKey, copy));
         }
         return response;
       }).catch(() => cached);
