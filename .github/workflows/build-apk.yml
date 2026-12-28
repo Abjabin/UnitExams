@@ -832,9 +832,10 @@ jobs:
           write_clean(os.path.join(pkg_dir, "UnitExamsSlimWidgetProvider.java"), slim_java)
           write_clean(os.path.join(pkg_dir, "WidgetConfigActivity.java"), config_java)
 
-          # Write DailyExamReminderReceiver.java (5 daily EAT reminders: 06:00, 17:00, 18:00, 19:00, 20:00)
+          # Write DailyExamReminderReceiver.java (Professional 4-Touch Daily Rhythm: 06:00, 17:00, 19:30, 21:30 EAT)
           reminder_action = f"{pkg}.ACTION_DAILY_EXAM_REMINDER"
-          reminder_java = f"""/* Copyright © 2026 Abebe Endalamaw (Joab). All Rights Reserved. */\n          package {pkg};
+          reminder_java = f"""/* Copyright © 2026 Developed by Abebe Endalamaw (Joab) · All Rights Reserved. */
+          package {pkg};
 
           import android.app.AlarmManager;
           import android.app.Notification;
@@ -847,23 +848,56 @@ jobs:
           import android.content.pm.PackageManager;
           import android.os.Build;
 
+          import java.util.ArrayList;
           import java.util.Calendar;
+          import java.util.List;
+          import java.util.Locale;
           import java.util.TimeZone;
 
           public class DailyExamReminderReceiver extends BroadcastReceiver {{
 
               public static final String ACTION_REMIND = "{reminder_action}";
-              public static final String CHANNEL_ID = "unitexams_daily_exam";
               public static final String EXTRA_SLOT_INDEX = "slot_index";
 
-              // 5 exact Ethiopian study times in Africa/Addis_Ababa (EAT, UTC+3):
-              // ጠዋት 12 (06:00), ቀን 11 (17:00), ምሽት 12 (18:00), ምሽት 1 (19:00), ምሽት 2 (20:00)
-              private static final int[] HOURS = {{ 6, 17, 18, 19, 20 }};
-              private static final String[] TIME_LABELS = {{
-                  "ጠዋት 12:00", "ቀን 11:00", "ምሽት 12:00", "ምሽት 1:00", "ምሽት 2:00"
-              }};
+              // Separate Android NotificationChannels so students can mute any single category in Settings
+              public static final String CHANNEL_STUDY_PLAN = "unitexams_study_plan";
+              public static final String CHANNEL_TASKS = "unitexams_tasks";
+              public static final String CHANNEL_DAILY_EXAM = "unitexams_daily_exam";
+              public static final String CHANNEL_EVENING_WRAPUP = "unitexams_evening_wrapup";
 
+              // Professional low-noise 4-touch daily rhythm in Africa/Addis_Ababa (EAT, UTC+3):
+              // 0: 06:00 (ጠዋት 12:00)  — Morning Study Plan preview
+              // 1: 17:00 (ከሰዓት 11:00) — Smart Tasks & Deadlines check (quiet if none due)
+              // 2: 19:30 (ምሽት 1:30)   — Focused Evening Study + Daily Exam (10 Qs) nudge
+              // 3: 21:30 (ምሽት 3:30)   — Calm Day Wrap-Up & Tomorrow Prep (IMPORTANCE_LOW)
+              private static final int[] HOURS   = {{ 6, 17, 19, 21 }};
+              private static final int[] MINUTES = {{ 0,  0, 30, 30 }};
               private static final int REQ_BASE = 4100;
+
+              // Embedded 21-Day Plan (Days 1–21, 2026-12-21 to 2027-01-10)
+              private static final String[] PLAN_21 = {{
+                  "Physics G9 U7/1–2/6 · SAT S01–S03 · English E01–E03 (4.5h)",
+                  "Chemistry G9 U1–5 · English E04–E06 · SAT S04–S06 (4.5h)",
+                  "Math G9 U1–9 · SAT S07–S09 · English E07–E09 (5h)",
+                  "Biology G9 U1–6 · English E10–E12 · SAT S10–S12 (4.5h)",
+                  "Physics G9 U3–5 + G10 U1 · SAT S13–S15 · English E13–E15 (4.5h)",
+                  "Chemistry G10 U1–4 · English E16–E18 · SAT S16–S18 (4.5h)",
+                  "Math G10 U1–7 · Biology G10 U1–6 · English E19–E21 (5h)",
+                  "Physics G10 U2–6 · SAT S19–S21 · English E22–E24 (4.5h)",
+                  "Chemistry G10 U5–6 + G11 U1–3 · English E25–E27 · SAT S22–S24 (4.5h)",
+                  "Math G11 U1–8 · SAT S25–S27 · English E28–E30 (5h)",
+                  "Biology G11 U1–6 · English 2016 E.C. #1 · SAT S28–S30 (4.5h)",
+                  "Physics G11 U1–7 · SAT 2015 E.C. #1 (4.5h)",
+                  "Chemistry G11 U4–6 + G12 U1 · English 2015 E.C. #2 (4.5h)",
+                  "Math G12 U1–5 · Biology G12 U1–6 (5h)",
+                  "Physics G12 U1–5 · SAT 2016–2017 E.C. #2 (4.5h)",
+                  "Chemistry G12 U2–5 · English 2017 E.C. #3 (4.5h)",
+                  "Math Full Past Paper · SAT 2018 E.C. #3 (4.5h)",
+                  "Biology Full Past Paper · English 2014 E.C. Trap Drill (4h)",
+                  "Physics Full Past Paper · SAT S01–S30 Trap Drill (4h)",
+                  "Chemistry Full Past Paper · English E01–E30 Final Set (4h)",
+                  "Math Formulas & 10 MCQs · Biology Diagrams & 15 MCQs (2h)"
+              }};
 
               @Override
               public void onReceive(Context context, Intent intent) {{
@@ -886,9 +920,27 @@ jobs:
               }}
 
               public static void scheduleAll(Context context) {{
-                  ensureChannel(context);
+                  ensureChannels(context);
+                  cancelLegacyFifthAlarm(context);
                   for (int i = 0; i < HOURS.length; i++) {{
                       scheduleSlot(context, i, false);
+                  }}
+              }}
+
+              private static void cancelLegacyFifthAlarm(Context context) {{
+                  AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+                  if (am == null) return;
+                  Intent oldIntent = new Intent(context, DailyExamReminderReceiver.class);
+                  oldIntent.setAction(ACTION_REMIND);
+                  PendingIntent oldPi = PendingIntent.getBroadcast(
+                          context,
+                          REQ_BASE + 4,
+                          oldIntent,
+                          PendingIntent.FLAG_NO_CREATE | PendingIntent.FLAG_IMMUTABLE
+                  );
+                  if (oldPi != null) {{
+                      am.cancel(oldPi);
+                      oldPi.cancel();
                   }}
               }}
 
@@ -900,7 +952,7 @@ jobs:
                   Calendar now = Calendar.getInstance(eat);
                   Calendar next = Calendar.getInstance(eat);
                   next.set(Calendar.HOUR_OF_DAY, HOURS[slotIndex]);
-                  next.set(Calendar.MINUTE, 0);
+                  next.set(Calendar.MINUTE, MINUTES[slotIndex]);
                   next.set(Calendar.SECOND, 0);
                   next.set(Calendar.MILLISECOND, 0);
 
@@ -925,33 +977,99 @@ jobs:
                   }}
               }}
 
-              private static void ensureChannel(Context context) {{
+              private static void ensureChannels(Context context) {{
                   if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {{
                       NotificationManager nm = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
                       if (nm == null) return;
-                      NotificationChannel ch = new NotificationChannel(
-                              CHANNEL_ID,
-                              "Daily Exam Reminders",
+
+                      NotificationChannel chPlan = new NotificationChannel(
+                              CHANNEL_STUDY_PLAN,
+                              "Morning Study Plan · የጠዋት ጥናት",
                               NotificationManager.IMPORTANCE_DEFAULT
                       );
-                      ch.setDescription("5 daily UnitExams reminders at 6 AM, 5 PM, 6 PM, 7 PM, and 8 PM EAT.");
-                      nm.createNotificationChannel(ch);
+                      chPlan.setDescription("Daily 06:00 EAT morning study schedule preview.");
+                      nm.createNotificationChannel(chPlan);
+
+                      NotificationChannel chTasks = new NotificationChannel(
+                              CHANNEL_TASKS,
+                              "Tasks & Deadlines · የዕለት ተግባራት",
+                              NotificationManager.IMPORTANCE_DEFAULT
+                      );
+                      chTasks.setDescription("Daily 17:00 EAT check-in (notifies only when tasks are due).");
+                      nm.createNotificationChannel(chTasks);
+
+                      NotificationChannel chExam = new NotificationChannel(
+                              CHANNEL_DAILY_EXAM,
+                              "Evening Study & Daily Exam · የምሽት ጥናት እና ፈተና",
+                              NotificationManager.IMPORTANCE_DEFAULT
+                      );
+                      chExam.setDescription("Daily 19:30 EAT focused evening study and 10-question exam reminder.");
+                      nm.createNotificationChannel(chExam);
+
+                      NotificationChannel chWrap = new NotificationChannel(
+                              CHANNEL_EVENING_WRAPUP,
+                              "Day Wrap-Up · የቀኑ ማጠቃለያ",
+                              NotificationManager.IMPORTANCE_LOW
+                      );
+                      chWrap.setDescription("Quiet 21:30 EAT day wrap-up and tomorrow preview.");
+                      nm.createNotificationChannel(chWrap);
                   }}
               }}
 
-              private static String[] buildSmartContent(Context context, int slotIndex) {{
-                  String prefsJson = context.getSharedPreferences("unitexams_student_prefs", Context.MODE_PRIVATE)
-                          .getString("tasks_json", "[]");
-                  java.util.List<String> urgent = new java.util.ArrayList<String>();
+              private static String getChannelForSlot(int slotIndex) {{
+                  if (slotIndex == 0) return CHANNEL_STUDY_PLAN;
+                  if (slotIndex == 1) return CHANNEL_TASKS;
+                  if (slotIndex == 2) return CHANNEL_DAILY_EXAM;
+                  return CHANNEL_EVENING_WRAPUP;
+              }}
+
+              private static String formatIsoDate(Calendar cal) {{
+                  return String.format(Locale.US, "%04d-%02d-%02d",
+                          cal.get(Calendar.YEAR),
+                          cal.get(Calendar.MONTH) + 1,
+                          cal.get(Calendar.DAY_OF_MONTH));
+              }}
+
+              private static int getPlanDayNumber(Calendar todayEat) {{
+                  Calendar start = Calendar.getInstance(TimeZone.getTimeZone("Africa/Addis_Ababa"));
+                  start.set(2026, Calendar.DECEMBER, 21, 0, 0, 0);
+                  start.set(Calendar.MILLISECOND, 0);
+                  long diff = Math.round((todayEat.getTimeInMillis() - start.getTimeInMillis()) / 86400000.0);
+                  return (int) diff + 1;
+              }}
+
+              private static String getPlanTextForDay(Context context, int dayNum) {{
+                  String customJson = context.getSharedPreferences(UnitExamsNativeBridge.PREFS_NAME, Context.MODE_PRIVATE)
+                          .getString(UnitExamsNativeBridge.KEY_PLAN_JSON, "");
+                  if (customJson != null && customJson.length() > 2) {{
+                      try {{
+                          org.json.JSONArray arr = new org.json.JSONArray(customJson);
+                          if (dayNum >= 1 && dayNum <= arr.length()) {{
+                              String entry = arr.optString(dayNum - 1, "").trim();
+                              if (!entry.isEmpty()) return entry;
+                          }}
+                      }} catch (Exception ignored) {{
+                      }}
+                  }}
+                  if (dayNum >= 1 && dayNum <= PLAN_21.length) {{
+                      return PLAN_21[dayNum - 1];
+                  }}
+                  return null;
+              }}
+
+              private static boolean isDailyExamDoneToday(Context context, Calendar todayEat) {{
+                  String doneDate = context.getSharedPreferences(UnitExamsNativeBridge.PREFS_NAME, Context.MODE_PRIVATE)
+                          .getString(UnitExamsNativeBridge.KEY_DAILY_EXAM_DONE_DATE, "");
+                  return formatIsoDate(todayEat).equals(doneDate);
+              }}
+
+              private static List<String> getUrgentTasks(Context context, Calendar todayEat, boolean tomorrowOnly) {{
+                  String prefsJson = context.getSharedPreferences(UnitExamsNativeBridge.PREFS_NAME, Context.MODE_PRIVATE)
+                          .getString(UnitExamsNativeBridge.KEY_TASKS_JSON, "[]");
+                  List<String> urgent = new ArrayList<String>();
                   try {{
                       org.json.JSONArray arr = new org.json.JSONArray(prefsJson);
                       TimeZone eat = TimeZone.getTimeZone("Africa/Addis_Ababa");
-                      Calendar today = Calendar.getInstance(eat);
-                      today.set(Calendar.HOUR_OF_DAY, 0);
-                      today.set(Calendar.MINUTE, 0);
-                      today.set(Calendar.SECOND, 0);
-                      today.set(Calendar.MILLISECOND, 0);
-
                       for (int i = 0; i < arr.length() && urgent.size() < 3; i++) {{
                           org.json.JSONObject obj = arr.optJSONObject(i);
                           if (obj == null || obj.optBoolean("done", false)) continue;
@@ -965,50 +1083,110 @@ jobs:
 
                           String[] parts = dueStr.substring(0, 10).split("-");
                           if (parts.length != 3) continue;
-                          int y = Integer.parseInt(parts[0]);
-                          int m = Integer.parseInt(parts[1]) - 1;
-                          int d = Integer.parseInt(parts[2]);
-
                           Calendar due = Calendar.getInstance(eat);
-                          due.set(y, m, d, 0, 0, 0);
+                          due.set(Integer.parseInt(parts[0]), Integer.parseInt(parts[1]) - 1, Integer.parseInt(parts[2]), 0, 0, 0);
                           due.set(Calendar.MILLISECOND, 0);
-                          long diffDays = Math.round((due.getTimeInMillis() - today.getTimeInMillis()) / 86400000.0);
+                          long diffDays = Math.round((due.getTimeInMillis() - todayEat.getTimeInMillis()) / 86400000.0);
 
-                          if (diffDays <= remindDays) {{
+                          boolean include = tomorrowOnly ? (diffDays == 1) : (diffDays <= remindDays);
+                          if (include) {{
                               String when;
                               if (diffDays < 0) when = "Overdue";
                               else if (diffDays == 0) when = "Today";
                               else if (diffDays == 1) when = "Tomorrow";
                               else when = "In " + diffDays + " days";
-
                               String label = !title.isEmpty() ? title : (!subject.isEmpty() ? subject : "Task");
                               urgent.add(when + ": " + label);
                           }}
                       }}
                   }} catch (Exception ignored) {{
                   }}
+                  return urgent;
+              }}
 
-                  if (!urgent.isEmpty()) {{
-                      StringBuilder sb = new StringBuilder();
-                      for (int i = 0; i < urgent.size(); i++) {{
-                          if (i > 0) sb.append(" · ");
-                          sb.append(urgent.get(i));
+              private static String joinList(List<String> items) {{
+                  StringBuilder sb = new StringBuilder();
+                  for (int i = 0; i < items.size(); i++) {{
+                      if (i > 0) sb.append(" · ");
+                      sb.append(items.get(i));
+                  }}
+                  return sb.toString();
+              }}
+
+              private static String[] buildSmartContent(Context context, int slotIndex) {{
+                  TimeZone eat = TimeZone.getTimeZone("Africa/Addis_Ababa");
+                  Calendar todayEat = Calendar.getInstance(eat);
+                  todayEat.set(Calendar.HOUR_OF_DAY, 0);
+                  todayEat.set(Calendar.MINUTE, 0);
+                  todayEat.set(Calendar.SECOND, 0);
+                  todayEat.set(Calendar.MILLISECOND, 0);
+
+                  int dayNum = getPlanDayNumber(todayEat);
+                  String planToday = getPlanTextForDay(context, dayNum);
+                  String planTomorrow = getPlanTextForDay(context, dayNum + 1);
+                  String dayTag = (dayNum >= 1 && dayNum <= PLAN_21.length) ? " (ቀን " + dayNum + ")" : "";
+
+                  if (slotIndex == 0) {{
+                      // 06:00 (ጠዋት 12:00) — Morning Study Plan preview
+                      String body = (planToday != null)
+                              ? planToday + " · መልካም የጥናት ቀን!"
+                              : "ለModel Exam እና ለESSLCE ብሔራዊ ፈተና ዝግጁነት የዛሬው ጥናት ዝግጁ ነው። መልካም የጥናት ቀን!";
+                      return new String[]{{
+                          "UnitExams · የዛሬ የጥናት መርሐ-ግብር" + dayTag,
+                          body
+                      }};
+                  }} else if (slotIndex == 1) {{
+                      // 17:00 (ከሰዓት 11:00) — Smart Tasks & Deadlines check (skip if no urgent tasks)
+                      List<String> urgent = getUrgentTasks(context, todayEat, false);
+                      if (urgent.isEmpty()) {{
+                          return null;
                       }}
-                      sb.append(" · Daily Exam (10 Qs)");
                       return new String[]{{
                           "UnitExams · የዕለት ተግባራት ማስታወሻ",
-                          sb.toString()
+                          joinList(urgent)
+                      }};
+                  }} else if (slotIndex == 2) {{
+                      // 19:30 (ምሽት 1:30) — Focused Evening Study + Daily Exam (10 Qs) nudge
+                      boolean doneToday = isDailyExamDoneToday(context, todayEat);
+                      if (doneToday) {{
+                          String body = (planToday != null)
+                                  ? "የዛሬው የ 10 ጥያቄ ፈተና ተጠናቋል። ቀሪ ጥናት፦ " + planToday + " · መልካም ጥናት!"
+                                  : "የዛሬው የ 10 ጥያቄ ፈተና ተጠናቋል። መልካም ጥናት!";
+                          return new String[]{{
+                              "UnitExams · የምሽት ጥናት ማስታወሻ" + dayTag,
+                              body
+                          }};
+                      }}
+                      String body = (planToday != null)
+                              ? planToday + " · የዛሬው የ 10 ጥያቄ ፈተና (15 ደቂቃ) ዝግጁ ነው። መልካም ጥናት!"
+                              : "የዛሬው የ 10 ጥያቄ ፈተና (15 ደቂቃ) ዝግጁ ነው። መልካም ጥናት!";
+                      return new String[]{{
+                          "UnitExams · የምሽት ጥናት እና የየዕለት ፈተና" + dayTag,
+                          body
+                      }};
+                  }} else {{
+                      // 21:30 (ምሽት 3:30) — Calm Day Wrap-Up & Tomorrow Prep (quiet channel)
+                      List<String> tomorrowTasks = getUrgentTasks(context, todayEat, true);
+                      if (!tomorrowTasks.isEmpty()) {{
+                          return new String[]{{
+                              "UnitExams · የቀኑ ማጠቃለያ",
+                              joinList(tomorrowTasks) + " · የዛሬው ጥናት በሰላም ይጠናቀቅ። መልካም ምሽት!"
+                          }};
+                      }}
+                      if (planTomorrow != null) {{
+                          return new String[]{{
+                              "UnitExams · የቀኑ ማጠቃለያ",
+                              "የነገ መርሐ-ግብር፦ " + planTomorrow + " · መልካም ምሽት!"
+                          }};
+                      }}
+                      return new String[]{{
+                          "UnitExams · የቀኑ ማጠቃለያ",
+                          "የዛሬው ጥናት በሰላም ይጠናቀቅ። መልካም ምሽት!"
                       }};
                   }}
-
-                  return new String[]{{
-                      "UnitExams · የየዕለት ፈተና እና የጥናት ማስታወሻ",
-                      "የዛሬው የ 10 ጥያቄ ፈተና ዝግጁ ነው። የታቀዱ ተግባራት እና ቀነ-ገደቦች ካሉ በ Planner ውስጥ መመዝገብ ይቻላል።"
-                  }};
               }}
 
               private static void showNotification(Context context, int slotIndex) {{
-                  // Android 13+ runtime permission guard (no SecurityException crashes)
                   if (Build.VERSION.SDK_INT >= 33) {{
                       if (context.checkSelfPermission("android.permission.POST_NOTIFICATIONS")
                               != PackageManager.PERMISSION_GRANTED) {{
@@ -1016,7 +1194,12 @@ jobs:
                       }}
                   }}
 
-                  ensureChannel(context);
+                  String[] content = buildSmartContent(context, slotIndex);
+                  if (content == null) {{
+                      return;
+                  }}
+
+                  ensureChannels(context);
                   NotificationManager nm = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
                   if (nm == null) return;
 
@@ -1032,18 +1215,15 @@ jobs:
                           PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
                   );
 
-                  String[] content = buildSmartContent(context, slotIndex);
-                  String title = content[0];
-                  String body = content[1];
-
+                  String channelId = getChannelForSlot(slotIndex);
                   Notification.Builder nb = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
-                          ? new Notification.Builder(context, CHANNEL_ID)
+                          ? new Notification.Builder(context, channelId)
                           : new Notification.Builder(context);
 
                   nb.setSmallIcon(android.R.drawable.ic_popup_reminder)
-                          .setContentTitle(title)
-                          .setContentText(body)
-                          .setStyle(new Notification.BigTextStyle().bigText(body))
+                          .setContentTitle(content[0])
+                          .setContentText(content[1])
+                          .setStyle(new Notification.BigTextStyle().bigText(content[1]))
                           .setAutoCancel(true)
                           .setContentIntent(contentPi);
 
@@ -1052,10 +1232,11 @@ jobs:
           }}
           """
           write_clean(os.path.join(pkg_dir, "DailyExamReminderReceiver.java"), reminder_java)
-          print("Generated DailyExamReminderReceiver.java (5 EAT daily alarms + smart homework sync)")
+          print("Generated DailyExamReminderReceiver.java (4-touch EAT rhythm: 06:00, 17:00, 19:30, 21:30 + 4 channels)")
 
-          # Write pure Android SDK JavascriptInterface bridge: window.UnitExamsNative.syncTasks(json)
-          bridge_java = f"""/* Copyright © 2026 Abebe Endalamaw (Joab). All Rights Reserved. */\n          package {pkg};
+          # Write pure Android SDK JavascriptInterface bridge: window.UnitExamsNative
+          bridge_java = f"""/* Copyright © 2026 Developed by Abebe Endalamaw (Joab) · All Rights Reserved. */
+          package {pkg};
 
           import android.content.Context;
           import android.webkit.JavascriptInterface;
@@ -1064,6 +1245,8 @@ jobs:
 
               public static final String PREFS_NAME = "unitexams_student_prefs";
               public static final String KEY_TASKS_JSON = "tasks_json";
+              public static final String KEY_PLAN_JSON = "plan_json";
+              public static final String KEY_DAILY_EXAM_DONE_DATE = "daily_exam_done_date";
 
               private final Context appContext;
 
@@ -1079,10 +1262,42 @@ jobs:
                           .putString(KEY_TASKS_JSON, json)
                           .apply();
               }}
+
+              @JavascriptInterface
+              public void syncStudyPlan(String json) {{
+                  if (json == null) json = "[]";
+                  appContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                          .edit()
+                          .putString(KEY_PLAN_JSON, json)
+                          .apply();
+              }}
+
+              @JavascriptInterface
+              public void syncDailyExamState(String json) {{
+                  if (json == null) return;
+                  String doneDate = "";
+                  String trimmed = json.trim();
+                  if (trimmed.startsWith("{{")) {{
+                      try {{
+                          org.json.JSONObject obj = new org.json.JSONObject(trimmed);
+                          boolean done = obj.optBoolean("done", false);
+                          if (done) {{
+                              doneDate = obj.optString("date", "").trim();
+                          }}
+                      }} catch (Exception ignored) {{
+                      }}
+                  }} else if (trimmed.length() >= 10) {{
+                      doneDate = trimmed.substring(0, 10);
+                  }}
+                  appContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                          .edit()
+                          .putString(KEY_DAILY_EXAM_DONE_DATE, doneDate)
+                          .apply();
+              }}
           }}
           """
           write_clean(os.path.join(pkg_dir, "UnitExamsNativeBridge.java"), bridge_java)
-          print("Generated UnitExamsNativeBridge.java (window.UnitExamsNative.syncTasks)")
+          print("Generated UnitExamsNativeBridge.java (syncTasks, syncStudyPlan, syncDailyExamState)")
 
           # Safely hook DailyExamReminderReceiver.scheduleAll(this) + Android 13+ permission request into MainActivity.java
           if main_activity_fqcn:
