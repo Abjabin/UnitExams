@@ -115,6 +115,7 @@ jobs:
           import android.widget.RemoteViews;
 
           import java.util.Calendar;
+          import java.util.TimeZone;
           import java.util.Locale;
 
           {r_import_line}
@@ -253,7 +254,7 @@ jobs:
               public static void updateWidget(Context context, AppWidgetManager appWidgetManager, int appWidgetId) {{
                   RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_unitexams);
 
-                  Calendar now = Calendar.getInstance();
+                  Calendar now = Calendar.getInstance(TimeZone.getTimeZone("Africa/Addis_Ababa"));
                   String s1Name = getSlot1Name(context);
                   int[] s1 = getSlot1Date(context);
                   int s1Days = Math.max(0, computeDaysTo(now, s1[0], s1[1], s1[2]));
@@ -398,6 +399,7 @@ jobs:
           import android.widget.RemoteViews;
 
           import java.util.Calendar;
+          import java.util.TimeZone;
           import java.util.Locale;
 
           {r_import_line}
@@ -425,7 +427,7 @@ jobs:
               public static void updateWidget(Context context, AppWidgetManager appWidgetManager, int appWidgetId) {{
                   RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_unitexams_slim);
 
-                  Calendar now = Calendar.getInstance();
+                  Calendar now = Calendar.getInstance(TimeZone.getTimeZone("Africa/Addis_Ababa"));
                   String s1Name = UnitExamsWidgetProvider.getSlot1Name(context);
                   int[] s1 = UnitExamsWidgetProvider.getSlot1Date(context);
                   int s1Days = Math.max(0, UnitExamsWidgetProvider.computeDaysTo(now, s1[0], s1[1], s1[2]));
@@ -488,6 +490,7 @@ jobs:
           import android.widget.TextView;
 
           import java.util.Calendar;
+          import java.util.TimeZone;
 
           public class WidgetConfigActivity extends Activity {{
 
@@ -614,7 +617,7 @@ jobs:
                   fixedBox.addView(fixedLbl);
                   TextView fixedVal = new TextView(this);
                   int eLeft = Math.max(0, UnitExamsWidgetProvider.computeDaysTo(
-                          Calendar.getInstance(),
+                          Calendar.getInstance(TimeZone.getTimeZone("Africa/Addis_Ababa")),
                           UnitExamsWidgetProvider.ESSLCE_YEAR,
                           UnitExamsWidgetProvider.ESSLCE_MONTH,
                           UnitExamsWidgetProvider.ESSLCE_DAY));
@@ -812,7 +815,7 @@ jobs:
               }}
 
               private void refreshLabels() {{
-                  Calendar now = Calendar.getInstance();
+                  Calendar now = Calendar.getInstance(TimeZone.getTimeZone("Africa/Addis_Ababa"));
                   int d1 = Math.max(0, UnitExamsWidgetProvider.computeDaysTo(now, s1Year, s1Month, s1Day));
                   int d2 = Math.max(0, UnitExamsWidgetProvider.computeDaysTo(now, s2Year, s2Month, s2Day));
                   tvSlot1Date.setText(UnitExamsWidgetProvider.formatDualFull(s1Year, s1Month, s1Day)
@@ -1042,11 +1045,36 @@ jobs:
                   String customJson = context.getSharedPreferences(UnitExamsNativeBridge.PREFS_NAME, Context.MODE_PRIVATE)
                           .getString(UnitExamsNativeBridge.KEY_PLAN_JSON, "");
                   if (customJson != null && customJson.length() > 2) {{
+                      String trimmed = customJson.trim();
                       try {{
-                          org.json.JSONArray arr = new org.json.JSONArray(customJson);
-                          if (dayNum >= 1 && dayNum <= arr.length()) {{
-                              String entry = arr.optString(dayNum - 1, "").trim();
-                              if (!entry.isEmpty()) return entry;
+                          if (trimmed.startsWith("{{")) {{
+                              org.json.JSONObject obj = new org.json.JSONObject(trimmed);
+                              if (obj.optInt("day", -1) == dayNum) {{
+                                  org.json.JSONArray tasks = obj.optJSONArray("tasks");
+                                  if (tasks != null && tasks.length() > 0) {{
+                                      List<String> pending = new ArrayList<String>();
+                                      for (int i = 0; i < tasks.length() && pending.size() < 3; i++) {{
+                                          org.json.JSONObject t = tasks.optJSONObject(i);
+                                          if (t == null || t.optBoolean("done", false)) continue;
+                                          String txt = t.optString("text", "").trim();
+                                          if (!txt.isEmpty()) pending.add(txt);
+                                      }}
+                                      int completed = obj.optInt("completed", 0);
+                                      int total = obj.optInt("total", tasks.length());
+                                      if (!pending.isEmpty()) {{
+                                          return joinList(pending) + " (" + completed + "/" + total + ")";
+                                      }}
+                                      if (total > 0 && completed >= total) {{
+                                          return "የዛሬው የጥናት መርሐ-ግብር (" + completed + "/" + total + ") ተጠናቋል!";
+                                      }}
+                                  }}
+                              }}
+                          }} else if (trimmed.startsWith("[")) {{
+                              org.json.JSONArray arr = new org.json.JSONArray(trimmed);
+                              if (dayNum >= 1 && dayNum <= arr.length()) {{
+                                  String entry = arr.optString(dayNum - 1, "").trim();
+                                  if (!entry.isEmpty()) return entry;
+                              }}
                           }}
                       }} catch (Exception ignored) {{
                       }}
@@ -1075,7 +1103,8 @@ jobs:
                           if (obj == null || obj.optBoolean("done", false)) continue;
                           String title = obj.optString("title", "").trim();
                           String subject = obj.optString("subject", "").trim();
-                          String dueStr = obj.optString("dueDate", "").trim();
+                          String dueStr = obj.optString("due", "").trim();
+                          if (dueStr.isEmpty()) dueStr = obj.optString("dueDate", "").trim();
                           int remindDays = obj.optInt("remindDays", 2);
                           if (remindDays < 0) remindDays = 0;
                           if (remindDays > 7) remindDays = 7;
@@ -1360,6 +1389,39 @@ jobs:
                               count=1
                           )
                           print(f"Added UnitExamsAPK UA + window.UnitExamsNative bridge to {ma_path} ({wv})")
+                          if "private android.webkit.WebView _ueWebViewRef;" not in ma_txt:
+                              ma_txt = re.sub(
+                                  rf'(\b{re.escape(wv)}\s*\.\s*addJavascriptInterface\s*\()',
+                                  f"_ueWebViewRef = {wv};\n        " + r'\1',
+                                  ma_txt,
+                                  count=1
+                              )
+                              class_head = re.search(r'(public\s+class\s+[A-Za-z0-9_]+\s+extends\s+[^{]+\{)', ma_txt)
+                              if class_head:
+                                  ma_txt = ma_txt[:class_head.end()] + "\n    private android.webkit.WebView _ueWebViewRef;" + ma_txt[class_head.end():]
+                          if "onBackPressed" not in ma_txt and "private android.webkit.WebView _ueWebViewRef;" in ma_txt:
+                              back_method = (
+                                  "\n    @Override\n"
+                                  "    @SuppressWarnings(\"deprecation\")\n"
+                                  "    public void onBackPressed() {\n"
+                                  "        if (_ueWebViewRef == null) {\n"
+                                  "            super.onBackPressed();\n"
+                                  "            return;\n"
+                                  "        }\n"
+                                  "        _ueWebViewRef.evaluateJavascript(\n"
+                                  "            \"(function(){var tm=document.getElementById('themeMenu');if(tm&&tm.classList.contains('open')){tm.classList.remove('open');return 'CLOSED';}var dm=document.getElementById('ueDailyModal');if(dm&&dm.classList.contains('open')){dm.classList.remove('open');dm.setAttribute('aria-hidden','true');document.body.style.overflow='';return 'CLOSED';}var m=document.querySelector('.modal-backdrop.open,.modal.open,.sheet.open,.drawer.open,.overlay.open');if(m){m.classList.remove('open');return 'CLOSED';}var nb=document.getElementById('nbEditor');if(nb&&nb.classList.contains('open')){nb.classList.remove('open');return 'CLOSED';}var f=document.querySelector('[data-folder-panel]:not([hidden])');if(f){var b=f.querySelector('[data-close-folder]');if(b){b.click();return 'CLOSED';}}return 'NONE';})()\",\n"
+                                  "            value -> {\n"
+                                  "                if (value != null && value.contains(\"CLOSED\")) return;\n"
+                                  "                if (_ueWebViewRef.canGoBack()) _ueWebViewRef.goBack();\n"
+                                  "                else MainActivity.super.onBackPressed();\n"
+                                  "            }\n"
+                                  "        );\n"
+                                  "    }\n"
+                              )
+                              last_brace = ma_txt.rfind("}")
+                              if last_brace != -1:
+                                  ma_txt = ma_txt[:last_brace] + back_method + "}\n"
+                                  print(f"Added smooth WebView back-navigation (modal/folder close + history) to {ma_path}")
                   with open(ma_path, "w", encoding="utf-8") as mf:
                       mf.write(ma_txt)
 
@@ -1391,27 +1453,27 @@ jobs:
               "widget_bg_sunset.xml": """<?xml version="1.0" encoding="utf-8"?>
           <shape xmlns:android="http://schemas.android.com/apk/res/android"
               android:shape="rectangle">
-              <solid android:color="#BD0A121C" />
+              <solid android:color="#D10A121C" />
               <corners android:radius="24dp" />
               <stroke
                   android:width="1dp"
-                  android:color="#4DFF9366" />
+                  android:color="#59FF9366" />
           </shape>""",
 
               "widget_bg_sunset_pill.xml": """<?xml version="1.0" encoding="utf-8"?>
           <shape xmlns:android="http://schemas.android.com/apk/res/android"
               android:shape="rectangle">
-              <solid android:color="#B50A121C" />
+              <solid android:color="#CC0A121C" />
               <corners android:radius="999dp" />
               <stroke
                   android:width="1dp"
-                  android:color="#4DFF9366" />
+                  android:color="#59FF9366" />
           </shape>""",
 
               "widget_stat_card_bg.xml": """<?xml version="1.0" encoding="utf-8"?>
           <shape xmlns:android="http://schemas.android.com/apk/res/android"
               android:shape="rectangle">
-              <solid android:color="#12FFFFFF" />
+              <solid android:color="#18FFFFFF" />
               <corners android:radius="14dp" />
               <stroke
                   android:width="0.75dp"
@@ -1460,11 +1522,11 @@ jobs:
               "widget_date_chip_bg.xml": """<?xml version="1.0" encoding="utf-8"?>
           <shape xmlns:android="http://schemas.android.com/apk/res/android"
               android:shape="rectangle">
-              <solid android:color="#10FFFFFF" />
+              <solid android:color="#18FFFFFF" />
               <corners android:radius="999dp" />
               <stroke
                   android:width="0.75dp"
-                  android:color="#1AFFFFFF" />
+                  android:color="#29FFFFFF" />
           </shape>""",
 
               "widget_ember_badge.xml": """<?xml version="1.0" encoding="utf-8"?>
