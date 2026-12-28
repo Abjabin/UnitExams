@@ -1421,7 +1421,7 @@ jobs:
                                   "            return;\n"
                                   "        }\n"
                                   "        _ueWebViewRef.evaluateJavascript(\n"
-                                  "            \"(function(){var fm=document.getElementById('ueFontMenu')||document.getElementById('ueFontPop');if(fm&&fm.classList.contains('open')){fm.classList.remove('open');var fb=document.getElementById('ueFontBtn');if(fb)fb.setAttribute('aria-expanded','false');return 'CLOSED';}var tm=document.getElementById('themeMenu');if(tm&&tm.classList.contains('open')){tm.classList.remove('open');return 'CLOSED';}var dm=document.getElementById('ueDailyModal');if(dm&&dm.classList.contains('open')){dm.classList.remove('open');dm.setAttribute('aria-hidden','true');document.body.style.overflow='';return 'CLOSED';}var m=document.querySelector('.modal-backdrop.open,.modal.open,.sheet.open,.drawer.open,.overlay.open');if(m){m.classList.remove('open');return 'CLOSED';}var nb=document.getElementById('nbEditor');if(nb&&nb.classList.contains('open')){nb.classList.remove('open');return 'CLOSED';}var f=document.querySelector('[data-folder-panel]:not([hidden])');if(f){var b=f.querySelector('[data-close-folder]');if(b){b.click();return 'CLOSED';}}return 'NONE';})()\",\n"
+                                  "            \"(function(){try{if(typeof window.__ueHandleBack==='function'){return window.__ueHandleBack()?'CLOSED':'NONE';}}catch(e){}var fm=document.getElementById('ueFontMenu')||document.getElementById('ueFontPop');if(fm&&fm.classList.contains('open')){fm.classList.remove('open');return 'CLOSED';}var tm=document.getElementById('themeMenu');if(tm&&tm.classList.contains('open')){tm.classList.remove('open');return 'CLOSED';}var dm=document.getElementById('ueDailyModal');if(dm&&dm.classList.contains('open')){dm.classList.remove('open');dm.setAttribute('aria-hidden','true');document.body.style.overflow='';return 'CLOSED';}return 'NONE';})()\",\n"
                                   "            value -> {\n"
                                   "                if (value != null && value.contains(\"CLOSED\")) return;\n"
                                   "                if (_ueWebViewRef.canGoBack()) _ueWebViewRef.goBack();\n"
@@ -2301,6 +2301,79 @@ jobs:
               print(f"ERROR: Remaining relative .woff2 URLs in @font-face: {rem_rel[:5]}", file=sys.stderr)
               sys.exit(1)
           print("Verified: 0 remaining relative .woff2 URLs in @font-face across all APK HTML files!")
+
+          # Ensure ALL 26 notes & ALL 20 exams inside APK have smart sequential Back (#ue-smart-back-js) + proper fallback hash
+          def make_smart_back(fb_href):
+              return (
+                  '<script id="ue-smart-back-js">\n'
+                  '(function () {\n'
+                  '  window.__ueHandleBack = function () {\n'
+                  '    var fp = document.getElementById("ueFontPop") || document.getElementById("ueFontMenu");\n'
+                  '    if (fp && fp.classList.contains("open")) {\n'
+                  '      fp.classList.remove("open");\n'
+                  '      var fb = document.getElementById("ueFontBtn");\n'
+                  '      if (fb) fb.setAttribute("aria-expanded", "false");\n'
+                  '      return true;\n'
+                  '    }\n'
+                  '    var lb = document.getElementById("lb");\n'
+                  '    if (lb && lb.classList.contains("open")) { lb.classList.remove("open"); return true; }\n'
+                  '    var tm = document.getElementById("themeMenu");\n'
+                  '    if (tm && tm.classList.contains("open")) { tm.classList.remove("open"); return true; }\n'
+                  '    return false;\n'
+                  '  };\n'
+                  '  document.addEventListener("click", function (e) {\n'
+                  '    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;\n'
+                  '    if (!a) return;\n'
+                  '    var href = a.getAttribute("href") || "";\n'
+                  '    if (href === "../index.html#subjects-notes" || href === "../../index.html#subjects-exams" || href === "../index.html" || href === "../../index.html") {\n'
+                  '      var sameOrigin = false;\n'
+                  '      try { sameOrigin = location.protocol === "file:" || (document.referrer && new URL(document.referrer).origin === location.origin); } catch (err) {}\n'
+                  '      if (window.history.length > 1 && sameOrigin) {\n'
+                  '        e.preventDefault();\n'
+                  '        window.history.back();\n'
+                  '      } else {\n'
+                  '        a.setAttribute("href", "' + fb_href + '");\n'
+                  '      }\n'
+                  '    }\n'
+                  '  }, true);\n'
+                  '})();\n'
+                  '</script>'
+              )
+
+          back_patched = 0
+          exam_css_boosted = 0
+          for tp in targets:
+              if tp.endswith("/www/index.html"):
+                  continue
+              is_exam = "/www/exams/" in tp
+              fb = "../../index.html#subjects-exams" if is_exam else "../index.html#subjects-notes"
+              with open(tp, "r", encoding="utf-8") as f:
+                  s = f.read()
+              orig_s = s
+              if is_exam:
+                  s = re.sub(r'href=(["\'])\.\./\.\./index\.html\1', r'href=\1../../index.html#subjects-exams\1', s)
+                  # Boost exam font specificity with !important on prose/question/option/explanation so nothing overrides chosen font
+                  s = re.sub(
+                      r'(html\[data-ue-font\]:not\(\[data-ue-font="default"\]\)\s+body\s*\{\s*font-family:\s*var\(--ue-sel-font\));',
+                      r'\1 !important;',
+                      s
+                  )
+                  s = re.sub(
+                      r'(html\[data-ue-font\]:not\(\[data-ue-font="default"\]\)\s+\.passage\s*\{\s*font-family:\s*var\(--ue-sel-font\));',
+                      r'\1 !important;',
+                      s
+                  )
+                  if s != orig_s:
+                      exam_css_boosted += 1
+              else:
+                  s = re.sub(r'href=(["\'])\.\./index\.html\1', r'href=\1../index.html#subjects-notes\1', s)
+              if 'id="ue-smart-back-js"' not in s and "</body>" in s:
+                  s = s.replace("</body>", make_smart_back(fb) + "\n</body>", 1)
+                  back_patched += 1
+              if s != orig_s:
+                  with open(tp, "w", encoding="utf-8") as f:
+                      f.write(s)
+          print(f"Auto-patched smart Back in {back_patched} notes/exams, boosted exam font CSS in {exam_css_boosted} exam files")
           PYFONT
           if [ -f manifest.json ]; then
             cp manifest.json android/app/src/main/assets/www/
