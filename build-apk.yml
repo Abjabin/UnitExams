@@ -1,0 +1,2949 @@
+name: Build UnitExams Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'UnitExams_Android_APK_Builder.zip'
+      - 'android/**'
+      - '.github/workflows/build-apk.yml'
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install Android SDK Platform 34 & Build Tools
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Set up Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Extract Android project from ZIP if present
+        run: |
+          if [ -f "UnitExams_Android_APK_Builder.zip" ]; then
+            unzip -o UnitExams_Android_APK_Builder.zip "android/*" -d .
+          fi
+
+      - name: Install UnitExams Sunset Glass Widgets (Fixed ESSLCE + 2 Editable Slots)
+        run: |
+          python3 - << 'EOF'
+          import os
+          import re
+          import glob
+
+          manifest_path = "android/app/src/main/AndroidManifest.xml"
+          res_root = "android/app/src/main/res"
+          java_root = "android/app/src/main/java"
+
+          # 1. Auto-detect exact namespace / package name & MainActivity class
+          r_pkg = None
+          app_pkg = None
+
+          for gradle_file in ("android/app/build.gradle", "android/app/build.gradle.kts"):
+              if os.path.exists(gradle_file):
+                  with open(gradle_file, "r", encoding="utf-8") as gf:
+                      gtxt = gf.read()
+                  m_ns = re.search(r'namespace\s*[=]?\s*["\']([^"\']+)["\']', gtxt)
+                  if m_ns:
+                      r_pkg = m_ns.group(1).strip()
+                  m_id = re.search(r'applicationId\s*[=]?\s*["\']([^"\']+)["\']', gtxt)
+                  if m_id:
+                      app_pkg = m_id.group(1).strip()
+
+          manifest_txt = ""
+          if os.path.exists(manifest_path):
+              with open(manifest_path, "r", encoding="utf-8") as mf:
+                  manifest_txt = mf.read()
+              m_mp = re.search(r'package\s*=\s*["\']([^"\']+)["\']', manifest_txt)
+              if m_mp and not r_pkg:
+                  r_pkg = m_mp.group(1).strip()
+
+          main_activity_fqcn = None
+          main_activity_pkg = None
+          if os.path.isdir(java_root):
+              for jf in glob.glob(os.path.join(java_root, "**", "*.java"), recursive=True):
+                  if os.path.basename(jf) == "MainActivity.java":
+                      with open(jf, "r", encoding="utf-8") as f:
+                          jtxt = f.read()
+                      m_p = re.search(r'^\s*package\s+([a-zA-Z0-9_.]+)\s*;', jtxt, re.M)
+                      if m_p:
+                          main_activity_pkg = m_p.group(1).strip()
+                          main_activity_fqcn = main_activity_pkg + ".MainActivity"
+                          break
+
+          pkg = main_activity_pkg or r_pkg or app_pkg or "com.unitexams.app"
+          r_import_pkg = r_pkg or pkg
+          r_import_line = f"import {r_import_pkg}.R;\n" if r_import_pkg != pkg else ""
+          launch_fallback = f"{main_activity_fqcn}.class" if main_activity_fqcn else "UnitExamsWidgetProvider.class"
+          refresh_action = f"{pkg}.ACTION_REFRESH_SUNSET_WIDGET"
+
+          print(f"Detected package: {pkg} (R: {r_import_pkg}, MainActivity: {main_activity_fqcn})")
+
+          pkg_dir = os.path.join(java_root, *pkg.split("."))
+          os.makedirs(pkg_dir, exist_ok=True)
+          for sub in ("drawable", "layout", "xml", "values"):
+              os.makedirs(os.path.join(res_root, sub), exist_ok=True)
+
+          # 2. Write 4x2 Hero Widget Java Provider (Fixed ESSLCE + 2 Editable Custom Slots)
+          hero_java = f"""/* Copyright © 2026 Abebe Endalamaw (Joab). All Rights Reserved. */\n          package {pkg};
+
+          import android.app.PendingIntent;
+          import android.appwidget.AppWidgetManager;
+          import android.appwidget.AppWidgetProvider;
+          import android.content.ComponentName;
+          import android.content.Context;
+          import android.content.Intent;
+          import android.content.SharedPreferences;
+          import android.view.View;
+          import android.widget.RemoteViews;
+
+          import java.util.Calendar;
+          import java.util.TimeZone;
+          import java.util.Locale;
+
+          {r_import_line}
+          public class UnitExamsWidgetProvider extends AppWidgetProvider {{
+
+              public static final String ACTION_REFRESH = "{refresh_action}";
+              public static final String EXTRA_TARGET_HASH = "target_hash";
+
+              public static final String PREFS_NAME = "unitexams_widget_prefs";
+
+              // Editable Slot 1 (default ON: Model Exam)
+              public static final String KEY_SLOT1_NAME = "slot1_name";
+              public static final String KEY_SLOT1_YEAR = "slot1_year";
+              public static final String KEY_SLOT1_MONTH = "slot1_month"; // 0-indexed
+              public static final String KEY_SLOT1_DAY = "slot1_day";
+              public static final String DEFAULT_SLOT1_NAME = "Model Exam";
+              public static final int DEFAULT_SLOT1_YEAR = 2027;
+              public static final int DEFAULT_SLOT1_MONTH = Calendar.JANUARY;
+              public static final int DEFAULT_SLOT1_DAY = 11;
+
+              // Editable Slot 2 (optional, default OFF)
+              public static final String KEY_SLOT2_ENABLED = "slot2_enabled";
+              public static final String KEY_SLOT2_NAME = "slot2_name";
+              public static final String KEY_SLOT2_YEAR = "slot2_year";
+              public static final String KEY_SLOT2_MONTH = "slot2_month"; // 0-indexed
+              public static final String KEY_SLOT2_DAY = "slot2_day";
+              public static final String DEFAULT_SLOT2_NAME = "Mid Exam";
+              public static final int DEFAULT_SLOT2_YEAR = 2027;
+              public static final int DEFAULT_SLOT2_MONTH = Calendar.MARCH;
+              public static final int DEFAULT_SLOT2_DAY = 15;
+
+              // FIXED National Exam (ESSLCE 2019): 2027-06-21 (ሰኔ 14, 2019 ዓ.ም.)
+              public static final int ESSLCE_YEAR = 2027;
+              public static final int ESSLCE_MONTH = Calendar.JUNE;
+              public static final int ESSLCE_DAY = 21;
+
+              public static final int PLAN_TOTAL_DAYS = 21;
+
+              private static final String[] GREG_MONTHS = {{
+                  "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+                  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+              }};
+
+              private static final String[] ETH_MONTHS = {{
+                  "መስከረም", "ጥቅምት", "ኅዳር", "ታህሳስ", "ጥር", "የካቲት",
+                  "መጋቢት", "ሚያዝያ", "ግንቦት", "ሰኔ", "ሐምሌ", "ነሐሴ", "ጳጉሜ"
+              }};
+
+              @Override
+              public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {{
+                  for (int appWidgetId : appWidgetIds) {{
+                      updateWidget(context, appWidgetManager, appWidgetId);
+                  }}
+              }}
+
+              @Override
+              public void onReceive(Context context, Intent intent) {{
+                  super.onReceive(context, intent);
+                  String action = intent != null ? intent.getAction() : null;
+                  if (ACTION_REFRESH.equals(action)
+                          || AppWidgetManager.ACTION_APPWIDGET_UPDATE.equals(action)
+                          || Intent.ACTION_DATE_CHANGED.equals(action)
+                          || Intent.ACTION_TIME_CHANGED.equals(action)
+                          || Intent.ACTION_TIMEZONE_CHANGED.equals(action)) {{
+                      updateAllWidgets(context);
+                  }}
+              }}
+
+              public static void updateAllWidgets(Context context) {{
+                  AppWidgetManager manager = AppWidgetManager.getInstance(context);
+                  ComponentName heroComp = new ComponentName(context, UnitExamsWidgetProvider.class);
+                  for (int id : manager.getAppWidgetIds(heroComp)) {{
+                      updateWidget(context, manager, id);
+                  }}
+                  ComponentName slimComp = new ComponentName(context, UnitExamsSlimWidgetProvider.class);
+                  for (int id : manager.getAppWidgetIds(slimComp)) {{
+                      UnitExamsSlimWidgetProvider.updateWidget(context, manager, id);
+                  }}
+                  DailyExamReminderReceiver.scheduleAll(context);
+              }}
+
+              public static String getSlot1Name(Context context) {{
+                  String s = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                          .getString(KEY_SLOT1_NAME, DEFAULT_SLOT1_NAME);
+                  return (s == null || s.trim().isEmpty()) ? DEFAULT_SLOT1_NAME : s.trim();
+              }}
+
+              public static int[] getSlot1Date(Context context) {{
+                  SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+                  return new int[]{{
+                      prefs.getInt(KEY_SLOT1_YEAR, DEFAULT_SLOT1_YEAR),
+                      prefs.getInt(KEY_SLOT1_MONTH, DEFAULT_SLOT1_MONTH),
+                      prefs.getInt(KEY_SLOT1_DAY, DEFAULT_SLOT1_DAY)
+                  }};
+              }}
+
+              public static boolean isSlot2Enabled(Context context) {{
+                  return context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                          .getBoolean(KEY_SLOT2_ENABLED, false);
+              }}
+
+              public static String getSlot2Name(Context context) {{
+                  String s = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                          .getString(KEY_SLOT2_NAME, DEFAULT_SLOT2_NAME);
+                  return (s == null || s.trim().isEmpty()) ? DEFAULT_SLOT2_NAME : s.trim();
+              }}
+
+              public static int[] getSlot2Date(Context context) {{
+                  SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+                  return new int[]{{
+                      prefs.getInt(KEY_SLOT2_YEAR, DEFAULT_SLOT2_YEAR),
+                      prefs.getInt(KEY_SLOT2_MONTH, DEFAULT_SLOT2_MONTH),
+                      prefs.getInt(KEY_SLOT2_DAY, DEFAULT_SLOT2_DAY)
+                  }};
+              }}
+
+              public static void saveSlots(Context context,
+                                           String s1Name, int s1y, int s1m, int s1d,
+                                           boolean s2Enabled, String s2Name, int s2y, int s2m, int s2d) {{
+                  String n1 = (s1Name == null || s1Name.trim().isEmpty()) ? DEFAULT_SLOT1_NAME : s1Name.trim();
+                  String n2 = (s2Name == null || s2Name.trim().isEmpty()) ? DEFAULT_SLOT2_NAME : s2Name.trim();
+                  context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                          .edit()
+                          .putString(KEY_SLOT1_NAME, n1)
+                          .putInt(KEY_SLOT1_YEAR, s1y)
+                          .putInt(KEY_SLOT1_MONTH, s1m)
+                          .putInt(KEY_SLOT1_DAY, s1d)
+                          .putBoolean(KEY_SLOT2_ENABLED, s2Enabled)
+                          .putString(KEY_SLOT2_NAME, n2)
+                          .putInt(KEY_SLOT2_YEAR, s2y)
+                          .putInt(KEY_SLOT2_MONTH, s2m)
+                          .putInt(KEY_SLOT2_DAY, s2d)
+                          .apply();
+              }}
+
+              public static void updateWidget(Context context, AppWidgetManager appWidgetManager, int appWidgetId) {{
+                  RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_unitexams);
+
+                  Calendar now = Calendar.getInstance(TimeZone.getTimeZone("Africa/Addis_Ababa"));
+                  String s1Name = getSlot1Name(context);
+                  int[] s1 = getSlot1Date(context);
+                  int s1Days = Math.max(0, computeDaysTo(now, s1[0], s1[1], s1[2]));
+
+                  int esslceDays = Math.max(0, computeDaysTo(now, ESSLCE_YEAR, ESSLCE_MONTH, ESSLCE_DAY));
+
+                  // Inclusive 1-indexed study day based on Slot 1: Dec 27, 2026 (15 days left) => Day 7 / 21 (33%)
+                  int currentDay = Math.max(1, Math.min(PLAN_TOTAL_DAYS, PLAN_TOTAL_DAYS - s1Days + 1));
+                  int percent = Math.round((currentDay * 100f) / PLAN_TOTAL_DAYS);
+
+                  views.setTextViewText(R.id.tv_today_date, formatDualShort(now.get(Calendar.YEAR), now.get(Calendar.MONTH), now.get(Calendar.DAY_OF_MONTH)));
+
+                  // Slot 1 (Editable)
+                  views.setTextViewText(R.id.tv_model_title, s1Name.toUpperCase(Locale.US) + " ✎");
+                  views.setTextViewText(R.id.tv_model_days, String.valueOf(s1Days));
+                  views.setTextViewText(R.id.tv_model_unit, s1Days == 1 ? "day" : "days");
+                  views.setTextViewText(R.id.tv_model_date_label, formatDualShort(s1[0], s1[1], s1[2]));
+
+                  // Fixed ESSLCE National Exam
+                  views.setTextViewText(R.id.tv_esslce_days, String.valueOf(esslceDays));
+                  views.setTextViewText(R.id.tv_esslce_unit, esslceDays == 1 ? "day" : "days");
+                  views.setTextViewText(R.id.tv_esslce_date_label, formatDualShort(ESSLCE_YEAR, ESSLCE_MONTH, ESSLCE_DAY));
+
+                  // Optional Slot 2 (only visible when toggled ON)
+                  PendingIntent cfgPi = createConfigIntent(context, appWidgetId, 150);
+                  if (isSlot2Enabled(context)) {{
+                      String s2Name = getSlot2Name(context);
+                      int[] s2 = getSlot2Date(context);
+                      int s2Days = Math.max(0, computeDaysTo(now, s2[0], s2[1], s2[2]));
+                      views.setViewVisibility(R.id.row_slot2, View.VISIBLE);
+                      views.setTextViewText(R.id.tv_slot2_label,
+                              s2Name + "  ·  " + formatDualShort(s2[0], s2[1], s2[2]));
+                      views.setTextViewText(R.id.tv_slot2_days, s2Days + (s2Days == 1 ? " day" : " days"));
+                      views.setOnClickPendingIntent(R.id.row_slot2, cfgPi);
+                  }} else {{
+                      views.setViewVisibility(R.id.row_slot2, View.GONE);
+                  }}
+
+                  views.setTextViewText(R.id.tv_plan_progress_text,
+                          String.format(Locale.US, "Day %d / %d · %d%%", currentDay, PLAN_TOTAL_DAYS, percent));
+                  views.setProgressBar(R.id.pb_study_plan, 100, percent, false);
+
+                  // Root opens app main hub
+                  views.setOnClickPendingIntent(R.id.widget_root, createLaunchIntent(context, "", 100));
+                  // Countdown cards open WidgetConfigActivity directly for 1-tap editing
+                  views.setOnClickPendingIntent(R.id.card_model, cfgPi);
+                  views.setOnClickPendingIntent(R.id.card_esslce, cfgPi);
+                  // Quick-launch pills open MainActivity sections
+                  views.setOnClickPendingIntent(R.id.btn_notes, createLaunchIntent(context, "#notes", 101));
+                  views.setOnClickPendingIntent(R.id.btn_exams, createLaunchIntent(context, "#exams", 102));
+                  views.setOnClickPendingIntent(R.id.btn_plan, createLaunchIntent(context, "#plan", 103));
+
+                  appWidgetManager.updateAppWidget(appWidgetId, views);
+              }}
+
+              static int computeDaysTo(Calendar now, int year, int month0, int day) {{
+                  Calendar startOfToday = (Calendar) now.clone();
+                  startOfToday.set(Calendar.HOUR_OF_DAY, 0);
+                  startOfToday.set(Calendar.MINUTE, 0);
+                  startOfToday.set(Calendar.SECOND, 0);
+                  startOfToday.set(Calendar.MILLISECOND, 0);
+
+                  Calendar target = Calendar.getInstance(now.getTimeZone());
+                  target.set(year, month0, day, 0, 0, 0);
+                  target.set(Calendar.MILLISECOND, 0);
+
+                  long diffMs = target.getTimeInMillis() - startOfToday.getTimeInMillis();
+                  return (int) Math.round(diffMs / 86400000.0);
+              }}
+
+              // Exact Gregorian -> Ethiopian conversion via Julian Day Number (works for ANY date)
+              public static int[] gregorianToEthiopian(int year, int month0, int day) {{
+                  int m = month0 + 1;
+                  int a = (14 - m) / 12;
+                  int yy = year + 4800 - a;
+                  int mm = m + 12 * a - 3;
+                  int jdn = day + (153 * mm + 2) / 5 + 365 * yy + yy / 4 - yy / 100 + yy / 400 - 32045;
+
+                  int r = (jdn - 1723856) % 1461;
+                  if (r < 0) r += 1461;
+                  int n = (r % 365) + 365 * (r / 1460);
+                  int ethYear = 4 * ((jdn - 1723856) / 1461) + (r / 365) - (r / 1460);
+                  int ethMonth = (n / 30) + 1;
+                  int ethDay = (n % 30) + 1;
+                  return new int[]{{ ethYear, ethMonth, ethDay }};
+              }}
+
+              public static String formatDualShort(int year, int month0, int day) {{
+                  int[] eth = gregorianToEthiopian(year, month0, day);
+                  String greg = GREG_MONTHS[month0] + " " + day;
+                  String ethName = ETH_MONTHS[Math.max(0, Math.min(12, eth[1] - 1))];
+                  return greg + " · " + ethName + " " + eth[2];
+              }}
+
+              public static String formatDualFull(int year, int month0, int day) {{
+                  int[] eth = gregorianToEthiopian(year, month0, day);
+                  String greg = GREG_MONTHS[month0] + " " + day + ", " + year;
+                  String ethName = ETH_MONTHS[Math.max(0, Math.min(12, eth[1] - 1))];
+                  return greg + "  (" + ethName + " " + eth[2] + ", " + eth[0] + " ዓ.ም.)";
+              }}
+
+              static PendingIntent createConfigIntent(Context context, int appWidgetId, int requestCode) {{
+                  Intent cfg = new Intent(context, WidgetConfigActivity.class);
+                  cfg.setAction(AppWidgetManager.ACTION_APPWIDGET_CONFIGURE);
+                  cfg.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId);
+                  cfg.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                  return PendingIntent.getActivity(
+                          context,
+                          requestCode + (appWidgetId % 50),
+                          cfg,
+                          PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+                  );
+              }}
+
+              static PendingIntent createLaunchIntent(Context context, String hash, int requestCode) {{
+                  Intent launch = context.getPackageManager().getLaunchIntentForPackage(context.getPackageName());
+                  if (launch == null) {{
+                      launch = new Intent(context, {launch_fallback});
+                  }}
+                  launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                  if (hash != null && !hash.isEmpty()) {{
+                      launch.putExtra(EXTRA_TARGET_HASH, hash);
+                  }}
+                  return PendingIntent.getActivity(
+                          context,
+                          requestCode,
+                          launch,
+                          PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+                  );
+              }}
+          }}
+          """
+
+          # 3. Write 4x1 Slim Pill Widget Java Provider
+          slim_java = f"""package {pkg};
+
+          import android.app.PendingIntent;
+          import android.appwidget.AppWidgetManager;
+          import android.appwidget.AppWidgetProvider;
+          import android.content.Context;
+          import android.content.Intent;
+          import android.widget.RemoteViews;
+
+          import java.util.Calendar;
+          import java.util.TimeZone;
+          import java.util.Locale;
+
+          {r_import_line}
+          public class UnitExamsSlimWidgetProvider extends AppWidgetProvider {{
+
+              @Override
+              public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {{
+                  for (int appWidgetId : appWidgetIds) {{
+                      updateWidget(context, appWidgetManager, appWidgetId);
+                  }}
+              }}
+
+              @Override
+              public void onReceive(Context context, Intent intent) {{
+                  super.onReceive(context, intent);
+                  String action = intent != null ? intent.getAction() : null;
+                  if (AppWidgetManager.ACTION_APPWIDGET_UPDATE.equals(action)
+                          || Intent.ACTION_DATE_CHANGED.equals(action)
+                          || Intent.ACTION_TIME_CHANGED.equals(action)
+                          || Intent.ACTION_TIMEZONE_CHANGED.equals(action)) {{
+                      UnitExamsWidgetProvider.updateAllWidgets(context);
+                  }}
+              }}
+
+              public static void updateWidget(Context context, AppWidgetManager appWidgetManager, int appWidgetId) {{
+                  RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_unitexams_slim);
+
+                  Calendar now = Calendar.getInstance(TimeZone.getTimeZone("Africa/Addis_Ababa"));
+                  String s1Name = UnitExamsWidgetProvider.getSlot1Name(context);
+                  int[] s1 = UnitExamsWidgetProvider.getSlot1Date(context);
+                  int s1Days = Math.max(0, UnitExamsWidgetProvider.computeDaysTo(now, s1[0], s1[1], s1[2]));
+                  int esslceDays = Math.max(0, UnitExamsWidgetProvider.computeDaysTo(
+                          now, UnitExamsWidgetProvider.ESSLCE_YEAR,
+                          UnitExamsWidgetProvider.ESSLCE_MONTH,
+                          UnitExamsWidgetProvider.ESSLCE_DAY));
+
+                  int currentDay = Math.max(1, Math.min(UnitExamsWidgetProvider.PLAN_TOTAL_DAYS,
+                          UnitExamsWidgetProvider.PLAN_TOTAL_DAYS - s1Days + 1));
+                  int percent = Math.round((currentDay * 100f) / UnitExamsWidgetProvider.PLAN_TOTAL_DAYS);
+
+                  views.setTextViewText(R.id.tv_slim_days, s1Days + "d");
+                  views.setTextViewText(R.id.tv_slim_title, s1Name + " · " + UnitExamsWidgetProvider.formatDualShort(s1[0], s1[1], s1[2]));
+                  views.setTextViewText(R.id.tv_slim_sub,
+                          String.format(Locale.US, "ESSLCE %dd · %s · %d%%",
+                                  esslceDays,
+                                  UnitExamsWidgetProvider.formatDualShort(now.get(Calendar.YEAR), now.get(Calendar.MONTH), now.get(Calendar.DAY_OF_MONTH)),
+                                  percent));
+
+                  // Badge opens WidgetConfigActivity for 1-tap editing
+                  PendingIntent cfgPi = UnitExamsWidgetProvider.createConfigIntent(context, appWidgetId, 250);
+                  views.setOnClickPendingIntent(R.id.tv_slim_days, cfgPi);
+                  // Body opens app main hub
+                  views.setOnClickPendingIntent(R.id.widget_slim_root,
+                          UnitExamsWidgetProvider.createLaunchIntent(context, "", 200));
+                  // Quick icons open Notes & Exams
+                  views.setOnClickPendingIntent(R.id.btn_slim_notes,
+                          UnitExamsWidgetProvider.createLaunchIntent(context, "#notes", 201));
+                  views.setOnClickPendingIntent(R.id.btn_slim_exams,
+                          UnitExamsWidgetProvider.createLaunchIntent(context, "#exams", 202));
+
+                  appWidgetManager.updateAppWidget(appWidgetId, views);
+              }}
+          }}
+          """
+
+          # 4. Write pure Android SDK WidgetConfigActivity (Fixed ESSLCE + 2 Editable Custom Slots)
+          config_java = f"""/* Copyright © 2026 Abebe Endalamaw (Joab). All Rights Reserved. */\n          package {pkg};
+
+          import android.app.Activity;
+          import android.app.DatePickerDialog;
+          import android.appwidget.AppWidgetManager;
+          import android.content.Intent;
+          import android.graphics.Color;
+          import android.graphics.Typeface;
+          import android.graphics.drawable.GradientDrawable;
+          import android.os.Bundle;
+          import android.text.InputType;
+          import android.util.TypedValue;
+          import android.view.Gravity;
+          import android.view.View;
+          import android.view.ViewGroup;
+          import android.widget.Button;
+          import android.widget.CompoundButton;
+          import android.widget.EditText;
+          import android.widget.LinearLayout;
+          import android.widget.ScrollView;
+          import android.widget.Switch;
+          import android.widget.TextView;
+
+          import java.util.Calendar;
+          import java.util.TimeZone;
+
+          public class WidgetConfigActivity extends Activity {{
+
+              private int appWidgetId = AppWidgetManager.INVALID_APPWIDGET_ID;
+              private int s1Year, s1Month, s1Day;
+              private boolean s2Enabled;
+              private int s2Year, s2Month, s2Day;
+
+              private EditText etSlot1Name;
+              private TextView tvSlot1Date;
+              private Switch swSlot2;
+              private LinearLayout slot2Fields;
+              private EditText etSlot2Name;
+              private TextView tvSlot2Date;
+
+              @Override
+              protected void onCreate(Bundle savedInstanceState) {{
+                  super.onCreate(savedInstanceState);
+                  setResult(RESULT_CANCELED);
+
+                  Intent intent = getIntent();
+                  if (intent != null && intent.getExtras() != null) {{
+                      appWidgetId = intent.getExtras().getInt(
+                              AppWidgetManager.EXTRA_APPWIDGET_ID,
+                              AppWidgetManager.INVALID_APPWIDGET_ID
+                      );
+                  }}
+
+                  int[] d1 = UnitExamsWidgetProvider.getSlot1Date(this);
+                  s1Year = d1[0];
+                  s1Month = d1[1];
+                  s1Day = d1[2];
+
+                  s2Enabled = UnitExamsWidgetProvider.isSlot2Enabled(this);
+                  int[] d2 = UnitExamsWidgetProvider.getSlot2Date(this);
+                  s2Year = d2[0];
+                  s2Month = d2[1];
+                  s2Day = d2[2];
+
+                  setContentView(buildUi());
+                  refreshLabels();
+              }}
+
+              private int dp(int v) {{
+                  return (int) TypedValue.applyDimension(
+                          TypedValue.COMPLEX_UNIT_DIP, v, getResources().getDisplayMetrics());
+              }}
+
+              private GradientDrawable roundBox(int fillColor, int strokeColor, int strokeDp, int radiusDp) {{
+                  GradientDrawable gd = new GradientDrawable();
+                  gd.setShape(GradientDrawable.RECTANGLE);
+                  gd.setColor(fillColor);
+                  gd.setCornerRadius(dp(radiusDp));
+                  if (strokeDp > 0) {{
+                      gd.setStroke(dp(strokeDp), strokeColor);
+                  }}
+                  return gd;
+              }}
+
+              private EditText makeInput(String value, String hint) {{
+                  EditText et = new EditText(this);
+                  et.setText(value);
+                  et.setHint(hint);
+                  et.setHintTextColor(Color.parseColor("#66D6E0EA"));
+                  et.setTextColor(Color.parseColor("#FFF5EF"));
+                  et.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f);
+                  et.setSingleLine(true);
+                  et.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_WORDS);
+                  et.setBackground(roundBox(Color.parseColor("#1A0A121C"), Color.parseColor("#40FF9366"), 1, 10));
+                  et.setPadding(dp(12), dp(8), dp(12), dp(8));
+                  return et;
+              }}
+
+              private View buildUi() {{
+                  ScrollView scroll = new ScrollView(this);
+                  scroll.setFillViewport(true);
+                  scroll.setBackgroundColor(Color.parseColor("#070D15"));
+
+                  LinearLayout root = new LinearLayout(this);
+                  root.setOrientation(LinearLayout.VERTICAL);
+                  root.setGravity(Gravity.CENTER_VERTICAL);
+                  root.setPadding(dp(18), dp(24), dp(18), dp(24));
+                  scroll.addView(root);
+
+                  LinearLayout card = new LinearLayout(this);
+                  card.setOrientation(LinearLayout.VERTICAL);
+                  card.setBackground(roundBox(Color.parseColor("#0E1826"), Color.parseColor("#55FF9366"), 1, 24));
+                  card.setPadding(dp(18), dp(20), dp(18), dp(20));
+                  root.addView(card, new LinearLayout.LayoutParams(
+                          ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+                  TextView eyebrow = new TextView(this);
+                  eyebrow.setText("UNITEXAMS · SUNSET WIDGET");
+                  eyebrow.setTextColor(Color.parseColor("#FFAB78"));
+                  eyebrow.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10.5f);
+                  eyebrow.setTypeface(Typeface.DEFAULT_BOLD);
+                  card.addView(eyebrow);
+
+                  TextView title = new TextView(this);
+                  title.setText("Custom Countdowns");
+                  title.setTextColor(Color.parseColor("#FFF5EF"));
+                  title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 21);
+                  title.setTypeface(Typeface.DEFAULT_BOLD);
+                  title.setPadding(0, dp(4), 0, dp(4));
+                  card.addView(title);
+
+                  TextView sub = new TextView(this);
+                  sub.setText("National Exam stays fixed. Customize up to 2 exams below.");
+                  sub.setTextColor(Color.parseColor("#A8D6E0EA"));
+                  sub.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
+                  sub.setPadding(0, 0, 0, dp(14));
+                  card.addView(sub);
+
+                  // FIXED National Exam reference card
+                  LinearLayout fixedBox = new LinearLayout(this);
+                  fixedBox.setOrientation(LinearLayout.VERTICAL);
+                  fixedBox.setBackground(roundBox(Color.parseColor("#18152F3D"), Color.parseColor("#4476B8C8"), 1, 14));
+                  fixedBox.setPadding(dp(13), dp(10), dp(13), dp(10));
+                  TextView fixedLbl = new TextView(this);
+                  fixedLbl.setText("NATIONAL EXAM (ESSLCE 2019) · FIXED");
+                  fixedLbl.setTextColor(Color.parseColor("#8FD0DE"));
+                  fixedLbl.setTextSize(TypedValue.COMPLEX_UNIT_SP, 9.5f);
+                  fixedLbl.setTypeface(Typeface.DEFAULT_BOLD);
+                  fixedBox.addView(fixedLbl);
+                  TextView fixedVal = new TextView(this);
+                  int eLeft = Math.max(0, UnitExamsWidgetProvider.computeDaysTo(
+                          Calendar.getInstance(TimeZone.getTimeZone("Africa/Addis_Ababa")),
+                          UnitExamsWidgetProvider.ESSLCE_YEAR,
+                          UnitExamsWidgetProvider.ESSLCE_MONTH,
+                          UnitExamsWidgetProvider.ESSLCE_DAY));
+                  fixedVal.setText(UnitExamsWidgetProvider.formatDualFull(
+                          UnitExamsWidgetProvider.ESSLCE_YEAR,
+                          UnitExamsWidgetProvider.ESSLCE_MONTH,
+                          UnitExamsWidgetProvider.ESSLCE_DAY) + "  ·  " + eLeft + "d");
+                  fixedVal.setTextColor(Color.parseColor("#E6F4F7"));
+                  fixedVal.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
+                  fixedVal.setPadding(0, dp(3), 0, 0);
+                  fixedBox.addView(fixedVal);
+                  card.addView(fixedBox, new LinearLayout.LayoutParams(
+                          ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+                  // Editable Slot 1
+                  LinearLayout s1Box = new LinearLayout(this);
+                  s1Box.setOrientation(LinearLayout.VERTICAL);
+                  s1Box.setBackground(roundBox(Color.parseColor("#14FFFFFF"), Color.parseColor("#38FF9366"), 1, 14));
+                  s1Box.setPadding(dp(13), dp(11), dp(13), dp(11));
+                  LinearLayout.LayoutParams s1Lp = new LinearLayout.LayoutParams(
+                          ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                  s1Lp.topMargin = dp(12);
+                  TextView s1Lbl = new TextView(this);
+                  s1Lbl.setText("COUNTDOWN 1 (MAIN)");
+                  s1Lbl.setTextColor(Color.parseColor("#F58457"));
+                  s1Lbl.setTextSize(TypedValue.COMPLEX_UNIT_SP, 9.5f);
+                  s1Lbl.setTypeface(Typeface.DEFAULT_BOLD);
+                  s1Box.addView(s1Lbl);
+                  etSlot1Name = makeInput(UnitExamsWidgetProvider.getSlot1Name(this), "Exam name (e.g. Model Exam)");
+                  LinearLayout.LayoutParams inLp1 = new LinearLayout.LayoutParams(
+                          ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                  inLp1.topMargin = dp(6);
+                  s1Box.addView(etSlot1Name, inLp1);
+
+                  tvSlot1Date = new TextView(this);
+                  tvSlot1Date.setTextColor(Color.parseColor("#FFF5EF"));
+                  tvSlot1Date.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
+                  tvSlot1Date.setTypeface(Typeface.DEFAULT_BOLD);
+                  tvSlot1Date.setBackground(roundBox(Color.parseColor("#22E85D3F"), Color.parseColor("#55FF9366"), 1, 10));
+                  tvSlot1Date.setPadding(dp(12), dp(9), dp(12), dp(9));
+                  tvSlot1Date.setOnClickListener(new View.OnClickListener() {{
+                      @Override
+                      public void onClick(View v) {{
+                          openPicker(s1Year, s1Month, s1Day, true);
+                      }}
+                  }});
+                  LinearLayout.LayoutParams d1Lp = new LinearLayout.LayoutParams(
+                          ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                  d1Lp.topMargin = dp(8);
+                  s1Box.addView(tvSlot1Date, d1Lp);
+                  card.addView(s1Box, s1Lp);
+
+                  // Optional Editable Slot 2
+                  LinearLayout s2Box = new LinearLayout(this);
+                  s2Box.setOrientation(LinearLayout.VERTICAL);
+                  s2Box.setBackground(roundBox(Color.parseColor("#12FFFFFF"), Color.parseColor("#30FF9366"), 1, 14));
+                  s2Box.setPadding(dp(13), dp(11), dp(13), dp(11));
+                  LinearLayout.LayoutParams s2Lp = new LinearLayout.LayoutParams(
+                          ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                  s2Lp.topMargin = dp(10);
+
+                  swSlot2 = new Switch(this);
+                  swSlot2.setText("Show 2nd Custom Countdown");
+                  swSlot2.setTextColor(Color.parseColor("#FFF5EF"));
+                  swSlot2.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
+                  swSlot2.setTypeface(Typeface.DEFAULT_BOLD);
+                  swSlot2.setChecked(s2Enabled);
+                  s2Box.addView(swSlot2);
+
+                  slot2Fields = new LinearLayout(this);
+                  slot2Fields.setOrientation(LinearLayout.VERTICAL);
+                  slot2Fields.setVisibility(s2Enabled ? View.VISIBLE : View.GONE);
+                  etSlot2Name = makeInput(UnitExamsWidgetProvider.getSlot2Name(this), "Exam name (e.g. Mid Exam)");
+                  LinearLayout.LayoutParams inLp2 = new LinearLayout.LayoutParams(
+                          ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                  inLp2.topMargin = dp(8);
+                  slot2Fields.addView(etSlot2Name, inLp2);
+
+                  tvSlot2Date = new TextView(this);
+                  tvSlot2Date.setTextColor(Color.parseColor("#FFF5EF"));
+                  tvSlot2Date.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
+                  tvSlot2Date.setTypeface(Typeface.DEFAULT_BOLD);
+                  tvSlot2Date.setBackground(roundBox(Color.parseColor("#22E85D3F"), Color.parseColor("#55FF9366"), 1, 10));
+                  tvSlot2Date.setPadding(dp(12), dp(9), dp(12), dp(9));
+                  tvSlot2Date.setOnClickListener(new View.OnClickListener() {{
+                      @Override
+                      public void onClick(View v) {{
+                          openPicker(s2Year, s2Month, s2Day, false);
+                      }}
+                  }});
+                  LinearLayout.LayoutParams d2Lp = new LinearLayout.LayoutParams(
+                          ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                  d2Lp.topMargin = dp(8);
+                  slot2Fields.addView(tvSlot2Date, d2Lp);
+                  s2Box.addView(slot2Fields);
+
+                  swSlot2.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {{
+                      @Override
+                      public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {{
+                          s2Enabled = isChecked;
+                          slot2Fields.setVisibility(isChecked ? View.VISIBLE : View.GONE);
+                      }}
+                  }});
+                  card.addView(s2Box, s2Lp);
+
+                  // Save & Update Button
+                  Button btnSave = new Button(this);
+                  btnSave.setText("Save & Update Widget");
+                  btnSave.setAllCaps(false);
+                  btnSave.setTextColor(Color.WHITE);
+                  btnSave.setTypeface(Typeface.DEFAULT_BOLD);
+                  btnSave.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14.5f);
+                  GradientDrawable saveBg = new GradientDrawable(
+                          GradientDrawable.Orientation.TL_BR,
+                          new int[]{{ Color.parseColor("#E85D3F"), Color.parseColor("#F58457") }});
+                  saveBg.setCornerRadius(dp(14));
+                  btnSave.setBackground(saveBg);
+                  LinearLayout.LayoutParams saveLp = new LinearLayout.LayoutParams(
+                          ViewGroup.LayoutParams.MATCH_PARENT, dp(46));
+                  saveLp.topMargin = dp(18);
+                  btnSave.setOnClickListener(new View.OnClickListener() {{
+                      @Override
+                      public void onClick(View v) {{
+                          UnitExamsWidgetProvider.saveSlots(
+                                  WidgetConfigActivity.this,
+                                  etSlot1Name.getText().toString(), s1Year, s1Month, s1Day,
+                                  s2Enabled, etSlot2Name.getText().toString(), s2Year, s2Month, s2Day
+                          );
+                          UnitExamsWidgetProvider.updateAllWidgets(WidgetConfigActivity.this);
+                          if (appWidgetId != AppWidgetManager.INVALID_APPWIDGET_ID) {{
+                              Intent result = new Intent();
+                              result.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId);
+                              setResult(RESULT_OK, result);
+                          }} else {{
+                              setResult(RESULT_OK);
+                          }}
+                          finish();
+                      }}
+                  }});
+                  card.addView(btnSave, saveLp);
+
+                  // Reset Defaults Button
+                  Button btnReset = new Button(this);
+                  btnReset.setText("Reset Defaults (Model Exam · Jan 11, 2027)");
+                  btnReset.setAllCaps(false);
+                  btnReset.setTextColor(Color.parseColor("#FFAB78"));
+                  btnReset.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
+                  btnReset.setBackground(roundBox(Color.parseColor("#12FFFFFF"), Color.parseColor("#38FF9366"), 1, 14));
+                  LinearLayout.LayoutParams resetLp = new LinearLayout.LayoutParams(
+                          ViewGroup.LayoutParams.MATCH_PARENT, dp(40));
+                  resetLp.topMargin = dp(9);
+                  btnReset.setOnClickListener(new View.OnClickListener() {{
+                      @Override
+                      public void onClick(View v) {{
+                          etSlot1Name.setText(UnitExamsWidgetProvider.DEFAULT_SLOT1_NAME);
+                          s1Year = UnitExamsWidgetProvider.DEFAULT_SLOT1_YEAR;
+                          s1Month = UnitExamsWidgetProvider.DEFAULT_SLOT1_MONTH;
+                          s1Day = UnitExamsWidgetProvider.DEFAULT_SLOT1_DAY;
+                          s2Enabled = false;
+                          swSlot2.setChecked(false);
+                          etSlot2Name.setText(UnitExamsWidgetProvider.DEFAULT_SLOT2_NAME);
+                          s2Year = UnitExamsWidgetProvider.DEFAULT_SLOT2_YEAR;
+                          s2Month = UnitExamsWidgetProvider.DEFAULT_SLOT2_MONTH;
+                          s2Day = UnitExamsWidgetProvider.DEFAULT_SLOT2_DAY;
+                          slot2Fields.setVisibility(View.GONE);
+                          refreshLabels();
+                      }}
+                  }});
+                  card.addView(btnReset, resetLp);
+
+                  return scroll;
+              }}
+
+              private void openPicker(int year, int month0, int day, final boolean isSlot1) {{
+                  DatePickerDialog dlg = new DatePickerDialog(
+                          this,
+                          new DatePickerDialog.OnDateSetListener() {{
+                              @Override
+                              public void onDateSet(android.widget.DatePicker view, int y, int m, int d) {{
+                                  if (isSlot1) {{
+                                      s1Year = y;
+                                      s1Month = m;
+                                      s1Day = d;
+                                  }} else {{
+                                      s2Year = y;
+                                      s2Month = m;
+                                      s2Day = d;
+                                  }}
+                                  refreshLabels();
+                              }}
+                          }},
+                          year, month0, day
+                  );
+                  dlg.show();
+              }}
+
+              private void refreshLabels() {{
+                  Calendar now = Calendar.getInstance(TimeZone.getTimeZone("Africa/Addis_Ababa"));
+                  int d1 = Math.max(0, UnitExamsWidgetProvider.computeDaysTo(now, s1Year, s1Month, s1Day));
+                  int d2 = Math.max(0, UnitExamsWidgetProvider.computeDaysTo(now, s2Year, s2Month, s2Day));
+                  tvSlot1Date.setText(UnitExamsWidgetProvider.formatDualFull(s1Year, s1Month, s1Day)
+                          + "  ·  " + d1 + "d  ✎");
+                  tvSlot2Date.setText(UnitExamsWidgetProvider.formatDualFull(s2Year, s2Month, s2Day)
+                          + "  ·  " + d2 + "d  ✎");
+              }}
+          }}
+          """
+
+          def write_clean(path, content, strip_indent=10):
+              lines = [ln[strip_indent:] if ln.startswith(" " * strip_indent) else ln for ln in content.splitlines()]
+              with open(path, "w", encoding="utf-8") as f:
+                  f.write("\n".join(lines).strip() + "\n")
+
+          write_clean(os.path.join(pkg_dir, "UnitExamsWidgetProvider.java"), hero_java)
+          write_clean(os.path.join(pkg_dir, "UnitExamsSlimWidgetProvider.java"), slim_java)
+          write_clean(os.path.join(pkg_dir, "WidgetConfigActivity.java"), config_java)
+
+          # Write DailyExamReminderReceiver.java (Professional 4-Touch Daily Rhythm: 06:00, 17:00, 19:30, 21:30 EAT)
+          reminder_action = f"{pkg}.ACTION_DAILY_EXAM_REMINDER"
+          reminder_java = f"""/* Copyright © 2026 Developed by Abebe Endalamaw (Joab) · All Rights Reserved. */
+          package {pkg};
+
+          import android.app.AlarmManager;
+          import android.app.Notification;
+          import android.app.NotificationChannel;
+          import android.app.NotificationManager;
+          import android.app.PendingIntent;
+          import android.content.BroadcastReceiver;
+          import android.content.Context;
+          import android.content.Intent;
+          import android.content.pm.PackageManager;
+          import android.os.Build;
+
+          import java.util.ArrayList;
+          import java.util.Calendar;
+          import java.util.List;
+          import java.util.Locale;
+          import java.util.TimeZone;
+
+          public class DailyExamReminderReceiver extends BroadcastReceiver {{
+
+              public static final String ACTION_REMIND = "{reminder_action}";
+              public static final String EXTRA_SLOT_INDEX = "slot_index";
+
+              // Separate Android NotificationChannels so students can mute any single category in Settings
+              public static final String CHANNEL_STUDY_PLAN = "unitexams_study_plan";
+              public static final String CHANNEL_TASKS = "unitexams_tasks";
+              public static final String CHANNEL_DAILY_EXAM = "unitexams_daily_exam";
+              public static final String CHANNEL_EVENING_WRAPUP = "unitexams_evening_wrapup";
+
+              // Professional low-noise 4-touch daily rhythm in Africa/Addis_Ababa (EAT, UTC+3):
+              // 0: 06:00 (ጠዋት 12:00)  — Morning Study Plan preview
+              // 1: 17:00 (ከሰዓት 11:00) — Smart Tasks & Deadlines check (quiet if none due)
+              // 2: 19:30 (ምሽት 1:30)   — Focused Evening Study + Daily Exam (10 Qs) nudge
+              // 3: 21:30 (ምሽት 3:30)   — Calm Day Wrap-Up & Tomorrow Prep (IMPORTANCE_LOW)
+              private static final int[] HOURS   = {{ 6, 17, 19, 21 }};
+              private static final int[] MINUTES = {{ 0,  0, 30, 30 }};
+              private static final int REQ_BASE = 4100;
+
+              // Embedded 21-Day Plan (Days 1–21, 2026-12-21 to 2027-01-10)
+              private static final String[] PLAN_21 = {{
+                  "Physics G9 U7/1–2/6 · SAT S01–S03 · English E01–E03 (4.5h)",
+                  "Chemistry G9 U1–5 · English E04–E06 · SAT S04–S06 (4.5h)",
+                  "Math G9 U1–9 · SAT S07–S09 · English E07–E09 (5h)",
+                  "Biology G9 U1–6 · English E10–E12 · SAT S10–S12 (4.5h)",
+                  "Physics G9 U3–5 + G10 U1 · SAT S13–S15 · English E13–E15 (4.5h)",
+                  "Chemistry G10 U1–4 · English E16–E18 · SAT S16–S18 (4.5h)",
+                  "Math G10 U1–7 · Biology G10 U1–6 · English E19–E21 (5h)",
+                  "Physics G10 U2–6 · SAT S19–S21 · English E22–E24 (4.5h)",
+                  "Chemistry G10 U5–6 + G11 U1–3 · English E25–E27 · SAT S22–S24 (4.5h)",
+                  "Math G11 U1–8 · SAT S25–S27 · English E28–E30 (5h)",
+                  "Biology G11 U1–6 · English 2016 E.C. #1 · SAT S28–S30 (4.5h)",
+                  "Physics G11 U1–7 · SAT 2015 E.C. #1 (4.5h)",
+                  "Chemistry G11 U4–6 + G12 U1 · English 2015 E.C. #2 (4.5h)",
+                  "Math G12 U1–5 · Biology G12 U1–6 (5h)",
+                  "Physics G12 U1–5 · SAT 2016–2017 E.C. #2 (4.5h)",
+                  "Chemistry G12 U2–5 · English 2017 E.C. #3 (4.5h)",
+                  "Math Full Past Paper · SAT 2018 E.C. #3 (4.5h)",
+                  "Biology Full Past Paper · English 2014 E.C. Trap Drill (4h)",
+                  "Physics Full Past Paper · SAT S01–S30 Trap Drill (4h)",
+                  "Chemistry Full Past Paper · English E01–E30 Final Set (4h)",
+                  "Math Formulas & 10 MCQs · Biology Diagrams & 15 MCQs (2h)"
+              }};
+
+              @Override
+              public void onReceive(Context context, Intent intent) {{
+                  String action = intent != null ? intent.getAction() : null;
+                  if (Intent.ACTION_BOOT_COMPLETED.equals(action)
+                          || Intent.ACTION_MY_PACKAGE_REPLACED.equals(action)
+                          || Intent.ACTION_TIME_CHANGED.equals(action)
+                          || Intent.ACTION_TIMEZONE_CHANGED.equals(action)) {{
+                      scheduleAll(context);
+                      return;
+                  }}
+
+                  int slot = intent != null ? intent.getIntExtra(EXTRA_SLOT_INDEX, -1) : -1;
+                  if (slot >= 0 && slot < HOURS.length) {{
+                      showNotification(context, slot);
+                      scheduleSlot(context, slot, true);
+                  }} else {{
+                      scheduleAll(context);
+                  }}
+              }}
+
+              public static void scheduleAll(Context context) {{
+                  ensureChannels(context);
+                  cancelLegacyFifthAlarm(context);
+                  for (int i = 0; i < HOURS.length; i++) {{
+                      scheduleSlot(context, i, false);
+                  }}
+              }}
+
+              private static void cancelLegacyFifthAlarm(Context context) {{
+                  AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+                  if (am == null) return;
+                  Intent oldIntent = new Intent(context, DailyExamReminderReceiver.class);
+                  oldIntent.setAction(ACTION_REMIND);
+                  PendingIntent oldPi = PendingIntent.getBroadcast(
+                          context,
+                          REQ_BASE + 4,
+                          oldIntent,
+                          PendingIntent.FLAG_NO_CREATE | PendingIntent.FLAG_IMMUTABLE
+                  );
+                  if (oldPi != null) {{
+                      am.cancel(oldPi);
+                      oldPi.cancel();
+                  }}
+              }}
+
+              private static void scheduleSlot(Context context, int slotIndex, boolean forceTomorrow) {{
+                  AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+                  if (am == null) return;
+
+                  TimeZone eat = TimeZone.getTimeZone("Africa/Addis_Ababa");
+                  Calendar now = Calendar.getInstance(eat);
+                  Calendar next = Calendar.getInstance(eat);
+                  next.set(Calendar.HOUR_OF_DAY, HOURS[slotIndex]);
+                  next.set(Calendar.MINUTE, MINUTES[slotIndex]);
+                  next.set(Calendar.SECOND, 0);
+                  next.set(Calendar.MILLISECOND, 0);
+
+                  if (forceTomorrow || !next.after(now)) {{
+                      next.add(Calendar.DAY_OF_MONTH, 1);
+                  }}
+
+                  Intent i = new Intent(context, DailyExamReminderReceiver.class);
+                  i.setAction(ACTION_REMIND);
+                  i.putExtra(EXTRA_SLOT_INDEX, slotIndex);
+                  PendingIntent pi = PendingIntent.getBroadcast(
+                          context,
+                          REQ_BASE + slotIndex,
+                          i,
+                          PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+                  );
+
+                  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {{
+                      am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, next.getTimeInMillis(), pi);
+                  }} else {{
+                      am.set(AlarmManager.RTC_WAKEUP, next.getTimeInMillis(), pi);
+                  }}
+              }}
+
+              private static void ensureChannels(Context context) {{
+                  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {{
+                      NotificationManager nm = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+                      if (nm == null) return;
+
+                      NotificationChannel chPlan = new NotificationChannel(
+                              CHANNEL_STUDY_PLAN,
+                              "Morning Study Plan · የጠዋት ጥናት",
+                              NotificationManager.IMPORTANCE_DEFAULT
+                      );
+                      chPlan.setDescription("Daily 06:00 EAT morning study schedule preview.");
+                      nm.createNotificationChannel(chPlan);
+
+                      NotificationChannel chTasks = new NotificationChannel(
+                              CHANNEL_TASKS,
+                              "Tasks & Deadlines · የዕለት ተግባራት",
+                              NotificationManager.IMPORTANCE_DEFAULT
+                      );
+                      chTasks.setDescription("Daily 17:00 EAT check-in (notifies only when tasks are due).");
+                      nm.createNotificationChannel(chTasks);
+
+                      NotificationChannel chExam = new NotificationChannel(
+                              CHANNEL_DAILY_EXAM,
+                              "Evening Study & Daily Exam · የምሽት ጥናት እና ፈተና",
+                              NotificationManager.IMPORTANCE_DEFAULT
+                      );
+                      chExam.setDescription("Daily 19:30 EAT focused evening study and 10-question exam reminder.");
+                      nm.createNotificationChannel(chExam);
+
+                      NotificationChannel chWrap = new NotificationChannel(
+                              CHANNEL_EVENING_WRAPUP,
+                              "Day Wrap-Up · የቀኑ ማጠቃለያ",
+                              NotificationManager.IMPORTANCE_LOW
+                      );
+                      chWrap.setDescription("Quiet 21:30 EAT day wrap-up and tomorrow preview.");
+                      nm.createNotificationChannel(chWrap);
+                  }}
+              }}
+
+              private static String getChannelForSlot(int slotIndex) {{
+                  if (slotIndex == 0) return CHANNEL_STUDY_PLAN;
+                  if (slotIndex == 1) return CHANNEL_TASKS;
+                  if (slotIndex == 2) return CHANNEL_DAILY_EXAM;
+                  return CHANNEL_EVENING_WRAPUP;
+              }}
+
+              private static String formatIsoDate(Calendar cal) {{
+                  return String.format(Locale.US, "%04d-%02d-%02d",
+                          cal.get(Calendar.YEAR),
+                          cal.get(Calendar.MONTH) + 1,
+                          cal.get(Calendar.DAY_OF_MONTH));
+              }}
+
+              private static int getPlanDayNumber(Calendar todayEat) {{
+                  Calendar start = Calendar.getInstance(TimeZone.getTimeZone("Africa/Addis_Ababa"));
+                  start.set(2026, Calendar.DECEMBER, 21, 0, 0, 0);
+                  start.set(Calendar.MILLISECOND, 0);
+                  long diff = Math.round((todayEat.getTimeInMillis() - start.getTimeInMillis()) / 86400000.0);
+                  return (int) diff + 1;
+              }}
+
+              private static String getPlanTextForDay(Context context, int dayNum) {{
+                  String customJson = context.getSharedPreferences(UnitExamsNativeBridge.PREFS_NAME, Context.MODE_PRIVATE)
+                          .getString(UnitExamsNativeBridge.KEY_PLAN_JSON, "");
+                  if (customJson != null && customJson.length() > 2) {{
+                      String trimmed = customJson.trim();
+                      try {{
+                          if (trimmed.startsWith("{{")) {{
+                              org.json.JSONObject obj = new org.json.JSONObject(trimmed);
+                              if (obj.optInt("day", -1) == dayNum) {{
+                                  org.json.JSONArray tasks = obj.optJSONArray("tasks");
+                                  if (tasks != null && tasks.length() > 0) {{
+                                      List<String> pending = new ArrayList<String>();
+                                      for (int i = 0; i < tasks.length() && pending.size() < 3; i++) {{
+                                          org.json.JSONObject t = tasks.optJSONObject(i);
+                                          if (t == null || t.optBoolean("done", false)) continue;
+                                          String txt = t.optString("text", "").trim();
+                                          if (!txt.isEmpty()) pending.add(txt);
+                                      }}
+                                      int completed = obj.optInt("completed", 0);
+                                      int total = obj.optInt("total", tasks.length());
+                                      if (!pending.isEmpty()) {{
+                                          return joinList(pending) + " (" + completed + "/" + total + ")";
+                                      }}
+                                      if (total > 0 && completed >= total) {{
+                                          return "የዛሬው የጥናት መርሐ-ግብር (" + completed + "/" + total + ") ተጠናቋል!";
+                                      }}
+                                  }}
+                              }}
+                          }} else if (trimmed.startsWith("[")) {{
+                              org.json.JSONArray arr = new org.json.JSONArray(trimmed);
+                              if (dayNum >= 1 && dayNum <= arr.length()) {{
+                                  String entry = arr.optString(dayNum - 1, "").trim();
+                                  if (!entry.isEmpty()) return entry;
+                              }}
+                          }}
+                      }} catch (Exception ignored) {{
+                      }}
+                  }}
+                  if (dayNum >= 1 && dayNum <= PLAN_21.length) {{
+                      return PLAN_21[dayNum - 1];
+                  }}
+                  return null;
+              }}
+
+              private static boolean isDailyExamDoneToday(Context context, Calendar todayEat) {{
+                  String doneDate = context.getSharedPreferences(UnitExamsNativeBridge.PREFS_NAME, Context.MODE_PRIVATE)
+                          .getString(UnitExamsNativeBridge.KEY_DAILY_EXAM_DONE_DATE, "");
+                  return formatIsoDate(todayEat).equals(doneDate);
+              }}
+
+              private static List<String> getUrgentTasks(Context context, Calendar todayEat, boolean tomorrowOnly) {{
+                  String prefsJson = context.getSharedPreferences(UnitExamsNativeBridge.PREFS_NAME, Context.MODE_PRIVATE)
+                          .getString(UnitExamsNativeBridge.KEY_TASKS_JSON, "[]");
+                  List<String> urgent = new ArrayList<String>();
+                  try {{
+                      org.json.JSONArray arr = new org.json.JSONArray(prefsJson);
+                      TimeZone eat = TimeZone.getTimeZone("Africa/Addis_Ababa");
+                      for (int i = 0; i < arr.length() && urgent.size() < 3; i++) {{
+                          org.json.JSONObject obj = arr.optJSONObject(i);
+                          if (obj == null || obj.optBoolean("done", false)) continue;
+                          String title = obj.optString("title", "").trim();
+                          String subject = obj.optString("subject", "").trim();
+                          String dueStr = obj.optString("due", "").trim();
+                          if (dueStr.isEmpty()) dueStr = obj.optString("dueDate", "").trim();
+                          int remindDays = obj.optInt("remindDays", 2);
+                          if (remindDays < 0) remindDays = 0;
+                          if (remindDays > 7) remindDays = 7;
+                          if (dueStr.length() < 10) continue;
+
+                          String[] parts = dueStr.substring(0, 10).split("-");
+                          if (parts.length != 3) continue;
+                          Calendar due = Calendar.getInstance(eat);
+                          due.set(Integer.parseInt(parts[0]), Integer.parseInt(parts[1]) - 1, Integer.parseInt(parts[2]), 0, 0, 0);
+                          due.set(Calendar.MILLISECOND, 0);
+                          long diffDays = Math.round((due.getTimeInMillis() - todayEat.getTimeInMillis()) / 86400000.0);
+
+                          boolean include = tomorrowOnly ? (diffDays == 1) : (diffDays <= remindDays);
+                          if (include) {{
+                              String when;
+                              if (diffDays < 0) when = "Overdue";
+                              else if (diffDays == 0) when = "Today";
+                              else if (diffDays == 1) when = "Tomorrow";
+                              else when = "In " + diffDays + " days";
+                              String label = !title.isEmpty() ? title : (!subject.isEmpty() ? subject : "Task");
+                              urgent.add(when + ": " + label);
+                          }}
+                      }}
+                  }} catch (Exception ignored) {{
+                  }}
+                  return urgent;
+              }}
+
+              private static String joinList(List<String> items) {{
+                  StringBuilder sb = new StringBuilder();
+                  for (int i = 0; i < items.size(); i++) {{
+                      if (i > 0) sb.append(" · ");
+                      sb.append(items.get(i));
+                  }}
+                  return sb.toString();
+              }}
+
+              private static String[] buildSmartContent(Context context, int slotIndex) {{
+                  TimeZone eat = TimeZone.getTimeZone("Africa/Addis_Ababa");
+                  Calendar todayEat = Calendar.getInstance(eat);
+                  todayEat.set(Calendar.HOUR_OF_DAY, 0);
+                  todayEat.set(Calendar.MINUTE, 0);
+                  todayEat.set(Calendar.SECOND, 0);
+                  todayEat.set(Calendar.MILLISECOND, 0);
+
+                  int dayNum = getPlanDayNumber(todayEat);
+                  String planToday = getPlanTextForDay(context, dayNum);
+                  String planTomorrow = getPlanTextForDay(context, dayNum + 1);
+                  String dayTag = (dayNum >= 1 && dayNum <= PLAN_21.length) ? " (ቀን " + dayNum + ")" : "";
+
+                  if (slotIndex == 0) {{
+                      // 06:00 (ጠዋት 12:00) — Morning Study Plan preview
+                      String body = (planToday != null)
+                              ? planToday + " · መልካም የጥናት ቀን!"
+                              : "ለModel Exam እና ለESSLCE ብሔራዊ ፈተና ዝግጁነት የዛሬው ጥናት ዝግጁ ነው። መልካም የጥናት ቀን!";
+                      return new String[]{{
+                          "UnitExams · የዛሬ የጥናት መርሐ-ግብር" + dayTag,
+                          body
+                      }};
+                  }} else if (slotIndex == 1) {{
+                      // 17:00 (ከሰዓት 11:00) — Smart Tasks & Deadlines check (skip if no urgent tasks)
+                      List<String> urgent = getUrgentTasks(context, todayEat, false);
+                      if (urgent.isEmpty()) {{
+                          return null;
+                      }}
+                      return new String[]{{
+                          "UnitExams · የዕለት ተግባራት ማስታወሻ",
+                          joinList(urgent)
+                      }};
+                  }} else if (slotIndex == 2) {{
+                      // 19:30 (ምሽት 1:30) — Focused Evening Study + Daily Exam (10 Qs) nudge
+                      boolean doneToday = isDailyExamDoneToday(context, todayEat);
+                      if (doneToday) {{
+                          String body = (planToday != null)
+                                  ? "የዛሬው የ 10 ጥያቄ ፈተና ተጠናቋል። ቀሪ ጥናት፦ " + planToday + " · መልካም ጥናት!"
+                                  : "የዛሬው የ 10 ጥያቄ ፈተና ተጠናቋል። መልካም ጥናት!";
+                          return new String[]{{
+                              "UnitExams · የምሽት ጥናት ማስታወሻ" + dayTag,
+                              body
+                          }};
+                      }}
+                      String body = (planToday != null)
+                              ? planToday + " · የዛሬው የ 10 ጥያቄ ፈተና (15 ደቂቃ) ዝግጁ ነው። መልካም ጥናት!"
+                              : "የዛሬው የ 10 ጥያቄ ፈተና (15 ደቂቃ) ዝግጁ ነው። መልካም ጥናት!";
+                      return new String[]{{
+                          "UnitExams · የምሽት ጥናት እና የየዕለት ፈተና" + dayTag,
+                          body
+                      }};
+                  }} else {{
+                      // 21:30 (ምሽት 3:30) — Calm Day Wrap-Up & Tomorrow Prep (quiet channel)
+                      List<String> tomorrowTasks = getUrgentTasks(context, todayEat, true);
+                      if (!tomorrowTasks.isEmpty()) {{
+                          return new String[]{{
+                              "UnitExams · የቀኑ ማጠቃለያ",
+                              joinList(tomorrowTasks) + " · የዛሬው ጥናት በሰላም ይጠናቀቅ። መልካም ምሽት!"
+                          }};
+                      }}
+                      if (planTomorrow != null) {{
+                          return new String[]{{
+                              "UnitExams · የቀኑ ማጠቃለያ",
+                              "የነገ መርሐ-ግብር፦ " + planTomorrow + " · መልካም ምሽት!"
+                          }};
+                      }}
+                      return new String[]{{
+                          "UnitExams · የቀኑ ማጠቃለያ",
+                          "የዛሬው ጥናት በሰላም ይጠናቀቅ። መልካም ምሽት!"
+                      }};
+                  }}
+              }}
+
+              private static void showNotification(Context context, int slotIndex) {{
+                  if (Build.VERSION.SDK_INT >= 33) {{
+                      if (context.checkSelfPermission("android.permission.POST_NOTIFICATIONS")
+                              != PackageManager.PERMISSION_GRANTED) {{
+                          return;
+                      }}
+                  }}
+
+                  String[] content = buildSmartContent(context, slotIndex);
+                  if (content == null) {{
+                      return;
+                  }}
+
+                  ensureChannels(context);
+                  NotificationManager nm = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+                  if (nm == null) return;
+
+                  Intent launch = context.getPackageManager().getLaunchIntentForPackage(context.getPackageName());
+                  if (launch == null) {{
+                      launch = new Intent(context, {launch_fallback});
+                  }}
+                  launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                  PendingIntent contentPi = PendingIntent.getActivity(
+                          context,
+                          REQ_BASE + 50 + slotIndex,
+                          launch,
+                          PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+                  );
+
+                  String channelId = getChannelForSlot(slotIndex);
+                  Notification.Builder nb = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
+                          ? new Notification.Builder(context, channelId)
+                          : new Notification.Builder(context);
+
+                  nb.setSmallIcon(android.R.drawable.ic_popup_reminder)
+                          .setContentTitle(content[0])
+                          .setContentText(content[1])
+                          .setStyle(new Notification.BigTextStyle().bigText(content[1]))
+                          .setAutoCancel(true)
+                          .setContentIntent(contentPi);
+
+                  nm.notify(REQ_BASE + slotIndex, nb.build());
+              }}
+          }}
+          """
+          write_clean(os.path.join(pkg_dir, "DailyExamReminderReceiver.java"), reminder_java)
+          print("Generated DailyExamReminderReceiver.java (4-touch EAT rhythm: 06:00, 17:00, 19:30, 21:30 + 4 channels)")
+
+          # Write pure Android SDK JavascriptInterface bridge: window.UnitExamsNative
+          bridge_java = f"""/* Copyright © 2026 Developed by Abebe Endalamaw (Joab) · All Rights Reserved. */
+          package {pkg};
+
+          import android.content.Context;
+          import android.webkit.JavascriptInterface;
+
+          public class UnitExamsNativeBridge {{
+              private android.webkit.WebView _ueBridgeWv;
+
+              public static final String PREFS_NAME = "unitexams_student_prefs";
+              public static final String KEY_TASKS_JSON = "tasks_json";
+              public static final String KEY_PLAN_JSON = "plan_json";
+              public static final String KEY_DAILY_EXAM_DONE_DATE = "daily_exam_done_date";
+
+              private final Context appContext;
+
+              public UnitExamsNativeBridge(Context context) {{
+                  this.appContext = context.getApplicationContext();
+              }}
+
+              @JavascriptInterface
+              public void syncTasks(String json) {{
+                  if (json == null) json = "[]";
+                  appContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                          .edit()
+                          .putString(KEY_TASKS_JSON, json)
+                          .apply();
+              }}
+
+              @JavascriptInterface
+              public void syncStudyPlan(String json) {{
+                  if (json == null) json = "[]";
+                  appContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                          .edit()
+                          .putString(KEY_PLAN_JSON, json)
+                          .apply();
+              }}
+
+              @JavascriptInterface
+              public void syncDailyExamState(String json) {{
+                  if (json == null) return;
+                  String doneDate = "";
+                  String trimmed = json.trim();
+                  if (trimmed.startsWith("{{")) {{
+                      try {{
+                          org.json.JSONObject obj = new org.json.JSONObject(trimmed);
+                          boolean done = obj.optBoolean("done", false);
+                          if (done) {{
+                              doneDate = obj.optString("date", "").trim();
+                          }}
+                      }} catch (Exception ignored) {{
+                      }}
+                  }} else if (trimmed.length() >= 10) {{
+                      doneDate = trimmed.substring(0, 10);
+                  }}
+                  appContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                          .edit()
+                          .putString(KEY_DAILY_EXAM_DONE_DATE, doneDate)
+                          .apply();
+              }}
+          }}
+          """
+          # Append setWebView() and exportBrandedPdf() to UnitExamsNativeBridge cleanly
+          _b_last = bridge_java.rfind("}")
+          if _b_last != -1:
+              _b_extra = """
+              public void setWebView(android.webkit.WebView wv) {
+                  this._ueBridgeWv = wv;
+              }
+              @android.webkit.JavascriptInterface
+              public void exportBrandedPdf(final String rawTitle) {
+                  UnitExamsPdfExporter.export(this.appContext, this._ueBridgeWv, rawTitle);
+              }
+              @android.webkit.JavascriptInterface
+              public void exportBrandedPdfWithTheme(final String rawTitle, final String rawTheme) {
+                  UnitExamsPdfExporter.exportWithTheme(this.appContext, this._ueBridgeWv, rawTitle, rawTheme);
+              }
+          }
+          """
+              bridge_java = bridge_java[:_b_last] + _b_extra
+
+          # Generate tamper-resistant rasterized branded PDF exporter (diagonal watermark + logo header + Telegram/Email/Copyright footer; ZERO GitHub URLs!)
+          pdf_exporter_java = f"""          package {pkg};
+
+          import android.app.Activity;
+          import android.content.Context;
+          import android.content.Intent;
+          import android.graphics.Bitmap;
+          import android.graphics.BitmapFactory;
+          import android.graphics.Canvas;
+          import android.graphics.Color;
+          import android.graphics.Paint;
+          import android.graphics.Rect;
+          import android.graphics.RectF;
+          import android.graphics.Typeface;
+          import android.graphics.pdf.PdfDocument;
+          import android.net.Uri;
+          import android.os.Handler;
+          import android.os.Looper;
+          import android.webkit.WebView;
+          import android.widget.Toast;
+          import java.io.File;
+          import java.io.FileOutputStream;
+          import java.io.InputStream;
+
+          public class UnitExamsPdfExporter {{
+              private static final String BRAND_NAME = "UnitExams";
+              private static final String BRAND_CREDIT = "\u00a9 2026 UnitExams \u00b7 All Rights Reserved";
+              private static final String BRAND_TELEGRAM = "https://t.me/UnitExams";
+              private static final String BRAND_EMAIL = "Abjabin.edu@gmail.com";
+              private static final String WATERMARK_TEXT = "UnitExams \u00b7 https://t.me/UnitExams";
+              private static final int A4_WIDTH_PT = 595;
+              private static final int A4_HEIGHT_PT = 842;
+              private static final int MAX_PAGES = 120;
+
+              public static void export(final Context ctx, final WebView webView, final String rawTitle) {{
+                  exportWithTheme(ctx, webView, rawTitle, "paper");
+              }}
+
+              public static void exportWithTheme(final Context ctx, final WebView webView, final String rawTitle, final String rawTheme) {{
+                  new Handler(Looper.getMainLooper()).post(() -> {{
+                      if (webView == null) {{
+                          Toast.makeText(ctx, "Could not access page view for PDF export.", Toast.LENGTH_SHORT).show();
+                          return;
+                      }}
+                      final String title = sanitizeTitle(rawTitle);
+                      final boolean isSepia = rawTheme != null && rawTheme.trim().equalsIgnoreCase("sepia");
+
+                      // Strict PDF coloring: ONLY Sepia or Warm Paper (never dark/black!)
+                      final int pageBgColor = isSepia ? Color.rgb(244, 236, 216) : Color.rgb(248, 247, 242);
+                      final int barBgColor = isSepia ? Color.rgb(236, 226, 201) : Color.rgb(242, 239, 228);
+                      final int ruleColor = isSepia ? Color.rgb(217, 204, 176) : Color.rgb(214, 210, 196);
+                      final int titleColor = isSepia ? Color.rgb(44, 34, 22) : Color.rgb(28, 36, 48);
+                      final int footerColor = isSepia ? Color.rgb(92, 73, 50) : Color.rgb(71, 85, 105);
+                      final int wmColor = isSepia ? Color.argb(30, 68, 49, 28) : Color.argb(28, 30, 41, 59);
+
+                      Toast.makeText(ctx, isSepia ? "Creating Sepia PDF..." : "Creating Warm Paper PDF...", Toast.LENGTH_SHORT).show();
+                      try {{
+                          int vw = Math.max(360, webView.getWidth());
+                          float scale = webView.getScale();
+                          if (scale <= 0.1f) scale = ctx.getResources().getDisplayMetrics().density;
+                          int contentH = Math.max(1, (int) Math.ceil(webView.getContentHeight() * scale));
+                          int bmpW = 892;
+                          int bmpH = 1263;
+                          float headerPx = 76f;
+                          float footerPx = 66f;
+                          float contentAreaPx = bmpH - headerPx - footerPx;
+                          float contentScale = ((float) bmpW - 36f) / (float) vw;
+                          int pageScrollStep = Math.max(1, (int) Math.floor(contentAreaPx / contentScale));
+                          int totalPages = Math.min(MAX_PAGES, Math.max(1, (int) Math.ceil((double) contentH / pageScrollStep)));
+
+                          Bitmap logoBmp = loadLogo(ctx);
+                          PdfDocument doc = new PdfDocument();
+                          int origScrollY = webView.getScrollY();
+
+                          try {{
+                              webView.setBackgroundColor(pageBgColor);
+                              webView.invalidate();
+                              Paint headerBg = new Paint(Paint.ANTI_ALIAS_FLAG);
+                              headerBg.setColor(barBgColor);
+                              Paint rulePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+                              rulePaint.setColor(ruleColor);
+                              rulePaint.setStrokeWidth(1.5f);
+                              Paint titlePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+                              titlePaint.setColor(titleColor);
+                              titlePaint.setTextSize(22f);
+                              titlePaint.setTypeface(Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD));
+                              Paint subPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+                              subPaint.setColor(Color.rgb(5, 150, 105));
+                              subPaint.setTextSize(15f);
+                              subPaint.setTypeface(Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD));
+                              Paint footerPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+                              footerPaint.setColor(footerColor);
+                              footerPaint.setTextSize(14f);
+                              footerPaint.setTypeface(Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL));
+                              Paint wmPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+                              wmPaint.setColor(wmColor);
+                              wmPaint.setTextSize(22f);
+                              wmPaint.setTypeface(Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD));
+
+                              for (int p = 0; p < totalPages; p++) {{
+                                  int scrollY = p * pageScrollStep;
+                                  webView.scrollTo(0, scrollY);
+
+                                  Bitmap pageBmp = Bitmap.createBitmap(bmpW, bmpH, Bitmap.Config.ARGB_8888);
+                                  Canvas c = new Canvas(pageBmp);
+                                  c.drawColor(pageBgColor);
+
+                                  // Capture live WebView DOM (keeps selected font + ALL highlights & underlines!)
+                                  c.save();
+                                  c.clipRect(18f, headerPx, bmpW - 18f, bmpH - footerPx);
+                                  c.translate(18f, headerPx - (scrollY * contentScale));
+                                  c.scale(contentScale, contentScale);
+                                  webView.draw(c);
+                                  c.restore();
+
+                                  // Diagonal watermark baked directly into bitmap pixels
+                                  c.save();
+                                  c.rotate(-32f, bmpW / 2f, bmpH / 2f);
+                                  for (float y = -bmpH; y < bmpH * 2f; y += 170f) {{
+                                      for (float x = -bmpW; x < bmpW * 2f; x += 520f) {{
+                                          c.drawText(WATERMARK_TEXT, x, y, wmPaint);
+                                      }}
+                                  }}
+                                  c.restore();
+
+                                  // Top branded header
+                                  c.drawRect(0f, 0f, bmpW, headerPx, headerBg);
+                                  c.drawLine(0f, headerPx - 1f, bmpW, headerPx - 1f, rulePaint);
+                                  float textLeft = 24f;
+                                  if (logoBmp != null) {{
+                                      c.drawBitmap(logoBmp, null, new RectF(22f, 16f, 66f, 60f), null);
+                                      textLeft = 78f;
+                                  }}
+                                  String hdrTitle = title.length() > 46 ? title.substring(0, 44) + "..." : title;
+                                  c.drawText(hdrTitle, textLeft, 39f, titlePaint);
+                                  c.drawText(BRAND_NAME, textLeft, 60f, subPaint);
+
+                                  // Bottom branded footer
+                                  c.drawRect(0f, bmpH - footerPx, bmpW, bmpH, headerBg);
+                                  c.drawLine(0f, bmpH - footerPx, bmpW, bmpH - footerPx, rulePaint);
+                                  c.drawText(BRAND_TELEGRAM + "  \u2022  " + BRAND_EMAIL, 22f, bmpH - 38f, footerPaint);
+                                  c.drawText(BRAND_CREDIT, 22f, bmpH - 16f, footerPaint);
+                                  String pgLabel = "Page " + (p + 1) + " / " + totalPages;
+                                  float pgW = footerPaint.measureText(pgLabel);
+                                  c.drawText(pgLabel, bmpW - 22f - pgW, bmpH - 26f, footerPaint);
+
+                                  PdfDocument.PageInfo info = new PdfDocument.PageInfo.Builder(A4_WIDTH_PT, A4_HEIGHT_PT, p + 1).create();
+                                  PdfDocument.Page page = doc.startPage(info);
+                                  page.getCanvas().drawBitmap(pageBmp, null, new Rect(0, 0, A4_WIDTH_PT, A4_HEIGHT_PT), null);
+                                  doc.finishPage(page);
+                                  pageBmp.recycle();
+                              }}
+                          }} finally {{
+                              webView.scrollTo(0, origScrollY);
+                              if (logoBmp != null) logoBmp.recycle();
+                              try {{
+                                  webView.evaluateJavascript("if(typeof window.__ueRestorePdfTheme==='function')window.__ueRestorePdfTheme();", null);
+                              }} catch (Throwable ignored) {{}}
+                          }}
+
+                          File outDir = new File(ctx.getCacheDir(), "exports");
+                          if (!outDir.exists()) outDir.mkdirs();
+                          String safeFile = title.replaceAll("[^a-zA-Z0-9._-]+", "_");
+                          if (safeFile.length() > 60) safeFile = safeFile.substring(0, 60);
+                          if (safeFile.isEmpty()) safeFile = "UnitExams_Document";
+                          File pdfFile = new File(outDir, safeFile + ".pdf");
+                          try (FileOutputStream fos = new FileOutputStream(pdfFile)) {{
+                              doc.writeTo(fos);
+                          }}
+                          doc.close();
+
+                          Uri uri = UnitExamsPdfProvider.getUriForFile(ctx, pdfFile);
+                          Intent share = new Intent(Intent.ACTION_SEND);
+                          share.setType("application/pdf");
+                          share.putExtra(Intent.EXTRA_STREAM, uri);
+                          share.putExtra(Intent.EXTRA_SUBJECT, title + " \u2014 UnitExams");
+                          share.putExtra(Intent.EXTRA_TEXT, title + "\\n" + BRAND_NAME + " \u00b7 " + BRAND_TELEGRAM + "\\n" + BRAND_CREDIT);
+                          share.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                          Intent chooser = Intent.createChooser(share, "Share Protected PDF");
+                          if (!(ctx instanceof Activity)) {{
+                              chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                          }}
+                          ctx.startActivity(chooser);
+                      }} catch (Throwable t) {{
+                          Toast.makeText(ctx, "PDF export failed: " + t.getMessage(), Toast.LENGTH_LONG).show();
+                      }}
+                  }});
+              }}
+
+              private static Bitmap loadLogo(Context ctx) {{
+                  try (InputStream is = ctx.getAssets().open("www/icons/icon-192.png")) {{
+                      return BitmapFactory.decodeStream(is);
+                  }} catch (Throwable ignored) {{
+                      return null;
+                  }}
+              }}
+
+              private static String sanitizeTitle(String raw) {{
+                  if (raw == null || raw.trim().isEmpty()) return "UnitExams Study Note";
+                  return raw.trim();
+              }}
+          }}
+          """
+          write_clean(os.path.join(pkg_dir, "UnitExamsPdfExporter.java"), pdf_exporter_java)
+          print("Generated UnitExamsPdfExporter.java (flattened A4 raster PDF + watermark + logo + Telegram/Email/Copyright)")
+
+          pdf_provider_java = f"""          package {pkg};
+
+          import android.content.ContentProvider;
+          import android.content.ContentValues;
+          import android.content.Context;
+          import android.database.Cursor;
+          import android.database.MatrixCursor;
+          import android.net.Uri;
+          import android.os.ParcelFileDescriptor;
+          import android.provider.OpenableColumns;
+          import java.io.File;
+          import java.io.FileNotFoundException;
+          import java.io.IOException;
+
+          public class UnitExamsPdfProvider extends ContentProvider {{
+              public static Uri getUriForFile(Context ctx, File pdfFile) {{
+                  String authority = ctx.getPackageName() + ".pdfprovider";
+                  return new Uri.Builder()
+                          .scheme("content")
+                          .authority(authority)
+                          .appendPath("exports")
+                          .appendPath(pdfFile.getName())
+                          .build();
+              }}
+
+              @Override
+              public boolean onCreate() {{
+                  return true;
+              }}
+
+              private File resolveSafeFile(Uri uri) {{
+                  Context ctx = getContext();
+                  if (ctx == null || uri == null) return null;
+                  String name = uri.getLastPathSegment();
+                  if (name == null || name.isEmpty() || name.contains("/") || name.indexOf((char) 92) >= 0 || name.contains("..")) {{
+                      return null;
+                  }}
+                  try {{
+                      File baseDir = new File(ctx.getCacheDir(), "exports").getCanonicalFile();
+                      File target = new File(baseDir, name).getCanonicalFile();
+                      String basePath = baseDir.getPath();
+                      if (!basePath.endsWith(File.separator)) basePath = basePath + File.separator;
+                      if (!target.getPath().startsWith(basePath)) return null;
+                      return target;
+                  }} catch (IOException ignored) {{
+                      return null;
+                  }}
+              }}
+
+              @Override
+              public String getType(Uri uri) {{
+                  return "application/pdf";
+              }}
+
+              @Override
+              public Cursor query(Uri uri, String[] projection, String selection, String[] selectionArgs, String sortOrder) {{
+                  File file = resolveSafeFile(uri);
+                  if (file == null || !file.exists()) return null;
+                  String[] cols = (projection != null && projection.length > 0)
+                          ? projection
+                          : new String[]{{OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE}};
+                  MatrixCursor cursor = new MatrixCursor(cols, 1);
+                  Object[] values = new Object[cols.length];
+                  for (int i = 0; i < cols.length; i++) {{
+                      if (OpenableColumns.DISPLAY_NAME.equals(cols[i])) {{
+                          values[i] = file.getName();
+                      }} else if (OpenableColumns.SIZE.equals(cols[i])) {{
+                          values[i] = file.length();
+                      }} else {{
+                          values[i] = null;
+                      }}
+                  }}
+                  cursor.addRow(values);
+                  return cursor;
+              }}
+
+              @Override
+              public ParcelFileDescriptor openFile(Uri uri, String mode) throws FileNotFoundException {{
+                  File file = resolveSafeFile(uri);
+                  if (file == null || !file.exists()) {{
+                      throw new FileNotFoundException("PDF not found: " + uri);
+                  }}
+                  return ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY);
+              }}
+
+              @Override
+              public Uri insert(Uri uri, ContentValues values) {{
+                  return null;
+              }}
+
+              @Override
+              public int delete(Uri uri, String selection, String[] selectionArgs) {{
+                  return 0;
+              }}
+
+              @Override
+              public int update(Uri uri, ContentValues values, String selection, String[] selectionArgs) {{
+                  return 0;
+              }}
+          }}
+          """
+          write_clean(os.path.join(pkg_dir, "UnitExamsPdfProvider.java"), pdf_provider_java)
+          print("Generated UnitExamsPdfProvider.java (pure Android SDK ContentProvider, zero androidx)")
+          write_clean(os.path.join(pkg_dir, "UnitExamsNativeBridge.java"), bridge_java)
+          print("Generated UnitExamsNativeBridge.java (syncTasks, syncStudyPlan, syncDailyExamState)")
+
+          # Safely hook DailyExamReminderReceiver.scheduleAll(this) + Android 13+ permission request into MainActivity.java
+          if main_activity_fqcn:
+              ma_path = os.path.join(java_root, *main_activity_fqcn.split(".")) + ".java"
+              if os.path.exists(ma_path):
+                  with open(ma_path, "r", encoding="utf-8") as mf:
+                      ma_txt = mf.read()
+                  if "import android.view.WindowManager;" not in ma_txt:
+                      ma_txt = re.sub(
+                          r'(^\s*package\s+[a-zA-Z0-9_.]+\s*;)',
+                          r'\1\nimport android.view.WindowManager;',
+                          ma_txt,
+                          count=1,
+                          flags=re.M
+                      )
+                  if "FLAG_SECURE" not in ma_txt:
+                      ma_txt, _fc = re.subn(
+                          r'(super\.onCreate\s*\([^)]*\)\s*;)',
+                          r'\1\n        getWindow().setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE);',
+                          ma_txt,
+                          count=1
+                      )
+                      if _fc == 1:
+                          print(f"Enabled FLAG_SECURE screenshot/recording protection in {ma_path}")
+                  if "DailyExamReminderReceiver.scheduleAll" not in ma_txt:
+                      hook = (
+                          "\n        DailyExamReminderReceiver.scheduleAll(this);"
+                          "\n        if (android.os.Build.VERSION.SDK_INT >= 33 && "
+                          "checkSelfPermission(\"android.permission.POST_NOTIFICATIONS\") != "
+                          "android.content.pm.PackageManager.PERMISSION_GRANTED) {{"
+                          "\n            requestPermissions(new String[]{{\"android.permission.POST_NOTIFICATIONS\"}}, 901);"
+                          "\n        }}"
+                      )
+                      new_ma, count = re.subn(
+                          r'(super\.onCreate\s*\([^)]*\)\s*;)',
+                          r'\1' + hook.replace("{{", "{").replace("}}", "}"),
+                          ma_txt,
+                          count=1
+                      )
+                      if count == 1:
+                          ma_txt = new_ma
+                          print(f"Hooked reminder scheduler & permission prompt into {ma_path}")
+                  if "UnitExamsNative" not in ma_txt:
+                      m_wv = re.search(r'\b([a-zA-Z_][a-zA-Z0-9_]*)\s*\.\s*loadUrl\s*\(', ma_txt)
+                      if m_wv:
+                          wv = m_wv.group(1)
+                          wv_patch = (
+                              f"android.webkit.WebSettings _ueSettings = {wv}.getSettings();\n"
+                              f"        _ueSettings.setJavaScriptEnabled(true);\n"
+                              f"        _ueSettings.setDomStorageEnabled(true);\n"
+                              f"        _ueSettings.setAllowFileAccess(true);\n"
+                              f"        _ueSettings.setAllowFileAccessFromFileURLs(true);\n"
+                              f"        try {{\n"
+                              f"            int _ueVc = getPackageManager().getPackageInfo(getPackageName(), 0).versionCode;\n"
+                              f"            android.content.SharedPreferences _ueCachePrefs = getSharedPreferences(\"unitexams_prefs\", 0);\n"
+                              f"            if (_ueCachePrefs.getInt(\"last_cache_vc\", -1) != _ueVc) {{\n"
+                              f"                {wv}.clearCache(true);\n"
+                              f"                _ueCachePrefs.edit().putInt(\"last_cache_vc\", _ueVc).apply();\n"
+                              f"            }}\n"
+                              f"        }} catch (Exception _ueIgnored) {{}}\n"
+                              f"        String _ueUa = _ueSettings.getUserAgentString();\n"
+                              f"        if (_ueUa != null && !_ueUa.contains(\"UnitExamsAPK\")) {{\n"
+                              f"            _ueSettings.setUserAgentString(_ueUa + \" UnitExamsAPK\");\n"
+                              f"        }}\n"
+                              f"        UnitExamsNativeBridge _ueBridge = new UnitExamsNativeBridge(this);\n"
+                              f"        _ueBridge.setWebView({wv});\n"
+                              f"        {wv}.addJavascriptInterface(_ueBridge, \"UnitExamsNative\");\n"
+                              f"        "
+                          )
+                          ma_txt = re.sub(
+                              rf'(\b{re.escape(wv)}\s*\.\s*loadUrl\s*\()',
+                              wv_patch + r'\1',
+                              ma_txt,
+                              count=1
+                          )
+                          print(f"Added UnitExamsAPK UA + window.UnitExamsNative bridge to {ma_path} ({wv})")
+                          if "private android.webkit.WebView _ueWebViewRef;" not in ma_txt:
+                              ma_txt = re.sub(
+                                  rf'(\b{re.escape(wv)}\s*\.\s*addJavascriptInterface\s*\()',
+                                  f"_ueWebViewRef = {wv};\n        " + r'\1',
+                                  ma_txt,
+                                  count=1
+                              )
+                              class_head = re.search(r'(public\s+class\s+[A-Za-z0-9_]+\s+extends\s+[^{]+\{)', ma_txt)
+                              if class_head:
+                                  ma_txt = ma_txt[:class_head.end()] + "\n    private android.webkit.WebView _ueWebViewRef;" + ma_txt[class_head.end():]
+                          if "onBackPressed" not in ma_txt and "private android.webkit.WebView _ueWebViewRef;" in ma_txt:
+                              back_method = (
+                                  "\n    @Override\n"
+                                  "    @SuppressWarnings(\"deprecation\")\n"
+                                  "    public void onBackPressed() {\n"
+                                  "        if (_ueWebViewRef == null) {\n"
+                                  "            super.onBackPressed();\n"
+                                  "            return;\n"
+                                  "        }\n"
+                                  "        _ueWebViewRef.evaluateJavascript(\n"
+                                  "            \"(function(){try{if(typeof window.__ueHandleBack==='function'){return window.__ueHandleBack()?'CLOSED':'NONE';}}catch(e){}var fm=document.getElementById('ueFontMenu')||document.getElementById('ueFontPop');if(fm&&fm.classList.contains('open')){fm.classList.remove('open');return 'CLOSED';}var tm=document.getElementById('themeMenu');if(tm&&tm.classList.contains('open')){tm.classList.remove('open');return 'CLOSED';}var dm=document.getElementById('ueDailyModal');if(dm&&dm.classList.contains('open')){dm.classList.remove('open');dm.setAttribute('aria-hidden','true');document.body.style.overflow='';return 'CLOSED';}return 'NONE';})()\",\n"
+                                  "            value -> {\n"
+                                  "                if (value != null && value.contains(\"CLOSED\")) return;\n"
+                                  "                if (_ueWebViewRef.canGoBack()) _ueWebViewRef.goBack();\n"
+                                  "                else MainActivity.super.onBackPressed();\n"
+                                  "            }\n"
+                                  "        );\n"
+                                  "    }\n"
+                              )
+                              last_brace = ma_txt.rfind("}")
+                              if last_brace != -1:
+                                  ma_txt = ma_txt[:last_brace] + back_method + "}\n"
+                                  print(f"Added smooth WebView back-navigation (modal/folder close + history) to {ma_path}")
+                  with open(ma_path, "w", encoding="utf-8") as mf:
+                      mf.write(ma_txt)
+
+                    # Replace legacy disabled CountdownWidgetProvider.java so it never references removed R.id.tv_esslce_label
+          for legacy_jf in glob.glob(os.path.join(java_root, "**", "CountdownWidgetProvider.java"), recursive=True):
+              with open(legacy_jf, "r", encoding="utf-8") as lf:
+                  ltxt = lf.read()
+              m_lp = re.search(r'^\s*package\s+([a-zA-Z0-9_.]+)\s*;', ltxt, re.M)
+              legacy_pkg = m_lp.group(1).strip() if m_lp else pkg
+              stub_java = f"""package {legacy_pkg};
+
+          import android.appwidget.AppWidgetManager;
+          import android.appwidget.AppWidgetProvider;
+          import android.content.Context;
+
+          /** Legacy stub kept disabled in AndroidManifest.xml; delegates to Sunset Glass widget. */
+          public class CountdownWidgetProvider extends AppWidgetProvider {{
+              @Override
+              public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {{
+                  {pkg}.UnitExamsWidgetProvider.updateAllWidgets(context);
+              }}
+          }}
+          """
+              write_clean(legacy_jf, stub_java)
+              print(f"Replaced legacy stub: {legacy_jf}")
+
+          # 5. Write Sunset Glass Drawables
+          drawables = {
+              "widget_bg_sunset.xml": """<?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android"
+              android:shape="rectangle">
+              <solid android:color="#D10A121C" />
+              <corners android:radius="24dp" />
+              <stroke
+                  android:width="1dp"
+                  android:color="#59FF9366" />
+          </shape>""",
+
+              "widget_bg_sunset_pill.xml": """<?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android"
+              android:shape="rectangle">
+              <solid android:color="#CC0A121C" />
+              <corners android:radius="999dp" />
+              <stroke
+                  android:width="1dp"
+                  android:color="#59FF9366" />
+          </shape>""",
+
+              "widget_stat_card_bg.xml": """<?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android"
+              android:shape="rectangle">
+              <solid android:color="#18FFFFFF" />
+              <corners android:radius="14dp" />
+              <stroke
+                  android:width="0.75dp"
+                  android:color="#2EFF9366" />
+          </shape>""",
+
+              "widget_stat_card_esslce_bg.xml": """<?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android"
+              android:shape="rectangle">
+              <solid android:color="#12152F3D" />
+              <corners android:radius="14dp" />
+              <stroke
+                  android:width="0.75dp"
+                  android:color="#3376B8C8" />
+          </shape>""",
+
+              "widget_slot2_bg.xml": """<?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android"
+              android:shape="rectangle">
+              <solid android:color="#14FFFFFF" />
+              <corners android:radius="10dp" />
+              <stroke
+                  android:width="0.75dp"
+                  android:color="#2BFFAB78" />
+          </shape>""",
+
+              "widget_pill_bg.xml": """<?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android"
+              android:shape="rectangle">
+              <solid android:color="#14FFFFFF" />
+              <corners android:radius="11dp" />
+              <stroke
+                  android:width="1dp"
+                  android:color="#38FF9366" />
+          </shape>""",
+
+              "widget_icon_circle_bg.xml": """<?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android"
+              android:shape="oval">
+              <solid android:color="#14FFFFFF" />
+              <stroke
+                  android:width="1dp"
+                  android:color="#38FF9366" />
+          </shape>""",
+
+              "widget_date_chip_bg.xml": """<?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android"
+              android:shape="rectangle">
+              <solid android:color="#18FFFFFF" />
+              <corners android:radius="999dp" />
+              <stroke
+                  android:width="0.75dp"
+                  android:color="#29FFFFFF" />
+          </shape>""",
+
+              "widget_ember_badge.xml": """<?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android"
+              android:shape="rectangle">
+              <gradient
+                  android:angle="315"
+                  android:startColor="#E85D3F"
+                  android:endColor="#F58457" />
+              <corners android:radius="999dp" />
+          </shape>""",
+
+              "widget_ember_dot.xml": """<?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android"
+              android:shape="oval">
+              <solid android:color="#F58457" />
+          </shape>""",
+
+              "widget_progress_sunset.xml": """<?xml version="1.0" encoding="utf-8"?>
+          <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+              <item android:id="@android:id/background">
+                  <shape android:shape="rectangle">
+                      <corners android:radius="999dp" />
+                      <solid android:color="#1FFFFFFF" />
+                  </shape>
+              </item>
+              <item android:id="@android:id/progress">
+                  <clip>
+                      <shape android:shape="rectangle">
+                          <corners android:radius="999dp" />
+                          <gradient
+                              android:angle="0"
+                              android:startColor="#E85D3F"
+                              android:centerColor="#F58457"
+                              android:endColor="#FFBD96" />
+                      </shape>
+                  </clip>
+              </item>
+          </layer-list>""",
+
+              "ic_widget_notes.xml": """<?xml version="1.0" encoding="utf-8"?>
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="16dp"
+              android:height="16dp"
+              android:viewportWidth="24"
+              android:viewportHeight="24">
+              <path
+                  android:fillColor="@android:color/transparent"
+                  android:strokeColor="#F58457"
+                  android:strokeWidth="2"
+                  android:strokeLineCap="round"
+                  android:strokeLineJoin="round"
+                  android:pathData="M4,19.5A2.5,2.5 0,0 1,6.5 17H20M6.5,2H20v20H6.5A2.5,2.5 0,0 1,4 19.5v-15A2.5,2.5 0,0 1,6.5 2z" />
+          </vector>""",
+
+              "ic_widget_exams.xml": """<?xml version="1.0" encoding="utf-8"?>
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="16dp"
+              android:height="16dp"
+              android:viewportWidth="24"
+              android:viewportHeight="24">
+              <path
+                  android:fillColor="@android:color/transparent"
+                  android:strokeColor="#F58457"
+                  android:strokeWidth="2"
+                  android:strokeLineCap="round"
+                  android:strokeLineJoin="round"
+                  android:pathData="M9,11l3,3L22,4M21,12v7a2,2 0,0 1,-2 2H5a2,2 0,0 1,-2 -2V5a2,2 0,0 1,2 -2h11" />
+          </vector>""",
+
+              "ic_widget_plan.xml": """<?xml version="1.0" encoding="utf-8"?>
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="16dp"
+              android:height="16dp"
+              android:viewportWidth="24"
+              android:viewportHeight="24">
+              <path
+                  android:fillColor="@android:color/transparent"
+                  android:strokeColor="#F58457"
+                  android:strokeWidth="2"
+                  android:strokeLineCap="round"
+                  android:strokeLineJoin="round"
+                  android:pathData="M5,4h14a2,2 0,0 1,2 2v14a2,2 0,0 1,-2 2H5a2,2 0,0 1,-2 -2V6a2,2 0,0 1,2 -2zM16,2v4M8,2v4M3,10h18" />
+          </vector>""",
+          }
+
+          for name, content in drawables.items():
+              write_clean(os.path.join(res_root, "drawable", name), content)
+
+          # 6. Write 4x2 Hero Layout (Fixed ESSLCE + Editable Slot 1 + Optional Slot 2)
+          hero_layout = """<?xml version="1.0" encoding="utf-8"?>
+          <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:id="@+id/widget_root"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:background="@drawable/widget_bg_sunset"
+              android:orientation="vertical"
+              android:paddingLeft="14dp"
+              android:paddingTop="12dp"
+              android:paddingRight="14dp"
+              android:paddingBottom="12dp">
+
+              <!-- Header eyebrow + dual date -->
+              <LinearLayout
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:gravity="center_vertical"
+                  android:orientation="horizontal">
+
+                  <ImageView
+                      android:layout_width="6dp"
+                      android:layout_height="6dp"
+                      android:layout_marginEnd="6dp"
+                      android:contentDescription="@null"
+                      android:src="@drawable/widget_ember_dot" />
+
+                  <TextView
+                      android:layout_width="0dp"
+                      android:layout_height="wrap_content"
+                      android:layout_weight="1"
+                      android:fontFamily="sans-serif-medium"
+                      android:letterSpacing="0.06"
+                      android:text="UNITEXAMS · 2019 EC"
+                      android:textColor="#FFAB78"
+                      android:textSize="9.5sp"
+                      android:textStyle="bold" />
+
+                  <TextView
+                      android:id="@+id/tv_today_date"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:background="@drawable/widget_date_chip_bg"
+                      android:paddingLeft="8dp"
+                      android:paddingTop="2dp"
+                      android:paddingRight="8dp"
+                      android:paddingBottom="2dp"
+                      android:text="Dec 27 · ታህሳስ 18"
+                      android:textColor="#B8D6E0EA"
+                      android:textSize="9.5sp" />
+              </LinearLayout>
+
+              <!-- Side-by-side: Editable Slot 1 + Fixed ESSLCE National Exam -->
+              <LinearLayout
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:layout_marginTop="8dp"
+                  android:orientation="horizontal">
+
+                  <!-- Slot 1 Card (Editable — tap to customize) -->
+                  <LinearLayout
+                      android:id="@+id/card_model"
+                      android:layout_width="0dp"
+                      android:layout_height="wrap_content"
+                      android:layout_marginEnd="5dp"
+                      android:layout_weight="1"
+                      android:background="@drawable/widget_stat_card_bg"
+                      android:orientation="vertical"
+                      android:paddingLeft="10dp"
+                      android:paddingTop="7dp"
+                      android:paddingRight="10dp"
+                      android:paddingBottom="7dp">
+
+                      <TextView
+                          android:id="@+id/tv_model_title"
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"
+                          android:ellipsize="end"
+                          android:fontFamily="sans-serif-medium"
+                          android:maxLines="1"
+                          android:text="MODEL EXAM ✎"
+                          android:textColor="#F58457"
+                          android:textSize="8.5sp"
+                          android:textStyle="bold" />
+
+                      <LinearLayout
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"
+                          android:layout_marginTop="1dp"
+                          android:orientation="horizontal">
+
+                          <TextView
+                              android:id="@+id/tv_model_days"
+                              android:layout_width="wrap_content"
+                              android:layout_height="wrap_content"
+                              android:fontFamily="sans-serif-medium"
+                              android:includeFontPadding="false"
+                              android:text="15"
+                              android:textColor="#FFF5EF"
+                              android:textSize="26sp"
+                              android:textStyle="bold" />
+
+                          <TextView
+                              android:id="@+id/tv_model_unit"
+                              android:layout_width="wrap_content"
+                              android:layout_height="wrap_content"
+                              android:layout_marginStart="4dp"
+                              android:layout_marginBottom="3dp"
+                              android:text="days"
+                              android:textColor="#D9FFAB78"
+                              android:textSize="10.5sp"
+                              android:textStyle="bold" />
+                      </LinearLayout>
+
+                      <TextView
+                          android:id="@+id/tv_model_date_label"
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"
+                          android:text="Jan 11 · ጥር 3"
+                          android:textColor="#B0D6E0EA"
+                          android:textSize="9sp" />
+                  </LinearLayout>
+
+                  <!-- Fixed National Exam (ESSLCE 2019) Card -->
+                  <LinearLayout
+                      android:id="@+id/card_esslce"
+                      android:layout_width="0dp"
+                      android:layout_height="wrap_content"
+                      android:layout_marginStart="5dp"
+                      android:layout_weight="1"
+                      android:background="@drawable/widget_stat_card_esslce_bg"
+                      android:orientation="vertical"
+                      android:paddingLeft="10dp"
+                      android:paddingTop="7dp"
+                      android:paddingRight="10dp"
+                      android:paddingBottom="7dp">
+
+                      <TextView
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"
+                          android:fontFamily="sans-serif-medium"
+                          android:text="ESSLCE NATIONAL"
+                          android:textColor="#8FD0DE"
+                          android:textSize="8.5sp"
+                          android:textStyle="bold" />
+
+                      <LinearLayout
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"
+                          android:layout_marginTop="1dp"
+                          android:orientation="horizontal">
+
+                          <TextView
+                              android:id="@+id/tv_esslce_days"
+                              android:layout_width="wrap_content"
+                              android:layout_height="wrap_content"
+                              android:fontFamily="sans-serif-medium"
+                              android:includeFontPadding="false"
+                              android:text="176"
+                              android:textColor="#FFF5EF"
+                              android:textSize="26sp"
+                              android:textStyle="bold" />
+
+                          <TextView
+                              android:id="@+id/tv_esslce_unit"
+                              android:layout_width="wrap_content"
+                              android:layout_height="wrap_content"
+                              android:layout_marginStart="4dp"
+                              android:layout_marginBottom="3dp"
+                              android:text="days"
+                              android:textColor="#CC8FD0DE"
+                              android:textSize="10.5sp"
+                              android:textStyle="bold" />
+                      </LinearLayout>
+
+                      <TextView
+                          android:id="@+id/tv_esslce_date_label"
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"
+                          android:text="Jun 21 · ሰኔ 14"
+                          android:textColor="#B0D6E0EA"
+                          android:textSize="9sp" />
+                  </LinearLayout>
+              </LinearLayout>
+
+              <!-- Optional Slot 2 Row (hidden by default until toggled ON in config) -->
+              <LinearLayout
+                  android:id="@+id/row_slot2"
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:layout_marginTop="6dp"
+                  android:background="@drawable/widget_slot2_bg"
+                  android:gravity="center_vertical"
+                  android:orientation="horizontal"
+                  android:paddingLeft="10dp"
+                  android:paddingTop="5dp"
+                  android:paddingRight="10dp"
+                  android:paddingBottom="5dp"
+                  android:visibility="gone">
+
+                  <TextView
+                      android:id="@+id/tv_slot2_label"
+                      android:layout_width="0dp"
+                      android:layout_height="wrap_content"
+                      android:layout_weight="1"
+                      android:ellipsize="end"
+                      android:maxLines="1"
+                      android:text="Mid Exam · Mar 15 · መጋቢት 6"
+                      android:textColor="#E8D6E0EA"
+                      android:textSize="9.5sp" />
+
+                  <TextView
+                      android:id="@+id/tv_slot2_days"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:fontFamily="sans-serif-medium"
+                      android:text="78 days"
+                      android:textColor="#FFAB78"
+                      android:textSize="9.5sp"
+                      android:textStyle="bold" />
+              </LinearLayout>
+
+              <!-- 21-day study plan bar -->
+              <LinearLayout
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:layout_marginTop="8dp"
+                  android:orientation="vertical">
+
+                  <LinearLayout
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:orientation="horizontal">
+
+                      <TextView
+                          android:layout_width="0dp"
+                          android:layout_height="wrap_content"
+                          android:layout_weight="1"
+                          android:text="21-day study plan"
+                          android:textColor="#9ED6E0EA"
+                          android:textSize="9.5sp" />
+
+                      <TextView
+                          android:id="@+id/tv_plan_progress_text"
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"
+                          android:fontFamily="sans-serif-medium"
+                          android:text="Day 7 / 21 · 33%"
+                          android:textColor="#FFAB78"
+                          android:textSize="9.5sp"
+                          android:textStyle="bold" />
+                  </LinearLayout>
+
+                  <ProgressBar
+                      android:id="@+id/pb_study_plan"
+                      style="?android:attr/progressBarStyleHorizontal"
+                      android:layout_width="match_parent"
+                      android:layout_height="5dp"
+                      android:layout_marginTop="3dp"
+                      android:max="100"
+                      android:progress="33"
+                      android:progressDrawable="@drawable/widget_progress_sunset" />
+              </LinearLayout>
+
+              <!-- 3 Quick-Launch Glass Pills -->
+              <LinearLayout
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:layout_marginTop="9dp"
+                  android:orientation="horizontal">
+
+                  <LinearLayout
+                      android:id="@+id/btn_notes"
+                      android:layout_width="0dp"
+                      android:layout_height="30dp"
+                      android:layout_marginEnd="6dp"
+                      android:layout_weight="1"
+                      android:background="@drawable/widget_pill_bg"
+                      android:gravity="center"
+                      android:orientation="horizontal">
+
+                      <ImageView
+                          android:layout_width="13dp"
+                          android:layout_height="13dp"
+                          android:layout_marginEnd="5dp"
+                          android:contentDescription="Notes"
+                          android:src="@drawable/ic_widget_notes" />
+
+                      <TextView
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"
+                          android:fontFamily="sans-serif-medium"
+                          android:text="Notes"
+                          android:textColor="#FFF5EF"
+                          android:textSize="11sp"
+                          android:textStyle="bold" />
+                  </LinearLayout>
+
+                  <LinearLayout
+                      android:id="@+id/btn_exams"
+                      android:layout_width="0dp"
+                      android:layout_height="30dp"
+                      android:layout_marginEnd="6dp"
+                      android:layout_weight="1"
+                      android:background="@drawable/widget_pill_bg"
+                      android:gravity="center"
+                      android:orientation="horizontal">
+
+                      <ImageView
+                          android:layout_width="13dp"
+                          android:layout_height="13dp"
+                          android:layout_marginEnd="5dp"
+                          android:contentDescription="Exams"
+                          android:src="@drawable/ic_widget_exams" />
+
+                      <TextView
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"
+                          android:fontFamily="sans-serif-medium"
+                          android:text="Exams"
+                          android:textColor="#FFF5EF"
+                          android:textSize="11sp"
+                          android:textStyle="bold" />
+                  </LinearLayout>
+
+                  <LinearLayout
+                      android:id="@+id/btn_plan"
+                      android:layout_width="0dp"
+                      android:layout_height="30dp"
+                      android:layout_weight="1"
+                      android:background="@drawable/widget_pill_bg"
+                      android:gravity="center"
+                      android:orientation="horizontal">
+
+                      <ImageView
+                          android:layout_width="13dp"
+                          android:layout_height="13dp"
+                          android:layout_marginEnd="5dp"
+                          android:contentDescription="Plan"
+                          android:src="@drawable/ic_widget_plan" />
+
+                      <TextView
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"
+                          android:fontFamily="sans-serif-medium"
+                          android:text="Plan"
+                          android:textColor="#FFF5EF"
+                          android:textSize="11sp"
+                          android:textStyle="bold" />
+                  </LinearLayout>
+              </LinearLayout>
+
+          </LinearLayout>"""
+
+          slim_layout = """<?xml version="1.0" encoding="utf-8"?>
+          <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:id="@+id/widget_slim_root"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:background="@drawable/widget_bg_sunset_pill"
+              android:gravity="center_vertical"
+              android:orientation="horizontal"
+              android:paddingLeft="8dp"
+              android:paddingTop="6dp"
+              android:paddingRight="8dp"
+              android:paddingBottom="6dp">
+
+              <TextView
+                  android:id="@+id/tv_slim_days"
+                  android:layout_width="wrap_content"
+                  android:layout_height="36dp"
+                  android:background="@drawable/widget_ember_badge"
+                  android:fontFamily="sans-serif-medium"
+                  android:gravity="center"
+                  android:minWidth="46dp"
+                  android:paddingLeft="11dp"
+                  android:paddingRight="11dp"
+                  android:text="15d"
+                  android:textColor="#FFFFFF"
+                  android:textSize="13sp"
+                  android:textStyle="bold" />
+
+              <LinearLayout
+                  android:layout_width="0dp"
+                  android:layout_height="wrap_content"
+                  android:layout_marginStart="10dp"
+                  android:layout_marginEnd="6dp"
+                  android:layout_weight="1"
+                  android:orientation="vertical">
+
+                  <TextView
+                      android:id="@+id/tv_slim_title"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:ellipsize="end"
+                      android:fontFamily="sans-serif-medium"
+                      android:maxLines="1"
+                      android:text="Model Exam · Jan 11 · ጥር 3"
+                      android:textColor="#FFF5EF"
+                      android:textSize="12sp"
+                      android:textStyle="bold" />
+
+                  <TextView
+                      android:id="@+id/tv_slim_sub"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:ellipsize="end"
+                      android:maxLines="1"
+                      android:text="ESSLCE 176d · Dec 27 · 33%"
+                      android:textColor="#A8D6E0EA"
+                      android:textSize="9.5sp" />
+              </LinearLayout>
+
+              <ImageView
+                  android:id="@+id/btn_slim_notes"
+                  android:layout_width="34dp"
+                  android:layout_height="34dp"
+                  android:layout_marginEnd="5dp"
+                  android:background="@drawable/widget_icon_circle_bg"
+                  android:contentDescription="Open Notes"
+                  android:padding="9dp"
+                  android:src="@drawable/ic_widget_notes" />
+
+              <ImageView
+                  android:id="@+id/btn_slim_exams"
+                  android:layout_width="34dp"
+                  android:layout_height="34dp"
+                  android:background="@drawable/widget_icon_circle_bg"
+                  android:contentDescription="Open Exams"
+                  android:padding="9dp"
+                  android:src="@drawable/ic_widget_exams" />
+
+          </LinearLayout>"""
+
+          write_clean(os.path.join(res_root, "layout", "widget_unitexams.xml"), hero_layout)
+          write_clean(os.path.join(res_root, "layout", "widget_unitexams_slim.xml"), slim_layout)
+
+          # Widget Info XMLs (reconfigurable + WidgetConfigActivity)
+          hero_info = f"""<?xml version="1.0" encoding="utf-8"?>
+          <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+              android:configure="{pkg}.WidgetConfigActivity"
+              android:initialLayout="@layout/widget_unitexams"
+              android:maxResizeHeight="380dp"
+              android:maxResizeWidth="500dp"
+              android:minHeight="110dp"
+              android:minResizeHeight="90dp"
+              android:minResizeWidth="220dp"
+              android:minWidth="250dp"
+              android:previewLayout="@layout/widget_unitexams"
+              android:resizeMode="horizontal|vertical"
+              android:targetCellHeight="2"
+              android:targetCellWidth="4"
+              android:updatePeriodMillis="1800000"
+              android:widgetCategory="home_screen"
+              android:widgetFeatures="reconfigurable" />"""
+
+          slim_info = f"""<?xml version="1.0" encoding="utf-8"?>
+          <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+              android:configure="{pkg}.WidgetConfigActivity"
+              android:initialLayout="@layout/widget_unitexams_slim"
+              android:maxResizeHeight="96dp"
+              android:maxResizeWidth="500dp"
+              android:minHeight="40dp"
+              android:minResizeHeight="40dp"
+              android:minResizeWidth="180dp"
+              android:minWidth="250dp"
+              android:previewLayout="@layout/widget_unitexams_slim"
+              android:resizeMode="horizontal"
+              android:targetCellHeight="1"
+              android:targetCellWidth="4"
+              android:updatePeriodMillis="1800000"
+              android:widgetCategory="home_screen"
+              android:widgetFeatures="reconfigurable" />"""
+
+          write_clean(os.path.join(res_root, "xml", "widget_unitexams_info.xml"), hero_info)
+          write_clean(os.path.join(res_root, "xml", "widget_unitexams_slim_info.xml"), slim_info)
+
+          legacy_layout = os.path.join(res_root, "layout", "widget_countdown.xml")
+          legacy_info = os.path.join(res_root, "xml", "countdown_widget_info.xml")
+          if os.path.exists(legacy_layout):
+              write_clean(legacy_layout, hero_layout)
+          if os.path.exists(legacy_info):
+              write_clean(legacy_info, hero_info)
+
+          # 7. Patch AndroidManifest.xml (disable legacy blank countdown widget, register Sunset receivers & WidgetConfigActivity)
+          if manifest_txt and "<application" in manifest_txt:
+              perms = []
+              if "android.permission.POST_NOTIFICATIONS" not in manifest_txt:
+                  perms.append('    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />')
+              if "android.permission.RECEIVE_BOOT_COMPLETED" not in manifest_txt:
+                  perms.append('    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />')
+              if perms:
+                  manifest_txt = manifest_txt.replace("<application", "\n".join(perms) + "\n    <application", 1)
+
+          if manifest_txt and "</application>" in manifest_txt:
+              def disable_legacy(match):
+                  tag = match.group(0)
+                  if "UnitExamsWidgetProvider" in tag or "UnitExamsSlimWidgetProvider" in tag:
+                      return tag
+                  if "countdown_widget_info" in tag or "CountdownWidget" in tag:
+                      if "android:enabled=" in tag:
+                          return re.sub(r'android:enabled\s*=\s*["\']true["\']', 'android:enabled="false"', tag)
+                      return tag.replace("<receiver", '<receiver android:enabled="false"', 1)
+                  return tag
+
+              updated_manifest = re.sub(r'<receiver\b[\s\S]*?</receiver>', disable_legacy, manifest_txt)
+
+              additions = []
+              if "WidgetConfigActivity" not in updated_manifest:
+                  additions.append(f"""        <activity
+                      android:name="{pkg}.WidgetConfigActivity"
+                      android:exported="true"
+                      android:label="Custom Countdowns"
+                      android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
+                      <intent-filter>
+                          <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+                      </intent-filter>
+                  </activity>""")
+              if "UnitExamsWidgetProvider" not in updated_manifest:
+                  additions.append(f"""        <receiver
+                      android:name="{pkg}.UnitExamsWidgetProvider"
+                      android:exported="true"
+                      android:label="UnitExams Sunset (4x2)">
+                      <intent-filter>
+                          <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                          <action android:name="{refresh_action}" />
+                          <action android:name="android.intent.action.DATE_CHANGED" />
+                          <action android:name="android.intent.action.TIME_SET" />
+                          <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                      </intent-filter>
+                      <meta-data
+                          android:name="android.appwidget.provider"
+                          android:resource="@xml/widget_unitexams_info" />
+                  </receiver>""")
+              if "UnitExamsSlimWidgetProvider" not in updated_manifest:
+                  additions.append(f"""        <receiver
+                      android:name="{pkg}.UnitExamsSlimWidgetProvider"
+                      android:exported="true"
+                      android:label="UnitExams Sunset Slim (4x1)">
+                      <intent-filter>
+                          <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                          <action android:name="android.intent.action.DATE_CHANGED" />
+                          <action android:name="android.intent.action.TIME_SET" />
+                          <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                      </intent-filter>
+                      <meta-data
+                          android:name="android.appwidget.provider"
+                          android:resource="@xml/widget_unitexams_slim_info" />
+                  </receiver>""")
+              if "DailyExamReminderReceiver" not in updated_manifest:
+                  additions.append(f"""        <receiver
+                      android:name="{pkg}.DailyExamReminderReceiver"
+                      android:exported="true">
+                      <intent-filter>
+                          <action android:name="{reminder_action}" />
+                          <action android:name="android.intent.action.BOOT_COMPLETED" />
+                          <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                          <action android:name="android.intent.action.TIME_SET" />
+                          <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                      </intent-filter>
+                  </receiver>""")
+              if additions:
+                  cleaned = "\n\n".join(
+                      "\n".join(ln[12:] if ln.startswith("            ") else ln for ln in blk.splitlines())
+                      for blk in additions
+                  )
+                  updated_manifest = updated_manifest.replace("</application>", cleaned + "\n    </application>", 1)
+
+              with open(manifest_path, "w", encoding="utf-8") as mf:
+                  mf.write(updated_manifest)
+              print(f"Manifest updated (injected {len(additions)} component(s), legacy blank widget disabled if present)")
+              # Remove any legacy androidx FileProvider block if present
+              updated_manifest = re.sub(
+                  r'\s*<provider\b[^>]*androidx\.core\.content\.FileProvider[^>]*>.*?</provider>',
+                  '',
+                  updated_manifest,
+                  flags=re.S,
+              )
+              if "unitexamspdfprovider" not in updated_manifest.lower():
+                  provider_xml = (
+                      '        <provider\n'
+                      '            android:name=".UnitExamsPdfProvider"\n'
+                      '            android:authorities="${applicationId}.pdfprovider"\n'
+                      '            android:exported="false"\n'
+                      '            android:grantUriPermissions="true" />\n'
+                  )
+                  updated_manifest = updated_manifest.replace("</application>", provider_xml + "    </application>", 1)
+                  with open(manifest_path, "w", encoding="utf-8") as mf:
+                      mf.write(updated_manifest)
+                  print("Injected pure-SDK .UnitExamsPdfProvider for branded PDF sharing (zero androidx)")
+          else:
+              print(f"WARNING: {manifest_path} not found or missing </application>")
+          EOF
+
+      - name: Bump APK versionCode and versionName for fresh font release
+        run: |
+          python3 - << 'PYVER'
+          import os, re
+          for gf in ("android/app/build.gradle", "android/app/build.gradle.kts"):
+              if not os.path.exists(gf):
+                  continue
+              s = open(gf, "r", encoding="utf-8").read()
+              def bump_vc(m):
+                  return m.group(1) + str(int(m.group(2)) + 1)
+              ns = re.sub(r"(versionCode\s*=\s*|versionCode\s+)(\d+)", bump_vc, s, count=1)
+              def bump_vn(m):
+                  v = m.group(2)
+                  return m.group(1) + (v if "fonts" in v else v + ".fonts1") + m.group(3)
+              ns = re.sub(r'(versionName\s*=\s*"|versionName\s+")([^"]+)(")', bump_vn, ns, count=1)
+              if ns != s:
+                  open(gf, "w", encoding="utf-8").write(ns)
+                  print(f"Bumped versionCode/versionName in {gf}")
+          PYVER
+
+      - name: Copy web app assets from repo root into Android assets
+        run: |
+          mkdir -p android/app/src/main/assets/www
+          rm -rf android/app/src/main/assets/www/*
+          cp index.html android/app/src/main/assets/www/
+          cp -r icons android/app/src/main/assets/www/
+          cp -r exams android/app/src/main/assets/www/
+          cp -r notes android/app/src/main/assets/www/
+          if [ -d fonts ]; then
+            cp -r fonts android/app/src/main/assets/www/
+          else
+            echo "ERROR: fonts/ directory missing in repo root!" >&2
+            exit 1
+          fi
+          FONT_COUNT=$(find android/app/src/main/assets/www/fonts -maxdepth 1 -name '*.woff2' | wc -l)
+          echo "Bundled woff2 font files in APK assets: $FONT_COUNT"
+          if [ "$FONT_COUNT" -lt 10 ]; then
+            echo "ERROR: Expected at least 10 .woff2 files in android/app/src/main/assets/www/fonts, found $FONT_COUNT" >&2
+            exit 1
+          fi
+          # Inline ALL 10 .woff2 fonts as data:font/woff2;base64,... inside every APK HTML so WebView NEVER fails on file:// CORS, paths, or cache
+          python3 - << 'PYFONT'
+          import base64, glob, os, re, sys
+          font_dir = "fonts"
+          b64_map = {}
+          for fp in sorted(glob.glob(os.path.join(font_dir, "*.woff2"))):
+              data = open(fp, "rb").read()
+              if data[:4] != b"wOF2":
+                  print(f"ERROR: Invalid woff2 header in {fp}: {data[:4]!r}", file=sys.stderr)
+                  sys.exit(1)
+              b64_map[os.path.basename(fp).lower()] = "data:font/woff2;base64," + base64.b64encode(data).decode("ascii")
+          if len(b64_map) < 10:
+              print(f"ERROR: Expected at least 10 valid .woff2 fonts, got {len(b64_map)}", file=sys.stderr)
+              sys.exit(1)
+          print(f"Loaded {len(b64_map)} valid wOF2 fonts for base64 inlining")
+
+          pat = re.compile(
+              r"url\(\s*['\"]?(?:\./|\.\./|\.\./\.\./)?fonts/([a-z0-9._-]+\.woff2)(?:\?[^'\")\s]*)?['\"]?\s*\)",
+              re.IGNORECASE
+          )
+          def repl(m):
+              fn = m.group(1).lower()
+              if fn not in b64_map:
+                  raise KeyError(f"Referenced font missing from fonts/: {fn}")
+              return 'url("' + b64_map[fn] + '")'
+
+          idx_count = 0
+          notes_count = 0
+          exams_count = 0
+          rem_rel = []
+
+          targets = ["android/app/src/main/assets/www/index.html"]
+          targets += sorted(glob.glob("android/app/src/main/assets/www/notes/*.html"))
+          targets += sorted(glob.glob("android/app/src/main/assets/www/exams/**/*.html", recursive=True))
+
+          for tp in targets:
+              with open(tp, "r", encoding="utf-8") as f:
+                  s = f.read()
+              ns, n = pat.subn(repl, s)
+              if n:
+                  with open(tp, "w", encoding="utf-8") as f:
+                      f.write(ns)
+              if tp.endswith("/www/index.html"):
+                  idx_count += n
+              elif "/www/notes/" in tp:
+                  notes_count += n
+              else:
+                  exams_count += n
+              # Verify ZERO remaining relative .woff2 URLs inside @font-face rules
+              for ff in re.findall(r"@font-face\s*\{[^}]*\}", ns, re.S | re.I):
+                  if re.search(r"url\(\s*['\"]?(?!data:)[^'\")\s]*\.woff2", ff, re.I):
+                      rem_rel.append((tp, ff[:160]))
+
+          print(f"Inlined base64 font URLs: index.html={idx_count}, notes={notes_count}, exams={exams_count}, total={idx_count + notes_count + exams_count}")
+          if rem_rel:
+              print(f"ERROR: Remaining relative .woff2 URLs in @font-face: {rem_rel[:5]}", file=sys.stderr)
+              sys.exit(1)
+          print("Verified: 0 remaining relative .woff2 URLs in @font-face across all APK HTML files!")
+
+          # Ensure ALL 26 notes & ALL 20 exams inside APK have smart sequential Back (#ue-smart-back-js) + proper fallback hash
+          def make_smart_back(fb_href):
+              return (
+                  '<script id="ue-smart-back-js">\n'
+                  '(function () {\n'
+                  '  window.__ueHandleBack = function () {\n'
+                  '    var fp = document.getElementById("ueFontPop") || document.getElementById("ueFontMenu");\n'
+                  '    if (fp && fp.classList.contains("open")) {\n'
+                  '      fp.classList.remove("open");\n'
+                  '      var fb = document.getElementById("ueFontBtn");\n'
+                  '      if (fb) fb.setAttribute("aria-expanded", "false");\n'
+                  '      return true;\n'
+                  '    }\n'
+                  '    var lb = document.getElementById("lb");\n'
+                  '    if (lb && lb.classList.contains("open")) { lb.classList.remove("open"); return true; }\n'
+                  '    var tm = document.getElementById("themeMenu");\n'
+                  '    if (tm && tm.classList.contains("open")) { tm.classList.remove("open"); return true; }\n'
+                  '    return false;\n'
+                  '  };\n'
+                  '  document.addEventListener("click", function (e) {\n'
+                  '    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;\n'
+                  '    if (!a) return;\n'
+                  '    var href = a.getAttribute("href") || "";\n'
+                  '    if (href === "../index.html#subjects-notes" || href === "../../index.html#subjects-exams" || href === "../index.html" || href === "../../index.html") {\n'
+                  '      var sameOrigin = false;\n'
+                  '      try { sameOrigin = location.protocol === "file:" || (document.referrer && new URL(document.referrer).origin === location.origin); } catch (err) {}\n'
+                  '      if (window.history.length > 1 && sameOrigin) {\n'
+                  '        e.preventDefault();\n'
+                  '        window.history.back();\n'
+                  '      } else {\n'
+                  '        a.setAttribute("href", "' + fb_href + '");\n'
+                  '      }\n'
+                  '    }\n'
+                  '  }, true);\n'
+                  '})();\n'
+                  '</script>'
+              )
+
+          back_patched = 0
+          exam_css_boosted = 0
+          for tp in targets:
+              if tp.endswith("/www/index.html"):
+                  continue
+              is_exam = "/www/exams/" in tp
+              fb = "../../index.html#subjects-exams" if is_exam else "../index.html#subjects-notes"
+              with open(tp, "r", encoding="utf-8") as f:
+                  s = f.read()
+              orig_s = s
+              if is_exam:
+                  s = re.sub(r'href=(["\'])\.\./\.\./index\.html\1', r'href=\1../../index.html#subjects-exams\1', s)
+                  # Boost exam font specificity with !important on prose/question/option/explanation so nothing overrides chosen font
+                  s = re.sub(
+                      r'(html\[data-ue-font\]:not\(\[data-ue-font="default"\]\)\s+body\s*\{\s*font-family:\s*var\(--ue-sel-font\));',
+                      r'\1 !important;',
+                      s
+                  )
+                  s = re.sub(
+                      r'(html\[data-ue-font\]:not\(\[data-ue-font="default"\]\)\s+\.passage\s*\{\s*font-family:\s*var\(--ue-sel-font\));',
+                      r'\1 !important;',
+                      s
+                  )
+                  if s != orig_s:
+                      exam_css_boosted += 1
+              else:
+                  s = re.sub(r'href=(["\'])\.\./index\.html\1', r'href=\1../index.html#subjects-notes\1', s)
+              if 'id="ue-smart-back-js"' not in s and "</body>" in s:
+                  s = s.replace("</body>", make_smart_back(fb) + "\n</body>", 1)
+                  back_patched += 1
+              if s != orig_s:
+                  with open(tp, "w", encoding="utf-8") as f:
+                      f.write(s)
+          print(f"Auto-patched smart Back in {back_patched} notes/exams, boosted exam font CSS in {exam_css_boosted} exam files")
+
+          # Inject compact "PDF" button next to #ueFontBtn in all 26 notes & 20 exams (calls UnitExamsNative.exportBrandedPdf)
+          pdf_btn_script = (
+              '<style id="ue-pdf-btn-css">\n'
+              '.ue-pdf-btn{display:inline-flex;align-items:center;justify-content:center;height:28px;padding:0 9px;margin-left:4px;border-radius:999px;border:1px solid rgba(16,185,129,.42);background:rgba(16,185,129,.14);color:inherit;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif !important;font-size:11px;font-weight:700;letter-spacing:.02em;line-height:1;cursor:pointer;white-space:nowrap;flex-shrink:0;}\n'
+              '.ue-pdf-btn:active{transform:scale(.95);}\n'
+              '</style>\n'
+              '<script id="ue-pdf-btn-js">\n'
+              '(function(){\n'
+              '  if (!window.UnitExamsNative || typeof window.UnitExamsNative.exportBrandedPdf !== "function") return;\n'
+              '  function mount(){\n'
+              '    if (document.getElementById("uePdfBtn")) return;\n'
+              '    var anchor = document.getElementById("ueFontBtn");\n'
+              '    if (!anchor || !anchor.parentNode) return;\n'
+              '    var b = document.createElement("button");\n'
+              '    b.id = "uePdfBtn";\n'
+              '    b.type = "button";\n'
+              '    b.className = "ue-pdf-btn";\n'
+              '    b.setAttribute("aria-label", "Export protected branded PDF");\n'
+              '    b.textContent = "PDF";\n'
+              '    b.addEventListener("click", function(){\n'
+              '      var origTheme = document.documentElement.getAttribute("data-theme");\n'
+              '      var rawTh = (origTheme || "").toLowerCase();\n'
+              '      if (!rawTh) { try { rawTh = (localStorage.getItem("unitexams-theme") || "").toLowerCase(); } catch(e){} }\n'
+              '      var pdfTheme = (rawTh === "sepia") ? "sepia" : "paper";\n'
+              '      window.__ueRestorePdfTheme = function(){\n'
+              '        try {\n'
+              '          if (origTheme !== null) document.documentElement.setAttribute("data-theme", origTheme);\n'
+              '          else document.documentElement.removeAttribute("data-theme");\n'
+              '        } catch(e){}\n'
+              '      };\n'
+              '      try {\n'
+              '        var f = localStorage.getItem("ue_reading_font");\n'
+              '        if (f && f !== "default") document.documentElement.setAttribute("data-ue-font", f);\n'
+              '        var targetAttr = (pdfTheme === "sepia") ? "sepia" : (location.pathname.indexOf("/exams/") !== -1 ? "light" : "paper");\n'
+              '        document.documentElement.setAttribute("data-theme", targetAttr);\n'
+              '      } catch(e){}\n'
+              '      var go = function(){\n'
+              '        try {\n'
+              '          if (typeof window.UnitExamsNative.exportBrandedPdfWithTheme === "function") {\n'
+              '            window.UnitExamsNative.exportBrandedPdfWithTheme(document.title || "UnitExams", pdfTheme);\n'
+              '          } else {\n'
+              '            window.UnitExamsNative.exportBrandedPdf(document.title || "UnitExams");\n'
+              '          }\n'
+              '        } catch(e){ if (window.__ueRestorePdfTheme) window.__ueRestorePdfTheme(); }\n'
+              '      };\n'
+              '      if (document.fonts && document.fonts.ready) {\n'
+              '        var done = false;\n'
+              '        var timer = setTimeout(function(){ if (!done) { done = true; go(); } }, 650);\n'
+              '        document.fonts.ready.then(function(){ if (!done) { done = true; clearTimeout(timer); requestAnimationFrame(function(){ requestAnimationFrame(go); }); } }).catch(function(){ if (!done) { done = true; clearTimeout(timer); go(); } });\n'
+              '      } else {\n'
+              '        requestAnimationFrame(function(){ requestAnimationFrame(go); });\n'
+              '      }\n'
+              '    });\n'
+              '    anchor.parentNode.insertBefore(b, anchor.nextSibling);\n'
+              '  }\n'
+              '  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount);\n'
+              '  else mount();\n'
+              '})();\n'
+              '</script>'
+          )
+          pdf_btn_patched = 0
+          for tp in targets:
+              if tp.endswith("/www/index.html"):
+                  continue
+              with open(tp, "r", encoding="utf-8") as f:
+                  s = f.read()
+              if 'id="ue-pdf-btn-js"' not in s and "</body>" in s:
+                  s = s.replace("</body>", pdf_btn_script + "\n</body>", 1)
+                  with open(tp, "w", encoding="utf-8") as f:
+                      f.write(s)
+                  pdf_btn_patched += 1
+          print(f"Injected compact PDF export button in {pdf_btn_patched} notes/exams")
+          PYFONT
+          if [ -f manifest.json ]; then
+            cp manifest.json android/app/src/main/assets/www/
+          fi
+          if [ -f LICENSE ]; then
+            cp LICENSE android/app/src/main/assets/www/
+          fi
+
+      - name: Patch APK index.html to hide Install App and top offline card
+        run: |
+          python3 - << 'EOF'
+          p = "android/app/src/main/assets/www/index.html"
+          with open(p, "r", encoding="utf-8") as f:
+              html = f.read()
+
+          patch = """<style>#installBtn, .install-btn, [data-install-btn] { display: none !important; }</style>\n<script>
+          (function(){
+            if (location.protocol !== 'file:') return;
+            var busy = false;
+            function hideCardFor(el){
+              var cur = el;
+              var best = null;
+              for (var i = 0; i < 6 && cur && cur.tagName !== 'BODY'; i++) {
+                var txt = (cur.textContent || '');
+                if (txt.indexOf('ESSLCE 2019') !== -1 || txt.indexOf('TODAY') !== -1) break;
+                if (txt.length > 0 && txt.length < 260) best = cur;
+                cur = cur.parentElement;
+              }
+              if (best) best.style.setProperty('display', 'none', 'important');
+            }
+            function cleanAPKUI(){
+              if (busy) return;
+              busy = true;
+              try {
+                document.querySelectorAll('button, a').forEach(function(el){
+                  var t = (el.textContent || '').trim();
+                  if (t === 'Install' || t === 'Install App' || t === 'Save All for Offline') {
+                    el.style.setProperty('display', 'none', 'important');
+                  }
+                });
+                document.querySelectorAll('div, p, h1, h2, h3, span, strong, b').forEach(function(el){
+                  var t = (el.textContent || '').trim();
+                  if (t === 'Not saved for offline yet' || t.indexOf('Save all 20 HTML apps') === 0 || t.indexOf('All 20 exams are bundled') === 0) {
+                    hideCardFor(el);
+                  } else if (el.children.length === 0 && t === 'Online') {
+                    el.textContent = 'Offline Ready';
+                  }
+                });
+              } finally {
+                busy = false;
+              }
+            }
+            document.addEventListener('DOMContentLoaded', function(){
+              cleanAPKUI();
+              new MutationObserver(cleanAPKUI).observe(document.body, { childList: true, subtree: true });
+            });
+            setTimeout(cleanAPKUI, 100);
+            setTimeout(cleanAPKUI, 400);
+            setTimeout(cleanAPKUI, 900);
+          })();
+          </script>
+          """
+
+          if "</body>" in html:
+              html = html.replace("</body>", patch + "</body>", 1)
+          else:
+              html += patch
+          with open(p, "w", encoding="utf-8") as f:
+              f.write(html)
+          EOF
+
+      - name: Generate Android adaptive & rounded launcher icons
+        run: |
+          python3 -m pip install --quiet --break-system-packages Pillow || python3 -m pip install --quiet Pillow
+          python3 - << 'EOF'
+          import os
+          from PIL import Image, ImageDraw
+
+          src_path = "icons/icon-512.png"
+          if not os.path.exists(src_path):
+              raise FileNotFoundError(f"Missing {src_path} in repository root")
+
+          img = Image.open(src_path).convert("RGBA")
+          r, g, b, _ = img.getpixel((4, 4))
+          bg_hex = f"#{r:02X}{g:02X}{b:02X}"
+
+          res_root = "android/app/src/main/res"
+          values_dir = os.path.join(res_root, "values")
+          os.makedirs(values_dir, exist_ok=True)
+          with open(os.path.join(values_dir, "ic_launcher_background.xml"), "w", encoding="utf-8") as f:
+              f.write(f'<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_bg">{bg_hex}</color>\n</resources>\n')
+
+          densities = {
+              "mipmap-mdpi": (48, 108),
+              "mipmap-hdpi": (72, 162),
+              "mipmap-xhdpi": (96, 216),
+              "mipmap-xxhdpi": (144, 324),
+              "mipmap-xxxhdpi": (192, 432),
+          }
+
+          for folder, (size, fg_size) in densities.items():
+              out_dir = os.path.join(res_root, folder)
+              os.makedirs(out_dir, exist_ok=True)
+
+              resized = img.resize((size, size), Image.Resampling.LANCZOS)
+
+              sq_mask = Image.new("L", (size, size), 0)
+              ImageDraw.Draw(sq_mask).rounded_rectangle((0, 0, size - 1, size - 1), radius=int(size * 0.22), fill=255)
+              sq_img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+              sq_img.paste(resized, (0, 0), sq_mask)
+              sq_img.save(os.path.join(out_dir, "ic_launcher.png"), "PNG")
+
+              round_mask = Image.new("L", (size, size), 0)
+              ImageDraw.Draw(round_mask).ellipse((0, 0, size - 1, size - 1), fill=255)
+              round_img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+              round_img.paste(resized, (0, 0), round_mask)
+              round_img.save(os.path.join(out_dir, "ic_launcher_round.png"), "PNG")
+
+              fg_canvas = Image.new("RGBA", (fg_size, fg_size), (0, 0, 0, 0))
+              inner = int(fg_size * 0.68)
+              fg_logo = img.resize((inner, inner), Image.Resampling.LANCZOS)
+              offset = (fg_size - inner) // 2
+              fg_canvas.paste(fg_logo, (offset, offset), fg_logo)
+              fg_canvas.save(os.path.join(out_dir, "ic_launcher_foreground.png"), "PNG")
+
+          anydpi_dir = os.path.join(res_root, "mipmap-anydpi-v26")
+          os.makedirs(anydpi_dir, exist_ok=True)
+          adaptive_xml = """<?xml version="1.0" encoding="utf-8"?>
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@color/ic_launcher_bg"/>
+              <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
+          </adaptive-icon>
+          """
+          for name in ("ic_launcher.xml", "ic_launcher_round.xml"):
+              with open(os.path.join(anydpi_dir, name), "w", encoding="utf-8") as f:
+                  f.write(adaptive_xml)
+          EOF
+
+      - name: Build Debug APK
+        run: gradle -p android assembleDebug --no-daemon
+
+      - name: Prepare APK artifact
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk android/app/build/outputs/apk/debug/UnitExams.apk
+
+      - name: Upload UnitExams APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: UnitExams-APK
+          path: android/app/build/outputs/apk/debug/UnitExams.apk
+          retention-days: 30
