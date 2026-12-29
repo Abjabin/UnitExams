@@ -1,0 +1,135 @@
+name: Fix Mobile Layout & PC PWA Install
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch-site:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Apply idempotent mobile layout & PWA fixes
+        run: |
+          python3 - << 'EOF'
+          import glob, os, re
+
+          changed = []
+
+          # 1. Patch sw.js -> unitexams-shell-v31 + Promise.allSettled for FONT_FILES
+          if os.path.exists("sw.js"):
+              sw = open("sw.js", "r", encoding="utf-8").read()
+              orig_sw = sw
+              sw = re.sub(r"Service Worker v\d+", "Service Worker v31", sw, count=1)
+              sw = re.sub(r"const SHELL_CACHE = 'unitexams-shell-v\d+';", "const SHELL_CACHE = 'unitexams-shell-v31';", sw, count=1)
+              sw = sw.replace(
+                  "caches.open(FONTS_CACHE).then((cache) => cache.addAll(FONT_FILES))",
+                  "caches.open(FONTS_CACHE).then((cache) =>\n        Promise.allSettled(FONT_FILES.map((u) => cache.add(u)))\n      )"
+              )
+              if sw != orig_sw:
+                  open("sw.js", "w", encoding="utf-8").write(sw)
+                  changed.append("sw.js")
+                  print("Patched sw.js -> unitexams-shell-v31 + Promise.allSettled")
+
+          # 2. Patch index.html -> remove minimal-ui from isInstalledContext() so PC PWA Install works
+          if os.path.exists("index.html"):
+              idx = open("index.html", "r", encoding="utf-8").read()
+              orig_idx = idx
+              idx = idx.replace(
+                  "      if (window.matchMedia && window.matchMedia('(display-mode: minimal-ui)').matches) return true;\n",
+                  ""
+              )
+              if idx != orig_idx:
+                  open("index.html", "w", encoding="utf-8").write(idx)
+                  changed.append("index.html")
+                  print("Patched index.html (removed minimal-ui from isInstalledContext)")
+
+          # 3. Patch notes/english-complete-notebook.html -> fix .rule-head flex columns + stretched Aa button
+          eng_path = "notes/english-complete-notebook.html"
+          if os.path.exists(eng_path):
+              eng = open(eng_path, "r", encoding="utf-8").read()
+              if 'id="ue-mobile-rulehead-fix"' not in eng and 'id="ue-mobile-layout-fix"' not in eng and "</head>" in eng:
+                  css = (
+                      '\n<style id="ue-mobile-rulehead-fix">\n'
+                      '.rule-head {\n'
+                      '  display: block !important;\n'
+                      '  position: relative !important;\n'
+                      '  padding-left: 30px !important;\n'
+                      '  font-size: 17px !important;\n'
+                      '  font-weight: 700 !important;\n'
+                      '  line-height: 1.42 !important;\n'
+                      '  color: var(--text) !important;\n'
+                      '  margin-bottom: 4px !important;\n'
+                      '  word-wrap: break-word;\n'
+                      '  overflow-wrap: break-word;\n'
+                      '}\n'
+                      '.rule-head > .rule-num {\n'
+                      '  position: absolute !important;\n'
+                      '  left: 0 !important;\n'
+                      '  top: 2px !important;\n'
+                      '  margin: 0 !important;\n'
+                      '}\n'
+                      '.ue-font-btn {\n'
+                      '  width: auto !important;\n'
+                      '  align-self: flex-start !important;\n'
+                      '  flex: 0 0 auto !important;\n'
+                      '}\n'
+                      '</style>\n'
+                  )
+                  eng = eng.replace("</head>", css + "</head>", 1)
+                  open(eng_path, "w", encoding="utf-8").write(eng)
+                  changed.append(eng_path)
+                  print(f"Patched {eng_path} (.rule-head + .ue-font-btn)")
+
+          # 4. Patch all notes/*.html containing unwrapped <table> (G9-G12 Bio, Math, Physics)
+          table_css = (
+              '\n<style id="ue-mobile-layout-fix">\n'
+              '@media (max-width: 640px) {\n'
+              '  table {\n'
+              '    display: block;\n'
+              '    width: 100%;\n'
+              '    max-width: 100%;\n'
+              '    overflow-x: auto;\n'
+              '    -webkit-overflow-scrolling: touch;\n'
+              '  }\n'
+              '}\n'
+              '</style>\n'
+          )
+          for np in sorted(glob.glob("notes/*.html")):
+              if np.replace("\\", "/") == eng_path:
+                  continue
+              txt = open(np, "r", encoding="utf-8", errors="ignore").read()
+              if 'id="ue-mobile-layout-fix"' in txt or "</head>" not in txt:
+                  continue
+              if "<table" not in txt.lower():
+                  continue
+              style_blocks = [b for b in re.findall(r"<style[^>]*>(.*?)</style>", txt, re.S | re.I) if "data:font/" not in b]
+              styles_joined = "\n".join(style_blocks)
+              if re.search(r"overflow(?:-x)?\s*:\s*(?:auto|scroll)", styles_joined, re.I):
+                  continue
+              txt = txt.replace("</head>", table_css + "</head>", 1)
+              open(np, "w", encoding="utf-8").write(txt)
+              changed.append(np)
+              print(f"Patched {np} (scrollable mobile tables)")
+
+          print(f"Total files patched this run: {len(changed)}")
+          EOF
+
+      - name: Commit and push changes to main
+        run: |
+          if git diff --quiet; then
+            echo "No changes needed — repository already patched!"
+            exit 0
+          fi
+          git diff --stat
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html sw.js notes/*.html
+          git commit -m "Fix mobile layout (.rule-head, Aa pill, scrollable tables) & PC PWA install (sw v31)"
+          git push origin main
