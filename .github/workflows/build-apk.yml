@@ -1407,6 +1407,7 @@ jobs:
 
                           try {{
                               webView.setBackgroundColor(Color.WHITE);
+                          webView.invalidate();
                               Paint headerBg = new Paint(Paint.ANTI_ALIAS_FLAG);
                               headerBg.setColor(Color.rgb(248, 250, 252));
                               Paint rulePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -2408,7 +2409,7 @@ jobs:
               with open(manifest_path, "w", encoding="utf-8") as mf:
                   mf.write(updated_manifest)
               print(f"Manifest updated (injected {len(additions)} component(s), legacy blank widget disabled if present)")
-              if "fileprovider" not in mtxt.lower():
+              if "fileprovider" not in updated_manifest.lower():
                   provider_xml = (
                       '        <provider\n'
                       '            android:name="androidx.core.content.FileProvider"\n'
@@ -2423,9 +2424,9 @@ jobs:
                   os.makedirs("android/app/src/main/res/xml", exist_ok=True)
                   with open("android/app/src/main/res/xml/file_paths.xml", "w", encoding="utf-8") as fx:
                       fx.write('<?xml version="1.0" encoding="utf-8"?>\n<paths xmlns:android="http://schemas.android.com/apk/res/android">\n    <cache-path name="ue_exports" path="exports/" />\n</paths>\n')
-                  mtxt = mtxt.replace("</application>", provider_xml + "    </application>", 1)
+                  updated_manifest = updated_manifest.replace("</application>", provider_xml + "    </application>", 1)
                   with open(manifest_path, "w", encoding="utf-8") as mf:
-                      mf.write(mtxt)
+                      mf.write(updated_manifest)
                   print("Injected FileProvider and res/xml/file_paths.xml for branded PDF sharing")
           else:
               print(f"WARNING: {manifest_path} not found or missing </application>")
@@ -2623,7 +2624,18 @@ jobs:
               '    b.setAttribute("aria-label", "Export protected branded PDF");\n'
               '    b.textContent = "PDF";\n'
               '    b.addEventListener("click", function(){\n'
-              '      try { window.UnitExamsNative.exportBrandedPdf(document.title || "UnitExams"); } catch(e){}\n'
+              '      var go = function(){ try { window.UnitExamsNative.exportBrandedPdf(document.title || "UnitExams"); } catch(e){} };\n'
+              '      try {\n'
+              '        var f = localStorage.getItem("ue_reading_font");\n'
+              '        if (f && f !== "default") document.documentElement.setAttribute("data-ue-font", f);\n'
+              '      } catch(e){}\n'
+              '      if (document.fonts && document.fonts.ready) {\n'
+              '        var done = false;\n'
+              '        var timer = setTimeout(function(){ if (!done) { done = true; go(); } }, 600);\n'
+              '        document.fonts.ready.then(function(){ if (!done) { done = true; clearTimeout(timer); requestAnimationFrame(function(){ requestAnimationFrame(go); }); } }).catch(function(){ if (!done) { done = true; clearTimeout(timer); go(); } });\n'
+              '      } else {\n'
+              '        go();\n'
+              '      }\n'
               '    });\n'
               '    anchor.parentNode.insertBefore(b, anchor.nextSibling);\n'
               '  }\n'
