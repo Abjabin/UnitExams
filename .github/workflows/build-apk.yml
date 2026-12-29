@@ -1337,12 +1337,16 @@ jobs:
               public void exportBrandedPdf(final String rawTitle) {
                   UnitExamsPdfExporter.export(this.context, this._ueBridgeWv, rawTitle);
               }
+              @android.webkit.JavascriptInterface
+              public void exportBrandedPdfWithTheme(final String rawTitle, final String rawTheme) {
+                  UnitExamsPdfExporter.exportWithTheme(this.context, this._ueBridgeWv, rawTitle, rawTheme);
+              }
           }
           """
               bridge_java = bridge_java[:_b_last] + _b_extra
 
           # Generate tamper-resistant rasterized branded PDF exporter (diagonal watermark + logo header + Telegram/Email/Copyright footer; ZERO GitHub URLs!)
-          pdf_exporter_java = f"""package {pkg};
+          pdf_exporter_java = f"""          package {pkg};
 
           import android.app.Activity;
           import android.content.Context;
@@ -1359,7 +1363,6 @@ jobs:
           import android.net.Uri;
           import android.os.Handler;
           import android.os.Looper;
-          import android.view.View;
           import android.webkit.WebView;
           import android.widget.Toast;
           import androidx.core.content.FileProvider;
@@ -1378,19 +1381,32 @@ jobs:
               private static final int MAX_PAGES = 120;
 
               public static void export(final Context ctx, final WebView webView, final String rawTitle) {{
+                  exportWithTheme(ctx, webView, rawTitle, "paper");
+              }}
+
+              public static void exportWithTheme(final Context ctx, final WebView webView, final String rawTitle, final String rawTheme) {{
                   new Handler(Looper.getMainLooper()).post(() -> {{
                       if (webView == null) {{
                           Toast.makeText(ctx, "Could not access page view for PDF export.", Toast.LENGTH_SHORT).show();
                           return;
                       }}
                       final String title = sanitizeTitle(rawTitle);
-                      Toast.makeText(ctx, "Creating protected PDF...", Toast.LENGTH_SHORT).show();
+                      final boolean isSepia = rawTheme != null && rawTheme.trim().equalsIgnoreCase("sepia");
+
+                      // Strict PDF coloring: ONLY Sepia or Warm Paper (never dark/black!)
+                      final int pageBgColor = isSepia ? Color.rgb(244, 236, 216) : Color.rgb(248, 247, 242);
+                      final int barBgColor = isSepia ? Color.rgb(236, 226, 201) : Color.rgb(242, 239, 228);
+                      final int ruleColor = isSepia ? Color.rgb(217, 204, 176) : Color.rgb(214, 210, 196);
+                      final int titleColor = isSepia ? Color.rgb(44, 34, 22) : Color.rgb(28, 36, 48);
+                      final int footerColor = isSepia ? Color.rgb(92, 73, 50) : Color.rgb(71, 85, 105);
+                      final int wmColor = isSepia ? Color.argb(30, 68, 49, 28) : Color.argb(28, 30, 41, 59);
+
+                      Toast.makeText(ctx, isSepia ? "Creating Sepia PDF..." : "Creating Warm Paper PDF...", Toast.LENGTH_SHORT).show();
                       try {{
                           int vw = Math.max(360, webView.getWidth());
                           float scale = webView.getScale();
                           if (scale <= 0.1f) scale = ctx.getResources().getDisplayMetrics().density;
                           int contentH = Math.max(1, (int) Math.ceil(webView.getContentHeight() * scale));
-                          // Clean A4 printable dimensions inside raster bitmap (1.5x sharpness, safe memory!)
                           int bmpW = 892;
                           int bmpH = 1263;
                           float headerPx = 76f;
@@ -1403,18 +1419,17 @@ jobs:
                           Bitmap logoBmp = loadLogo(ctx);
                           PdfDocument doc = new PdfDocument();
                           int origScrollY = webView.getScrollY();
-                          int origBg = Color.WHITE;
 
                           try {{
-                              webView.setBackgroundColor(Color.WHITE);
-                          webView.invalidate();
+                              webView.setBackgroundColor(pageBgColor);
+                              webView.invalidate();
                               Paint headerBg = new Paint(Paint.ANTI_ALIAS_FLAG);
-                              headerBg.setColor(Color.rgb(248, 250, 252));
+                              headerBg.setColor(barBgColor);
                               Paint rulePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-                              rulePaint.setColor(Color.rgb(203, 213, 225));
+                              rulePaint.setColor(ruleColor);
                               rulePaint.setStrokeWidth(1.5f);
                               Paint titlePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-                              titlePaint.setColor(Color.rgb(15, 23, 42));
+                              titlePaint.setColor(titleColor);
                               titlePaint.setTextSize(22f);
                               titlePaint.setTypeface(Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD));
                               Paint subPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -1422,11 +1437,11 @@ jobs:
                               subPaint.setTextSize(15f);
                               subPaint.setTypeface(Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD));
                               Paint footerPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-                              footerPaint.setColor(Color.rgb(51, 65, 85));
+                              footerPaint.setColor(footerColor);
                               footerPaint.setTextSize(14f);
                               footerPaint.setTypeface(Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL));
                               Paint wmPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-                              wmPaint.setColor(Color.argb(30, 30, 41, 59));
+                              wmPaint.setColor(wmColor);
                               wmPaint.setTextSize(22f);
                               wmPaint.setTypeface(Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD));
 
@@ -1436,9 +1451,9 @@ jobs:
 
                                   Bitmap pageBmp = Bitmap.createBitmap(bmpW, bmpH, Bitmap.Config.ARGB_8888);
                                   Canvas c = new Canvas(pageBmp);
-                                  c.drawColor(Color.WHITE);
+                                  c.drawColor(pageBgColor);
 
-                                  // Draw WebView slice clipped cleanly between header and footer
+                                  // Capture live WebView DOM (keeps selected font + ALL highlights & underlines!)
                                   c.save();
                                   c.clipRect(18f, headerPx, bmpW - 18f, bmpH - footerPx);
                                   c.translate(18f, headerPx - (scrollY * contentScale));
@@ -1446,7 +1461,7 @@ jobs:
                                   webView.draw(c);
                                   c.restore();
 
-                                  // Repeating diagonal watermark baked directly into bitmap pixels (cannot be deleted in PDF editor!)
+                                  // Diagonal watermark baked directly into bitmap pixels
                                   c.save();
                                   c.rotate(-32f, bmpW / 2f, bmpH / 2f);
                                   for (float y = -bmpH; y < bmpH * 2f; y += 170f) {{
@@ -1456,7 +1471,7 @@ jobs:
                                   }}
                                   c.restore();
 
-                                  // Top branded header (logo + title + UnitExams)
+                                  // Top branded header
                                   c.drawRect(0f, 0f, bmpW, headerPx, headerBg);
                                   c.drawLine(0f, headerPx - 1f, bmpW, headerPx - 1f, rulePaint);
                                   float textLeft = 24f;
@@ -1468,7 +1483,7 @@ jobs:
                                   c.drawText(hdrTitle, textLeft, 39f, titlePaint);
                                   c.drawText(BRAND_NAME, textLeft, 60f, subPaint);
 
-                                  // Bottom branded footer (Telegram + Email + Copyright + Page X / Y)
+                                  // Bottom branded footer
                                   c.drawRect(0f, bmpH - footerPx, bmpW, bmpH, headerBg);
                                   c.drawLine(0f, bmpH - footerPx, bmpW, bmpH - footerPx, rulePaint);
                                   c.drawText(BRAND_TELEGRAM + "  \u2022  " + BRAND_EMAIL, 22f, bmpH - 38f, footerPaint);
@@ -1486,6 +1501,9 @@ jobs:
                           }} finally {{
                               webView.scrollTo(0, origScrollY);
                               if (logoBmp != null) logoBmp.recycle();
+                              try {{
+                                  webView.evaluateJavascript("if(typeof window.__ueRestorePdfTheme==='function')window.__ueRestorePdfTheme();", null);
+                              }} catch (Throwable ignored) {{}}
                           }}
 
                           File outDir = new File(ctx.getCacheDir(), "exports");
@@ -1504,7 +1522,7 @@ jobs:
                           share.setType("application/pdf");
                           share.putExtra(Intent.EXTRA_STREAM, uri);
                           share.putExtra(Intent.EXTRA_SUBJECT, title + " \u2014 UnitExams");
-                          share.putExtra(Intent.EXTRA_TEXT, title + "\n" + BRAND_NAME + " \u00b7 " + BRAND_TELEGRAM + "\n" + BRAND_CREDIT);
+                          share.putExtra(Intent.EXTRA_TEXT, title + "\\n" + BRAND_NAME + " \u00b7 " + BRAND_TELEGRAM + "\\n" + BRAND_CREDIT);
                           share.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
                           Intent chooser = Intent.createChooser(share, "Share Protected PDF");
                           if (!(ctx instanceof Activity)) {{
@@ -2624,17 +2642,37 @@ jobs:
               '    b.setAttribute("aria-label", "Export protected branded PDF");\n'
               '    b.textContent = "PDF";\n'
               '    b.addEventListener("click", function(){\n'
-              '      var go = function(){ try { window.UnitExamsNative.exportBrandedPdf(document.title || "UnitExams"); } catch(e){} };\n'
+              '      var origTheme = document.documentElement.getAttribute("data-theme");\n'
+              '      var rawTh = (origTheme || "").toLowerCase();\n'
+              '      if (!rawTh) { try { rawTh = (localStorage.getItem("unitexams-theme") || "").toLowerCase(); } catch(e){} }\n'
+              '      var pdfTheme = (rawTh === "sepia") ? "sepia" : "paper";\n'
+              '      window.__ueRestorePdfTheme = function(){\n'
+              '        try {\n'
+              '          if (origTheme !== null) document.documentElement.setAttribute("data-theme", origTheme);\n'
+              '          else document.documentElement.removeAttribute("data-theme");\n'
+              '        } catch(e){}\n'
+              '      };\n'
               '      try {\n'
               '        var f = localStorage.getItem("ue_reading_font");\n'
               '        if (f && f !== "default") document.documentElement.setAttribute("data-ue-font", f);\n'
+              '        var targetAttr = (pdfTheme === "sepia") ? "sepia" : (location.pathname.indexOf("/exams/") !== -1 ? "light" : "paper");\n'
+              '        document.documentElement.setAttribute("data-theme", targetAttr);\n'
               '      } catch(e){}\n'
+              '      var go = function(){\n'
+              '        try {\n'
+              '          if (typeof window.UnitExamsNative.exportBrandedPdfWithTheme === "function") {\n'
+              '            window.UnitExamsNative.exportBrandedPdfWithTheme(document.title || "UnitExams", pdfTheme);\n'
+              '          } else {\n'
+              '            window.UnitExamsNative.exportBrandedPdf(document.title || "UnitExams");\n'
+              '          }\n'
+              '        } catch(e){ if (window.__ueRestorePdfTheme) window.__ueRestorePdfTheme(); }\n'
+              '      };\n'
               '      if (document.fonts && document.fonts.ready) {\n'
               '        var done = false;\n'
-              '        var timer = setTimeout(function(){ if (!done) { done = true; go(); } }, 600);\n'
+              '        var timer = setTimeout(function(){ if (!done) { done = true; go(); } }, 650);\n'
               '        document.fonts.ready.then(function(){ if (!done) { done = true; clearTimeout(timer); requestAnimationFrame(function(){ requestAnimationFrame(go); }); } }).catch(function(){ if (!done) { done = true; clearTimeout(timer); go(); } });\n'
               '      } else {\n'
-              '        go();\n'
+              '        requestAnimationFrame(function(){ requestAnimationFrame(go); });\n'
               '      }\n'
               '    });\n'
               '    anchor.parentNode.insertBefore(b, anchor.nextSibling);\n'
