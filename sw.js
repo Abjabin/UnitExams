@@ -1,6 +1,6 @@
 /* © 2026 Abebe Endalamaw (Joab). All Rights Reserved. */
-/* UnitExams Service Worker v30 (Offline Handwriting Font Switcher + Tasks on Home + Copyright & Anti-Copy + 26 Unified Notebooks) */
-const SHELL_CACHE = 'unitexams-shell-v30';
+/* UnitExams Service Worker v31 (Offline Handwriting Font Switcher + Tasks on Home + Copyright & Anti-Copy + 26 Unified Notebooks) */
+const SHELL_CACHE = 'unitexams-shell-v31';
 const FONTS_CACHE = 'unitexams-fonts-v2';
 const EXAMS_CACHE = 'unitexams-exams-v5';
 
@@ -84,7 +84,9 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     Promise.all([
       caches.open(SHELL_CACHE).then((cache) => cache.addAll(SHELL_ASSETS)),
-      caches.open(FONTS_CACHE).then((cache) => cache.addAll(FONT_FILES))
+      caches.open(FONTS_CACHE).then((cache) =>
+        Promise.allSettled(FONT_FILES.map((u) => cache.add(u)))
+      )
     ]).then(() => self.skipWaiting())
   );
 });

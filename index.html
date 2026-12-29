@@ -7074,7 +7074,6 @@ html[data-ue-font] svg tspan {
     if (sessionInstalled) return true;
     try {
       if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
-      if (window.matchMedia && window.matchMedia('(display-mode: minimal-ui)').matches) return true;
     } catch (e) {}
     if (window.navigator && window.navigator.standalone === true) return true;
     if (document.referrer && document.referrer.indexOf('android-app://') === 0) return true;
