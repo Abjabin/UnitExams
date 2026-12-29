@@ -1335,11 +1335,11 @@ jobs:
               }
               @android.webkit.JavascriptInterface
               public void exportBrandedPdf(final String rawTitle) {
-                  UnitExamsPdfExporter.export(this.context, this._ueBridgeWv, rawTitle);
+                  UnitExamsPdfExporter.export(this.appContext, this._ueBridgeWv, rawTitle);
               }
               @android.webkit.JavascriptInterface
               public void exportBrandedPdfWithTheme(final String rawTitle, final String rawTheme) {
-                  UnitExamsPdfExporter.exportWithTheme(this.context, this._ueBridgeWv, rawTitle, rawTheme);
+                  UnitExamsPdfExporter.exportWithTheme(this.appContext, this._ueBridgeWv, rawTitle, rawTheme);
               }
           }
           """
@@ -1365,7 +1365,6 @@ jobs:
           import android.os.Looper;
           import android.webkit.WebView;
           import android.widget.Toast;
-          import androidx.core.content.FileProvider;
           import java.io.File;
           import java.io.FileOutputStream;
           import java.io.InputStream;
@@ -1517,7 +1516,7 @@ jobs:
                           }}
                           doc.close();
 
-                          Uri uri = FileProvider.getUriForFile(ctx, ctx.getPackageName() + ".fileprovider", pdfFile);
+                          Uri uri = UnitExamsPdfProvider.getUriForFile(ctx, pdfFile);
                           Intent share = new Intent(Intent.ACTION_SEND);
                           share.setType("application/pdf");
                           share.putExtra(Intent.EXTRA_STREAM, uri);
@@ -1551,6 +1550,110 @@ jobs:
           """
           write_clean(os.path.join(pkg_dir, "UnitExamsPdfExporter.java"), pdf_exporter_java)
           print("Generated UnitExamsPdfExporter.java (flattened A4 raster PDF + watermark + logo + Telegram/Email/Copyright)")
+
+          pdf_provider_java = f"""          package {pkg};
+
+          import android.content.ContentProvider;
+          import android.content.ContentValues;
+          import android.content.Context;
+          import android.database.Cursor;
+          import android.database.MatrixCursor;
+          import android.net.Uri;
+          import android.os.ParcelFileDescriptor;
+          import android.provider.OpenableColumns;
+          import java.io.File;
+          import java.io.FileNotFoundException;
+          import java.io.IOException;
+
+          public class UnitExamsPdfProvider extends ContentProvider {{
+              public static Uri getUriForFile(Context ctx, File pdfFile) {{
+                  String authority = ctx.getPackageName() + ".pdfprovider";
+                  return new Uri.Builder()
+                          .scheme("content")
+                          .authority(authority)
+                          .appendPath("exports")
+                          .appendPath(pdfFile.getName())
+                          .build();
+              }}
+
+              @Override
+              public boolean onCreate() {{
+                  return true;
+              }}
+
+              private File resolveSafeFile(Uri uri) {{
+                  Context ctx = getContext();
+                  if (ctx == null || uri == null) return null;
+                  String name = uri.getLastPathSegment();
+                  if (name == null || name.isEmpty() || name.contains("/") || name.indexOf((char) 92) >= 0 || name.contains("..")) {{
+                      return null;
+                  }}
+                  try {{
+                      File baseDir = new File(ctx.getCacheDir(), "exports").getCanonicalFile();
+                      File target = new File(baseDir, name).getCanonicalFile();
+                      String basePath = baseDir.getPath();
+                      if (!basePath.endsWith(File.separator)) basePath = basePath + File.separator;
+                      if (!target.getPath().startsWith(basePath)) return null;
+                      return target;
+                  }} catch (IOException ignored) {{
+                      return null;
+                  }}
+              }}
+
+              @Override
+              public String getType(Uri uri) {{
+                  return "application/pdf";
+              }}
+
+              @Override
+              public Cursor query(Uri uri, String[] projection, String selection, String[] selectionArgs, String sortOrder) {{
+                  File file = resolveSafeFile(uri);
+                  if (file == null || !file.exists()) return null;
+                  String[] cols = (projection != null && projection.length > 0)
+                          ? projection
+                          : new String[]{{OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE}};
+                  MatrixCursor cursor = new MatrixCursor(cols, 1);
+                  Object[] values = new Object[cols.length];
+                  for (int i = 0; i < cols.length; i++) {{
+                      if (OpenableColumns.DISPLAY_NAME.equals(cols[i])) {{
+                          values[i] = file.getName();
+                      }} else if (OpenableColumns.SIZE.equals(cols[i])) {{
+                          values[i] = file.length();
+                      }} else {{
+                          values[i] = null;
+                      }}
+                  }}
+                  cursor.addRow(values);
+                  return cursor;
+              }}
+
+              @Override
+              public ParcelFileDescriptor openFile(Uri uri, String mode) throws FileNotFoundException {{
+                  File file = resolveSafeFile(uri);
+                  if (file == null || !file.exists()) {{
+                      throw new FileNotFoundException("PDF not found: " + uri);
+                  }}
+                  return ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY);
+              }}
+
+              @Override
+              public Uri insert(Uri uri, ContentValues values) {{
+                  return null;
+              }}
+
+              @Override
+              public int delete(Uri uri, String selection, String[] selectionArgs) {{
+                  return 0;
+              }}
+
+              @Override
+              public int update(Uri uri, ContentValues values, String selection, String[] selectionArgs) {{
+                  return 0;
+              }}
+          }}
+          """
+          write_clean(os.path.join(pkg_dir, "UnitExamsPdfProvider.java"), pdf_provider_java)
+          print("Generated UnitExamsPdfProvider.java (pure Android SDK ContentProvider, zero androidx)")
           write_clean(os.path.join(pkg_dir, "UnitExamsNativeBridge.java"), bridge_java)
           print("Generated UnitExamsNativeBridge.java (syncTasks, syncStudyPlan, syncDailyExamState)")
 
@@ -2427,25 +2530,25 @@ jobs:
               with open(manifest_path, "w", encoding="utf-8") as mf:
                   mf.write(updated_manifest)
               print(f"Manifest updated (injected {len(additions)} component(s), legacy blank widget disabled if present)")
-              if "fileprovider" not in updated_manifest.lower():
+              # Remove any legacy androidx FileProvider block if present
+              updated_manifest = re.sub(
+                  r'\s*<provider\b[^>]*androidx\.core\.content\.FileProvider[^>]*>.*?</provider>',
+                  '',
+                  updated_manifest,
+                  flags=re.S,
+              )
+              if "unitexamspdfprovider" not in updated_manifest.lower():
                   provider_xml = (
                       '        <provider\n'
-                      '            android:name="androidx.core.content.FileProvider"\n'
-                      '            android:authorities="${applicationId}.fileprovider"\n'
+                      '            android:name=".UnitExamsPdfProvider"\n'
+                      '            android:authorities="${applicationId}.pdfprovider"\n'
                       '            android:exported="false"\n'
-                      '            android:grantUriPermissions="true">\n'
-                      '            <meta-data\n'
-                      '                android:name="android.support.FILE_PROVIDER_PATHS"\n'
-                      '                android:resource="@xml/file_paths" />\n'
-                      '        </provider>\n'
+                      '            android:grantUriPermissions="true" />\n'
                   )
-                  os.makedirs("android/app/src/main/res/xml", exist_ok=True)
-                  with open("android/app/src/main/res/xml/file_paths.xml", "w", encoding="utf-8") as fx:
-                      fx.write('<?xml version="1.0" encoding="utf-8"?>\n<paths xmlns:android="http://schemas.android.com/apk/res/android">\n    <cache-path name="ue_exports" path="exports/" />\n</paths>\n')
                   updated_manifest = updated_manifest.replace("</application>", provider_xml + "    </application>", 1)
                   with open(manifest_path, "w", encoding="utf-8") as mf:
                       mf.write(updated_manifest)
-                  print("Injected FileProvider and res/xml/file_paths.xml for branded PDF sharing")
+                  print("Injected pure-SDK .UnitExamsPdfProvider for branded PDF sharing (zero androidx)")
           else:
               print(f"WARNING: {manifest_path} not found or missing </application>")
           EOF
