@@ -1271,6 +1271,7 @@ jobs:
           import android.webkit.JavascriptInterface;
 
           public class UnitExamsNativeBridge {{
+              private android.webkit.WebView _ueBridgeWv;
 
               public static final String PREFS_NAME = "unitexams_student_prefs";
               public static final String KEY_TASKS_JSON = "tasks_json";
@@ -1325,6 +1326,212 @@ jobs:
               }}
           }}
           """
+          # Append setWebView() and exportBrandedPdf() to UnitExamsNativeBridge cleanly
+          _b_last = bridge_java.rfind("}")
+          if _b_last != -1:
+              _b_extra = """
+              public void setWebView(android.webkit.WebView wv) {
+                  this._ueBridgeWv = wv;
+              }
+              @android.webkit.JavascriptInterface
+              public void exportBrandedPdf(final String rawTitle) {
+                  UnitExamsPdfExporter.export(this.context, this._ueBridgeWv, rawTitle);
+              }
+          }
+          """
+              bridge_java = bridge_java[:_b_last] + _b_extra
+
+          # Generate tamper-resistant rasterized branded PDF exporter (diagonal watermark + logo header + Telegram/Email/Copyright footer; ZERO GitHub URLs!)
+          pdf_exporter_java = f"""package {pkg};
+
+          import android.app.Activity;
+          import android.content.Context;
+          import android.content.Intent;
+          import android.graphics.Bitmap;
+          import android.graphics.BitmapFactory;
+          import android.graphics.Canvas;
+          import android.graphics.Color;
+          import android.graphics.Paint;
+          import android.graphics.Rect;
+          import android.graphics.RectF;
+          import android.graphics.Typeface;
+          import android.graphics.pdf.PdfDocument;
+          import android.net.Uri;
+          import android.os.Handler;
+          import android.os.Looper;
+          import android.view.View;
+          import android.webkit.WebView;
+          import android.widget.Toast;
+          import androidx.core.content.FileProvider;
+          import java.io.File;
+          import java.io.FileOutputStream;
+          import java.io.InputStream;
+
+          public class UnitExamsPdfExporter {{
+              private static final String BRAND_NAME = "UnitExams";
+              private static final String BRAND_CREDIT = "\u00a9 2026 UnitExams \u00b7 All Rights Reserved";
+              private static final String BRAND_TELEGRAM = "https://t.me/UnitExams";
+              private static final String BRAND_EMAIL = "Abjabin.edu@gmail.com";
+              private static final String WATERMARK_TEXT = "UnitExams \u00b7 https://t.me/UnitExams";
+              private static final int A4_WIDTH_PT = 595;
+              private static final int A4_HEIGHT_PT = 842;
+              private static final int MAX_PAGES = 120;
+
+              public static void export(final Context ctx, final WebView webView, final String rawTitle) {{
+                  new Handler(Looper.getMainLooper()).post(() -> {{
+                      if (webView == null) {{
+                          Toast.makeText(ctx, "Could not access page view for PDF export.", Toast.LENGTH_SHORT).show();
+                          return;
+                      }}
+                      final String title = sanitizeTitle(rawTitle);
+                      Toast.makeText(ctx, "Creating protected PDF...", Toast.LENGTH_SHORT).show();
+                      try {{
+                          int vw = Math.max(360, webView.getWidth());
+                          float scale = webView.getScale();
+                          if (scale <= 0.1f) scale = ctx.getResources().getDisplayMetrics().density;
+                          int contentH = Math.max(1, (int) Math.ceil(webView.getContentHeight() * scale));
+                          // Clean A4 printable dimensions inside raster bitmap (1.5x sharpness, safe memory!)
+                          int bmpW = 892;
+                          int bmpH = 1263;
+                          float headerPx = 76f;
+                          float footerPx = 66f;
+                          float contentAreaPx = bmpH - headerPx - footerPx;
+                          float contentScale = ((float) bmpW - 36f) / (float) vw;
+                          int pageScrollStep = Math.max(1, (int) Math.floor(contentAreaPx / contentScale));
+                          int totalPages = Math.min(MAX_PAGES, Math.max(1, (int) Math.ceil((double) contentH / pageScrollStep)));
+
+                          Bitmap logoBmp = loadLogo(ctx);
+                          PdfDocument doc = new PdfDocument();
+                          int origScrollY = webView.getScrollY();
+                          int origBg = Color.WHITE;
+
+                          try {{
+                              webView.setBackgroundColor(Color.WHITE);
+                              Paint headerBg = new Paint(Paint.ANTI_ALIAS_FLAG);
+                              headerBg.setColor(Color.rgb(248, 250, 252));
+                              Paint rulePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+                              rulePaint.setColor(Color.rgb(203, 213, 225));
+                              rulePaint.setStrokeWidth(1.5f);
+                              Paint titlePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+                              titlePaint.setColor(Color.rgb(15, 23, 42));
+                              titlePaint.setTextSize(22f);
+                              titlePaint.setTypeface(Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD));
+                              Paint subPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+                              subPaint.setColor(Color.rgb(5, 150, 105));
+                              subPaint.setTextSize(15f);
+                              subPaint.setTypeface(Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD));
+                              Paint footerPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+                              footerPaint.setColor(Color.rgb(51, 65, 85));
+                              footerPaint.setTextSize(14f);
+                              footerPaint.setTypeface(Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL));
+                              Paint wmPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+                              wmPaint.setColor(Color.argb(30, 30, 41, 59));
+                              wmPaint.setTextSize(22f);
+                              wmPaint.setTypeface(Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD));
+
+                              for (int p = 0; p < totalPages; p++) {{
+                                  int scrollY = p * pageScrollStep;
+                                  webView.scrollTo(0, scrollY);
+
+                                  Bitmap pageBmp = Bitmap.createBitmap(bmpW, bmpH, Bitmap.Config.ARGB_8888);
+                                  Canvas c = new Canvas(pageBmp);
+                                  c.drawColor(Color.WHITE);
+
+                                  // Draw WebView slice clipped cleanly between header and footer
+                                  c.save();
+                                  c.clipRect(18f, headerPx, bmpW - 18f, bmpH - footerPx);
+                                  c.translate(18f, headerPx - (scrollY * contentScale));
+                                  c.scale(contentScale, contentScale);
+                                  webView.draw(c);
+                                  c.restore();
+
+                                  // Repeating diagonal watermark baked directly into bitmap pixels (cannot be deleted in PDF editor!)
+                                  c.save();
+                                  c.rotate(-32f, bmpW / 2f, bmpH / 2f);
+                                  for (float y = -bmpH; y < bmpH * 2f; y += 170f) {{
+                                      for (float x = -bmpW; x < bmpW * 2f; x += 520f) {{
+                                          c.drawText(WATERMARK_TEXT, x, y, wmPaint);
+                                      }}
+                                  }}
+                                  c.restore();
+
+                                  // Top branded header (logo + title + UnitExams)
+                                  c.drawRect(0f, 0f, bmpW, headerPx, headerBg);
+                                  c.drawLine(0f, headerPx - 1f, bmpW, headerPx - 1f, rulePaint);
+                                  float textLeft = 24f;
+                                  if (logoBmp != null) {{
+                                      c.drawBitmap(logoBmp, null, new RectF(22f, 16f, 66f, 60f), null);
+                                      textLeft = 78f;
+                                  }}
+                                  String hdrTitle = title.length() > 46 ? title.substring(0, 44) + "..." : title;
+                                  c.drawText(hdrTitle, textLeft, 39f, titlePaint);
+                                  c.drawText(BRAND_NAME, textLeft, 60f, subPaint);
+
+                                  // Bottom branded footer (Telegram + Email + Copyright + Page X / Y)
+                                  c.drawRect(0f, bmpH - footerPx, bmpW, bmpH, headerBg);
+                                  c.drawLine(0f, bmpH - footerPx, bmpW, bmpH - footerPx, rulePaint);
+                                  c.drawText(BRAND_TELEGRAM + "  \u2022  " + BRAND_EMAIL, 22f, bmpH - 38f, footerPaint);
+                                  c.drawText(BRAND_CREDIT, 22f, bmpH - 16f, footerPaint);
+                                  String pgLabel = "Page " + (p + 1) + " / " + totalPages;
+                                  float pgW = footerPaint.measureText(pgLabel);
+                                  c.drawText(pgLabel, bmpW - 22f - pgW, bmpH - 26f, footerPaint);
+
+                                  PdfDocument.PageInfo info = new PdfDocument.PageInfo.Builder(A4_WIDTH_PT, A4_HEIGHT_PT, p + 1).create();
+                                  PdfDocument.Page page = doc.startPage(info);
+                                  page.getCanvas().drawBitmap(pageBmp, null, new Rect(0, 0, A4_WIDTH_PT, A4_HEIGHT_PT), null);
+                                  doc.finishPage(page);
+                                  pageBmp.recycle();
+                              }}
+                          }} finally {{
+                              webView.scrollTo(0, origScrollY);
+                              if (logoBmp != null) logoBmp.recycle();
+                          }}
+
+                          File outDir = new File(ctx.getCacheDir(), "exports");
+                          if (!outDir.exists()) outDir.mkdirs();
+                          String safeFile = title.replaceAll("[^a-zA-Z0-9._-]+", "_");
+                          if (safeFile.length() > 60) safeFile = safeFile.substring(0, 60);
+                          if (safeFile.isEmpty()) safeFile = "UnitExams_Document";
+                          File pdfFile = new File(outDir, safeFile + ".pdf");
+                          try (FileOutputStream fos = new FileOutputStream(pdfFile)) {{
+                              doc.writeTo(fos);
+                          }}
+                          doc.close();
+
+                          Uri uri = FileProvider.getUriForFile(ctx, ctx.getPackageName() + ".fileprovider", pdfFile);
+                          Intent share = new Intent(Intent.ACTION_SEND);
+                          share.setType("application/pdf");
+                          share.putExtra(Intent.EXTRA_STREAM, uri);
+                          share.putExtra(Intent.EXTRA_SUBJECT, title + " \u2014 UnitExams");
+                          share.putExtra(Intent.EXTRA_TEXT, title + "\n" + BRAND_NAME + " \u00b7 " + BRAND_TELEGRAM + "\n" + BRAND_CREDIT);
+                          share.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                          Intent chooser = Intent.createChooser(share, "Share Protected PDF");
+                          if (!(ctx instanceof Activity)) {{
+                              chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                          }}
+                          ctx.startActivity(chooser);
+                      }} catch (Throwable t) {{
+                          Toast.makeText(ctx, "PDF export failed: " + t.getMessage(), Toast.LENGTH_LONG).show();
+                      }}
+                  }});
+              }}
+
+              private static Bitmap loadLogo(Context ctx) {{
+                  try (InputStream is = ctx.getAssets().open("www/icons/icon-192.png")) {{
+                      return BitmapFactory.decodeStream(is);
+                  }} catch (Throwable ignored) {{
+                      return null;
+                  }}
+              }}
+
+              private static String sanitizeTitle(String raw) {{
+                  if (raw == null || raw.trim().isEmpty()) return "UnitExams Study Note";
+                  return raw.trim();
+              }}
+          }}
+          """
+          write_clean(os.path.join(pkg_dir, "UnitExamsPdfExporter.java"), pdf_exporter_java)
+          print("Generated UnitExamsPdfExporter.java (flattened A4 raster PDF + watermark + logo + Telegram/Email/Copyright)")
           write_clean(os.path.join(pkg_dir, "UnitExamsNativeBridge.java"), bridge_java)
           print("Generated UnitExamsNativeBridge.java (syncTasks, syncStudyPlan, syncDailyExamState)")
 
@@ -1391,7 +1598,9 @@ jobs:
                               f"        if (_ueUa != null && !_ueUa.contains(\"UnitExamsAPK\")) {{\n"
                               f"            _ueSettings.setUserAgentString(_ueUa + \" UnitExamsAPK\");\n"
                               f"        }}\n"
-                              f"        {wv}.addJavascriptInterface(new UnitExamsNativeBridge(this), \"UnitExamsNative\");\n"
+                              f"        UnitExamsNativeBridge _ueBridge = new UnitExamsNativeBridge(this);\n"
+                              f"        _ueBridge.setWebView({wv});\n"
+                              f"        {wv}.addJavascriptInterface(_ueBridge, \"UnitExamsNative\");\n"
                               f"        "
                           )
                           ma_txt = re.sub(
@@ -2199,6 +2408,25 @@ jobs:
               with open(manifest_path, "w", encoding="utf-8") as mf:
                   mf.write(updated_manifest)
               print(f"Manifest updated (injected {len(additions)} component(s), legacy blank widget disabled if present)")
+              if "fileprovider" not in mtxt.lower():
+                  provider_xml = (
+                      '        <provider\n'
+                      '            android:name="androidx.core.content.FileProvider"\n'
+                      '            android:authorities="${applicationId}.fileprovider"\n'
+                      '            android:exported="false"\n'
+                      '            android:grantUriPermissions="true">\n'
+                      '            <meta-data\n'
+                      '                android:name="android.support.FILE_PROVIDER_PATHS"\n'
+                      '                android:resource="@xml/file_paths" />\n'
+                      '        </provider>\n'
+                  )
+                  os.makedirs("android/app/src/main/res/xml", exist_ok=True)
+                  with open("android/app/src/main/res/xml/file_paths.xml", "w", encoding="utf-8") as fx:
+                      fx.write('<?xml version="1.0" encoding="utf-8"?>\n<paths xmlns:android="http://schemas.android.com/apk/res/android">\n    <cache-path name="ue_exports" path="exports/" />\n</paths>\n')
+                  mtxt = mtxt.replace("</application>", provider_xml + "    </application>", 1)
+                  with open(manifest_path, "w", encoding="utf-8") as mf:
+                      mf.write(mtxt)
+                  print("Injected FileProvider and res/xml/file_paths.xml for branded PDF sharing")
           else:
               print(f"WARNING: {manifest_path} not found or missing </application>")
           EOF
@@ -2374,6 +2602,48 @@ jobs:
                   with open(tp, "w", encoding="utf-8") as f:
                       f.write(s)
           print(f"Auto-patched smart Back in {back_patched} notes/exams, boosted exam font CSS in {exam_css_boosted} exam files")
+
+          # Inject compact "PDF" button next to #ueFontBtn in all 26 notes & 20 exams (calls UnitExamsNative.exportBrandedPdf)
+          pdf_btn_script = (
+              '<style id="ue-pdf-btn-css">\n'
+              '.ue-pdf-btn{display:inline-flex;align-items:center;justify-content:center;height:28px;padding:0 9px;margin-left:4px;border-radius:999px;border:1px solid rgba(16,185,129,.42);background:rgba(16,185,129,.14);color:inherit;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif !important;font-size:11px;font-weight:700;letter-spacing:.02em;line-height:1;cursor:pointer;white-space:nowrap;flex-shrink:0;}\n'
+              '.ue-pdf-btn:active{transform:scale(.95);}\n'
+              '</style>\n'
+              '<script id="ue-pdf-btn-js">\n'
+              '(function(){\n'
+              '  if (!window.UnitExamsNative || typeof window.UnitExamsNative.exportBrandedPdf !== "function") return;\n'
+              '  function mount(){\n'
+              '    if (document.getElementById("uePdfBtn")) return;\n'
+              '    var anchor = document.getElementById("ueFontBtn");\n'
+              '    if (!anchor || !anchor.parentNode) return;\n'
+              '    var b = document.createElement("button");\n'
+              '    b.id = "uePdfBtn";\n'
+              '    b.type = "button";\n'
+              '    b.className = "ue-pdf-btn";\n'
+              '    b.setAttribute("aria-label", "Export protected branded PDF");\n'
+              '    b.textContent = "PDF";\n'
+              '    b.addEventListener("click", function(){\n'
+              '      try { window.UnitExamsNative.exportBrandedPdf(document.title || "UnitExams"); } catch(e){}\n'
+              '    });\n'
+              '    anchor.parentNode.insertBefore(b, anchor.nextSibling);\n'
+              '  }\n'
+              '  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount);\n'
+              '  else mount();\n'
+              '})();\n'
+              '</script>'
+          )
+          pdf_btn_patched = 0
+          for tp in targets:
+              if tp.endswith("/www/index.html"):
+                  continue
+              with open(tp, "r", encoding="utf-8") as f:
+                  s = f.read()
+              if 'id="ue-pdf-btn-js"' not in s and "</body>" in s:
+                  s = s.replace("</body>", pdf_btn_script + "\n</body>", 1)
+                  with open(tp, "w", encoding="utf-8") as f:
+                      f.write(s)
+                  pdf_btn_patched += 1
+          print(f"Injected compact PDF export button in {pdf_btn_patched} notes/exams")
           PYFONT
           if [ -f manifest.json ]; then
             cp manifest.json android/app/src/main/assets/www/
