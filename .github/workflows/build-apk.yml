@@ -1345,7 +1345,7 @@ jobs:
           """
               bridge_java = bridge_java[:_b_last] + _b_extra
 
-          # Generate tamper-resistant rasterized branded PDF exporter (diagonal watermark + logo header + Telegram/Copyright footer; ZERO email, ZERO GitHub!)
+          # Generate tamper-resistant rasterized branded PDF exporter (async tile-ready capture + smart line-break + blank-page skip + Telegram/Copyright only; ZERO email, ZERO GitHub!)
           pdf_exporter_java = f"""          package {pkg};
 
           import android.app.Activity;
@@ -1381,22 +1381,32 @@ jobs:
               private static final int A4_WIDTH_PT = 595;
               private static final int A4_HEIGHT_PT = 842;
               private static final int MAX_PAGES = 120;
+              private static final long INITIAL_WAIT_MS = 120L;
+              private static final long PAGE_SETTLE_MS = 65L;
+              private static final long RETRY_WAIT_MS = 140L;
+              private static boolean sExporting = false;
 
               public static void export(final Context ctx, final WebView webView, final String rawTitle) {{
                   exportWithTheme(ctx, webView, rawTitle, "paper");
               }}
 
               public static void exportWithTheme(final Context ctx, final WebView webView, final String rawTitle, final String rawTheme) {{
-                  new Handler(Looper.getMainLooper()).post(() -> {{
+                  final Handler handler = new Handler(Looper.getMainLooper());
+                  handler.post(() -> {{
                       if (webView == null) {{
                           Toast.makeText(ctx, "Could not access page view for PDF export.", Toast.LENGTH_SHORT).show();
                           return;
                       }}
+                      if (sExporting) {{
+                          Toast.makeText(ctx, "PDF export already in progress...", Toast.LENGTH_SHORT).show();
+                          return;
+                      }}
+                      sExporting = true;
                       final String title = sanitizeTitle(rawTitle);
                       final boolean isSepia = rawTheme != null && rawTheme.trim().equalsIgnoreCase("sepia");
                       Toast.makeText(ctx, isSepia ? "Creating Sepia PDF..." : "Creating Warm Paper PDF...", Toast.LENGTH_SHORT).show();
 
-                      final String jsMeasure = "(function(){{try{{var b=document.body,d=document.documentElement;var sh=Math.max(b?b.scrollHeight:0,d?d.scrollHeight:0,b?b.offsetHeight:0,d?d.offsetHeight:0);var vw=Math.max(window.innerWidth||0,d?d.clientWidth:0);return JSON.stringify({{sh:sh,vw:vw}});}}catch(e){{return '';}}}})();";
+                      final String jsMeasure = "(function(){{try{{var b=document.body,d=document.documentElement;var sh=Math.max(b?b.scrollHeight:0,d?d.scrollHeight:0,b?b.offsetHeight:0,d?d.offsetHeight:0);var vw=Math.max(window.innerWidth||0,d?d.clientWidth:0);var se=document.scrollingElement||d||b;if(se&&se.scrollHeight>sh)sh=se.scrollHeight;return JSON.stringify({{sh:sh,vw:vw}});}}catch(e){{return '';}}}})();";
                       try {{
                           webView.evaluateJavascript(jsMeasure, new ValueCallback<String>() {{
                               @Override
@@ -1407,30 +1417,25 @@ jobs:
                                       if (value != null && value.length() > 2) {{
                                           String clean = value;
                                           if (clean.length() >= 2 && clean.charAt(0) == (char) 34 && clean.charAt(clean.length() - 1) == (char) 34) {{
-                                              String ueQ = String.valueOf((char) 34); clean = new JSONObject("{{" + ueQ + "s" + ueQ + ":" + clean + "}}").getString("s");
+                                              String ueQ = String.valueOf((char) 34);
+                                              clean = new JSONObject("{{" + ueQ + "s" + ueQ + ":" + clean + "}}").getString("s");
                                           }}
                                           JSONObject o = new JSONObject(clean);
                                           jsSh = o.optInt("sh", 0);
                                           jsVw = o.optInt("vw", 0);
                                       }}
                                   }} catch (Throwable ignored) {{}}
-                                  renderPages(ctx, webView, title, isSepia, jsSh, jsVw);
+                                  startAsyncCapture(handler, ctx, webView, title, isSepia, jsSh, jsVw);
                               }}
                           }});
                       }} catch (Throwable ignored) {{
-                          renderPages(ctx, webView, title, isSepia, 0, 0);
+                          startAsyncCapture(handler, ctx, webView, title, isSepia, 0, 0);
                       }}
                   }});
               }}
 
-              private static void renderPages(final Context ctx, final WebView webView, final String title, final boolean isSepia, final int jsSh, final int jsVw) {{
+              private static void startAsyncCapture(final Handler handler, final Context ctx, final WebView webView, final String title, final boolean isSepia, final int jsSh, final int jsVw) {{
                   final int pageBgColor = isSepia ? Color.rgb(244, 236, 216) : Color.rgb(248, 247, 242);
-                  final int barBgColor = isSepia ? Color.rgb(236, 226, 201) : Color.rgb(242, 239, 228);
-                  final int ruleColor = isSepia ? Color.rgb(217, 204, 176) : Color.rgb(214, 210, 196);
-                  final int titleColor = isSepia ? Color.rgb(44, 34, 22) : Color.rgb(28, 36, 48);
-                  final int footerColor = isSepia ? Color.rgb(92, 73, 50) : Color.rgb(71, 85, 105);
-                  final int wmColor = isSepia ? Color.argb(30, 68, 49, 28) : Color.argb(28, 30, 41, 59);
-
                   final int origScrollY = webView.getScrollY();
                   final boolean origVScroll = webView.isVerticalScrollBarEnabled();
                   final boolean origHScroll = webView.isHorizontalScrollBarEnabled();
@@ -1442,7 +1447,6 @@ jobs:
                       webView.setVerticalScrollBarEnabled(false);
                       webView.setHorizontalScrollBarEnabled(false);
                       webView.setBackgroundColor(pageBgColor);
-                      webView.invalidate();
 
                       final int vw = Math.max(360, webView.getWidth());
                       final int vh = Math.max(200, webView.getHeight());
@@ -1471,103 +1475,159 @@ jobs:
                       final float contentScale = (float) contentW / (float) vw;
                       final int pageScrollStep = Math.max(120, (int) Math.floor((float) contentH / contentScale));
 
+                      final int[] state = new int[]{{0, 0, 0}}; // [curY, safety, retryCount]
+                      webView.scrollTo(0, 0);
+                      webView.invalidate();
+
+                      handler.postDelayed(new Runnable() {{
+                          @Override
+                          public void run() {{
+                              captureStep(this, handler, ctx, webView, title, isSepia, pageBgColor, origScrollY, origVScroll, origHScroll, sliceFiles, tmpDir, totalContentPx, vh, bmpW, bmpH, headerPx, footerPx, marginX, contentW, contentH, contentScale, pageScrollStep, state);
+                          }}
+                      }}, INITIAL_WAIT_MS);
+                  }} catch (Throwable t) {{
+                      cleanupAndRestore(webView, sliceFiles, origVScroll, origHScroll, origScrollY);
+                      sExporting = false;
+                      Toast.makeText(ctx, "PDF export failed: " + t.getMessage(), Toast.LENGTH_LONG).show();
+                  }}
+              }}
+
+              private static void captureStep(final Runnable self, final Handler handler, final Context ctx, final WebView webView, final String title, final boolean isSepia, final int pageBgColor, final int origScrollY, final boolean origVScroll, final boolean origHScroll, final List<File> sliceFiles, final File tmpDir, final int totalContentPx, final int vh, final int bmpW, final int bmpH, final float headerPx, final float footerPx, final float marginX, final int contentW, final int contentH, final float contentScale, final int pageScrollStep, final int[] state) {{
+                  try {{
+                      int curY = state[0];
+                      int safety = state[1];
+                      int retryCount = state[2];
+
+                      if (curY >= totalContentPx || sliceFiles.size() >= MAX_PAGES || safety >= MAX_PAGES * 3) {{
+                          finishAndSharePdf(ctx, webView, title, isSepia, pageBgColor, origScrollY, origVScroll, origHScroll, sliceFiles, bmpW, bmpH, headerPx, footerPx, marginX);
+                          return;
+                      }}
+
+                      int remaining = totalContentPx - curY;
+                      if (remaining <= 4) {{
+                          finishAndSharePdf(ctx, webView, title, isSepia, pageBgColor, origScrollY, origVScroll, origHScroll, sliceFiles, bmpW, bmpH, headerPx, footerPx, marginX);
+                          return;
+                      }}
+
+                      final int candidateScrollH = Math.min(pageScrollStep, remaining);
+                      final int sliceBmpH = Math.min(contentH, Math.max(1, (int) Math.ceil(candidateScrollH * contentScale)));
+                      final int maxScrollY = Math.max(0, totalContentPx - vh);
+                      final int targetScrollY = Math.min(curY, maxScrollY);
+
+                      // Scroll WebView and draw after tile rasterization
+                      webView.scrollTo(0, targetScrollY);
+                      webView.invalidate();
+
+                      Bitmap stripBmp = Bitmap.createBitmap(contentW, sliceBmpH, Bitmap.Config.ARGB_8888);
+                      Canvas sc = new Canvas(stripBmp);
+                      sc.drawColor(pageBgColor);
+                      sc.save();
+                      sc.translate(0f, -curY * contentScale);
+                      sc.scale(contentScale, contentScale);
+                      webView.draw(sc);
+                      sc.restore();
+
                       final int bgR = Color.red(pageBgColor);
                       final int bgG = Color.green(pageBgColor);
                       final int bgB = Color.blue(pageBgColor);
 
-                      // Pass 1: Capture clean content strips, cut between lines (zero slicing), skip blank pages
-                      int curY = 0;
-                      int prevActualScroll = -1;
-                      int safety = 0;
-                      while (curY < totalContentPx && sliceFiles.size() < MAX_PAGES && safety < MAX_PAGES * 2) {{
-                          safety++;
-                          int remaining = totalContentPx - curY;
-                          if (remaining <= 4) break;
-                          int candidateScrollH = Math.min(pageScrollStep, remaining);
-                          int maxScrollY = Math.max(0, totalContentPx - vh);
-                          int targetScrollY = Math.min(curY, maxScrollY);
-                          webView.scrollTo(0, targetScrollY);
-                          int actualScrollY = webView.getScrollY();
-
-                          // Stop if WebView clamped and we already rendered the very end
-                          if (curY > maxScrollY && prevActualScroll == actualScrollY && remaining < 8) break;
-                          prevActualScroll = actualScrollY;
-
-                          int sliceBmpH = Math.min(contentH, Math.max(1, (int) Math.ceil(candidateScrollH * contentScale)));
-                          Bitmap stripBmp = Bitmap.createBitmap(contentW, sliceBmpH, Bitmap.Config.ARGB_8888);
-                          Canvas sc = new Canvas(stripBmp);
-                          sc.drawColor(pageBgColor);
-                          sc.save();
-                          sc.translate(0f, -curY * contentScale);
-                          sc.scale(contentScale, contentScale);
-                          webView.draw(sc);
-                          sc.restore();
-
-                          // Determine clean horizontal whitespace band near the bottom to avoid slicing text lines
-                          int cutRow = sliceBmpH;
-                          boolean isLastCandidate = (curY + candidateScrollH >= totalContentPx - 2);
-                          if (!isLastCandidate && sliceBmpH > 120) {{
-                              int maxScanUp = Math.max(60, (int) (sliceBmpH * 0.14f));
-                              int minY = sliceBmpH - maxScanUp;
-                              int cleanRun = 0;
-                              for (int y = sliceBmpH - 1; y >= minY; y--) {{
-                                  boolean rowBlank = true;
-                                  for (int x = 8; x < contentW - 8; x += 3) {{
-                                      int p = stripBmp.getPixel(x, y);
-                                      int d = Math.abs(Color.red(p) - bgR) + Math.abs(Color.green(p) - bgG) + Math.abs(Color.blue(p) - bgB);
-                                      if (d > 38) {{
-                                          rowBlank = false;
-                                          break;
-                                      }}
-                                  }}
-                                  if (rowBlank) {{
-                                      cleanRun++;
-                                      if (cleanRun >= 4) {{
-                                          cutRow = y + 2;
-                                          break;
-                                      }}
-                                  }} else {{
-                                      cleanRun = 0;
-                                  }}
-                              }}
-                          }}
-
-                          // Skip completely blank slices (>99.6% matching background color)
-                          int sampled = 0;
-                          int nonBg = 0;
-                          for (int y = 0; y < cutRow; y += 4) {{
-                              for (int x = 0; x < contentW; x += 4) {{
+                      // Smart whitespace-band line-break near the bottom (avoids slicing text lines)
+                      int cutRow = sliceBmpH;
+                      boolean isLastCandidate = (curY + candidateScrollH >= totalContentPx - 2);
+                      if (!isLastCandidate && sliceBmpH > 120) {{
+                          int maxScanUp = Math.max(60, (int) (sliceBmpH * 0.14f));
+                          int minY = sliceBmpH - maxScanUp;
+                          int cleanRun = 0;
+                          for (int y = sliceBmpH - 1; y >= minY; y--) {{
+                              boolean rowBlank = true;
+                              for (int x = 8; x < contentW - 8; x += 3) {{
                                   int p = stripBmp.getPixel(x, y);
                                   int d = Math.abs(Color.red(p) - bgR) + Math.abs(Color.green(p) - bgG) + Math.abs(Color.blue(p) - bgB);
-                                  sampled++;
-                                  if (d > 42) nonBg++;
+                                  if (d > 38) {{
+                                      rowBlank = false;
+                                      break;
+                                  }}
+                              }}
+                              if (rowBlank) {{
+                                  cleanRun++;
+                                  if (cleanRun >= 4) {{
+                                      cutRow = y + 2;
+                                      break;
+                                  }}
+                              }} else {{
+                                  cleanRun = 0;
                               }}
                           }}
-                          boolean isBlank = (sampled == 0) || (((float) nonBg / (float) sampled) < 0.004f);
-
-                          if (!isBlank) {{
-                              Bitmap cropped = (cutRow < sliceBmpH)
-                                      ? Bitmap.createBitmap(stripBmp, 0, 0, contentW, cutRow)
-                                      : stripBmp;
-                              File sf = new File(tmpDir, "pg_" + sliceFiles.size() + ".png");
-                              try (FileOutputStream fos = new FileOutputStream(sf)) {{
-                                  cropped.compress(Bitmap.CompressFormat.PNG, 100, fos);
-                              }}
-                              if (cropped != stripBmp) cropped.recycle();
-                              sliceFiles.add(sf);
-                          }}
-                          stripBmp.recycle();
-
-                          int advancePx = Math.max(24, (int) Math.floor((float) cutRow / contentScale));
-                          curY += advancePx;
                       }}
 
+                      // Blank-page check (>99.6% matching background color)
+                      int sampled = 0;
+                      int nonBg = 0;
+                      for (int y = 0; y < cutRow; y += 4) {{
+                          for (int x = 0; x < contentW; x += 4) {{
+                              int p = stripBmp.getPixel(x, y);
+                              int d = Math.abs(Color.red(p) - bgR) + Math.abs(Color.green(p) - bgG) + Math.abs(Color.blue(p) - bgB);
+                              sampled++;
+                              if (d > 42) nonBg++;
+                          }}
+                      }}
+                      boolean isBlank = (sampled == 0) || (((float) nonBg / (float) sampled) < 0.004f);
+
+                      if (isBlank && retryCount < 2) {{
+                          // Give WebView tiles extra time to rasterize this newly scrolled region
+                          stripBmp.recycle();
+                          state[2] = retryCount + 1;
+                          handler.postDelayed(self, RETRY_WAIT_MS);
+                          return;
+                      }}
+
+                      if (!isBlank) {{
+                          Bitmap cropped = (cutRow < sliceBmpH)
+                                  ? Bitmap.createBitmap(stripBmp, 0, 0, contentW, cutRow)
+                                  : stripBmp;
+                          File sf = new File(tmpDir, "pg_" + sliceFiles.size() + ".png");
+                          try (FileOutputStream fos = new FileOutputStream(sf)) {{
+                              cropped.compress(Bitmap.CompressFormat.PNG, 100, fos);
+                          }}
+                          if (cropped != stripBmp) cropped.recycle();
+                          sliceFiles.add(sf);
+                      }}
+                      stripBmp.recycle();
+
+                      int advancePx = Math.max(24, (int) Math.floor((float) cutRow / contentScale));
+                      state[0] = curY + advancePx;
+                      state[1] = safety + 1;
+                      state[2] = 0;
+
+                      // Pre-scroll to next position now so tiles start rasterizing during settle delay
+                      int nextY = state[0];
+                      if (nextY < totalContentPx) {{
+                          webView.scrollTo(0, Math.min(nextY, maxScrollY));
+                          webView.invalidate();
+                          handler.postDelayed(self, PAGE_SETTLE_MS);
+                      }} else {{
+                          finishAndSharePdf(ctx, webView, title, isSepia, pageBgColor, origScrollY, origVScroll, origHScroll, sliceFiles, bmpW, bmpH, headerPx, footerPx, marginX);
+                      }}
+                  }} catch (Throwable t) {{
+                      cleanupAndRestore(webView, sliceFiles, origVScroll, origHScroll, origScrollY);
+                      sExporting = false;
+                      Toast.makeText(ctx, "PDF export failed: " + t.getMessage(), Toast.LENGTH_LONG).show();
+                  }}
+              }}
+
+              private static void finishAndSharePdf(final Context ctx, final WebView webView, final String title, final boolean isSepia, final int pageBgColor, final int origScrollY, final boolean origVScroll, final boolean origHScroll, final List<File> sliceFiles, final int bmpW, final int bmpH, final float headerPx, final float footerPx, final float marginX) {{
+                  try {{
                       if (sliceFiles.isEmpty()) {{
                           Toast.makeText(ctx, "No printable content found on this page.", Toast.LENGTH_SHORT).show();
                           return;
                       }}
 
-                      // Pass 2: Assemble flattened A4 PDF with accurate Page X / Y (zero blank pages, zero email!)
+                      final int barBgColor = isSepia ? Color.rgb(236, 226, 201) : Color.rgb(242, 239, 228);
+                      final int ruleColor = isSepia ? Color.rgb(217, 204, 176) : Color.rgb(214, 210, 196);
+                      final int titleColor = isSepia ? Color.rgb(44, 34, 22) : Color.rgb(28, 36, 48);
+                      final int footerColor = isSepia ? Color.rgb(92, 73, 50) : Color.rgb(71, 85, 105);
+                      final int wmColor = isSepia ? Color.argb(30, 68, 49, 28) : Color.argb(28, 30, 41, 59);
+
                       final int totalPages = sliceFiles.size();
                       Bitmap logoBmp = loadLogo(ctx);
                       PdfDocument doc = new PdfDocument();
@@ -1628,7 +1688,7 @@ jobs:
                               c.drawText(hdrTitle, textLeft, 39f, titlePaint);
                               c.drawText(BRAND_NAME, textLeft, 60f, subPaint);
 
-                              // Bottom branded footer (Telegram + Copyright + accurate Page X / Y; NO email!)
+                              // Bottom branded footer (Telegram + Copyright + exact Page X / Y; NO email!)
                               c.drawRect(0f, bmpH - footerPx, bmpW, bmpH, headerBg);
                               c.drawLine(0f, bmpH - footerPx, bmpW, bmpH - footerPx, rulePaint);
                               c.drawText(BRAND_TELEGRAM, 22f, bmpH - 38f, footerPaint);
@@ -1673,16 +1733,21 @@ jobs:
                   }} catch (Throwable t) {{
                       Toast.makeText(ctx, "PDF export failed: " + t.getMessage(), Toast.LENGTH_LONG).show();
                   }} finally {{
-                      for (File sf : sliceFiles) {{
-                          try {{ sf.delete(); }} catch (Throwable ignored) {{}}
-                      }}
-                      try {{
-                          webView.setVerticalScrollBarEnabled(origVScroll);
-                          webView.setHorizontalScrollBarEnabled(origHScroll);
-                          webView.scrollTo(0, origScrollY);
-                          webView.evaluateJavascript("if(typeof window.__ueRestorePdfTheme==='function')window.__ueRestorePdfTheme();", null);
-                      }} catch (Throwable ignored) {{}}
+                      cleanupAndRestore(webView, sliceFiles, origVScroll, origHScroll, origScrollY);
+                      sExporting = false;
                   }}
+              }}
+
+              private static void cleanupAndRestore(final WebView webView, final List<File> sliceFiles, final boolean origVScroll, final boolean origHScroll, final int origScrollY) {{
+                  for (File sf : sliceFiles) {{
+                      try {{ sf.delete(); }} catch (Throwable ignored) {{}}
+                  }}
+                  try {{
+                      webView.setVerticalScrollBarEnabled(origVScroll);
+                      webView.setHorizontalScrollBarEnabled(origHScroll);
+                      webView.scrollTo(0, origScrollY);
+                      webView.evaluateJavascript("if(typeof window.__ueRestorePdfTheme==='function')window.__ueRestorePdfTheme();", null);
+                  }} catch (Throwable ignored) {{}}
               }}
 
               private static Bitmap loadLogo(Context ctx) {{
@@ -1700,7 +1765,7 @@ jobs:
           }}
           """
           write_clean(os.path.join(pkg_dir, "UnitExamsPdfExporter.java"), pdf_exporter_java)
-          print("Generated UnitExamsPdfExporter.java (smart line-break + blank-page skip + no scrollbars + Telegram/Copyright only)")
+          print("Generated UnitExamsPdfExporter.java (async tile-ready capture + smart line-break + blank-page skip + Telegram/Copyright only)")
 
           pdf_provider_java = f"""          package {pkg};
 
@@ -2905,7 +2970,7 @@ jobs:
               '      try {\n'
               '        styleEl = document.createElement("style");\n'
               '        styleEl.id = "ue-pdf-clean-style";\n'
-              '        styleEl.textContent = "html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important;}html,body{scrollbar-width:none!important;}";\n'
+              '        styleEl.textContent = "html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important;}html,body{scrollbar-width:none!important;scroll-behavior:auto!important;}";\n'
               '        document.head.appendChild(styleEl);\n'
               '        var all = document.querySelectorAll("*");\n'
               '        for (var i = 0; i < all.length; i++) {\n'
