@@ -1,6 +1,6 @@
 /* © 2026 Abebe Endalamaw (Joab). All Rights Reserved. */
-/* UnitExams Service Worker v29 (Offline Handwriting Font Switcher + Tasks on Home + Copyright & Anti-Copy + 26 Unified Notebooks) */
-const SHELL_CACHE = 'unitexams-shell-v29';
+/* UnitExams Service Worker v30 (Offline Handwriting Font Switcher + Tasks on Home + Copyright & Anti-Copy + 26 Unified Notebooks) */
+const SHELL_CACHE = 'unitexams-shell-v30';
 const FONTS_CACHE = 'unitexams-fonts-v2';
 const EXAMS_CACHE = 'unitexams-exams-v5';
 

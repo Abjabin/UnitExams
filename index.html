@@ -5963,7 +5963,7 @@ html[data-ue-font] svg tspan {
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
     navButtons.forEach(btn => btn.addEventListener('click', () => { activeDetailSlug = null; showTab(btn.dataset.tab); }));
-    document.getElementById('detailBackBtn').addEventListener('click', () => { activeDetailSlug = null; showTab('home'); });
+    document.getElementById('detailBackBtn').addEventListener('click', () => { activeDetailSlug = null; showTab('subjects'); });
     document.getElementById('openPlanBtn').addEventListener('click', () => showTab('plan'));
     const homeNbBtn = document.getElementById('homeNotebookBtn');
     if (homeNbBtn) homeNbBtn.addEventListener('click', () => showTab('notebook'));
@@ -7844,9 +7844,9 @@ html[data-ue-font] svg tspan {
   var _ueRestoring = false;
 
   function currentTab() {
-    var nb = document.querySelector('.nav-btn.active');
     var detailView = document.getElementById('view-detail');
     if (detailView && detailView.classList.contains('active')) return 'detail';
+    var nb = document.querySelector('.nav-btn.active');
     return (nb && nb.getAttribute('data-tab')) || 'home';
   }
   function currentSubjSeg() {
@@ -7858,15 +7858,19 @@ html[data-ue-font] svg tspan {
     if (!p || !p.id) return null;
     return p.id.replace(/^ueFolder-/, '');
   }
-  function getStateObj(tab, seg, folder) {
+  function getStateObj(tab, seg, folder, examSlug) {
     return {
       ueNav: true,
       tab: tab || 'home',
       subjSeg: seg || 'exams',
-      folder: folder || null
+      folder: folder || null,
+      examSlug: examSlug || null
     };
   }
   function hashForState(st) {
+    if (st.tab === 'detail' && st.examSlug) {
+      return '#subjects-exams-' + st.examSlug;
+    }
     if (st.tab === 'subjects') {
       if (st.subjSeg === 'notes') {
         return st.folder ? ('#subjects-notes-' + st.folder) : '#subjects-notes';
@@ -7880,7 +7884,11 @@ html[data-ue-font] svg tspan {
     return window.location.hash || '#home';
   }
   function sameState(a, b) {
-    return !!a && !!b && a.tab === b.tab && a.subjSeg === b.subjSeg && (a.folder || null) === (b.folder || null);
+    return !!a && !!b &&
+      a.tab === b.tab &&
+      a.subjSeg === b.subjSeg &&
+      (a.folder || null) === (b.folder || null) &&
+      (a.examSlug || null) === (b.examSlug || null);
   }
   function pushNav(st, replaceOnly) {
     if (_ueRestoring || !window.history || !window.history.pushState) return;
@@ -7897,10 +7905,26 @@ html[data-ue-font] svg tspan {
   }
 
   function applyState(st) {
-    if (!st) st = getStateObj('home', 'exams', null);
+    if (!st) st = getStateObj('home', 'exams', null, null);
     _ueRestoring = true;
     try {
       var tab = st.tab || 'home';
+
+      // Re-open specific Exam subject folder (e.g., #subjects-exams-physics)
+      if (tab === 'detail' && st.examSlug) {
+        var subjNav = document.querySelector('.nav-btn[data-tab="subjects"]');
+        if (subjNav) subjNav.click();
+        var exSeg = document.getElementById('ueSubjSegExams');
+        if (exSeg && !exSeg.classList.contains('active')) exSeg.click();
+        var tile = document.querySelector('.subj-tile[data-slug="' + st.examSlug + '"]');
+        if (tile) {
+          tile.click();
+          return;
+        }
+        tab = 'subjects';
+        st.subjSeg = 'exams';
+      }
+
       var navBtn = document.querySelector('.nav-btn[data-tab="' + (tab === 'detail' ? 'subjects' : tab) + '"]');
       if (tab !== 'detail' && navBtn) navBtn.click();
 
@@ -7927,14 +7951,17 @@ html[data-ue-font] svg tspan {
 
   function parseInitialState() {
     var h = (window.location.hash || '').replace(/^#/, '').toLowerCase();
-    if (h.indexOf('subjects-notes-') === 0) {
-      return getStateObj('subjects', 'notes', h.slice('subjects-notes-'.length));
+    if (h.indexOf('subjects-exams-') === 0) {
+      return getStateObj('detail', 'exams', null, h.slice('subjects-exams-'.length));
     }
-    if (h === 'subjects-notes' || h === 'notes') return getStateObj('subjects', 'notes', null);
-    if (h === 'subjects-exams' || h === 'exams') return getStateObj('subjects', 'exams', null);
-    if (h === 'subjects') return getStateObj('subjects', currentSubjSeg(), null);
-    if (h === 'plan' || h === 'notebook' || h === 'contact') return getStateObj(h, 'exams', null);
-    return getStateObj(currentTab(), currentSubjSeg(), currentFolder());
+    if (h.indexOf('subjects-notes-') === 0) {
+      return getStateObj('subjects', 'notes', h.slice('subjects-notes-'.length), null);
+    }
+    if (h === 'subjects-notes' || h === 'notes') return getStateObj('subjects', 'notes', null, null);
+    if (h === 'subjects-exams' || h === 'exams') return getStateObj('subjects', 'exams', null, null);
+    if (h === 'subjects') return getStateObj('subjects', currentSubjSeg(), null, null);
+    if (h === 'plan' || h === 'notebook' || h === 'contact') return getStateObj(h, 'exams', null, null);
+    return getStateObj(currentTab(), currentSubjSeg(), currentFolder(), null);
   }
 
   // Close ONLY open overlay/modal/popover; return true if something was closed
@@ -7980,11 +8007,29 @@ html[data-ue-font] svg tspan {
     var el = e.target;
     if (!el || !el.closest) return;
 
+    var subjTile = el.closest('.subj-tile[data-slug]');
+    if (subjTile) {
+      var slug = subjTile.getAttribute('data-slug');
+      setTimeout(function () {
+        pushNav(getStateObj('detail', 'exams', null, slug));
+      }, 0);
+      return;
+    }
+    var detailBack = el.closest('#detailBackBtn');
+    if (detailBack) {
+      var curD = window.history && window.history.state;
+      if (curD && curD.ueNav && curD.tab === 'detail' && curD.examSlug) {
+        e.preventDefault();
+        e.stopPropagation();
+        window.history.back();
+      }
+      return;
+    }
     var nav = el.closest('.nav-btn[data-tab]');
     if (nav) {
       var tab = nav.getAttribute('data-tab');
       setTimeout(function () {
-        pushNav(getStateObj(tab, currentSubjSeg(), tab === 'subjects' ? currentFolder() : null));
+        pushNav(getStateObj(tab, currentSubjSeg(), tab === 'subjects' ? currentFolder() : null, null));
       }, 0);
       return;
     }
@@ -7992,7 +8037,7 @@ html[data-ue-font] svg tspan {
     if (seg) {
       var sVal = seg.getAttribute('data-subj-seg');
       setTimeout(function () {
-        pushNav(getStateObj('subjects', sVal, null));
+        pushNav(getStateObj('subjects', sVal, null, null));
       }, 0);
       return;
     }
@@ -8000,7 +8045,7 @@ html[data-ue-font] svg tspan {
     if (openF) {
       var fid = openF.getAttribute('data-open-folder');
       setTimeout(function () {
-        pushNav(getStateObj('subjects', 'notes', fid));
+        pushNav(getStateObj('subjects', 'notes', fid, null));
       }, 0);
       return;
     }
@@ -8021,10 +8066,18 @@ html[data-ue-font] svg tspan {
     applyState(st);
   });
 
+  // Restore exact folder/exam-subject state on bfcache back-restore (Android Chrome / WebView)
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted) {
+      var st = (window.history.state && window.history.state.ueNav) ? window.history.state : parseInitialState();
+      applyState(st);
+    }
+  });
+
   // Seed initial history state cleanly on load (replaceState so Back from root exits!)
   var initSt = parseInitialState();
   pushNav(initSt, true);
-  if (initSt.tab === 'subjects' && initSt.folder) {
+  if ((initSt.tab === 'subjects' && initSt.folder) || (initSt.tab === 'detail' && initSt.examSlug)) {
     setTimeout(function () { applyState(initSt); }, 0);
   }
 })();
